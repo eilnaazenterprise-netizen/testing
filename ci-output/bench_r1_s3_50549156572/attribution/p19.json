@@ -1,0 +1,4 @@
+{
+  "id": "p19",
+  "error": "embedding(): argument 'indices' (position 2) must be Tensor, not BatchEncoding"
+}

@@ -1,0 +1,23 @@
+{
+  "problem": "p24",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python CLI tool using argparse that counts words, lines and characters in a file, with flags --words --lines --chars, and shows help text. Include a demo invocation.",
+  "finish_reason": "stop",
+  "tokens_generated": 483,
+  "latency_s": 17.2,
+  "output": "```python\nimport argparse\nimport os\n\ndef count_words_lines_chars(file_path):\n    \"\"\"\n    Counts the number of words, lines, and characters in a file.\n\n    Args:\n    file_path (str): The path to the file to be analyzed.\n\n    Returns:\n    tuple: A tuple containing the number of words, lines, and characters.\n    \"\"\"\n    if not os.path.exists(file_path):\n        raise FileNotFoundError(f\"File {file_path} does not exist.\")\n\n    with open(file_path, 'r') as file:\n        lines = file.readlines()\n        words = sum(len(line.split()) for line in lines)\n        characters = sum(len(line) for line in lines)\n\n    return words, lines, characters\n\ndef main():\n    parser = argparse.ArgumentParser(description='Count words, lines, and characters in a file.')\n    parser.add_argument('file_path', type=str, help='The path to the file to be analyzed.')\n    parser.add_argument('--words', action='store_true', help='Count words.')\n    parser.add_argument('--lines', action='store_true', help='Count lines.')\n    parser.add_argument('--chars', action='store_true', help='Count characters.')\n\n    args = parser.parse_args()\n\n    if not (args.words or args.lines or args.chars):\n        parser.error('At least one of --words, --lines, or --chars must be specified.')\n\n    file_path = args.file_path\n    words, lines, characters = count_words_lines_chars(file_path)\n\n    if args.words:\n        print(f'Words: {words}')\n    if args.lines:\n        print(f'Lines: {lines}')\n    if args.chars:\n        print(f'Characters: {characters}')\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Demo Invocation**:\n```sh\npython count_words_lines_chars.py my_file.txt --words --lines --chars\n```\n\nThis script defines a CLI tool that counts the number of words, lines, and characters in a specified file. It uses the `argparse` module to handle command-line arguments and provides a clear help message. The `count_words_lines_chars` function reads the file, counts the words, lines, and characters, and returns these counts. The `main` function sets up the argument parser, parses the arguments, and calls the `count_words_lines_chars` function to display the results.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 239,
+      "ngram4_ratio": 0.068,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 56,
+      "max_identical_line_count": 1
+    }
+  }
+}

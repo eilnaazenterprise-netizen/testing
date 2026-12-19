@@ -1,0 +1,12 @@
+{
+  "attribution": [
+    {
+      "id": "p19",
+      "error": "embedding(): argument 'indices' (position 2) must be Tensor, not BatchEncoding"
+    },
+    {
+      "id": "p39",
+      "error": "embedding(): argument 'indices' (position 2) must be Tensor, not BatchEncoding"
+    }
+  ]
+}
