@@ -1,0 +1,23 @@
+{
+  "problem": "p34",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python quicksort implementation with a demo list of 12 unsorted integers, plus its time complexity explanation in 3 sentences.",
+  "finish_reason": "stop",
+  "tokens_generated": 205,
+  "latency_s": 9.0,
+  "output": "Here is a Python quicksort implementation:\n\n```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + middle + quicksort(right)\n\n# Test the quicksort function\narr = [12, 11, 13, 5, 6, 7, 8, 9, 10, 14, 15, 16]\nprint(quicksort(arr))\n```\n\nThe time complexity of quicksort is O(n log n) on average, but can degrade to O(n^2) in the worst case. This is because the worst case occurs when the pivot is always the smallest or largest element in the array.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 120,
+      "ngram4_ratio": 0.085,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 18,
+      "max_identical_line_count": 1
+    }
+  }
+}
