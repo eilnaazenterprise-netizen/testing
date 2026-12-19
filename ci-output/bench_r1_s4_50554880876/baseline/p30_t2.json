@@ -1,0 +1,25 @@
+{
+  "problem": "p30",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+  "finish_reason": "stop",
+  "tokens_generated": 644,
+  "latency_s": 27.8,
+  "output": "```python\nfrom collections import deque\n\ndef bfs_maze_solver(maze, start, goal):\n    \"\"\"\n    Solves a maze using BFS and returns the shortest path from start to goal.\n    \n    Args:\n    maze (list of list of str): A 2D list representing the maze. 'S' is the start, 'G' is the goal, and '#' is a wall.\n    start (tuple): The starting coordinates (row, col).\n    goal (tuple): The goal coordinates (row, col).\n    \n    Returns:\n    list: A list of tuples representing the shortest path from start to goal.\n    \"\"\"\n    rows, cols = len(maze), len(maze[0])\n    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n    queue = deque([(start, [start])])\n    visited = set([start])\n    \n    while queue:\n        current, path = queue.popleft()\n        if current == goal:\n            return path\n        \n        for dx, dy in directions:\n            nx, ny = current[0] + dx, current[1] + dy\n            if 0 <= nx < rows and 0 <= ny < cols and maze[nx][ny] != '#' and (nx, ny) not in visited:\n                visited.add((nx, ny))\n                queue.append(((nx, ny), path + [(nx, ny)]))\n    \n    return None\n\n# Example maze\nmaze = [\n    ['#', '#', '#', '#', '#', '#', '#', '#', '#', '#'],\n    ['#', 'S', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', '#', '#', '#', '#', '#', '#', '#', '#', '#']\n]\n\nstart = (1, 1)\ngoal = (8, 8)\n\npath = bfs_maze_solver(maze, start, goal)\nprint(\"Shortest path:\", path)\n```\n\nThis code defines a function `bfs_maze_solver` that takes a maze represented as a 2D list, a starting point, and a goal point. It uses BFS to find the shortest path from the start to the goal. The maze is represented with walls as `#` and open spaces as `' '` or `'S'` for the start and `'G'` for the goal. The function returns the shortest path as a list of tuples, where each tuple represents a coordinate on the maze.",
+  "loop": {
+    "loop": true,
+    "types": [
+      "char_repeat"
+    ],
+    "unit": "', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ",
+    "metrics": {
+      "n_words": 408,
+      "ngram4_ratio": 0.321,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 54,
+      "max_identical_line_count": 6
+    }
+  }
+}

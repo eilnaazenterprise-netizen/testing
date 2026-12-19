@@ -1,0 +1,23 @@
+{
+  "problem": "p10",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 489,
+  "latency_s": 20.5,
+  "output": "```python\nfrom collections import deque\n\ndef topological_sort(nodes, edges):\n    # Initialize in-degree for each node\n    in_degree = {node: 0 for node in nodes}\n    # Initialize adjacency list\n    adjacency_list = {node: [] for node in nodes}\n    \n    # Build adjacency list and in-degree\n    for edge in edges:\n        u, v = edge\n        adjacency_list[u].append(v)\n        in_degree[v] += 1\n    \n    # Initialize queue with nodes with zero in-degree\n    queue = deque([node for node in nodes if in_degree[node] == 0])\n    \n    # Initialize result list\n    result = []\n    \n    # Perform topological sort\n    while queue:\n        node = queue.popleft()\n        result.append(node)\n        for neighbor in adjacency_list[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n    \n    # Check if all nodes were visited\n    if len(result) == len(nodes):\n        return result\n    else:\n        raise ValueError(\"Cycle detected in the graph\")\n\n# Demo with 6 nodes\nnodes = ['A', 'B', 'C', 'D', 'E', 'F']\nedges = [('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'E'), ('E', 'F'), ('F', 'A')]\ntry:\n    print(\"Topological Sort:\", topological_sort(nodes, edges))\nexcept ValueError as e:\n    print(e)\n```\n\nThis code defines a function `topological_sort` that takes a list of nodes and a list of edges as input and returns a valid topological ordering of the nodes. If there is a cycle in the graph, it raises a `ValueError`. The function uses Kahn's algorithm to perform the topological sort. The `deque` is used to efficiently manage the nodes with zero in-degree. The `in_degree` dictionary keeps track of the number of incoming edges to each node, and the `adjacency_list` dictionary represents the graph as an adjacency list. The topological sort is performed by dequeuing nodes with zero in-degree, adding them to the result list, and updating the in-degree of their neighbors. If all nodes are visited, the result list is returned; otherwise, a cycle is detected.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 284,
+      "ngram4_ratio": 0.007,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 46,
+      "max_identical_line_count": 1
+    }
+  }
+}
