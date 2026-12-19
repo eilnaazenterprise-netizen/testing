@@ -1,0 +1,81 @@
+# ---------------------------------------------------------------------------
+# bench.yml — repetition-loop experiment
+#
+# Trigger: a push that modifies .github/bench.yml (the config/plan file)
+# Runs a matrix of 5 shards (max-parallel: 5) so at most 5 Actions jobs run
+# at once; each shard takes problems[i::5] and tests each problem 3 times.
+# All logs/results are committed back into ci-output/ (never Actions artifacts).
+# ---------------------------------------------------------------------------
+name: bench
+
+on:
+  push:
+    paths:
+      - '.github/bench.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bench-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --no-cache-dir --upgrade pip
+          pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+          pip install --no-cache-dir pyyaml huggingface_hub numpy \
+            transformers safetensors sentencepiece protobuf \
+            llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+
+      - name: Run experiment shard
+        timeout-minutes: 300
+        run: python bench/run.py --shard ${{ matrix.shard }}
+
+      # Runs even when the shard failed, so partial results always land in-repo
+      - name: Save results into the repository
+        if: always()
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -d ci-output ]; then
+            git add -A ci-output/
+          fi
+
+          if git diff --cached --quiet; then
+            echo "No output changes to save."
+            exit 0
+          fi
+
+          git commit -m "bench: r${{ github.run_number }} shard ${{ matrix.shard }} results [skip ci]"
+
+          # 5 matrix jobs push concurrently - retry with rebase (disjoint folders)
+          for i in $(seq 1 8); do
+            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              echo "Shard results saved to ci-output/."
+              exit 0
+            fi
+            echo "Push attempt ${i} failed; rebasing and retrying..."
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            sleep 10
+          done
+          echo "ERROR: could not push results back to the repository."
+          exit 1

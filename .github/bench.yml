@@ -1,0 +1,21 @@
+# ---------------------------------------------------------------------------
+# TRIGGER FILE — editing and pushing THIS file runs .github/workflows/bench.yml
+# (matrix of 5 shards = at most 5 GitHub Actions jobs at a time)
+#
+# round  : bump each experiment round
+# phase  : baseline (run + detect loops + attribute)  |  post (apply edit_plan,
+#          rebuild GGUF with direct weight surgery, retry the SAME problems)
+# edit_plan: filled centrally between rounds from the proposed plans
+# ---------------------------------------------------------------------------
+round: 1
+phase: baseline
+trials: 3
+shards: 5
+max_tokens: 2048
+temperature: 0.2
+n_ctx: 16384
+model_gguf_repo: Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF
+model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
+system_prompt: "You are a concise, expert software engineer. Write clean, working code."
+edit_plan: null

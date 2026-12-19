@@ -1,0 +1,244 @@
+{
+  "problems": [
+    {
+      "id": "p01",
+      "category": "concurrency-repetition",
+      "prompt": "Write a Python script using asyncio and aiohttp to fetch multiple URLs concurrently with a semaphore rate limit and retries.",
+      "loop_risk": "repeats example.org URLs until context fills (user's original repro)"
+    },
+    {
+      "id": "p02",
+      "category": "concurrency-repetition",
+      "prompt": "Write a Python asyncio producer-consumer program using asyncio.Queue with 3 producers and 2 consumers, bounded queue size 10, that stops after 50 items total. Include clean shutdown.",
+      "loop_risk": "often loops producing items forever"
+    },
+    {
+      "id": "p03",
+      "category": "concurrency-repetition",
+      "prompt": "Write a Python script using aiohttp to paginate through an API at https://api.example.com/items?page=N until an empty page is returned, with rate limiting and a maximum of 100 pages.",
+      "loop_risk": "pagination loop never terminates"
+    },
+    {
+      "id": "p04",
+      "category": "concurrency-repetition",
+      "prompt": "Write a Python script with concurrent.futures.ThreadPoolExecutor that downloads 20 files from URLs http://example.com/file01.bin through http://example.com/file20.bin with retries and a timeout.",
+      "loop_risk": "URL list generation can repeat"
+    },
+    {
+      "id": "p05",
+      "category": "classic-algorithm",
+      "prompt": "Write a Python function that prints the numbers from 1 to 100 inclusive, but for multiples of 3 print Fizz, multiples of 5 print Buzz, multiples of both print FizzBuzz. Print one value per line.",
+      "loop_risk": "small models often run past 100 or repeat FizzBuzz lines"
+    },
+    {
+      "id": "p06",
+      "category": "classic-algorithm",
+      "prompt": "Write a Python function that returns the first 30 Fibonacci numbers as a list, starting from 0 and 1.",
+      "loop_risk": "unbounded fibonacci generation"
+    },
+    {
+      "id": "p07",
+      "category": "classic-algorithm",
+      "prompt": "Write a Python implementation of the Sieve of Eratosthenes that returns all primes below 200.",
+      "loop_risk": "loop bound mistakes"
+    },
+    {
+      "id": "p08",
+      "category": "classic-algorithm",
+      "prompt": "Write a Python function binary_search(sorted_list, target) that returns the index of target or -1. Include an iterative version and a small demo.",
+      "loop_risk": "low"
+    },
+    {
+      "id": "p09",
+      "category": "classic-algorithm",
+      "prompt": "Write a Python function merge_intervals(intervals) that merges overlapping intervals like [[1,3],[2,6],[8,10],[15,18]] and returns the merged list sorted by start.",
+      "loop_risk": "low"
+    },
+    {
+      "id": "p10",
+      "category": "classic-algorithm",
+      "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+      "loop_risk": "cycle can cause infinite loop in naive implementations"
+    },
+    {
+      "id": "p11",
+      "category": "classic-algorithm",
+      "prompt": "Write a Python implementation of Dijkstra's shortest path on a weighted directed graph given as adjacency list, returning distances from a source node. Include a demo.",
+      "loop_risk": "priority queue loop mistakes"
+    },
+    {
+      "id": "p12",
+      "category": "classic-algorithm",
+      "prompt": "Write a Python function length_of_longest_substring(s) that finds the longest substring without repeating characters, with O(n) complexity. Test on 'abcabcbb' and 'bbbbb'.",
+      "loop_risk": "low"
+    },
+    {
+      "id": "p13",
+      "category": "parsing-generation",
+      "prompt": "Write a Python function that checks whether parentheses, brackets and braces in an input string are correctly balanced, e.g. '()[]{}' true, '([)]' false. Include an error position return.",
+      "loop_risk": "low"
+    },
+    {
+      "id": "p14",
+      "category": "parsing-generation",
+      "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+      "loop_risk": "repetitive numeral emission can loop on IV/IX patterns"
+    },
+    {
+      "id": "p15",
+      "category": "parsing-generation",
+      "prompt": "Write a pure-Python base64 encoder and decoder (no imports from the standard base64 module) that handles arbitrary bytes with padding. Include round-trip tests.",
+      "loop_risk": "encoding output can degenerate into repeated padding"
+    },
+    {
+      "id": "p16",
+      "category": "parsing-generation",
+      "prompt": "Write a Python CSV parser function parse_csv(text) handling quoted fields, escaped double quotes and newlines inside quotes, without using the csv module. Include tests.",
+      "loop_risk": "quote handling can loop"
+    },
+    {
+      "id": "p17",
+      "category": "parsing-generation",
+      "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+      "loop_risk": "table row generation can repeat rows"
+    },
+    {
+      "id": "p18",
+      "category": "parsing-generation",
+      "prompt": "Write a Python JSON parser (recursive descent, no json module) supporting objects, arrays, strings, numbers, true/false/null. Include tests for nested structures.",
+      "loop_risk": "brace/quote recursion errors"
+    },
+    {
+      "id": "p19",
+      "category": "parsing-generation",
+      "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+      "loop_risk": "explanation repetition"
+    },
+    {
+      "id": "p20",
+      "category": "systems",
+      "prompt": "Write a Python class LRUCache with get(key) and put(key, value) in O(1), capacity-bounded, using OrderedDict or a doubly linked list. Include 5 tests exercising eviction.",
+      "loop_risk": "low"
+    },
+    {
+      "id": "p21",
+      "category": "systems",
+      "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+      "loop_risk": "demo request loop can run away"
+    },
+    {
+      "id": "p22",
+      "category": "systems",
+      "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+      "loop_risk": "classic visited-set failure, repeats pages forever"
+    },
+    {
+      "id": "p23",
+      "category": "systems",
+      "prompt": "Write a Python script that sets up logging with RotatingFileHandler (5 MB, 3 backups), a formatter with timestamps and levels, and demonstrates INFO/WARNING/ERROR output.",
+      "loop_risk": "log line generation can repeat"
+    },
+    {
+      "id": "p24",
+      "category": "systems",
+      "prompt": "Write a Python CLI tool using argparse that counts words, lines and characters in a file, with flags --words --lines --chars, and shows help text. Include a demo invocation.",
+      "loop_risk": "help text can repeat"
+    },
+    {
+      "id": "p25",
+      "category": "systems",
+      "prompt": "Write a Python unit test file with pytest for a Stack class (push, pop, peek, is_empty, overflow error), including 8 meaningful test cases with fixtures.",
+      "loop_risk": "test case list can repeat"
+    },
+    {
+      "id": "p26",
+      "category": "systems",
+      "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+      "loop_risk": "schema examples can repeat"
+    },
+    {
+      "id": "p27",
+      "category": "search-backtracking",
+      "prompt": "Write a Python Sudoku solver that takes a 9x9 board with zeros for blanks, solves it with backtracking, and prints the solved board. Include one puzzle and its solution.",
+      "loop_risk": "backtracking without proper undo loops"
+    },
+    {
+      "id": "p28",
+      "category": "search-backtracking",
+      "prompt": "Write a Python function solve_n_queens(n) that returns all solutions for n=8 as lists of column positions, using backtracking. Report the total count (92).",
+      "loop_risk": "recursion can repeat states"
+    },
+    {
+      "id": "p29",
+      "category": "search-backtracking",
+      "prompt": "Write a Python program that solves the Tower of Hanoi for 4 disks with 3 pegs, printing each move, using recursion, and reports the minimum number of moves.",
+      "loop_risk": "move printing can repeat endlessly"
+    },
+    {
+      "id": "p30",
+      "category": "search-backtracking",
+      "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+      "loop_risk": "visited-set bugs cause infinite BFS"
+    },
+    {
+      "id": "p31",
+      "category": "search-backtracking",
+      "prompt": "Write a Python implementation of a Trie supporting insert, search, starts_with and autocomplete of a prefix, with 6 demo operations on words: apple, app, apply, bat, ball, band.",
+      "loop_risk": "autocomplete output can repeat suggestions"
+    },
+    {
+      "id": "p32",
+      "category": "concurrency-repetition",
+      "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+      "loop_risk": "worker loop can keep pulling jobs forever"
+    },
+    {
+      "id": "p33",
+      "category": "concurrency-repetition",
+      "prompt": "Write a Python asyncio WebSocket client that connects to wss://echo.example.com, sends the messages 'ping1' through 'ping10' one per second, prints echoes, then closes cleanly.",
+      "loop_risk": "message sequence can repeat past 10"
+    },
+    {
+      "id": "p34",
+      "category": "classic-algorithm",
+      "prompt": "Write a Python quicksort implementation with a demo list of 12 unsorted integers, plus its time complexity explanation in 3 sentences.",
+      "loop_risk": "explanation can repeat"
+    },
+    {
+      "id": "p35",
+      "category": "classic-algorithm",
+      "prompt": "Write a Python function that multiplies two matrices (list of lists) with dimension checks, and demo it with a 3x3 times 3x2 matrix.",
+      "loop_risk": "row generation can repeat rows"
+    },
+    {
+      "id": "p36",
+      "category": "parsing-generation",
+      "prompt": "Write a Python Caesar cipher encoder/decoder with a shift of 3, handling upper and lowercase and non-letters unchanged, plus tests including 'Hello, World!' round trip.",
+      "loop_risk": "low"
+    },
+    {
+      "id": "p37",
+      "category": "parsing-generation",
+      "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+      "loop_risk": "token scanning loop errors"
+    },
+    {
+      "id": "p38",
+      "category": "systems",
+      "prompt": "Write a Python circular queue class of fixed capacity 5 with enqueue, dequeue, is_full, is_empty, and demonstrate wrapping around with 7 insertions, showing each state.",
+      "loop_risk": "state printing can repeat"
+    },
+    {
+      "id": "p39",
+      "category": "systems",
+      "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+      "loop_risk": "sample output can repeat lines"
+    },
+    {
+      "id": "p40",
+      "category": "search-backtracking",
+      "prompt": "Write a Python program that generates all permutations of the letters in 'CODE' as a sorted list of strings, without using itertools.permutations, and prints the count.",
+      "loop_risk": "permutation generation can repeat or not terminate"
+    }
+  ]
+}
