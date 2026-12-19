@@ -6,6 +6,9 @@
 # phase  : baseline (run + detect loops + attribute)  |  post (apply edit_plan,
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
+#
+# rerun of round 1: fixed punct-runaway detection, fixed attribution
+# (BatchEncoding), HF download retries
 # ---------------------------------------------------------------------------
 round: 1
 phase: baseline
