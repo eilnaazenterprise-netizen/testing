@@ -1,0 +1,23 @@
+{
+  "problem": "p11",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python implementation of Dijkstra's shortest path on a weighted directed graph given as adjacency list, returning distances from a source node. Include a demo.",
+  "finish_reason": "stop",
+  "tokens_generated": 337,
+  "latency_s": 15.6,
+  "output": "```python\nimport heapq\n\ndef dijkstra(graph, start):\n    # Initialize distances to infinity\n    distances = {node: float('inf') for node in graph}\n    distances[start] = 0\n    # Priority queue to store nodes to visit\n    priority_queue = [(0, start)]\n    \n    while priority_queue:\n        current_distance, current_node = heapq.heappop(priority_queue)\n        \n        if current_distance > distances[current_node]:\n            continue\n        \n        for neighbor, weight in graph[current_node].items():\n            distance = current_distance + weight\n            if distance < distances[neighbor]:\n                distances[neighbor] = distance\n                heapq.heappush(priority_queue, (distance, neighbor))\n    \n    return distances\n\n# Example usage\ngraph = {\n    'A': {'B': 1, 'C': 4},\n    'B': {'A': 1, 'C': 2, 'D': 5},\n    'C': {'A': 4, 'B': 2, 'D': 1},\n    'D': {'B': 5, 'C': 1}\n}\n\nstart_node = 'A'\nprint(dijkstra(graph, start_node))\n```\n\nThis Python code defines a function `dijkstra` that takes a weighted directed graph represented as an adjacency list and a starting node. It returns a dictionary containing the shortest distances from the starting node to all other nodes in the graph. The function uses Dijkstra's algorithm, which is efficient for finding the shortest path in a graph with non-negative edge weights. The priority queue is used to always process the node with the smallest known distance.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 180,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 37,
+      "max_identical_line_count": 1
+    }
+  }
+}

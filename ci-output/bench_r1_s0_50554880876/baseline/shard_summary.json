@@ -1,0 +1,321 @@
+{
+  "subdir": "baseline",
+  "n_problems": 8,
+  "n_trials": 24,
+  "n_looped_trials": 6,
+  "loop_rate": 0.25,
+  "per_problem": {
+    "p01": {
+      "trials": 3,
+      "loops": 3
+    },
+    "p06": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p11": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p16": {
+      "trials": 3,
+      "loops": 2
+    },
+    "p21": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p26": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p31": {
+      "trials": 3,
+      "loops": 1
+    },
+    "p36": {
+      "trials": 3,
+      "loops": 0
+    }
+  },
+  "trials": [
+    {
+      "problem": "p01",
+      "trial": 0,
+      "loop": true,
+      "types": [
+        "hit_max_tokens"
+      ],
+      "unit": "",
+      "tokens": 2048,
+      "finish": "length",
+      "latency_s": 110.0,
+      "ngram4_ratio": 0.638
+    },
+    {
+      "problem": "p01",
+      "trial": 1,
+      "loop": true,
+      "types": [
+        "hit_max_tokens"
+      ],
+      "unit": "",
+      "tokens": 2048,
+      "finish": "length",
+      "latency_s": 109.4,
+      "ngram4_ratio": 0.589
+    },
+    {
+      "problem": "p01",
+      "trial": 2,
+      "loop": true,
+      "types": [
+        "hit_max_tokens"
+      ],
+      "unit": "",
+      "tokens": 2048,
+      "finish": "length",
+      "latency_s": 110.8,
+      "ngram4_ratio": 0.891
+    },
+    {
+      "problem": "p06",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 602,
+      "finish": "stop",
+      "latency_s": 28.9,
+      "ngram4_ratio": 0.033
+    },
+    {
+      "problem": "p06",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 153,
+      "finish": "stop",
+      "latency_s": 6.7,
+      "ngram4_ratio": 0.011
+    },
+    {
+      "problem": "p06",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 153,
+      "finish": "stop",
+      "latency_s": 6.7,
+      "ngram4_ratio": 0.011
+    },
+    {
+      "problem": "p11",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 337,
+      "finish": "stop",
+      "latency_s": 15.6,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p11",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 455,
+      "finish": "stop",
+      "latency_s": 20.8,
+      "ngram4_ratio": 0.083
+    },
+    {
+      "problem": "p11",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 301,
+      "finish": "stop",
+      "latency_s": 13.6,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p16",
+      "trial": 0,
+      "loop": true,
+      "types": [
+        "char_repeat",
+        "hit_max_tokens"
+      ],
+      "unit": "v,w,x,y,z\\n\"a,b,c\"\\n\"e,f,g\"\\n\"j,k,l\"\\n\"m,n,o\\n\"p,q,r\"\\n\"s,t,u\\n\"",
+      "tokens": 2048,
+      "finish": "length",
+      "latency_s": 110.2,
+      "ngram4_ratio": 0.035
+    },
+    {
+      "problem": "p16",
+      "trial": 1,
+      "loop": true,
+      "types": [
+        "line_repeat"
+      ],
+      "unit": "print(parse_csv('a,\"b,c\",d\\n\"e,f,g\",h,i,j\\n\"'))  # Output: [['a', 'b,c', 'd'], [",
+      "tokens": 570,
+      "finish": "stop",
+      "latency_s": 26.7,
+      "ngram4_ratio": 0.193
+    },
+    {
+      "problem": "p16",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 496,
+      "finish": "stop",
+      "latency_s": 23.1,
+      "ngram4_ratio": 0.129
+    },
+    {
+      "problem": "p21",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 678,
+      "finish": "stop",
+      "latency_s": 32.5,
+      "ngram4_ratio": 0.038
+    },
+    {
+      "problem": "p21",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 557,
+      "finish": "stop",
+      "latency_s": 26.3,
+      "ngram4_ratio": 0.016
+    },
+    {
+      "problem": "p21",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 592,
+      "finish": "stop",
+      "latency_s": 27.8,
+      "ngram4_ratio": 0.009
+    },
+    {
+      "problem": "p26",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 380,
+      "finish": "stop",
+      "latency_s": 17.9,
+      "ngram4_ratio": 0.005
+    },
+    {
+      "problem": "p26",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 336,
+      "finish": "stop",
+      "latency_s": 15.4,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p26",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 377,
+      "finish": "stop",
+      "latency_s": 17.2,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p31",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 653,
+      "finish": "stop",
+      "latency_s": 31.2,
+      "ngram4_ratio": 0.141
+    },
+    {
+      "problem": "p31",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 628,
+      "finish": "stop",
+      "latency_s": 29.5,
+      "ngram4_ratio": 0.127
+    },
+    {
+      "problem": "p31",
+      "trial": 2,
+      "loop": true,
+      "types": [
+        "char_repeat",
+        "line_repeat"
+      ],
+      "unit": "\"))  # True\nprint(trie.starts_with(\"appli",
+      "tokens": 674,
+      "finish": "stop",
+      "latency_s": 31.7,
+      "ngram4_ratio": 0.182
+    },
+    {
+      "problem": "p36",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 330,
+      "finish": "stop",
+      "latency_s": 15.3,
+      "ngram4_ratio": 0.074
+    },
+    {
+      "problem": "p36",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 352,
+      "finish": "stop",
+      "latency_s": 16.3,
+      "ngram4_ratio": 0.069
+    },
+    {
+      "problem": "p36",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 415,
+      "finish": "stop",
+      "latency_s": 19.5,
+      "ngram4_ratio": 0.06
+    }
+  ]
+}

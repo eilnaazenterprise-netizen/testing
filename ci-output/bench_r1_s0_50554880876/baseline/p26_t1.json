@@ -1,0 +1,23 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 336,
+  "latency_s": 15.4,
+  "output": "Here is a simple example of a FastAPI REST API that includes the required endpoints:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query, Path, Body\nfrom pydantic import BaseModel, ValidationError\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for items\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    id: int\n    name: str\n    description: str\n\n# GET /items with pagination\n@app.get(\"/items\", response_model=List[Item])\ndef get_items(page: int = Query(1, ge=1), page_size: int = Query(10, ge=1)):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n# POST /items with Pydantic validation\n@app.post(\"/items\", response_model=Item)\ndef create_item(item: Item = Body(...)):\n    try:\n        item.id = len(items) + 1\n        items.append(item)\n        return item\n    except ValidationError as e:\n        raise HTTPException(status_code=422, detail=str(e))\n\n```\n\nIn this example, we have a FastAPI application with two endpoints: `/items` and `/items`. The `/items` endpoint returns a list of items with pagination. The `/items` endpoint also accepts a POST request with a Pydantic model for item. The Pydantic model is used to validate the incoming request body. If the request body is invalid, a 422 error is returned with a detail message.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 183,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 38,
+      "max_identical_line_count": 1
+    }
+  }
+}
