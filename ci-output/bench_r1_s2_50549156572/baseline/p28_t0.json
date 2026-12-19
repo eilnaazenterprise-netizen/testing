@@ -1,0 +1,23 @@
+{
+  "problem": "p28",
+  "category": "search-backtracking",
+  "trial": 0,
+  "prompt": "Write a Python function solve_n_queens(n) that returns all solutions for n=8 as lists of column positions, using backtracking. Report the total count (92).",
+  "finish_reason": "stop",
+  "tokens_generated": 377,
+  "latency_s": 15.8,
+  "output": "Here is a Python function that solves the N-Queens problem using backtracking. It returns all solutions for n=8 as lists of column positions.\n\n```python\ndef solve_n_queens(n):\n    def is_safe(board, row, col):\n        # Check this row on the left side\n        for i in range(col):\n            if board[row][i] == 1:\n                return False\n\n        # Check upper diagonal on the left side\n        for i, j in zip(range(row, -1, -1), range(col, -1, -1)):\n            if board[i][j] == 1:\n                return False\n\n        # Check lower diagonal on the left side\n        for i, j in zip(range(row, n, 1), range(col, -1, -1)):\n            if board[i][j] == 1:\n                return False\n\n        return True\n\n    def backtrack(board, col):\n        if col >= n:\n            solutions.append(board[:])\n            return\n\n        for row in range(n):\n            if is_safe(board, row, col):\n                board[row][col] = 1\n                backtrack(board, col + 1)\n                board[row][col] = 0\n\n    solutions = []\n    backtrack([0] * n, 0)\n    return solutions\n\n# Print the solutions\nprint(solve_n_queens(8))\n```\n\nThis function uses a backtracking approach to place queens on an n x n chessboard. It checks if a queen can be placed in a given position by checking if it is safe to place a queen in that position. If it is safe, it places the queen and recursively places the rest of the queens. If it is not safe, it backtracks and tries a different position. The function returns all possible solutions for n=8.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 216,
+      "ngram4_ratio": 0.085,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 42,
+      "max_identical_line_count": 2
+    }
+  }
+}

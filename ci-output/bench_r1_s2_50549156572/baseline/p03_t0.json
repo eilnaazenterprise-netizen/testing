@@ -1,0 +1,23 @@
+{
+  "problem": "p03",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using aiohttp to paginate through an API at https://api.example.com/items?page=N until an empty page is returned, with rate limiting and a maximum of 100 pages.",
+  "finish_reason": "stop",
+  "tokens_generated": 834,
+  "latency_s": 36.8,
+  "output": "To create a Python script that uses aiohttp to paginate through an API at `https://api.example.com/items?page=N` until an empty page is returned, with rate limiting and a maximum of 100 pages, you can follow these steps:\n\n1. Install the necessary libraries:\n```bash\npip install aiohttp\n```\n\n2. Create a Python script with the following code:\n\n```python\nimport aiohttp\nimport asyncio\n\nasync def fetch_items(session, page):\n    url = f\"https://api.example.com/items?page={page}\"\n    async with session.get(url) as response:\n        if response.status == 200:\n            return await response.json()\n        else:\n            return None\n\nasync def main():\n    session = aiohttp.ClientSession()\n    page = 1\n    items = []\n\n    while page <= 100:\n        items.extend(await fetch_items(session, page))\n        if not items:\n            break\n        page += 1\n\n    await session.close()\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n### Explanation:\n\n1. **Imports**:\n   - `aiohttp`: The asynchronous HTTP client library.\n   - `asyncio`: The event loop for running asynchronous code.\n\n2. **fetch_items Function**:\n   - This function takes an `aiohttp.ClientSession` and a `page` number as arguments.\n   - It constructs the URL for the API endpoint with the current page number.\n   - It sends a GET request to the API endpoint.\n   - If the response status is 200 (OK), it returns the JSON data.\n   - If the response status is not 200, it returns `None`.\n\n3. **main Function**:\n   - This function initializes an `aiohttp.ClientSession`.\n   - It sets the initial page number to 1 and an empty list `items` to store the fetched items.\n   - It enters a loop that continues until the maximum number of pages (100) is reached or an empty page is returned.\n   - In each iteration, it fetches the items for the current page and appends them to the `items` list.\n   - If the `items` list is empty, it breaks out of the loop.\n   - It increments the page number by 1.\n   - After the loop, it closes the `aiohttp.ClientSession`.\n\n4. **Main Execution**:\n   - The script runs the `main` function using `asyncio.run`.\n\n### Rate Limiting:\nTo implement rate limiting, you can use a `RateLimit` class or a similar mechanism. Here's a simple example using a `RateLimit` class:\n\n```python\nclass RateLimit:\n    def __init__(self, limit, period):\n        self.limit = limit\n        self.period = period\n        self.start_time = None\n        self.current_count = 0\n\n    def check(self):\n        if self.start_time is None:\n            self.start_time = asyncio.get_event_loop().time()\n        current_time = asyncio.get_event_loop().time()\n        elapsed_time = current_time - self.start_time\n        if elapsed_time >= self.period:\n            self.start_time = current_time\n            self.current_count = 0\n        if self.current_count >= self.limit:\n            return False\n        self.current_count += 1\n        return True\n\nasync def fetch_items(session, page):\n    if not rate_limit.check():\n        return None\n    url = f\"https://api.example.com/items?page={page}\"\n    async with session.get(url) as response:\n        if response.status == 200:\n            return await response.json()\n        else:\n            return None\n```\n\nIn this example, the `RateLimit` class checks if the time since the last request has exceeded the specified period. If it has, it resets the count and starts a new timer. If the count has reached the limit, it returns `None`.\n\nYou can adjust the `limit` and `period` parameters to fit your specific rate limiting requirements.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 474,
+      "ngram4_ratio": 0.045,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 101,
+      "max_identical_line_count": 2
+    }
+  }
+}

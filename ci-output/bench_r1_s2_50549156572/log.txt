@@ -1,0 +1,38 @@
+round=1 phase=baseline shard=2/5 problems=['p03', 'p08', 'p13', 'p18', 'p23', 'p28', 'p33', 'p38'] trials=3
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:   0%|          |  0.00B / 1.12GB            [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes:           |  0.00B            qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: 2         | 31.4MB            qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: 7         | 82.6MB, 3.08MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:   1%|          | 5.91MB / 1.12GB            [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: #6        |  183MB, 10.0MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:   7%|6         | 76.6MB / 1.12GB,  577kB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ##4       |  272MB, 17.7MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ###4      |  385MB, 26.1MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ####4     |  500MB, 36.8MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: #####4    |  606MB, 47.6MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ######2   |  702MB, 57.3MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: #######2  |  814MB, 66.0MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ########3 |  932MB, 76.1MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: #########4| 1.06GB, 94.6MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:  15%|#5        |  168MB / 1.12GB, 7.24MB/s  [A
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:  78%|#######8  |  872MB / 1.12GB, 16.6MB/s  [A
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file: 100%|##########| 1.12GB / 1.12GB, 81.2MB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ##########| 1.11GB, 97.3MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ##########| 1.11GB, 97.3MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file: 100%|##########| 1.12GB / 1.12GB,  103MB/s  
+model: /home/runner/.cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-1.5B-Instruct-GGUF/snapshots/f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+  [baseline] p03 trial 0: loop=False types=[] tokens=834 36.8s
+  [baseline] p03 trial 1: loop=False types=[] tokens=841 35.9s
+  [baseline] p03 trial 2: loop=False types=[] tokens=321 13.1s
+  [baseline] p08 trial 0: loop=False types=[] tokens=310 13.0s
+  [baseline] p08 trial 1: loop=False types=[] tokens=313 12.7s
+  [baseline] p08 trial 2: loop=False types=[] tokens=375 15.2s
+  [baseline] p13 trial 0: loop=False types=[] tokens=299 12.6s
+  [baseline] p13 trial 1: loop=False types=[] tokens=348 14.1s
+  [baseline] p13 trial 2: loop=False types=[] tokens=393 16.1s
+  [baseline] p18 trial 0: loop=False types=[] tokens=692 29.8s
+  [baseline] p18 trial 1: loop=False types=[] tokens=357 14.6s
+  [baseline] p18 trial 2: loop=False types=[] tokens=693 29.2s
+  [baseline] p23 trial 0: loop=False types=[] tokens=234 9.8s
+  [baseline] p23 trial 1: loop=False types=[] tokens=248 9.8s
+  [baseline] p23 trial 2: loop=False types=[] tokens=277 11.0s
+  [baseline] p28 trial 0: loop=False types=[] tokens=377 15.8s
+  [baseline] p28 trial 1: loop=False types=[] tokens=369 15.0s
+  [baseline] p28 trial 2: loop=False types=[] tokens=456 18.7s
+  [baseline] p33 trial 0: loop=False types=[] tokens=186 7.9s
+  [baseline] p33 trial 1: loop=False types=[] tokens=216 8.6s
+  [baseline] p33 trial 2: loop=False types=[] tokens=150 5.9s
+  [baseline] p38 trial 0: loop=False types=[] tokens=434 18.2s
+  [baseline] p38 trial 1: loop=False types=[] tokens=483 20.0s
+  [baseline] p38 trial 2: loop=False types=[] tokens=479 19.8s
+[baseline] looped trials: 0/24
+no loops detected in this shard - no attribution needed
+proposed plan: []

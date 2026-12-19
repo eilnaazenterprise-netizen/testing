@@ -1,0 +1,23 @@
+{
+  "problem": "p03",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python script using aiohttp to paginate through an API at https://api.example.com/items?page=N until an empty page is returned, with rate limiting and a maximum of 100 pages.",
+  "finish_reason": "stop",
+  "tokens_generated": 841,
+  "latency_s": 35.9,
+  "output": "To achieve this, you can use the `aiohttp` library for making HTTP requests and `asyncio` for handling asynchronous operations. Below is a Python script that demonstrates how to paginate through the API at `https://api.example.com/items?page=N` until an empty page is returned, with rate limiting and a maximum of 100 pages.\n\n```python\nimport aiohttp\nimport asyncio\n\nasync def fetch_items(session, page):\n    url = f\"https://api.example.com/items?page={page}\"\n    headers = {\n        \"User-Agent\": \"aiohttp/0.37.1\"\n    }\n    async with session.get(url, headers=headers) as response:\n        if response.status == 200:\n            return await response.json()\n        else:\n            return None\n\nasync def paginate_items(session, max_pages=100):\n    page = 1\n    items = []\n    while page <= max_pages:\n        items.extend(await fetch_items(session, page))\n        if not items:\n            break\n        page += 1\n    return items\n\nasync def main():\n    async with aiohttp.ClientSession() as session:\n        items = await paginate_items(session)\n        print(\"Fetched items:\", items)\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n### Explanation:\n1. **fetch_items Function**:\n   - This function takes an `aiohttp.ClientSession` and a `page` number as arguments.\n   - It constructs the URL for the API endpoint with the specified page number.\n   - It sends a GET request to the API and returns the JSON response.\n   - If the response status is 200, it returns the JSON data; otherwise, it returns `None`.\n\n2. **paginate_items Function**:\n   - This function takes an `aiohttp.ClientSession` and an optional `max_pages` parameter (default is 100).\n   - It initializes the `page` to 1 and an empty list `items` to store the fetched items.\n   - It enters a loop that continues until the `page` exceeds `max_pages` or an empty page is returned.\n   - In each iteration, it fetches items for the current page using `fetch_items` and appends them to the `items` list.\n   - If the `items` list is empty, it breaks out of the loop.\n\n3. **main Function**:\n   - This function creates an `aiohttp.ClientSession` and calls `paginate_items` to fetch items.\n   - It prints the fetched items.\n\n### Rate Limiting:\nTo handle rate limiting, you can implement a simple rate limiter within the `fetch_items` function. For example, you can use a `Semaphore` to limit the number of concurrent requests.\n\n```python\nimport aiohttp\nimport asyncio\nfrom asyncio import Semaphore\n\nasync def fetch_items(session, page, semaphore):\n    url = f\"https://api.example.com/items?page={page}\"\n    headers = {\n        \"User-Agent\": \"aiohttp/0.37.1\"\n    }\n    async with semaphore:\n        async with session.get(url, headers=headers) as response:\n            if response.status == 200:\n                return await response.json()\n            else:\n                return None\n\nasync def paginate_items(session, max_pages=100):\n    page = 1\n    items = []\n    semaphore = Semaphore(10)  # Limit to 10 concurrent requests\n    while page <= max_pages:\n        items.extend(await fetch_items(session, page, semaphore))\n        if not items:\n            break\n        page += 1\n    return items\n\nasync def main():\n    async with aiohttp.ClientSession() as session:\n        items = await paginate_items(session)\n        print(\"Fetched items:\", items)\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\nIn this version, the `Semaphore` is used to limit the number of concurrent requests to 10. This helps in managing the rate of requests to the API and prevents overwhelming the server.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 460,
+      "ngram4_ratio": 0.162,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 95,
+      "max_identical_line_count": 2
+    }
+  }
+}

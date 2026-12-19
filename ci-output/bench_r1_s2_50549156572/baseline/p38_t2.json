@@ -1,0 +1,23 @@
+{
+  "problem": "p38",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python circular queue class of fixed capacity 5 with enqueue, dequeue, is_full, is_empty, and demonstrate wrapping around with 7 insertions, showing each state.",
+  "finish_reason": "stop",
+  "tokens_generated": 479,
+  "latency_s": 19.8,
+  "output": "Here is a Python circular queue class with the required methods:\n\n```python\nclass CircularQueue:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.queue = [None] * capacity\n        self.front = 0\n        self.rear = -1\n        self.size = 0\n\n    def enqueue(self, item):\n        if self.is_full():\n            print(\"Queue is full\")\n            return\n        self.rear = (self.rear + 1) % self.capacity\n        self.queue[self.rear] = item\n        self.size += 1\n\n    def dequeue(self):\n        if self.is_empty():\n            print(\"Queue is empty\")\n            return\n        item = self.queue[self.front]\n        self.front = (self.front + 1) % self.capacity\n        self.size -= 1\n        return item\n\n    def is_full(self):\n        return self.size == self.capacity\n\n    def is_empty(self):\n        return self.size == 0\n\n    def get_queue(self):\n        return self.queue\n\n    def get_front(self):\n        return self.queue[self.front]\n\n    def get_rear(self):\n        return self.queue[self.rear]\n\n    def get_size(self):\n        return self.size\n\n# Demonstration of wrapping around with 7 insertions\ncq = CircularQueue(5)\nfor i in range(7):\n    print(f\"Inserting {i}\")\n    cq.enqueue(i)\n    print(f\"Queue: {cq.get_queue()}\")\n    print(f\"Front: {cq.get_front()}\")\n    print(f\"Rear: {cq.get_rear()}\")\n    print(f\"Size: {cq.get_size()}\")\n    print()\n```\n\nThis code defines a `CircularQueue` class with a fixed capacity of 5. The `enqueue` method adds an item to the rear of the queue, wrapping around if necessary. The `dequeue` method removes an item from the front of the queue, wrapping around if necessary. The `is_full` and `is_empty` methods check if the queue is full or empty, respectively. The `get_queue`, `get_front`, `get_rear`, and `get_size` methods return the current state of the queue.\n\nThe demonstration of wrapping around with 7 insertions shows each state of the queue after each insertion.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 224,
+      "ngram4_ratio": 0.041,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 61,
+      "max_identical_line_count": 1
+    }
+  }
+}
