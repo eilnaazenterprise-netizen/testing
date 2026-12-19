@@ -1,0 +1,160 @@
+# ---------------------------------------------------------------------------
+# repo-job.yml — generic "run anything, save results into the repo" harness
+#
+# HOW IT WORKS
+#   1. Edit the trigger file  .github/job.yml  (put your task in its `run:` block)
+#   2. Commit + push that change
+#   3. This workflow triggers (paths filter: only .github/job.yml changes trigger it)
+#   4. It executes the `run:` block on the GitHub runner (full internet, docker, etc.)
+#   5. ALL logs + anything the job writes into ci-output/ are COMMITTED BACK to
+#      the repository under ci-output/ (NOT GitHub's "artifacts", which are not
+#      visible from this sandbox)
+#
+# JOB FILE FORMAT (.github/job.yml)
+#   name: short-task-name
+#   run: |
+#     any shell commands here, indented by exactly 2 spaces
+# ---------------------------------------------------------------------------
+name: repo-job
+
+on:
+  push:
+    paths:
+      - '.github/job.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+# Serialize runs so two quick job edits can't race each other on the push-back
+concurrency:
+  group: repo-job-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # full history so the commit-back can rebase if the branch moved
+          fetch-depth: 0
+
+      - name: Run job and capture logs
+        id: runjob
+        run: |
+          set -uo pipefail
+
+          OUT_DIR="ci-output/${GITHUB_RUN_NUMBER}_${GITHUB_RUN_ID}"
+          mkdir -p "$OUT_DIR"
+          LOG="$OUT_DIR/log.txt"
+
+          started_utc="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          {
+            echo "=========== repo-job ==========="
+            echo "job file   : .github/job.yml"
+            echo "event      : ${GITHUB_EVENT_NAME}"
+            echo "actor      : ${GITHUB_ACTOR}"
+            echo "repository : ${GITHUB_REPOSITORY}"
+            echo "branch     : ${GITHUB_REF_NAME}"
+            echo "commit     : ${GITHUB_SHA}"
+            echo "run        : ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "started    : ${started_utc}"
+            echo "================================="
+          } | tee "$LOG"
+
+          # ---- extract the `run: |` block from .github/job.yml -------------
+          # Strict format: `run: |` (or `|-`/`|+`) at column 0, then lines
+          # indented with exactly 2 spaces until the next top-level key.
+          if [ ! -f .github/job.yml ]; then
+            echo "ERROR: trigger file .github/job.yml not found (was it deleted?)" | tee -a "$LOG"
+            exit 1
+          fi
+
+          JOB_NAME="$(awk -F': *' '/^name:/ {print $2; exit}' .github/job.yml)"
+          JOB_NAME="${JOB_NAME:-unnamed}"
+
+          SCRIPT="$(awk '
+            /^run:[ \t]*\|[+-]?[ \t]*$/ {inblock=1; next}
+            inblock {
+              if ($0 == "")   {print ""; next}
+              if ($0 ~ /^  /) {sub(/^  /, ""); print; next}
+              exit
+            }
+          ' .github/job.yml)"
+
+          if [ -z "$(echo "$SCRIPT" | tr -d '[:space:]')" ]; then
+            echo "ERROR: no non-empty 'run: |' block found in .github/job.yml" | tee -a "$LOG"
+            exit 1
+          fi
+
+          echo "" | tee -a "$LOG"
+          echo "----- job '$JOB_NAME' script -----" | tee -a "$LOG"
+          echo "$SCRIPT" | tee -a "$LOG"
+          echo "---------------------------------" | tee -a "$LOG"
+
+          # ---- execute it ---------------------------------------------------
+          set +e
+          echo "$SCRIPT" | bash -e -u -o pipefail 2>&1 | tee -a "$LOG"
+          CODE="${PIPESTATUS[1]}"
+          set -e
+
+          finished_utc="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          {
+            echo ""
+            echo "================================="
+            echo "job        : ${JOB_NAME}"
+            echo "exit_code  : ${CODE}"
+            echo "finished   : ${finished_utc}"
+            echo "================================="
+          } | tee -a "$LOG"
+
+          # metadata file + a stable pointer at a fixed path for quick reading
+          {
+            echo "job=${JOB_NAME}"
+            echo "branch=${GITHUB_REF_NAME}"
+            echo "commit=${GITHUB_SHA}"
+            echo "run_number=${GITHUB_RUN_NUMBER}"
+            echo "run_url=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo "started_utc=${started_utc}"
+            echo "finished_utc=${finished_utc}"
+            echo "exit_code=${CODE}"
+          } > "$OUT_DIR/meta.txt"
+          cp "$LOG" ci-output/latest.log
+          echo "$CODE" > "$OUT_DIR/exit_code.txt"
+
+          exit "$CODE"
+
+      # Runs even when the job failed, so failures are always visible in-repo
+      - name: Save logs and artifacts into the repository
+        if: always()
+        run: |
+          set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -d ci-output ]; then
+            git add -A ci-output/
+          fi
+
+          if git diff --cached --quiet; then
+            echo "No output changes to save."
+            exit 0
+          fi
+
+          git commit -m "ci-output: run ${GITHUB_RUN_NUMBER} [skip ci]"
+
+          # retry push in case the branch moved while we were running
+          for i in 1 2 3; do
+            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              echo "Output saved to ci-output/ on ${GITHUB_REF_NAME}."
+              exit 0
+            fi
+            echo "Push attempt ${i} failed; rebasing and retrying..."
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            sleep 5
+          done
+          echo "ERROR: could not push output back to the repository."
+          exit 1
