@@ -1,0 +1,23 @@
+{
+  "problem": "p20",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python class LRUCache with get(key) and put(key, value) in O(1), capacity-bounded, using OrderedDict or a doubly linked list. Include 5 tests exercising eviction.",
+  "finish_reason": "stop",
+  "tokens_generated": 406,
+  "latency_s": 20.0,
+  "output": "Here is a Python class implementing the LRU Cache with get(key) and put(key, value) in O(1) and capacity-bounded using OrderedDict:\n\n```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        if key in self.cache:\n            self.cache.move_to_end(key)  # Move the accessed key to the end of the OrderedDict\n            return self.cache[key]\n        return -1  # Key not found\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache.move_to_end(key)  # Move the accessed key to the end of the OrderedDict\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)  # Remove the least recently used item\n\n# Test cases\ncache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\nprint(cache.get(1))  # Output: 1\ncache.put(3, 3)  # Evicts key 2\nprint(cache.get(2))  # Output: -1\nprint(cache.get(1))  # Output: 1\nprint(cache.get(3))  # Output: 3\n```\n\nIn this code, the `LRUCache` class uses an OrderedDict to store the key-value pairs. The `get` method moves the accessed key to the end of the OrderedDict to maintain the order of access. The `put` method adds a new key-value pair to the OrderedDict. If the key already exists, it moves the key to the end of the OrderedDict. If the size of the OrderedDict exceeds the capacity, it removes the least recently used item using `popitem(last=False)`. The test cases demonstrate the eviction of the least recently used item when the cache reaches its capacity.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 226,
+      "ngram4_ratio": 0.126,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 35,
+      "max_identical_line_count": 2
+    }
+  }
+}

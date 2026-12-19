@@ -1,0 +1,14 @@
+# baseline shard summary
+
+- problems: 8, trials: 24, looped: 2 (8%)
+
+| problem | loops/3 | types | unit (first 60 chars) |
+|---|---|---|---|
+| p05 | 0/3 |  | `` |
+| p10 | 0/3 |  | `` |
+| p15 | 0/3 |  | `` |
+| p20 | 0/3 |  | `` |
+| p25 | 0/3 |  | `` |
+| p30 | 2/3 | char_repeat | `0, 0, ` |
+| p35 | 0/3 |  | `` |
+| p40 | 0/3 |  | `` |
