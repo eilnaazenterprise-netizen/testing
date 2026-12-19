@@ -50,20 +50,50 @@ def jload(path):
     return json.loads(Path(path).read_text())
 
 
+def with_retries(fn, attempts=4, base_wait=15, label="operation"):
+    """Retry transient failures (e.g. HuggingFace connection errors)."""
+    last = None
+    for k in range(attempts):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001 - retry any transient error
+            last = e
+            if k == attempts - 1:
+                break
+            wait = base_wait * (2 ** k)
+            print(f"[retry] {label} failed ({type(e).__name__}: {e}); "
+                  f"retry {k + 1}/{attempts - 1} in {wait}s", flush=True)
+            time.sleep(wait)
+    raise last
+
+
 # --------------------------------------------------------------------------
 # repetition detection
 # --------------------------------------------------------------------------
-def find_char_repeat(text, lo=6, hi=64, times=3):
-    """Unit of 6..64 chars appearing >=3 times consecutively."""
+def find_char_repeat(text, lo=6, hi=64, times=3, punct_min_span=80):
+    """Unit of 6..64 chars appearing >=3 times consecutively.
+
+    Units containing alphanumerics flag immediately at 3 repeats.
+    Punctuation-only units (e.g. '..@..@..') only flag when the
+    consecutive span reaches punct_min_span chars, so decorative
+    separators ('====', '|---|') never count.
+    """
     n = len(text)
     for L in range(lo, hi + 1):
         i, max_i = 0, n - L * times
         while i <= max_i:
             if text[i] == text[i + L] == text[i + 2 * L]:
                 u = text[i:i + L]
-                if len(set(u)) >= 2 and any(c.isalnum() for c in u) and \
+                if len(set(u)) >= 2 and \
                    text[i + L:i + 2 * L] == u and text[i + 2 * L:i + 3 * L] == u:
-                    return u, i
+                    if any(c.isalnum() for c in u):
+                        return u, i
+                    # punctuation-only: count the full consecutive span
+                    end = i + 3 * L
+                    while end + L <= n and text[end:end + L] == u:
+                        end += L
+                    if end - i >= punct_min_span:
+                        return u, i
             i += 1
     return None, -1
 
@@ -237,16 +267,67 @@ def load_attr_model(cfg):
     return tok, model
 
 
-def attribute_one(cfg, problem, unit, tok, model):
+def _as_ids(tok, msgs, add_gen):
+    out = tok.apply_chat_template(msgs, add_generation_prompt=add_gen,
+                                  return_tensors="pt")
+    if not hasattr(out, "shape"):           # BatchEncoding / dict return
+        out = out["input_ids"]
+    return out
+
+
+def _prefill(model, ids):
+    import torch
+    with torch.no_grad():
+        o = model(ids, use_cache=True, output_hidden_states=True,
+                  output_attentions=True)
+    attn_last = [a[0, :, -1, :].clone() for a in o.attentions]
+    hid_last = [h[0, -1, :].clone() for h in o.hidden_states]
+    next_id = o.logits[:, -1, :].argmax(-1, keepdim=True)
+    past = o.past_key_values
+    del o
+    gc.collect()
+    return attn_last, hid_last, next_id, past
+
+
+def _decode_to_loop(model, attn_last, hid_last, next_id, past, loop_ids, seq,
+                    max_new=192):
+    """Greedy decode until a loop token repeats 3x consecutively.
+    seq is mutated to contain prompt+generated token ids.
+    Returns (run_start_snap, hit_step, seq_snap)."""
+    streak, run_start_snap, seq_snap, hit_step, step = 0, None, None, None, 0
+    while step < max_new:
+        pred = int(next_id[0, 0])
+        if pred in loop_ids:
+            if streak == 0:
+                run_start_snap = (hid_last, attn_last)
+                seq_snap = list(seq)
+            streak += 1
+            if streak >= 3:
+                hit_step = step
+                break
+        else:
+            streak = 0
+        seq.append(pred)
+        import torch
+        with torch.no_grad():
+            o = model(next_id, past_key_values=past, use_cache=True,
+                      output_hidden_states=True, output_attentions=True)
+        past = o.past_key_values
+        attn_last = [a[0, :, -1, :].clone() for a in o.attentions]
+        hid_last = [h[0, -1, :].clone() for h in o.hidden_states]
+        next_id = o.logits[:, -1, :].argmax(-1, keepdim=True)
+        del o
+        step += 1
+    return run_start_snap, hit_step, seq_snap
+
+
+def attribute_one(cfg, problem, unit, tok, model, sampled_output=""):
     import torch
 
     msgs = [
         {"role": "system", "content": cfg["system_prompt"]},
         {"role": "user", "content": problem["prompt"]},
     ]
-    input_ids = tok.apply_chat_template(
-        msgs, add_generation_prompt=True, return_tensors="pt")
-
     loop_ids = set()
     u = (unit or "").strip()
     for variant in {u, u.strip("/.,;:")}:
@@ -257,82 +338,63 @@ def attribute_one(cfg, problem, unit, tok, model):
         return {"id": problem["id"], "error": "could not map unit to token ids",
                 "unit": u}
 
-    with torch.no_grad():
-        outp = model(input_ids, use_cache=True,
-                     output_hidden_states=True, output_attentions=True)
+    # attempt 1: pure greedy reproduction from the prompt
+    ids = _as_ids(tok, msgs, True)
+    seq = ids[0].tolist()
+    attn_last, hid_last, next_id, past = _prefill(model, ids)
+    prefill_snap = (hid_last, attn_last)
+    prefill_seq = list(seq)
+    run_start_snap, hit_step, seq_snap = _decode_to_loop(
+        model, attn_last, hid_last, next_id, past, loop_ids, seq)
+    source = "greedy"
 
-    # keep only what we need from prefill (full attn is ~0.5 GB)
-    attn_last = [a[0, :, -1, :].clone() for a in outp.attentions]
-    hid_last = [h[0, -1, :].clone() for h in outp.hidden_states]
-    next_id = outp.logits[:, -1, :].argmax(-1, keepdim=True)
-    past = outp.past_key_values
-    del outp
-    gc.collect()
+    # attempt 2: seed the assistant side with the sampled loop onset, so the
+    # model continues from inside the loop attractor
+    if run_start_snap is None and sampled_output and u:
+        idx = sampled_output.find(u)
+        if idx >= 0:
+            prefix = sampled_output[: idx + 3 * len(u)]
+            msgs2 = msgs + [{"role": "assistant", "content": prefix}]
+            ids = _as_ids(tok, msgs2, False)
+            seq = ids[0].tolist()
+            attn_last, hid_last, next_id, past = _prefill(model, ids)
+            run_start_snap, hit_step, seq_snap = _decode_to_loop(
+                model, attn_last, hid_last, next_id, past, loop_ids, seq)
+            if run_start_snap is not None:
+                source = "seeded"
 
-    # greedy decode with a rolling snapshot of the last few steps
-    maxlen = 6
-    snaps = []          # each: (hid_last list, attn_last list)
-    streak = 0
-    run_start_snap = None
-    loop_id_list = sorted(loop_ids)
-    hit_step = None
-    step = 0
-    while step < 96:
-        # snapshot corresponding to the forward that produced next_id
-        snap = (hid_last, attn_last)
-        pred = int(next_id[0, 0])
-        if pred in loop_ids:
-            if streak == 0:
-                run_start_snap = snap
-            streak += 1
-            if streak >= 3:
-                hit_step = step
-                break
-        else:
-            streak = 0
-        snaps.append(snap)
-        if len(snaps) > maxlen:
-            snaps.pop(0)
-        with torch.no_grad():
-            outp = model(next_id, past_key_values=past, use_cache=True,
-                         output_hidden_states=True, output_attentions=True)
-        past = outp.past_key_values
-        attn_last = [a[0, :, -1, :].clone() for a in outp.attentions]
-        hid_last = [h[0, -1, :].clone() for h in outp.hidden_states]
-        next_id = outp.logits[:, -1, :].argmax(-1, keepdim=True)
-        del outp
-        step += 1
-
+    # attempt 3: attribute from the prompt prefill state itself
     if run_start_snap is None:
-        return {"id": problem["id"], "error": "loop did not start within 96 greedy tokens",
-                "unit": u, "loop_ids": loop_id_list[:20]}
+        run_start_snap, seq_snap = prefill_snap, prefill_seq
+        hit_step, source = None, "prefill_fallback"
 
-    hid_last, attn_last = run_start_snap
+    hid_snap, attn_snap = run_start_snap
+
+    # which positions of the cached sequence contain a loop token?
+    mask = torch.tensor([t in loop_ids for t in seq_snap], dtype=torch.bool)
+    if mask.sum() == 0:
+        return {"id": problem["id"], "unit": u[:200], "source": source,
+                "error": "no loop-token positions in cached sequence"}
+    mask[-1] = False  # not the position we are predicting from
+    if mask.sum() == 0:
+        return {"id": problem["id"], "unit": u[:200], "source": source,
+                "error": "only last position holds loop tokens"}
 
     # layer logit lens for the loop tokens
     lnf = model.model.norm
     lm_w = model.lm_head.weight
     vals = []
     with torch.no_grad():
-        for h in hid_last:
+        for h in hid_snap:
             v = (lnf(h) @ lm_w.T)[0]
-            vals.append(float(v[loop_id_list].max()))
+            vals.append(float(v[sorted(loop_ids)].max()))
     best_layer = max(range(len(vals)), key=lambda i: vals[i])
     jump_layer = max(range(1, len(vals)), key=lambda i: vals[i] - vals[i - 1])
 
     # self-reinforcement heads: attention mass from the last position onto
     # earlier positions that contain a loop token
-    input_len = input_ids.shape[1]
-    mask = torch.zeros(input_len, dtype=torch.bool)
-    flat = input_ids[0]
-    for lid in loop_ids:
-        mask |= (flat == lid)
-    if mask.sum() == 0:
-        mask[-1] = True
-    mask[-1] = False  # ignore the position we are predicting from
-
     cand = []
-    for li, row in enumerate(attn_last):          # row: [heads, seq]
+    for li, row in enumerate(attn_snap):          # row: [heads, seq]
         total = row.sum(dim=1) + 1e-9
         s = row[:, mask].sum(dim=1)
         frac = s / total
@@ -343,7 +405,8 @@ def attribute_one(cfg, problem, unit, tok, model):
     return {
         "id": problem["id"],
         "unit": u[:200],
-        "loop_ids": loop_ids and sorted(loop_ids)[:30],
+        "source": source,
+        "loop_ids": sorted(loop_ids)[:30],
         "hit_step": hit_step,
         "lens_vals": [round(v, 2) for v in vals],
         "best_layer": best_layer,
@@ -384,8 +447,10 @@ def propose_plan(attribs):
 def run_baseline(cfg, mine, trials, out):
     from huggingface_hub import hf_hub_download
 
-    gguf = hf_hub_download(repo_id=cfg["model_gguf_repo"],
-                           filename=cfg["model_gguf_file"])
+    gguf = with_retries(
+        lambda: hf_hub_download(repo_id=cfg["model_gguf_repo"],
+                                filename=cfg["model_gguf_file"]),
+        label="gguf download")
     print(f"model: {gguf}", flush=True)
     llm = make_llm(cfg, gguf)
     summary = run_trials(llm, cfg, mine, trials, "baseline", out)
@@ -397,14 +462,20 @@ def run_baseline(cfg, mine, trials, out):
     attribs = []
     if looped_ids:
         print(f"attributing loops for: {looped_ids}", flush=True)
-        tok, model = load_attr_model(cfg)
+        tok, model = with_retries(lambda: load_attr_model(cfg),
+                                  label="attribution model load")
         for pid in looped_ids:
             problem = next(p for p in mine if p["id"] == pid)
-            unit = next((r["unit"] for r in summary["trials"]
-                         if r["problem"] == pid and r["loop"] and r["unit"]),
-                        "")
+            loop_r = next((r for r in summary["trials"]
+                           if r["problem"] == pid and r["loop"]), None)
+            unit = (loop_r or {}).get("unit", "")
+            sampled = ""
+            if loop_r is not None:
+                tf = out / "baseline" / f"{pid}_t{loop_r['trial']}.json"
+                if tf.exists():
+                    sampled = jload(tf).get("output", "")
             try:
-                a = attribute_one(cfg, problem, unit, tok, model)
+                a = attribute_one(cfg, problem, unit, tok, model, sampled)
             except Exception as e:  # keep going on single-problem failures
                 traceback.print_exc()
                 a = {"id": pid, "error": str(e)}
@@ -518,7 +589,8 @@ def apply_plan(hf_dir, plan):
 def build_edited_gguf(cfg, plan, out):
     from huggingface_hub import snapshot_download
 
-    hf = Path(snapshot_download(repo_id=cfg["model_hf"]))
+    hf = Path(with_retries(lambda: snapshot_download(repo_id=cfg["model_hf"]),
+                           label="hf snapshot download"))
     applied = apply_plan(hf, plan)
     jdump({"applied": applied, "plan": plan}, out / "edit_applied.json")
 
