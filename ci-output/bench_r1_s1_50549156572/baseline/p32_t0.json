@@ -1,0 +1,23 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 481,
+  "latency_s": 20.3,
+  "output": "Here is a Python script that uses threading and a bounded queue to run a pool of 4 worker threads processing jobs from a list of 12 job ids. The script uses the `queue` module to create a bounded queue and the `threading` module to create the worker threads.\n\n```python\nimport queue\nimport threading\nimport time\n\n# Define a function that each worker thread will execute\ndef worker(thread_id, job_queue):\n    while True:\n        try:\n            # Get a job from the queue\n            job = job_queue.get(timeout=1)\n            print(f\"Worker {thread_id} processing job {job}\")\n            # Simulate processing time\n            time.sleep(2)\n            # Mark the job as done\n            job_queue.task_done()\n        except queue.Empty:\n            # If the queue is empty, break the loop\n            break\n\n# Create a bounded queue with a maximum size of 12\njob_queue = queue.Queue(maxsize=12)\n\n# Create 4 worker threads\nthreads = []\nfor i in range(4):\n    thread = threading.Thread(target=worker, args=(i, job_queue))\n    thread.start()\n    threads.append(thread)\n\n# Add jobs to the queue\nfor job_id in range(12):\n    job_queue.put(job_id)\n\n# Wait for all jobs to be processed\njob_queue.join()\n\n# Shutdown the worker threads\nfor thread in threads:\n    thread.join()\n```\n\nIn this script, the `worker` function is executed by each worker thread. It continuously retrieves jobs from the queue, processes them, and marks them as done. If the queue is empty, the thread waits for 1 second before trying again.\n\nThe `job_queue` is created with a maximum size of 12, which means that the queue will only hold up to 12 jobs at a time. If a new job is added to the queue while it is full, the oldest job will be removed to make room for the new one.\n\nThe `threads` list is used to store the worker threads, and the `join` method is used to wait for all threads to finish processing their jobs.\n\nFinally, the `job_queue.join()` method is used to wait for all jobs to be processed, and the `join` method is used to wait for all worker threads to finish processing their jobs.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 323,
+      "ngram4_ratio": 0.062,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 51,
+      "max_identical_line_count": 1
+    }
+  }
+}

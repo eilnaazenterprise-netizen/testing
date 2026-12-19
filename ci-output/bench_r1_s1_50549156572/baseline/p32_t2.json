@@ -1,0 +1,23 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 451,
+  "latency_s": 18.5,
+  "output": "Here is a Python script that uses threading and a bounded queue to run a pool of 4 worker threads processing jobs from a list of 12 job ids. The script uses the `queue` module to create the bounded queue and `threading` module to create the worker threads.\n\n```python\nimport queue\nimport threading\n\nclass Worker(threading.Thread):\n    def __init__(self, queue):\n        super().__init__()\n        self.queue = queue\n\n    def run(self):\n        while True:\n            job_id = self.queue.get()\n            if job_id is None:\n                break\n            # Process the job\n            print(f\"Processing job {job_id}\")\n            self.queue.task_done()\n\ndef main():\n    # Create a bounded queue with a capacity of 12\n    queue = queue.Queue(maxsize=12)\n\n    # Create 4 worker threads\n    workers = [Worker(queue) for _ in range(4)]\n\n    # Start the worker threads\n    for worker in workers:\n        worker.start()\n\n    # Add job ids to the queue\n    for job_id in range(12):\n        queue.put(job_id)\n\n    # Wait for all jobs to be processed\n    queue.join()\n\n    # Send a sentinel value to each worker to indicate they should stop\n    for worker in workers:\n        queue.put(None)\n\n    # Wait for all worker threads to finish\n    for worker in workers:\n        worker.join()\n\nif __name__ == \"__main__\":\n    main()\n```\n\nIn this script, we define a `Worker` class that inherits from `threading.Thread`. The `run` method of the `Worker` class continuously retrieves job ids from the queue using `queue.get()`, processes the job, and then marks the job as done using `queue.task_done()`.\n\nIn the `main` function, we create a bounded queue with a capacity of 12 and 4 worker threads. We start the worker threads and add job ids to the queue. We then wait for all jobs to be processed using `queue.join()`. After that, we send a sentinel value to each worker to indicate they should stop and wait for all worker threads to finish using `worker.join()`.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 283,
+      "ngram4_ratio": 0.086,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 53,
+      "max_identical_line_count": 3
+    }
+  }
+}

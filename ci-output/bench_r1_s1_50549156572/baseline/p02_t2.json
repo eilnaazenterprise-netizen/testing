@@ -1,0 +1,23 @@
+{
+  "problem": "p02",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python asyncio producer-consumer program using asyncio.Queue with 3 producers and 2 consumers, bounded queue size 10, that stops after 50 items total. Include clean shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 294,
+  "latency_s": 12.3,
+  "output": "Here is a simple Python asyncio producer-consumer program using asyncio.Queue with 3 producers and 2 consumers, bounded queue size 10, that stops after 50 items total. The program includes clean shutdown.\n\n```python\nimport asyncio\nimport random\n\nasync def producer(queue, item_count):\n    for i in range(item_count):\n        await queue.put(i)\n        print(f\"Produced: {i}\")\n\nasync def consumer(queue):\n    while True:\n        item = await queue.get()\n        print(f\"Consumed: {item}\")\n        if queue.empty():\n            break\n\nasync def main():\n    queue = asyncio.Queue(maxsize=10)\n    producers = [producer(queue, 10) for _ in range(3)]\n    consumers = [consumer(queue) for _ in range(2)]\n\n    await asyncio.gather(*producers)\n    await asyncio.gather(*consumers)\n\n    print(\"All items consumed.\")\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\nIn this program, `producer` function puts items into the queue. `consumer` function takes items from the queue and prints them. The `main` function creates a queue, starts 3 producers and 2 consumers, and waits for all items to be consumed.\n\nThe `asyncio.gather` function is used to run all the tasks concurrently. When all items are consumed, the `main` function prints \"All items consumed.\"",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 159,
+      "ngram4_ratio": 0.013,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 35,
+      "max_identical_line_count": 1
+    }
+  }
+}

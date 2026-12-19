@@ -1,0 +1,23 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 322,
+  "latency_s": 13.1,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef reverse_polish_notation(expression):\n    stack = []\n    operators = ['+', '-', '*', '/']\n    for token in expression.split():\n        if token in operators:\n            if token == '/':\n                if stack[-1] == 0:\n                    raise ZeroDivisionError(\"Cannot divide by zero\")\n            result = eval(f\"{stack.pop()}{token}{stack.pop()}\")\n            stack.append(result)\n        else:\n            stack.append(int(token))\n    return stack.pop()\n\n# Test expressions\ntest_expressions = [\n    \"3 4 + 2 *\",\n    \"5 2 /\",\n    \"10 2 - 3 *\",\n    \"4 2 / 2 +\",\n    \"0 2 /\"\n]\n\nfor expression in test_expressions:\n    try:\n        result = reverse_polish_notation(expression)\n        print(f\"{expression} = {result}\")\n    except ZeroDivisionError as e:\n        print(f\"{expression} = Error: {e}\")\n```\n\nThis script defines a function `reverse_polish_notation` that takes a string of tokens representing a reverse Polish notation expression and evaluates it. It uses a stack to keep track of the operands. When it encounters an operator, it pops two operands from the stack, performs the operation, and pushes the result back onto the stack. When it encounters a number, it pushes it onto the stack. The function finally returns the result of the expression.\n\nThe script then tests this function with five different expressions, including a division-by-zero expression.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 185,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 37,
+      "max_identical_line_count": 1
+    }
+  }
+}

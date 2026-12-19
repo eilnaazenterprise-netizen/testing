@@ -1,0 +1,23 @@
+{
+  "problem": "p17",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+  "finish_reason": "stop",
+  "tokens_generated": 418,
+  "latency_s": 17.3,
+  "output": "```python\ndef markdown_to_html_table(markdown_table):\n    \"\"\"\n    Converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>.\n    Escapes HTML special characters to prevent XSS attacks.\n    \n    Args:\n    markdown_table (list of lists): A list where each sublist represents a row in the table.\n    \n    Returns:\n    str: An HTML string representing the table.\n    \"\"\"\n    # Escape HTML special characters\n    escaped_table = [[str(cell).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('\"', '&quot;') for cell in row] for row in markdown_table]\n    \n    # Create the HTML table\n    html_table = '<table>\\n'\n    html_table += '<thead>\\n'\n    for row in escaped_table:\n        html_table += '<tr>\\n'\n        for cell in row:\n            html_table += f'<th>{cell}</th>\\n'\n        html_table += '</tr>\\n'\n    html_table += '</thead>\\n'\n    html_table += '<tbody>\\n'\n    for row in escaped_table:\n        html_table += '<tr>\\n'\n        for cell in row:\n            html_table += f'<td>{cell}</td>\\n'\n        html_table += '</tr>\\n'\n    html_table += '</tbody>\\n'\n    html_table += '</table>'\n    \n    return html_table\n\n# Example usage\nmarkdown_table = [\n    [\"Name\", \"Age\", \"City\"],\n    [\"Alice\", \"30\", \"New York\"],\n    [\"Bob\", \"25\", \"Los Angeles\"]\n]\n\nprint(markdown_to_html_table(markdown_table))\n```\n\nThis function first escapes HTML special characters to ensure that the table is safe from cross-site scripting (XSS) attacks. It then constructs the HTML table by iterating over the rows and cells of the Markdown table, escaping any special characters and adding them to the HTML string. The resulting HTML string is returned as the output.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 209,
+      "ngram4_ratio": 0.063,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 46,
+      "max_identical_line_count": 2
+    }
+  }
+}
