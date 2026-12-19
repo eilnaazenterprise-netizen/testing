@@ -1,0 +1,23 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 403,
+  "latency_s": 18.8,
+  "output": "Here is a simple Python program that evaluates expressions in Reverse Polish Notation (RPN). This program uses a stack to keep track of the operands and performs the operations in the correct order.\n\n```python\ndef evaluate_rpn(expression):\n    stack = []\n    operators = ['+', '-', '*', '/']\n    \n    for token in expression.split():\n        if token in operators:\n            b = stack.pop()\n            a = stack.pop()\n            if token == '+':\n                stack.append(a + b)\n            elif token == '-':\n                stack.append(a - b)\n            elif token == '*':\n                stack.append(a * b)\n            elif token == '/':\n                if b == 0:\n                    raise ZeroDivisionError(\"Cannot divide by zero\")\n                stack.append(a / b)\n        else:\n            stack.append(int(token))\n    \n    if len(stack) != 1:\n        raise ValueError(\"Invalid expression\")\n    \n    return stack[0]\n\n# Test expressions\ntest_expressions = [\n    '3 4 + 2 *',\n    '5 2 /',\n    '10 5 2 - *',\n    '10 5 / 2 +',\n    '10 5 / 2 -'\n]\n\nfor expression in test_expressions:\n    try:\n        result = evaluate_rpn(expression)\n        print(f\"Expression: {expression} = {result}\")\n    except Exception as e:\n        print(f\"Error: {e}\")\n```\n\nThis program works by iterating over each token in the input expression. If the token is an operator, it pops the top two elements from the stack, performs the operation, and pushes the result back onto the stack. If the token is an operand, it converts it to an integer and pushes it onto the stack. After processing all tokens, the program checks if the stack contains exactly one element, which is the result of the expression. If not, it raises a ValueError. If the expression is valid, it prints the result.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 248,
+      "ngram4_ratio": 0.02,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 47,
+      "max_identical_line_count": 1
+    }
+  }
+}
