@@ -1,12 +1,12 @@
 =========== repo-job ===========
 job file   : .github/job.yml
-event      : push
+event      : workflow_dispatch
 actor      : eilnaazenterprise-netizen
 repository : eilnaazenterprise-netizen/testing
 branch     : arena/b87a033f-testing
-commit     : ae5667f65579e68d49fe3d7ccec56db67734e454
-run        : https://github.com/eilnaazenterprise-netizen/testing/actions/runs/50547113726
-started    : 2026-12-19T22:20:21Z
+commit     : c32823f079221d84aad099c868cdf20a08b52bf6
+run        : https://github.com/eilnaazenterprise-netizen/testing/actions/runs/50547225480
+started    : 2026-12-19T22:21:32Z
 =================================
 
 ----- job 'smoke-test' script -----
@@ -27,8 +27,8 @@ mkdir -p ci-output
 echo "Wrote ci-output/sample-artifact.txt"
 ---------------------------------
 Hello from the GitHub runner!
-date UTC : 2026-12-19T22:20:21Z
-uname   : Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
+date UTC : 2026-12-19T22:21:32Z
+uname   : Linux ip-10-0-142-225 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux
 python  : Python 3.14.4
 node    : v24.24.0
 docker  : Docker version 29.4.2, build 055a478
@@ -37,5 +37,5 @@ Wrote ci-output/sample-artifact.txt
 =================================
 job        : smoke-test
 exit_code  : 0
-finished   : 2026-12-19T22:20:21Z
+finished   : 2026-12-19T22:21:35Z
 =================================
