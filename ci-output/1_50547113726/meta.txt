@@ -1,0 +1,8 @@
+job=smoke-test
+branch=arena/b87a033f-testing
+commit=ae5667f65579e68d49fe3d7ccec56db67734e454
+run_number=1
+run_url=https://github.com/eilnaazenterprise-netizen/testing/actions/runs/50547113726
+started_utc=2026-12-19T22:20:21Z
+finished_utc=2026-12-19T22:20:21Z
+exit_code=0

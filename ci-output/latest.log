@@ -1,0 +1,41 @@
+=========== repo-job ===========
+job file   : .github/job.yml
+event      : push
+actor      : eilnaazenterprise-netizen
+repository : eilnaazenterprise-netizen/testing
+branch     : arena/b87a033f-testing
+commit     : ae5667f65579e68d49fe3d7ccec56db67734e454
+run        : https://github.com/eilnaazenterprise-netizen/testing/actions/runs/50547113726
+started    : 2026-12-19T22:20:21Z
+=================================
+
+----- job 'smoke-test' script -----
+echo "Hello from the GitHub runner!"
+echo "date UTC : $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+echo "uname   : $(uname -a)"
+echo "python  : $(python3 --version)"
+echo "node    : $(node --version)"
+echo "docker  : $(docker --version)"
+
+# demo "artifact": files written to ci-output/ are committed back to the repo
+mkdir -p ci-output
+{
+  echo "This file was produced by the smoke-test job."
+  echo "commit: $GITHUB_SHA"
+} > ci-output/sample-artifact.txt
+
+echo "Wrote ci-output/sample-artifact.txt"
+---------------------------------
+Hello from the GitHub runner!
+date UTC : 2026-12-19T22:20:21Z
+uname   : Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
+python  : Python 3.14.4
+node    : v24.24.0
+docker  : Docker version 29.4.2, build 055a478
+Wrote ci-output/sample-artifact.txt
+
+=================================
+job        : smoke-test
+exit_code  : 0
+finished   : 2026-12-19T22:20:21Z
+=================================

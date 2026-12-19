@@ -1,0 +1,2 @@
+This file was produced by the smoke-test job.
+commit: ae5667f65579e68d49fe3d7ccec56db67734e454
