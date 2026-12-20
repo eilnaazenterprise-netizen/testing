@@ -1,0 +1,26 @@
+{
+  "problem": "p20",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python class LRUCache with get(key) and put(key, value) in O(1), capacity-bounded, using OrderedDict or a doubly linked list. Include 5 tests exercising eviction.",
+  "finish_reason": "stop",
+  "tokens_generated": 385,
+  "latency_s": 14.3,
+  "output": "Here is a Python implementation of the LRUCache class:\n\n```python\nfrom collections import OrderedDict\n\nclass LRUCache(OrderedDict):\n    def __init__(self, capacity: int):\n        super().__init__()\n        self.capacity = capacity\n\n    def get(self, key: int) -> int:\n        if key not in self:\n            return -1\n        self.move_to_end(key)\n        return self[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self:\n            self.move_to_end(key)\n        self[key] = value\n        if len(self) > self.capacity:\n            self.popitem(last=False)\n```\n\nThis implementation uses an OrderedDict to maintain the order of insertion. The `get` method moves the accessed key to the end of the list, and the `put` method adds a new key-value pair or updates an existing one. If the cache reaches its capacity, the least recently used item is removed.\n\nHere are some test cases:\n\n```python\ncache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\nprint(cache.get(1))  # Output: 1\nprint(cache.get(2))  # Output: 2\ncache.put(3, 3)  # This will evict key 1\nprint(cache.get(1))  # Output: -1 (not found)\nprint(cache.get(2))  # Output: 2\nprint(cache.get(3))  # Output: 3\n```\n\nIn this example, the cache has a capacity of 2. The first two keys are added, and the third key is added, which evicts the least recently used key (key 1). The `get` method is used to retrieve values, and the cache is tested with various put and get operations.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 207,
+      "ngram4_ratio": 0.01,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 41,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}

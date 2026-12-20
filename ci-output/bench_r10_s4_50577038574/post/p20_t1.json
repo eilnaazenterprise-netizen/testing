@@ -1,0 +1,26 @@
+{
+  "problem": "p20",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python class LRUCache with get(key) and put(key, value) in O(1), capacity-bounded, using OrderedDict or a doubly linked list. Include 5 tests exercising eviction.",
+  "finish_reason": "stop",
+  "tokens_generated": 452,
+  "latency_s": 18.5,
+  "output": "Here is a Python implementation of the `LRUCache` class using an OrderedDict. The `OrderedDict` maintains a doubly linked list of the items, and the `put` method removes the least recently used item when the cache is full.\n\n```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        value = self.cache.pop(key)\n        self.cache[key] = value\n        return value\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            del self.cache[key]\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n```\n\nHere are the tests for the `LRUCache` class:\n\n```python\nimport unittest\n\nclass TestLRUCache(unittest.TestCase):\n    def test_get(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        self.assertEqual(cache.get(1), 1)\n        self.assertEqual(cache.get(2), 2)\n        self.assertEqual(cache.get(3), -1)\n\n    def test_put(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        self.assertEqual(cache.get(1), 1)\n        self.assertEqual(cache.get(2), 2)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(1), -1)\n        self.assertEqual(cache.get(2), 2)\n        self.assertEqual(cache.get(3), 3)\n\nif __name__ == '__main__':\n    unittest.main()\n```\n\nIn this implementation, the `OrderedDict` is used to maintain the order of items. When an item is accessed, it is moved to the end of the list. When the cache is full, the item at the beginning of the list (i.e., the least recently used item) is removed.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 201,
+      "ngram4_ratio": 0.045,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 55,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  }
+}
