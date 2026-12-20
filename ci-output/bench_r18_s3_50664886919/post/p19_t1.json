@@ -1,0 +1,34 @@
+{
+  "problem": "p19",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+  "finish_reason": "stop",
+  "tokens_generated": 354,
+  "latency_s": 13.0,
+  "output": "Here is a Python function that uses regular expressions to validate an email address:\n\n```python\nimport re\n\ndef validate_email(email):\n    # Regular expression for validating an Email\n    regex = r'^[a-z0-9]+[\\._]?[a-z0-9]+[@]\\w+[.]\\w{2,}$'\n    # Compile the ReGex\n    pattern = re.compile(regex)\n    # If the string matches the regex, we print email is valid\n    if pattern.match(email):\n        print(\"Valid Email\")\n    else:\n        print(\"Invalid Email\")\n\n# Test the function with valid and invalid emails\nemails = [\"example@test.com\", \"example@.com\", \"example@test\", \"example@test.co.uk\", \"example@test\", \"example@test.co.uk\", \"example@test.co.uk\", \"example@test.co.uk\", \"example@test.co.uk\", \"example@test.co.uk\"]\nfor email in emails:\n    validate_email(email)\n```\n\nThis function uses a regular expression to validate an email address. The regular expression used is:\n\n- `[a-z0-9]+` matches one or more lowercase letters or digits.\n- `[\\._]?` matches an optional period or underscore.\n- `[a-z0-9]+` matches one or more lowercase letters or digits.\n- `[@]` matches the '@' symbol.\n- `[a-z0-9.-]+` matches one or more lowercase letters, digits, dots, or hyphens.\n- `\\.` matches a period.\n- `[a-z]{2,}` matches two or more lowercase letters.\n\nThe function checks if the input string matches this pattern. If it does, the function prints \"Valid Email\", otherwise it prints \"Invalid Email\".",
+  "loop": {
+    "loop": false,
+    "severity": "mild",
+    "types": [
+      "char_repeat",
+      "mild"
+    ],
+    "unit": "\", \"example@test.co.uk",
+    "metrics": {
+      "n_words": 180,
+      "ngram4_ratio": 0.062,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 33,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 2,
+      "max_repeat_span": 110
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

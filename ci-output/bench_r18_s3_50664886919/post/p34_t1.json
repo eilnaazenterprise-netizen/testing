@@ -1,0 +1,31 @@
+{
+  "problem": "p34",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python quicksort implementation with a demo list of 12 unsorted integers, plus its time complexity explanation in 3 sentences.",
+  "finish_reason": "stop",
+  "tokens_generated": 242,
+  "latency_s": 8.6,
+  "output": "```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + middle + quicksort(right)\n\n# Demo list\nunsorted_list = [3, 6, 8, 10, 1, 2, 1]\nprint(\"Unsorted:\", unsorted_list)\nsorted_list = quicksort(unsorted_list)\nprint(\"Sorted:\", sorted_list)\n\n# Time complexity: O(n log n) on average, O(n^2) in the worst case, where n is the number of elements in the list.\n```\n\nThis Python code snippet defines a `quicksort` function that sorts a list of integers. It uses the divide-and-conquer strategy, where the list is partitioned around a pivot, and the sublists are recursively sorted. The time complexity is O(n log n) on average, making it efficient for large lists.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 144,
+      "ngram4_ratio": 0.085,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 20,
+      "max_identical_line_count": 3,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
