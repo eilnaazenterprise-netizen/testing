@@ -7,10 +7,11 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 5: back to the round-3 winning plan (5/120) + zero (0,1) for p30.
-# Round-4 over-ablation (11/120) documented in bench/results/.
+# ROUND 6: r3 base + zero (14,3) p25 + zero (22,7)/(22,9) p30/p15 +
+# (13,4) 0.7->0.4 p01. Embeddings are tied (lm_head damping impossible).
+# Residual: p19's migrated heads are layer0/1 - unsafe to ablate.
 # ---------------------------------------------------------------------------
-round: 5
+round: 6
 phase: post
 trials: 3
 shards: 5
@@ -22,9 +23,10 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 5
-  rationale: 'round4 (14 zeros) OVERSHOT: 11/120 with new failures in clean shards (p13,p18,p22) and p16 relapse - loops migrate to compensatory heads after ablation, and layer6 lost 4 heads. Round5 = EXACT
-    round-3 plan (the 5/120 winner) + zero (0,1) only, the single r4 change that helped p30 (2R->1R). One change at a time from here.'
+  version: 6
+  rationale: 'r3=5, r4=11 (over-ablation), r5=7 with (0,1) correlated to p15/p16 regressions and no p30 benefit -> drop (0,1). Base = exact r3 plan + zero (14,3) [p25 clean whenever zeroed: r4] + zero (22,7),(22,9)
+    [p15/p30 shared fresh tops ~0.99] + strengthen (13,4) 0.7->0.4 [p01''s only deep survivor]. p19''s migrated heads are layer0/1 (unsafe to ablate per r2/r4/r5 evidence) - documented as accepted residual
+    risk.'
   head_zero:
   - - 8
     - 3
@@ -42,8 +44,12 @@ edit_plan:
     - 9
   - - 5
     - 11
-  - - 0
-    - 1
+  - - 14
+    - 3
+  - - 22
+    - 7
+  - - 22
+    - 9
   head_damp:
   - - 6
     - 11
@@ -63,20 +69,17 @@ edit_plan:
   - - 22
     - 10
     - 0.4
-  - - 14
-    - 3
-    - 0.4
   - - 2
     - 3
     - 0.4
   - - 19
     - 1
     - 0.4
-  - - 20
-    - 3
-    - 0.7
   - - 13
     - 4
+    - 0.4
+  - - 20
+    - 3
     - 0.7
   - - 23
     - 11
