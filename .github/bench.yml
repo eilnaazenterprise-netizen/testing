@@ -7,10 +7,9 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 11: exact r7 base + damp (27,2)@0.4 (hub driver of p19/p30/p16 in
-# r10 causal attribution). (20,5) reverted (broke p15/p30 in r10).
+# ROUND 12: EXACT round-11 plan (4/120, 4R/0B) as final confirmation run.
 # ---------------------------------------------------------------------------
-round: 11
+round: 12
 phase: post
 trials: 3
 shards: 5
@@ -23,8 +22,8 @@ model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
   version: 11
-  rationale: 'r10 (6/120): (20,5) damp fixed p25 but broke p15/p30 AGAIN (p15''s loop routed through layer-20 siblings (20,6)/(20,11) - capability heads overlap loop drivers). r10 attribution shows (27,2)
-    as HUB driver for p19 (7.4) + p30 (7.1) + p16 (4.3). Round11 = exact r7 base (p15/p30 clean state) + ONE damp (27,2)@0.4 targeting p16+p19; (20,5) reverted so p25 returns to r7 behavior.'
+  rationale: 'ROUND 12 = EXACT round-11 plan as confirmation run. r11 result: 4/120 (4R/0B) - best runaway count; p01 clean 5 runs straight; p16 fixed by (27,2) damp; remaining: p18 1R, p19 2R, p15 1R.
+    Reproduce before declaring final.'
   head_zero:
   - - 8
     - 3
