@@ -653,7 +653,7 @@ def build_edited_gguf(cfg, plan, out):
 
     build, bin_q = ensure_llamacpp()
     f16 = BUILD / "edited-f16.gguf"
-    q4 = out / "edited-q4_k_m.gguf"
+    q4 = BUILD / "edited-q4_k_m.gguf"   # never inside ci-output: do not git-commit weights
     if f16.exists():
         f16.unlink()
     subprocess.run(

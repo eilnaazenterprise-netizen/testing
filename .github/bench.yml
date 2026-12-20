@@ -7,13 +7,13 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# rerun of round 1: fixed punct-runaway detection, fixed attribution
-# (BatchEncoding), HF download retries
-# rerun 2: derived loop ids for cycle loops, seeded-prefill fallback,
-# logit-lens scalar-index fix, ident_line trigger
+# ROUND 2: phase=post. edit_plan = merged top-20 self-reinforcement heads
+# from round 1 attribution (top10 x0.4, next10 x0.7). Each shard performs
+# direct tensor surgery, rebuilds q4_k_m GGUF, re-runs the same 120 trials.
+# Baseline record: bench/results/round1_baseline.md
 # ---------------------------------------------------------------------------
-round: 1
-phase: baseline
+round: 2
+phase: post
 trials: 3
 shards: 5
 max_tokens: 2048
@@ -22,5 +22,72 @@ n_ctx: 16384
 model_gguf_repo: Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF
 model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
-system_prompt: "You are a concise, expert software engineer. Write clean, working code."
-edit_plan: null
+system_prompt: You are a concise, expert software engineer. Write clean, working code.
+edit_plan:
+  version: 2
+  rationale: 'round1 baseline: 12/120 trials looped across p01,p16,p19,p30,p31,p39; merged top self-reinforcement attention heads from all shard attributions; top10 heads damped to 0.4, next10 to 0.7 (direct
+    weight surgery, no training)'
+  head_damp:
+  - - 8
+    - 3
+    - 0.4
+  - - 19
+    - 11
+    - 0.4
+  - - 5
+    - 11
+    - 0.4
+  - - 14
+    - 3
+    - 0.4
+  - - 1
+    - 4
+    - 0.4
+  - - 2
+    - 3
+    - 0.4
+  - - 0
+    - 8
+    - 0.4
+  - - 6
+    - 1
+    - 0.4
+  - - 0
+    - 1
+    - 0.4
+  - - 19
+    - 1
+    - 0.4
+  - - 20
+    - 3
+    - 0.7
+  - - 6
+    - 3
+    - 0.7
+  - - 6
+    - 7
+    - 0.7
+  - - 13
+    - 4
+    - 0.7
+  - - 23
+    - 11
+    - 0.7
+  - - 6
+    - 9
+    - 0.7
+  - - 4
+    - 8
+    - 0.7
+  - - 22
+    - 10
+    - 0.7
+  - - 11
+    - 2
+    - 0.7
+  - - 19
+    - 3
+    - 0.7
+  head_zero: []
+  layer_damp: []
+  lm_head_damp: []
