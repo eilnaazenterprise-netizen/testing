@@ -1,0 +1,26 @@
+{
+  "problem": "p10",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 545,
+  "latency_s": 28.4,
+  "output": "Here is a Python function that implements Kahn's algorithm for topological sorting:\n\n```python\nfrom collections import deque\n\ndef topological_sort(nodes, edges):\n    # Create a dictionary to store the in-degree of each node\n    in_degree = {node: 0 for node in nodes}\n    \n    # Create a dictionary to store the adjacency list of each node\n    adj_list = {node: [] for node in nodes}\n    \n    # Populate the in-degree dictionary and adjacency list\n    for edge in edges:\n        u, v = edge\n        in_degree[v] += 1\n        adj_list[u].append(v)\n    \n    # Create a queue to store nodes with in-degree 0\n    queue = deque([node for node in nodes if in_degree[node] == 0])\n    \n    # Create a list to store the topological order\n    top_order = []\n    \n    # Perform the topological sort\n    while queue:\n        node = queue.popleft()\n        top_order.append(node)\n        \n        # Decrease the in-degree of all adjacent nodes\n        for neighbor in adj_list[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n    \n    # If there are any nodes left in the queue, there is a cycle\n    if len(queue) > 0:\n        raise ValueError(\"Cycle detected in the graph\")\n    \n    return top_order\n\n# Test the function\nnodes = ['A', 'B', 'C', 'D', 'E', 'F']\nedges = [('A', 'B'), ('A', 'C'), ('B', 'D'), ('C', 'D'), ('D', 'E'), ('E', 'F'), ('F', 'G')]\nprint(topological_sort(nodes, edges))\n```\n\nThis function first creates a dictionary to store the in-degree of each node and another dictionary to store the adjacency list of each node. It then populates these dictionaries based on the input edges. \n\nNext, it creates a queue with all nodes that have an in-degree of 0. It then performs a topological sort by repeatedly removing nodes with an in-degree of 0 from the queue and adding them to the topological order list. For each node removed from the queue, it decrements the in-degree of all its neighbors and adds them to the queue if their in-degree becomes 0. If at any point a node is added to the queue with an in-degree of 0, it means there is a cycle in the graph, and the function raises a ValueError. Finally, it returns the topological order of the nodes.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 340,
+      "ngram4_ratio": 0.059,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 50,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
