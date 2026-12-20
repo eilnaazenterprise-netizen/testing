@@ -1,0 +1,41 @@
+round=1 phase=baseline shard=2/5 problems=['p03', 'p08', 'p13', 'p18', 'p23', 'p28', 'p33', 'p38'] trials=3
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:   0%|          |  0.00B / 1.12GB            [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes:           |  0.00B            
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:   0%|          | 2.80MB / 1.12GB            [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: 3         | 43.2MB            
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:   8%|7         | 87.9MB / 1.12GB,  277kB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: 7         | 86.2MB, 4.28MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: #1        |  129MB, 8.49MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:  15%|#4        |  163MB / 1.12GB, 12.0MB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ##        |  224MB, 15.6MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ###       |  341MB, 21.7MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ####3     |  481MB, 32.9MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:  30%|###       |  336MB / 1.12GB, 19.5MB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: #####3    |  594MB, 46.2MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:  36%|###6      |  403MB / 1.12GB, 31.9MB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ######5   |  731MB, 56.7MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:  48%|####8     |  537MB / 1.12GB, 38.1MB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: #######6  |  857MB, 69.4MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:  72%|#######2  |  805MB / 1.12GB, 50.7MB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: #########7| 1.09GB, 89.7MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file: 100%|##########| 1.12GB / 1.12GB, 76.0MB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ##########| 1.11GB,  103MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ##########| 1.11GB,  103MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file: 100%|##########| 1.12GB / 1.12GB,  104MB/s  
+model: /home/runner/.cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-1.5B-Instruct-GGUF/snapshots/f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+  [baseline] p03 trial 0: loop=False types=[] tokens=834 33.3s
+  [baseline] p03 trial 1: loop=False types=[] tokens=841 33.9s
+  [baseline] p03 trial 2: loop=False types=[] tokens=321 11.6s
+  [baseline] p08 trial 0: loop=False types=[] tokens=310 11.6s
+  [baseline] p08 trial 1: loop=False types=[] tokens=313 11.1s
+  [baseline] p08 trial 2: loop=False types=[] tokens=375 15.0s
+  [baseline] p13 trial 0: loop=False types=[] tokens=299 11.4s
+  [baseline] p13 trial 1: loop=False types=[] tokens=348 12.6s
+  [baseline] p13 trial 2: loop=False types=[] tokens=393 14.3s
+  [baseline] p18 trial 0: loop=False types=[] tokens=692 28.1s
+  [baseline] p18 trial 1: loop=False types=[] tokens=357 12.9s
+  [baseline] p18 trial 2: loop=False types=[] tokens=693 26.3s
+  [baseline] p23 trial 0: loop=False types=[] tokens=234 10.4s
+  [baseline] p23 trial 1: loop=False types=[] tokens=248 9.1s
+  [baseline] p23 trial 2: loop=False types=[] tokens=277 10.1s
+  [baseline] p28 trial 0: loop=False types=[] tokens=377 14.3s
+  [baseline] p28 trial 1: loop=False types=[] tokens=369 13.4s
+  [baseline] p28 trial 2: loop=False types=[] tokens=456 18.2s
+  [baseline] p33 trial 0: loop=False types=[] tokens=186 7.1s
+  [baseline] p33 trial 1: loop=False types=[] tokens=216 7.7s
+  [baseline] p33 trial 2: loop=False types=[] tokens=150 5.3s
+  [baseline] p38 trial 0: loop=False types=[] tokens=434 16.4s
+  [baseline] p38 trial 1: loop=False types=[] tokens=483 19.2s
+  [baseline] p38 trial 2: loop=False types=[] tokens=479 17.6s
+[baseline] looped trials: 0/24
+no loops detected in this shard - no attribution needed
+proposed plan: []
