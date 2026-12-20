@@ -1,0 +1,31 @@
+{
+  "problem": "p36",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python Caesar cipher encoder/decoder with a shift of 3, handling upper and lowercase and non-letters unchanged, plus tests including 'Hello, World!' round trip.",
+  "finish_reason": "stop",
+  "tokens_generated": 330,
+  "latency_s": 13.5,
+  "output": "```python\ndef caesar_cipher(text, shift):\n    \"\"\"\n    Encrypts or decrypts a given text using a Caesar cipher with a specified shift.\n    The shift is applied to each letter in the text, wrapping around the alphabet.\n    Non-letter characters are left unchanged.\n    \"\"\"\n    result = []\n    for char in text:\n        if char.isalpha():\n            base = ord('a') if char.islower() else ord('A')\n            shifted = (ord(char) - base + shift) % 26 + base\n            result.append(chr(shifted))\n        else:\n            result.append(char)\n    return ''.join(result)\n\ndef test_caesar_cipher():\n    \"\"\"\n    Tests the caesar_cipher function with a round trip of 'Hello, World!'\n    \"\"\"\n    original = \"Hello, World!\"\n    encrypted = caesar_cipher(original, 3)\n    decrypted = caesar_cipher(encrypted, -3)\n    assert original == decrypted, f\"Decryption failed: {decrypted} != {original}\"\n    print(\"All tests passed!\")\n\n# Run the test function to verify the correctness of the caesar_cipher function\ntest_caesar_cipher()\n```\n\nThis Python code defines a `caesar_cipher` function that encrypts or decrypts a given text using a Caesar cipher with a specified shift. The function handles both uppercase and lowercase letters, and non-letter characters remain unchanged. The `test_caesar_cipher` function is used to verify the correctness of the `caesar_cipher` function by performing a round trip on the string \"Hello, World!\" and ensuring that the original string is recovered after decryption.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 193,
+      "ngram4_ratio": 0.074,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "problem": "p21",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+  "finish_reason": "stop",
+  "tokens_generated": 557,
+  "latency_s": 23.9,
+  "output": "Sure, here's a Python rate limiter class `TokenBucket` with a thread-safe `consume` method. The class uses a `deque` to keep track of tokens and a `threading.Lock` to ensure thread safety.\n\n```python\nimport threading\nfrom collections import deque\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        self.capacity = capacity\n        self.refill_rate = refill_rate\n        self.tokens = deque([0])\n        self.lock = threading.Lock()\n\n    def consume(self, n):\n        with self.lock:\n            while self.tokens[0] < n:\n                self.tokens.append(self.tokens[0] + self.refill_rate)\n                if len(self.tokens) > self.capacity:\n                    self.tokens.popleft()\n            self.tokens[0] -= n\n\n# Demo applying the rate limiter to 20 simulated requests\ndef simulate_requests(rate_limiter, num_requests):\n    for _ in range(num_requests):\n        rate_limiter.consume(1)\n        print(f\"Request processed. Tokens remaining: {rate_limiter.tokens[0]}\")\n\n# Create a rate limiter with a capacity of 10 tokens and a refill rate of 2 tokens per second\nrate_limiter = TokenBucket(10, 2)\n\n# Simulate 20 requests\nsimulate_requests(rate_limiter, 20)\n```\n\n### Explanation:\n1. **Initialization**:\n   - `capacity`: The maximum number of tokens the bucket can hold.\n   - `refill_rate`: The rate at which tokens are added to the bucket.\n   - `tokens`: A `deque` to store the tokens. The first element is always 0.\n   - `lock`: A `threading.Lock` to ensure thread safety.\n\n2. **Consume Method**:\n   - The `consume` method takes an integer `n` representing the number of tokens to consume.\n   - It acquires the lock to ensure thread safety.\n   - It checks if the current number of tokens is less than `n`. If so, it refills the bucket until it has enough tokens.\n   - It then subtracts `n` from the current number of tokens.\n\n3. **Demo**:\n   - The `simulate_requests` function simulates `num_requests` requests by calling `consume(1)` for each request.\n   - It prints the number of tokens remaining after each request.\n\n### Usage:\n- Create an instance of `TokenBucket` with the desired capacity and refill rate.\n- Call `simulate_requests` with the rate limiter and the number of requests you want to simulate.\n\nThis implementation ensures that the rate limiter is thread-safe and can handle multiple requests concurrently without causing issues.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 315,
+      "ngram4_ratio": 0.016,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 56,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

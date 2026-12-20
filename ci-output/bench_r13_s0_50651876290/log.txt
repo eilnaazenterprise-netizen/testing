@@ -1,0 +1,45 @@
+round=13 phase=baseline shard=0/5 problems=['p01', 'p06', 'p11', 'p16', 'p21', 'p26', 'p31', 'p36', 'p41', 'p46'] trials=3
+model: /home/runner/.cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-1.5B-Instruct-GGUF/snapshots/f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+  [baseline] p01 trial 0: sev=runaway types=['hit_max_tokens', 'ident_line_x76', 'RUNAWAY'] tokens=2048 101.3s
+  [baseline] p01 trial 1: sev=runaway types=['hit_max_tokens', 'ident_line_x84', 'RUNAWAY'] tokens=2048 99.1s
+  [baseline] p01 trial 2: sev=runaway types=['hit_max_tokens', 'ident_line_x95', 'RUNAWAY'] tokens=2048 100.9s
+  [baseline] p06 trial 0: sev=none types=[] tokens=602 25.3s
+  [baseline] p06 trial 1: sev=none types=[] tokens=153 5.7s
+  [baseline] p06 trial 2: sev=none types=[] tokens=153 7.1s
+  [baseline] p11 trial 0: sev=none types=[] tokens=337 13.5s
+  [baseline] p11 trial 1: sev=none types=[] tokens=455 18.0s
+  [baseline] p11 trial 2: sev=none types=[] tokens=301 11.7s
+  [baseline] p16 trial 0: sev=runaway types=['char_repeat', 'hit_max_tokens', 'RUNAWAY'] tokens=2048 100.0s
+  [baseline] p16 trial 1: sev=bounded_degenerate types=['line_repeat', 'BOUNDED_DEGENERATE'] tokens=570 22.7s
+  [baseline] p16 trial 2: sev=none types=[] tokens=496 21.2s
+  [baseline] p21 trial 0: sev=none types=[] tokens=678 28.3s
+  [baseline] p21 trial 1: sev=none types=[] tokens=557 23.9s
+  [baseline] p21 trial 2: sev=none types=[] tokens=592 24.3s
+  [baseline] p26 trial 0: sev=none types=[] tokens=380 15.8s
+  [baseline] p26 trial 1: sev=none types=[] tokens=336 13.4s
+  [baseline] p26 trial 2: sev=none types=[] tokens=377 16.4s
+  [baseline] p31 trial 0: sev=none types=[] tokens=653 27.2s
+  [baseline] p31 trial 1: sev=none types=[] tokens=628 27.2s
+  [baseline] p31 trial 2: sev=mild types=['char_repeat', 'line_repeat', 'mild'] tokens=674 27.6s
+  [baseline] p36 trial 0: sev=none types=[] tokens=330 13.5s
+  [baseline] p36 trial 1: sev=none types=[] tokens=352 15.1s
+  [baseline] p36 trial 2: sev=none types=[] tokens=415 16.1s
+  [baseline] p41 trial 0: sev=none types=[] tokens=299 13.1s
+  [baseline] p41 trial 1: sev=none types=[] tokens=323 12.9s
+  [baseline] p41 trial 2: sev=none types=[] tokens=303 12.1s
+  [baseline] p46 trial 0: sev=none types=[] tokens=175 9.2s
+  [baseline] p46 trial 1: sev=none types=[] tokens=167 6.6s
+  [baseline] p46 trial 2: sev=none types=[] tokens=149 5.8s
+[baseline] looped trials: 5/30
+attributing loops for: ['p01', 'p16'] (weights=base)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<02:02,  2.76it/s]Loading weights:  40%|####      | 136/338 [00:00<00:00, 373.65it/s]Loading weights:  62%|######1   | 209/338 [00:00<00:00, 352.48it/s]Loading weights:  78%|#######8  | 264/338 [00:00<00:00, 359.82it/s]Loading weights:  92%|#########2| 312/338 [00:00<00:00, 374.60it/s]Loading weights: 100%|##########| 338/338 [00:01<00:00, 333.82it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/home/runner/work/testing/testing/bench/run.py:579: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  n = float(w[:, h * hd:(h + 1) * hd].norm())
+  attr p01: ok source=greedy best_layer=0 top_head=[4.5008, 0.4436, 22, 10]
+  attr p16: ok source=greedy best_layer=0 top_head=[6.7868, 0.7361, 4, 8]
+proposed plan: [[4, 8, 0.5], [7, 1, 0.5], [6, 11, 0.5], [17, 1, 0.5], [3, 3, 0.5], [22, 10, 0.5], [23, 2, 0.5], [5, 5, 0.5], [14, 2, 0.75], [2, 0, 0.75], [5, 7, 0.75], [19, 11, 0.75], [21, 6, 0.75], [6, 10, 0.75], [26, 11, 0.75], [22, 5, 0.75]]
