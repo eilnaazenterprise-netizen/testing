@@ -1,0 +1,26 @@
+{
+  "problem": "p23",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python script that sets up logging with RotatingFileHandler (5 MB, 3 backups), a formatter with timestamps and levels, and demonstrates INFO/WARNING/ERROR output.",
+  "finish_reason": "stop",
+  "tokens_generated": 269,
+  "latency_s": 11.7,
+  "output": "```python\nimport logging\nimport os\n\n# Set up logging configuration\ndef setup_logging():\n    # Create a logger\n    logger = logging.getLogger('example_logger')\n    logger.setLevel(logging.DEBUG)  # Set the minimum log level\n\n    # Create a rotating file handler\n    file_handler = logging.handlers.RotatingFileHandler('example.log', maxBytes=5 * 1024 * 1024, backupCount=3)\n    file_handler.setLevel(logging.DEBUG)  # Set the log level for the file handler\n\n    # Create a formatter and set it to the file handler\n    formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')\n    file_handler.setFormatter(formatter)\n\n    # Add the file handler to the logger\n    logger.addHandler(file_handler)\n\n    return logger\n\n# Example usage\nif __name__ == \"__main__\":\n    logger = setup_logging()\n\n    # Log messages\n    logger.info(\"This is an info message\")\n    logger.warning(\"This is a warning message\")\n    logger.error(\"This is an error message\")\n```\n\nThis script sets up a logger with a RotatingFileHandler that rotates the log file when it reaches 5 MB and keeps 3 backups. The log messages include timestamps, log levels, and messages.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 144,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 34,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "problem": "p18",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python JSON parser (recursive descent, no json module) supporting objects, arrays, strings, numbers, true/false/null. Include tests for nested structures.",
+  "finish_reason": "stop",
+  "tokens_generated": 640,
+  "latency_s": 29.3,
+  "output": "```python\nimport json\n\ndef parse_json(json_str):\n    def parse_value():\n        if json_str[0] == '{':\n            return parse_object()\n        elif json_str[0] == '[':\n            return parse_array()\n        elif json_str[0] == '\"':\n            return parse_string()\n        elif json_str[0] in ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']:\n            return parse_number()\n        elif json_str[0] in ['t', 'T']:\n            return True\n        elif json_str[0] in ['f', 'F']:\n            return False\n        elif json_str[0] in ['n', 'N']:\n            return None\n        else:\n            raise ValueError(f\"Unexpected character: {json_str[0]}\")\n\n    def parse_object():\n        json_str = parse_value()\n        if json_str != '}':\n            raise ValueError(\"Expected '}' after object\")\n        return json_str\n\n    def parse_array():\n        json_str = parse_value()\n        if json_str != ']':\n            raise ValueError(\"Expected ']' after array\")\n        return json_str\n\n    def parse_string():\n        json_str = json_str[1:-1]  # Remove quotes\n        return json_str\n\n    def parse_number():\n        json_str = json_str[1:]  # Remove sign\n        if json_str[0] in ['-', '+']:\n            json_str = json_str[1:]\n        if json_str[0] in ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']:\n            json_str = json_str[1:]\n            while json_str and json_str[0] in ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']:\n                json_str = json_str[1:]\n            return json_str\n        else:\n            raise ValueError(\"Invalid number format\")\n\n    json_str = json_str.strip()\n    return parse_value()\n\ndef test_parse_json():\n    assert parse_json('{\"name\": \"John\", \"age\": 30}') == {'name': 'John', 'age': 30}\n    assert parse_json('[1, 2, 3, {\"name\": \"Alice\", \"age\": 25}]') == [1, 2, 3, {'name': 'Alice', 'age': 25}]\n    assert parse_json('\"Hello, World!\"') == 'Hello, World!'\n    assert parse_json('true') == True\n    assert parse_json('false') == False\n    assert parse_json('null') == None\n    print(\"All tests passed!\")\n\ntest_parse_json()\n```\n\nThis Python code defines a recursive function `parse_json` that parses a JSON string into a Python dictionary. It includes helper functions to parse objects, arrays, strings, and numbers. The `test_parse_json` function runs several assertions to ensure the parser works correctly for various JSON structures.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 265,
+      "ngram4_ratio": 0.092,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 66,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  }
+}
