@@ -1,0 +1,31 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 569,
+  "latency_s": 15.6,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef roman_to_int(s):\n    # Define the mapping of Roman numerals to their integer values\n    roman_to_int = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    # Initialize the result to 0\n    result = 0\n    \n    # Iterate over the string in reverse order\n    for i in range(len(s) - 1, -1, -1):\n        # Get the current Roman numeral\n        numeral = s[i]\n        \n        # If the current numeral is less than the next numeral, subtract its value from the result\n        if i < len(s) - 1 and roman_to_int[numeral] < roman_to_int[s[i + 1]]:\n            result -= roman_to_int[numeral]\n        else:\n            # Otherwise, add its value to the result\n            result += roman_to_int[numeral]\n    \n    return result\n\ndef int_to_roman(n):\n    # Define the mapping of integers to Roman numerals\n    int_to_roman = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')\n    ]\n    \n    # Initialize the result string\n    result = ''\n    \n    # Iterate over the mapping\n    for value, numeral in int_to_roman:\n        # While the current value is less than or equal to the input number\n        while n >= value:\n            # Append the numeral to the result\n            result += numeral\n            # Subtract the value from the input number\n            n -= value\n    \n    return result\n\n# Test cases\nprint(roman_to_int('MCMXCIV'))  # Output: 1994\nprint(int_to_roman(1994))    # Output: MCMXCIV\n```\n\nThese functions work by iterating over the input string in reverse order for the Roman numeral conversion and in ascending order for the integer conversion. The `roman_to_int` function uses a dictionary to map each Roman numeral to its integer value, and the `int_to_roman` function uses a list of tuples to map each integer value to its corresponding Roman numeral.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 291,
+      "ngram4_ratio": 0.028,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 60,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
