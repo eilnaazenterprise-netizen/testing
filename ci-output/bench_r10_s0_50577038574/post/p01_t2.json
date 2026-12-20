@@ -1,0 +1,26 @@
+{
+  "problem": "p01",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script using asyncio and aiohttp to fetch multiple URLs concurrently with a semaphore rate limit and retries.",
+  "finish_reason": "stop",
+  "tokens_generated": 524,
+  "latency_s": 18.1,
+  "output": "```python\nimport asyncio\nimport aiohttp\nfrom aiohttp import ClientSession\nfrom aiohttp.client_exceptions import ClientError\nimport time\n\nasync def fetch(session, url, retries=3):\n    try:\n        async with session.get(url) as response:\n                return await response.text()\n    except ClientError as e:\n        print(f\"Failed to fetch {url}: {e}\")\n        if retries > 0:\n            await asyncio.sleep(1)  # Wait before retrying\n            return await fetch(session, url, retries - 1)\n    return None\n\nasync def main(urls, max_concurrent=5, semaphore_limit=10):\n    async with aiohttp.ClientSession() as session:\n        tasks = []\n        for url in urls:\n            tasks.append(fetch(session, url))\n        \n        # Limit the number of concurrent tasks\n        semaphore = asyncio.Semaphore(max_concurrent)\n        \n        # Execute tasks concurrently with rate limiting\n        async with semaphore:\n            for task in asyncio.as_completed(tasks):\n                result = await task\n                if result is not None:\n                    print(f\"Received data from {result}\")\n                else:\n                    print(f\"Failed to fetch {result}\")\n\nif __name__ == \"__main__\":\n    urls = [\n        \"https://api.example.com/data1\",\n        \"https://api.example.com/data2\",\n        # Add more URLs as needed\n    ]\n    \n    asyncio.run(main(urls))\n```\n\n### Explanation:\n1. **fetch Function**:\n   - This function handles the actual HTTP request using `aiohttp.ClientSession`.\n   - It retries the request up to a specified number of times if it fails.\n\n2. **main Function**:\n   - This function initializes a `ClientSession` from `aiohttp`.\n   - It creates a list of tasks for each URL.\n   - It uses a semaphore to limit the number of concurrent requests to `max_concurrent`.\n   - It executes the tasks concurrently, ensuring that the rate limit is respected.\n\n3. **Error Handling**:\n   - The `fetch` function catches `ClientError` and retries the request if the number of retries is not exhausted.\n\n4. **Main Execution**:\n   - The `urls` list contains the URLs to fetch data from.\n   - The `main` function is called with the list of URLs and other parameters (e.g., maximum number of concurrent requests and semaphore limit).\n\nThis script demonstrates how to use `aiohttp` for concurrent HTTP requests with rate limiting and retries, ensuring that the application can handle multiple requests efficiently.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 297,
+      "ngram4_ratio": 0.01,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 65,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

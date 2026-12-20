@@ -1,0 +1,26 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 393,
+  "latency_s": 13.3,
+  "output": "```python\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for demonstration purposes\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n\n# GET /items with pagination\n@app.get(\"/items/\")\nasync def read_items(\n    page: int = Query(1, ge=1),\n    page_size: int = Query(10, ge=1)\n):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n# POST /items with validation\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n\n# Run the FastAPI app\nif __name__ == \"__main__\":\n    import uvicorn\n    uvicorn.run(app, host=\"0.0.0.0\", port=8000)\n```\n\nThis code snippet defines a FastAPI application with three endpoints:\n\n1. **GET /items**: This endpoint returns a list of items with pagination. It accepts two query parameters: `page` and `page_size`. The `page` parameter specifies the page number, and the `page_size` parameter specifies the number of items per page. The items are retrieved from an in-memory list `items`.\n\n2. **POST /items**: This endpoint adds a new item to the list. It uses Pydantic's `Item` model for validation. The item is then added to the `items` list and returned.\n\n3. **Run the application**: The FastAPI application is run using `uvicorn`, which is a modern ASGI server for Python web applications.\n\nThis setup is simple and demonstrates basic CRUD operations with FastAPI and Pydantic.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 225,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 46,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

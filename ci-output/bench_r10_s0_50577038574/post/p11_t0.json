@@ -1,0 +1,26 @@
+{
+  "problem": "p11",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python implementation of Dijkstra's shortest path on a weighted directed graph given as adjacency list, returning distances from a source node. Include a demo.",
+  "finish_reason": "stop",
+  "tokens_generated": 413,
+  "latency_s": 14.4,
+  "output": "```python\nimport heapq\n\ndef dijkstra(graph, start):\n    # Initialize distances to infinity for all nodes except the start node\n    distances = {node: float('inf') for node in graph}\n    distances[start] = 0\n    # Priority queue to store nodes to visit, with the distance as the priority\n    priority_queue = [(0, start)]\n    \n    while priority_queue:\n        current_distance, current_node = heapq.heappop(priority_queue)\n        \n        # If the current distance is greater than the stored distance, skip this node\n        if current_distance > distances[current_node]:\n            continue\n        \n        # Explore all neighbors of the current node\n        for neighbor, weight in graph[current_node].items():\n            distance = current_distance + weight\n            \n            # If the new distance is shorter, update the distance and add the neighbor to the priority queue\n            if distance < distances[neighbor]:\n                distances[neighbor] = distance\n                heapq.heappush(priority_queue, (distance, neighbor))\n    \n    return distances\n\n# Example graph represented as an adjacency list\ngraph = {\n    'A': {'B': 1, 'C': 4},\n    'B': {'A': 1, 'D': 2},\n    'C': {'A': 4, 'D': 1},\n    'D': {'B': 2, 'C': 1}\n}\n\n# Source node\nstart_node = 'A'\n\n# Calculate shortest paths from the start node\nshortest_paths = dijkstra(graph, start_node)\n\n# Print the shortest paths\nfor node, distance in shortest_paths.items():\n    print(f\"Shortest distance from {start_node} to {node}: {distance}\")\n```\n\nThis code defines a function `dijkstra` that takes a graph represented as an adjacency list and a start node, then returns the shortest distances from the start node to all other nodes. It uses a priority queue to efficiently select the next node to visit based on the current shortest distance.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 239,
+      "ngram4_ratio": 0.017,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 48,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
