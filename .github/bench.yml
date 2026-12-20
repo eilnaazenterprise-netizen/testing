@@ -7,10 +7,10 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 10: r7 base (confirmed twice at 5/120) + damp (20,5)@0.4, the
-# shared causal driver of p18+p25 from r9b edited-weight attribution.
+# ROUND 11: exact r7 base + damp (27,2)@0.4 (hub driver of p19/p30/p16 in
+# r10 causal attribution). (20,5) reverted (broke p15/p30 in r10).
 # ---------------------------------------------------------------------------
-round: 10
+round: 11
 phase: post
 trials: 3
 shards: 5
@@ -22,9 +22,9 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 10
-  rationale: 'r9b confirmed r7 exactly (5/120: p16 2R, p18 1R, p19 1R, p25 1R - reproducible). r9b causal attribution: (20,5) is the shared top driver of BOTH p18 (9.3) and p25 (8.3), never previously edited,
-    deep layer 20. Round10 = r7 base + ONE damp (20,5)@0.4.'
+  version: 11
+  rationale: 'r10 (6/120): (20,5) damp fixed p25 but broke p15/p30 AGAIN (p15''s loop routed through layer-20 siblings (20,6)/(20,11) - capability heads overlap loop drivers). r10 attribution shows (27,2)
+    as HUB driver for p19 (7.4) + p30 (7.1) + p16 (4.3). Round11 = exact r7 base (p15/p30 clean state) + ONE damp (27,2)@0.4 targeting p16+p19; (20,5) reverted so p25 returns to r7 behavior.'
   head_zero:
   - - 8
     - 3
@@ -89,8 +89,8 @@ edit_plan:
   - - 12
     - 8
     - 0.4
-  - - 20
-    - 5
+  - - 27
+    - 2
     - 0.4
   - - 20
     - 3
