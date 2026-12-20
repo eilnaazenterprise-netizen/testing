@@ -1,0 +1,26 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 373,
+  "latency_s": 14.2,
+  "output": "Here is a simple Python script that evaluates Reverse Polish Notation (RPN) expressions. This script uses a stack to keep track of operands and performs the necessary operations.\n\n```python\ndef evaluate_rpn(expression):\n    stack = []\n    for token in expression.split():\n        if token.isdigit():\n            stack.append(int(token))\n        else:\n            b = stack.pop()\n            a = stack.pop()\n            if token == '+':\n                stack.append(a + b)\n            elif token == '-':\n                stack.append(a - b)\n            elif token == '*':\n                stack.append(a * b)\n            elif token == '/':\n                if b == 0:\n                    raise ValueError(\"Division by zero\")\n                stack.append(a / b)\n    return stack[0]\n\n# Test cases\ntest_expressions = [\n    \"3 4 +\",\n    \"5 2 /\",\n    \"10 2 5 * +\",\n    \"10 2 / 5 *\",\n    \"10 2 / 5 *\"\n]\n\nfor expr in test_expressions:\n    try:\n        result = evaluate_rpn(expr)\n        print(f\"{expr} = {result}\")\n    except ValueError as e:\n        print(f\"{expr} Error: {e}\")\n```\n\nThis script defines a function `evaluate_rpn` that takes a string of RPN tokens and evaluates them. It uses a stack to keep track of the operands. When it encounters an operator, it pops the last two operands from the stack, performs the operation, and pushes the result back onto the stack. If the operator is division, it checks for division by zero and raises a `ValueError` if so.\n\nThe script then tests this function with a list of RPN expressions. For each expression, it prints the result or an error message if the expression is invalid.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 229,
+      "ngram4_ratio": 0.031,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 43,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

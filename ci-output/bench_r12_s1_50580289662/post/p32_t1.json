@@ -1,0 +1,26 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 471,
+  "latency_s": 18.8,
+  "output": "```python\nimport threading\nimport queue\n\n# Define a function to process a job\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n    # Simulate processing time\n    import time\n    time.sleep(2)\n\n# Create a bounded queue with a maximum size of 10\njob_queue = queue.Queue(maxsize=10)\n\n# Define the number of worker threads\nnum_workers = 4\n\n# Function to start worker threads\ndef start_workers():\n    for _ in range(num_workers):\n        t = threading.Thread(target=process_job, args=(job_queue,))\n        t.daemon = True  # Set the thread as a daemon so it exits when the main program exits\n        t.start()\n\n# Function to add jobs to the queue\ndef add_job(job_id):\n    job_queue.put(job_id)\n\n# Main function to run the program\ndef main():\n    # Add jobs to the queue\n    jobs = [i for i in range(1, 13)]  # 1 to 12\n    for job in jobs:\n        add_job(job)\n\n    # Start the worker threads\n    start_workers()\n\n    # Wait for all jobs to be processed\n    job_queue.join()\n\n    print(\"All jobs have been processed.\")\n\n# Run the main function\nif __name__ == \"__main__\":\n    main()\n```\n\n### Explanation:\n1. **Job Processing Function**: `process_job` is a function that simulates processing a job. It takes a job ID and prints a message indicating that the job is being processed.\n2. **Job Queue**: A bounded queue (`queue.Queue`) is created with a maximum size of 10. This ensures that the queue does not grow indefinitely, which could lead to memory issues.\n3. **Worker Threads**: The `start_workers` function creates and starts `num_workers` threads, each of which runs the `process_job` function.\n4. **Adding Jobs**: The `add_job` function adds jobs to the queue.\n5. **Main Function**: The `main` function adds jobs to the queue, starts the worker threads, and waits for all jobs to be processed before exiting.\n\nThis script ensures that the worker threads are properly managed and that the main program waits for all jobs to complete before exiting.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 296,
+      "ngram4_ratio": 0.034,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 56,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
