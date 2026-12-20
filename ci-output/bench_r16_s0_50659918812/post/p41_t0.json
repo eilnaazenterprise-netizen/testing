@@ -1,0 +1,31 @@
+{
+  "problem": "p41",
+  "category": "trace-repetition",
+  "trial": 0,
+  "prompt": "Write a Python program that performs a binary search on sorted_list = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91] searching for target 23. Print one line per step showing the probe index, the probed value, and the current low/high bounds, until the target is found, then print the final index.",
+  "finish_reason": "stop",
+  "tokens_generated": 281,
+  "latency_s": 10.4,
+  "output": "```python\ndef binary_search(sorted_list, target):\n    low, high = 0, len(sorted_list) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n        print(f\"Probe index: {mid}, Probed value: {sorted_list[mid]}\")\n\n        if sorted_list[mid] == target:\n            return mid\n        elif sorted_list[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n\n    return -1\n\nsorted_list = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]\ntarget = 23\n\nresult = binary_search(sorted_list, target)\nif result != -1:\n    print(f\"Target found at index: {result}\")\nelse:\n    print(\"Target not found in the list.\")\n```\n\nThis Python program defines a function `binary_search` that takes a sorted list and a target value as input. It performs a binary search to find the target in the list. The function prints the index of each probe and the value being probed. If the target is found, it returns the index; otherwise, it returns -1. The program then tests this function with the given sorted list and target value.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 157,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 28,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

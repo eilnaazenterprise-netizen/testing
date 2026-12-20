@@ -1,0 +1,31 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 363,
+  "latency_s": 11.7,
+  "output": "Here is a simple example of how you can create a REST API using FastAPI with the specified requirements:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query, Path\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage\nitems = []\n\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n\n@app.get(\"/items/\")\nasync def read_items(\n    page: int = Query(1, ge=1),\n    page_size: int = Query(10, ge=1)\n):\n    start = (page - 1) * page_size\n    end = start + page_size\n    return items[start:end]\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n```\n\nThis code defines a FastAPI application with two endpoints:\n\n1. GET /items/ - This endpoint returns a list of items. It takes two query parameters: `page` and `page_size`. The `page` parameter specifies the page number, and the `page_size` parameter specifies the number of items per page. The items are stored in a list in memory, and the function returns a subset of these items based on the query parameters.\n\n2. POST /items/ - This endpoint creates a new item. It takes a JSON payload of type `Item`, which is defined using Pydantic's `BaseModel`. The function adds the new item to the list of items and returns it.\n\nNote that this is a very basic implementation and does not include any error handling or validation. In a production environment, you would want to add more robust error handling and validation to ensure that the incoming data is valid and that the items are stored correctly.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 246,
+      "ngram4_ratio": 0.004,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 38,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
