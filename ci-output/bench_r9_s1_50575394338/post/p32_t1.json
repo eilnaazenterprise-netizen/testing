@@ -1,0 +1,26 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 294,
+  "latency_s": 11.0,
+  "output": "```python\nimport threading\nimport queue\n\n# Define a worker function that processes jobs from the queue\ndef worker(q):\n    while True:\n        job = q.get()\n        if job is None:\n            break\n        print(f\"Processing job {job}\")\n        # Simulate job processing\n        import time\n        time.sleep(1)\n        q.task_done()\n\n# Create a bounded queue with a maximum size of 10\nq = queue.Queue(maxsize=10)\n\n# Add jobs to the queue\nfor i in range(12):\n    q.put(i)\n\n# Create a list of worker threads\nthreads = [threading.Thread(target=worker) for _ in range(4)]\n\n# Start all threads\nfor thread in threads:\n    thread.start()\n\n# Wait for all jobs to be processed\nq.join()\n\n# Send sentinel value to all threads to indicate they should stop\nfor _ in range(4):\n    q.put(None)\n\n# Wait for all threads to finish\nfor thread in threads:\n    thread.join()\n```\n\nThis script creates a bounded queue with a maximum size of 10, which is used to distribute jobs among the worker threads. Each worker thread continuously retrieves jobs from the queue, processes them, and then signals that the job is done using `q.task_done()`. The main thread waits for all jobs to be processed and then sends a sentinel value to each worker to indicate that they should stop.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 194,
+      "ngram4_ratio": 0.052,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 43,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}

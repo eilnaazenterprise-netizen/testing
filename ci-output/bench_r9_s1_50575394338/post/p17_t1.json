@@ -1,0 +1,26 @@
+{
+  "problem": "p17",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+  "finish_reason": "stop",
+  "tokens_generated": 447,
+  "latency_s": 16.7,
+  "output": "```python\nimport re\n\ndef markdown_to_html(markdown_table):\n    # Remove leading and trailing newlines\n    markdown_table = markdown_table.strip()\n    \n    # Split the markdown table into rows\n    rows = markdown_table.split('\\n')\n    \n    # Extract the header row\n    header = rows[0]\n    \n    # Split the header into column names\n    column_names = header.split('|')\n    \n    # Remove the header row from the rows list\n    rows = rows[1:]\n    \n    # Create the HTML table structure\n    html_table = '<table>\\n'\n    \n    # Add the header row\n    html_table += '<thead>\\n'\n    html_table += '<tr>\\n'\n    \n    # Add the header cells\n    for cell in column_names:\n        html_table += f'  <th>{cell.strip()}</th>\\n'\n    \n    html_table += '</tr>\\n'\n    html_table += '</thead>\\n'\n    \n    # Add the body of the table\n    html_table += '<tbody>\\n'\n    \n    # Add each row to the table\n    for row in rows:\n        html_table += '<tr>\\n'\n        cells = row.split('|')\n        for cell in cells:\n            # Escape HTML special characters and add the cell to the table\n            escaped_cell = re.escape(cell.strip())\n            html_table += f'  <td>{escaped_cell}</td>\\n'\n        html_table += '</tr>\\n'\n    \n    html_table += '</tbody>\\n'\n    \n    # Close the table\n    html_table += '</table>\\n'\n    \n    return html_table\n\n# Example usage\nmarkdown_table = \"\"\"\n| Name  | Age  | City  |\n|------|------|-------|\n| Alice| 30   | New York|\n| Bob   | 25   | Los Angeles|\n\"\"\"\n\nhtml_output = markdown_to_html(markdown_table)\nprint(html_output)\n```\n\nThis Python function `markdown_to_html` takes a string representing a Markdown table and converts it into an HTML table. It handles the conversion of Markdown table syntax to HTML, including escaping HTML special characters to ensure proper rendering in web browsers.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 231,
+      "ngram4_ratio": 0.018,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 66,
+      "max_identical_line_count": 17,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}

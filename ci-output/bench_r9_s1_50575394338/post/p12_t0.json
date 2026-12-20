@@ -1,0 +1,26 @@
+{
+  "problem": "p12",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python function length_of_longest_substring(s) that finds the longest substring without repeating characters, with O(n) complexity. Test on 'abcabcbb' and 'bbbbb'.",
+  "finish_reason": "stop",
+  "tokens_generated": 342,
+  "latency_s": 13.3,
+  "output": "Here is the Python function that solves the problem:\n\n```python\ndef length_of_longest_substring(s):\n    # Dictionary to store the last seen index of each character\n    char_index = {}\n    # Start of the current substring\n    start = 0\n    # Length of the longest substring found\n    max_length = 0\n\n    for i, char in enumerate(s):\n        # If the character is already in the dictionary and its last seen index is greater than or equal to start\n        if char in char_index and char_index[char] >= start:\n            # Update the start to the next character after the last occurrence of the character\n            start = char_index[char] + 1\n\n        # Update the last seen index of the character\n        char_index[char] = i\n\n        # Update the maximum length of the substring found so far\n        max_length = max(max_length, i - start + 1)\n\n    return max_length\n```\n\nYou can test the function with the following inputs:\n\n```python\nprint(length_of_longest_substring('abcabcbb'))  # Output: 3\nprint(length_of_longest_substring('bbbbb'))    # Output: 1\n```\n\nThis function works by maintaining a dictionary to keep track of the last seen index of each character. As it iterates through the string, it checks if the current character has been seen before. If it has, it updates the start of the current substring to the next character after the last occurrence of the character. This ensures that the substring does not contain any repeating characters. The function keeps track of the maximum length of the substring found so far and returns it.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 236,
+      "ngram4_ratio": 0.082,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 34,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
