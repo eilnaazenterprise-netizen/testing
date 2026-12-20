@@ -1,0 +1,24 @@
+{
+  "problem": "p04",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script with concurrent.futures.ThreadPoolExecutor that downloads 20 files from URLs http://example.com/file01.bin through http://example.com/file20.bin with retries and a timeout.",
+  "finish_reason": "stop",
+  "tokens_generated": 561,
+  "latency_s": 24.6,
+  "output": "Here is a Python script that uses the `concurrent.futures.ThreadPoolExecutor` to download 20 files from URLs with retries and a timeout. This script uses the `requests` library to handle HTTP requests.\n\n```python\nimport requests\nimport concurrent.futures\nimport time\n\ndef download_file(url, retries=3, timeout=10):\n    while retries > 0:\n        try:\n            response = requests.get(url, timeout=timeout)\n            response.raise_for_status()  # Raises an HTTPError if the response status code is not in the 2xx range\n            print(f\"File downloaded successfully: {url}\")\n            return\n        except requests.exceptions.RequestException as e:\n            print(f\"Failed to download file: {url}. Retrying in {timeout} seconds...\")\n            retries -= 1\n            time.sleep(timeout)\n    print(f\"Failed to download file: {url} after {retries} retries.\")\n\ndef main():\n    urls = [\n        \"http://example.com/file01.bin\",\n        \"http://example.com/file02.bin\",\n        \"http://example.com/file03.bin\",\n        \"http://example.com/file04.bin\",\n        \"http://example.com/file05.bin\",\n        \"http://example.com/file06.bin\",\n        \"http://example.com/file07.bin\",\n        \"http://example.com/file08.bin\",\n        \"http://example.com/file09.bin\",\n        \"http://example.com/file10.bin\",\n        \"http://example.com/file11.bin\",\n        \"http://example.com/file12.bin\",\n        \"http://example.com/file13.bin\",\n        \"http://example.com/file14.bin\",\n        \"http://example.com/file15.bin\",\n        \"http://example.com/file16.bin\",\n        \"http://example.com/file17.bin\",\n        \"http://example.com/file18.bin\",\n        \"http://example.com/file19.bin\",\n        \"http://example.com/file20.bin\"\n    ]\n\n    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:\n        executor.map(download_file, urls)\n\nif __name__ == \"__main__\":\n    main()\n```\n\nThis script defines a `download_file` function that attempts to download a file from a given URL with a specified number of retries and a timeout. If the download fails, it retries the download after a specified timeout. The `main` function creates a list of URLs and uses the `ThreadPoolExecutor` to download the files in parallel.\n\nNote: This script assumes that the `requests` library is installed. If it is not installed, you can install it using pip:\n\n```bash\npip install requests\n```",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 215,
+      "ngram4_ratio": 0.009,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 58,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1
+    }
+  }
+}

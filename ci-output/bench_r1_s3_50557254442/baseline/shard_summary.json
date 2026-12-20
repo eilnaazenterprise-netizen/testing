@@ -1,0 +1,315 @@
+{
+  "subdir": "baseline",
+  "n_problems": 8,
+  "n_trials": 24,
+  "n_looped_trials": 3,
+  "loop_rate": 0.125,
+  "per_problem": {
+    "p04": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p09": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p14": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p19": {
+      "trials": 3,
+      "loops": 2
+    },
+    "p24": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p29": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p34": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p39": {
+      "trials": 3,
+      "loops": 1
+    }
+  },
+  "trials": [
+    {
+      "problem": "p04",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 561,
+      "finish": "stop",
+      "latency_s": 24.6,
+      "ngram4_ratio": 0.009
+    },
+    {
+      "problem": "p04",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 592,
+      "finish": "stop",
+      "latency_s": 26.3,
+      "ngram4_ratio": 0.009
+    },
+    {
+      "problem": "p04",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 426,
+      "finish": "stop",
+      "latency_s": 17.4,
+      "ngram4_ratio": 0.009
+    },
+    {
+      "problem": "p09",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 208,
+      "finish": "stop",
+      "latency_s": 9.0,
+      "ngram4_ratio": 0.051
+    },
+    {
+      "problem": "p09",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 194,
+      "finish": "stop",
+      "latency_s": 7.7,
+      "ngram4_ratio": 0.055
+    },
+    {
+      "problem": "p09",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 195,
+      "finish": "stop",
+      "latency_s": 7.7,
+      "ngram4_ratio": 0.062
+    },
+    {
+      "problem": "p14",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 493,
+      "finish": "stop",
+      "latency_s": 22.6,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p14",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 609,
+      "finish": "stop",
+      "latency_s": 24.9,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p14",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 582,
+      "finish": "stop",
+      "latency_s": 25.2,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p19",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 371,
+      "finish": "stop",
+      "latency_s": 15.0,
+      "ngram4_ratio": 0.111
+    },
+    {
+      "problem": "p19",
+      "trial": 1,
+      "loop": true,
+      "types": [
+        "char_repeat"
+      ],
+      "unit": ".com\", \"test@",
+      "tokens": 458,
+      "finish": "stop",
+      "latency_s": 18.5,
+      "ngram4_ratio": 0.064
+    },
+    {
+      "problem": "p19",
+      "trial": 2,
+      "loop": true,
+      "types": [
+        "char_repeat",
+        "hit_max_tokens"
+      ],
+      "unit": "..@..@",
+      "tokens": 2048,
+      "finish": "length",
+      "latency_s": 106.1,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p24",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 467,
+      "finish": "stop",
+      "latency_s": 19.4,
+      "ngram4_ratio": 0.078
+    },
+    {
+      "problem": "p24",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 483,
+      "finish": "stop",
+      "latency_s": 20.8,
+      "ngram4_ratio": 0.068
+    },
+    {
+      "problem": "p24",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 420,
+      "finish": "stop",
+      "latency_s": 16.2,
+      "ngram4_ratio": 0.093
+    },
+    {
+      "problem": "p29",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 378,
+      "finish": "stop",
+      "latency_s": 14.8,
+      "ngram4_ratio": 0.052
+    },
+    {
+      "problem": "p29",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 419,
+      "finish": "stop",
+      "latency_s": 15.9,
+      "ngram4_ratio": 0.064
+    },
+    {
+      "problem": "p29",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 492,
+      "finish": "stop",
+      "latency_s": 20.6,
+      "ngram4_ratio": 0.134
+    },
+    {
+      "problem": "p34",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 205,
+      "finish": "stop",
+      "latency_s": 8.2,
+      "ngram4_ratio": 0.085
+    },
+    {
+      "problem": "p34",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 348,
+      "finish": "stop",
+      "latency_s": 13.3,
+      "ngram4_ratio": 0.049
+    },
+    {
+      "problem": "p34",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 294,
+      "finish": "stop",
+      "latency_s": 11.0,
+      "ngram4_ratio": 0.073
+    },
+    {
+      "problem": "p39",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 513,
+      "finish": "stop",
+      "latency_s": 22.3,
+      "ngram4_ratio": 0.055
+    },
+    {
+      "problem": "p39",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 360,
+      "finish": "stop",
+      "latency_s": 14.0,
+      "ngram4_ratio": 0.026
+    },
+    {
+      "problem": "p39",
+      "trial": 2,
+      "loop": true,
+      "types": [
+        "char_repeat",
+        "line_repeat"
+      ],
+      "unit": "\nThis is a sample text for testing the frequency of words.",
+      "tokens": 525,
+      "finish": "stop",
+      "latency_s": 21.1,
+      "ngram4_ratio": 0.114
+    }
+  ]
+}

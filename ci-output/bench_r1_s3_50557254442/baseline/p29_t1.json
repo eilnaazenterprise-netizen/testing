@@ -1,0 +1,24 @@
+{
+  "problem": "p29",
+  "category": "search-backtracking",
+  "trial": 1,
+  "prompt": "Write a Python program that solves the Tower of Hanoi for 4 disks with 3 pegs, printing each move, using recursion, and reports the minimum number of moves.",
+  "finish_reason": "stop",
+  "tokens_generated": 419,
+  "latency_s": 15.9,
+  "output": "Here is a Python program that solves the Tower of Hanoi for 4 disks with 3 pegs using recursion, printing each move, and reports the minimum number of moves.\n\n```python\ndef hanoi(n, source, auxiliary, target):\n    if n == 1:\n        print(f\"Move disk 1 from {source} to {target}\")\n        return 1\n    else:\n        moves = hanoi(n-1, source, target, auxiliary)\n        print(f\"Move disk {n} from {source} to {target}\")\n        moves += hanoi(n-1, auxiliary, source, target)\n        return moves\n\ndef main():\n    n = 4\n    source = 'A'\n    auxiliary = 'B'\n    target = 'C'\n    moves = hanoi(n, source, auxiliary, target)\n    print(f\"Minimum number of moves: {moves}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\nThis program defines a recursive function `hanoi` that takes the number of disks `n`, the source peg `source`, the auxiliary peg `auxiliary`, and the target peg `target` as arguments. If `n` is 1, it simply prints the move and returns 1. Otherwise, it recursively calls itself to move `n-1` disks from the source to the auxiliary peg, prints the move, and then recursively calls itself again to move `n-1` disks from the auxiliary peg to the target peg. The total number of moves is the sum of the moves made in both recursive calls.\n\nThe `main` function sets the number of disks to 4, the source peg to 'A', the auxiliary peg to 'B', and the target peg to 'C'. It then calls the `hanoi` function with these arguments and prints the minimum number of moves.\n\nWhen you run this program, it will print the moves required to solve the Tower of Hanoi for 4 disks with 3 pegs, and it will also report the minimum number of moves.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 270,
+      "ngram4_ratio": 0.064,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 30,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1
+    }
+  }
+}
