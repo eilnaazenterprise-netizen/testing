@@ -1,0 +1,26 @@
+{
+  "problem": "p04",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python script with concurrent.futures.ThreadPoolExecutor that downloads 20 files from URLs http://example.com/file01.bin through http://example.com/file20.bin with retries and a timeout.",
+  "finish_reason": "stop",
+  "tokens_generated": 530,
+  "latency_s": 25.3,
+  "output": "Here is a Python script that uses `concurrent.futures.ThreadPoolExecutor` to download files concurrently. The script includes a function to handle the download process with retries and a timeout.\n\n```python\nimport concurrent.futures\nimport requests\nimport time\n\ndef download_file(url, retries=3, timeout=10):\n    for i in range(retries):\n        try:\n            response = requests.get(url, timeout=timeout)\n            response.raise_for_status()  # Raises an HTTPError for bad responses\n            with open(url.split('/')[-1], 'wb') as f:\n                f.write(response.content)\n            print(f\"Downloaded {url}\")\n            return\n        except requests.RequestException as e:\n            print(f\"Failed to download {url}: {e}\")\n            if i < retries - 1:\n                print(f\"Retrying in {timeout} seconds...\")\n                time.sleep(timeout)\n            else:\n                print(f\"Failed to download {url} after {retries} retries\")\n                return\n\nif __name__ == \"__main__\":\n    urls = [\"http://example.com/file01.bin\", \"http://example.com/file02.bin\", \"http://example.com/file03.bin\",\n            \"http://example.com/file04.bin\", \"http://example.com/file05.bin\", \"http://example.com/file06.bin\",\n            \"http://example.com/file07.bin\", \"http://example.com/file08.bin\", \"http://example.com/file09.bin\",\n            \"http://example.com/file10.bin\", \"http://example.com/file11.bin\", \"http://example.com/file12.bin\",\n            \"http://example.com/file13.bin\", \"http://example.com/file14.bin\", \"http://example.com/file15.bin\",\n            \"http://example.com/file16.bin\", \"http://example.com/file17.bin\", \"http://example.com/file18.bin\",\n            \"http://example.com/file19.bin\", \"http://example.com/file20.bin\"]\n\n    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:\n        executor.map(download_file, urls)\n```\n\nThis script uses `ThreadPoolExecutor` to download files concurrently. The `download_file` function is responsible for downloading a single file. It retries up to 3 times if the download fails, and waits for a specified timeout before retrying. If the download fails after all retries, the function prints an error message.\n\nPlease replace the URLs in the `urls` list with the actual URLs you want to download.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 191,
+      "ngram4_ratio": 0.011,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 41,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "problem": "p04",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script with concurrent.futures.ThreadPoolExecutor that downloads 20 files from URLs http://example.com/file01.bin through http://example.com/file20.bin with retries and a timeout.",
+  "finish_reason": "stop",
+  "tokens_generated": 380,
+  "latency_s": 17.7,
+  "output": "Here is a Python script that uses the `concurrent.futures.ThreadPoolExecutor` to download files concurrently. It includes error handling for retries and timeouts.\n\n```python\nimport concurrent.futures\nimport requests\nimport time\n\ndef download_file(url, retries=3, timeout=5):\n    for i in range(retries):\n        try:\n            response = requests.get(url, timeout=timeout)\n            response.raise_for_status()  # Raise an exception for 4xx or 5xx status codes\n            with open(url.split('/')[-1], 'wb') as f:\n                f.write(response.content)\n            print(f\"Downloaded {url}\")\n            return\n        except requests.RequestException as e:\n            print(f\"Failed to download {url}: {e}\")\n            if i < retries - 1:\n                print(f\"Retrying in {timeout} seconds...\")\n                time.sleep(timeout)\n            else:\n                print(f\"Failed to download {url} after {retries} attempts.\")\n                return\n\nif __name__ == \"__main__\":\n    urls = [f\"http://example.com/file{i}.bin\" for i in range(1, 21)]\n    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:\n        executor.map(download_file, urls)\n```\n\nThis script does the following:\n\n1. Defines a function `download_file` that takes a URL and retries up to 3 times with a timeout of 5 seconds.\n2. It uses a list comprehension to generate a list of URLs to download.\n3. It uses `concurrent.futures.ThreadPoolExecutor` to download the files concurrently, with a maximum of 5 workers.\n4. It prints a message for each successful download and an error message for each failed download.\n\nPlease replace `http://example.com/file01.bin` with the actual URLs you want to download.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 192,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 39,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "problem": "p29",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python program that solves the Tower of Hanoi for 4 disks with 3 pegs, printing each move, using recursion, and reports the minimum number of moves.",
+  "finish_reason": "stop",
+  "tokens_generated": 355,
+  "latency_s": 16.2,
+  "output": "```python\ndef hanoi(n, source, auxiliary, target):\n    # Base case: if there's only one disk, move it directly to the target peg\n    if n == 1:\n        print(f\"Move disk 1 from {source} to {target}\")\n        return 1\n    \n    # Recursive case: move n-1 disks from source to auxiliary peg\n    moves = hanoi(n-1, source, target, auxiliary)\n    \n    # Move the nth disk from source to target\n    print(f\"Move disk {n} from {source} to {target}\")\n    moves += 1\n    \n    # Recursive case: move n-1 disks from auxiliary to target peg\n    moves += hanoi(n-1, auxiliary, source, target)\n    \n    return moves\n\n# Number of disks\nn = 4\n\n# Start the Hanoi Tower problem with 4 disks, using 3 pegs\ntotal_moves = hanoi(n, 'A', 'B', 'C')\n\n# Print the total number of moves\nprint(f\"Total moves required: {total_moves}\")\n```\n\nThis Python program defines a recursive function `hanoi` to solve the Tower of Hanoi problem for 4 disks. It prints each move and returns the total number of moves required. The function uses three pegs: 'A', 'B', and 'C'. The base case is when there's only one disk, which is simply moved from the source to the target. For more than one disk, the function recursively moves `n-1` disks from the source to the auxiliary peg, then moves the largest disk to the target, and finally moves the `n-1` disks from the auxiliary to the target.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 222,
+      "ngram4_ratio": 0.055,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 30,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "problem": "p34",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python quicksort implementation with a demo list of 12 unsorted integers, plus its time complexity explanation in 3 sentences.",
+  "finish_reason": "stop",
+  "tokens_generated": 333,
+  "latency_s": 15.3,
+  "output": "```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + middle + quicksort(right)\n\n# Demo list\ndemo_list = [3, 6, 8, 10, 1, 2, 1, 4, 7, 9, 5, 3]\n\n# Sort the list\nsorted_list = quicksort(demo_list)\n\n# Print the sorted list\nprint(sorted_list)\n\n# Time complexity explanation:\n# The time complexity of quicksort is O(n log n) on average, O(n^2) in the worst case, and O(n log n) in the best case.\n# This is because in the average case, the pivot is chosen such that the sublists are roughly equal in size, leading to a balanced recursion tree.\n# In the worst case, the pivot is always the smallest or largest element, resulting in a skewed recursion tree.\n# In the best case, the pivot is chosen such that it divides the list into two equal halves, resulting in a balanced recursion tree.\n```\n\nThis Python code defines a `quicksort` function that sorts a list of integers using the quicksort algorithm. It includes a demo list of 12 unsorted integers and prints the sorted list. The time complexity explanation is provided in the docstring.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 225,
+      "ngram4_ratio": 0.081,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 27,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
