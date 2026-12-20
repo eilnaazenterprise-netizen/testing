@@ -1,0 +1,79 @@
+round=9 phase=post shard=0/5 problems=['p01', 'p06', 'p11', 'p16', 'p21', 'p26', 'p31', 'p36'] trials=3
+[retry] hf snapshot download failed (LocalEntryNotFoundError: Got: HfHubHTTPError: (Amz CF ID: X5hlfOTnljQzLHuNSe3Xq_CufuQJ2dS24IH-yduL1Wyfiy5nrgBwew==)
+
+429 Too Many Requests for url: https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/revision/main.
+An error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.); retry 1/3 in 15s
+[retry] hf snapshot download failed (LocalEntryNotFoundError: Got: HfHubHTTPError: (Amz CF ID: Liqc3nzPaZ2W08nK-4ZP7fO7Jc1GmMHOxVvLSsD4xc7RSC2CaGSsjw==)
+
+429 Too Many Requests for url: https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/revision/main.
+An error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.); retry 2/3 in 30s
+[retry] hf snapshot download failed (LocalEntryNotFoundError: Got: HfHubHTTPError: (Amz CF ID: V2QPKUiT8qyLJTSifqs0YxWGCkW1gRjDKVokuD7Pi0QN6lYPkcXLuw==)
+
+429 Too Many Requests for url: https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/revision/main.
+An error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.); retry 3/3 in 60s
+Traceback (most recent call last):
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/utils/_http.py", line 880, in hf_raise_for_status
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/httpx2/_models.py", line 842, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx2.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/revision/main'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/_snapshot_download.py", line 281, in snapshot_download
+    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/hf_api.py", line 3746, in repo_info
+    return method(
+        repo_id,
+    ...<4 lines>...
+        files_metadata=files_metadata,
+    )
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/hf_api.py", line 3426, in model_info
+    hf_raise_for_status(r)
+    ~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/utils/_http.py", line 1007, in hf_raise_for_status
+    raise _format(HfHubHTTPError, message, response) from e
+huggingface_hub.errors.HfHubHTTPError: (Amz CF ID: pMezpwF86igCzYO0-IQgxyQd_HV3aHOCuHRZQYzSUo4bCWvcGqzouQ==)
+
+429 Too Many Requests for url: https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/revision/main.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/testing/testing/bench/run.py", line 796, in main
+    run_post(cfg, mine, trials, out)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/testing/testing/bench/run.py", line 752, in run_post
+    model_path, hf_dir = build_edited_gguf(cfg, plan, out)
+                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/testing/testing/bench/run.py", line 728, in build_edited_gguf
+    hf = Path(with_retries(lambda: snapshot_download(repo_id=cfg["model_hf"]),
+              ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                           label="hf snapshot download"))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/testing/testing/bench/run.py", line 67, in with_retries
+    raise last
+  File "/home/runner/work/testing/testing/bench/run.py", line 58, in with_retries
+    return fn()
+  File "/home/runner/work/testing/testing/bench/run.py", line 728, in <lambda>
+    hf = Path(with_retries(lambda: snapshot_download(repo_id=cfg["model_hf"]),
+                                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/_snapshot_download.py", line 411, in snapshot_download
+    raise LocalEntryNotFoundError(
+    ...<4 lines>...
+    ) from api_call_error
+huggingface_hub.errors.LocalEntryNotFoundError: Got: HfHubHTTPError: (Amz CF ID: pMezpwF86igCzYO0-IQgxyQd_HV3aHOCuHRZQYzSUo4bCWvcGqzouQ==)
+
+429 Too Many Requests for url: https://huggingface.co/api/models/Qwen/Qwen2.5-Coder-1.5B-Instruct/revision/main.
+An error happened while trying to locate the files on the Hub, and we cannot find the appropriate snapshot folder for the specified revision on the local disk. Please check your internet connection and try again.
