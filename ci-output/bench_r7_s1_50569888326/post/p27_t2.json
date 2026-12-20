@@ -1,0 +1,26 @@
+{
+  "problem": "p27",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python Sudoku solver that takes a 9x9 board with zeros for blanks, solves it with backtracking, and prints the solved board. Include one puzzle and its solution.",
+  "finish_reason": "stop",
+  "tokens_generated": 668,
+  "latency_s": 28.8,
+  "output": "```python\ndef is_valid(board, row, col, num):\n    # Check if the number is already in the row\n    for i in range(9):\n        if board[row][i] == num:\n            return False\n    \n    # Check if the number is already in the column\n    for i in range(9):\n        if board[i][col] == num:\n            return False\n    \n    # Check if the number is in the 3x3 subgrid\n    start_row = (row // 3) * 3\n    start_col = (col // 3) * 3\n    for i in range(3):\n        for j in range(3):\n            if board[start_row + i][start_col + j] == num:\n                return False\n    \n    return True\n\ndef solve_sudoku(board):\n    for i in range(9):\n        for j in range(9):\n            if board[i][j] == 0:\n                for num in range(1, 10):\n                    if is_valid(board, i, j, num):\n                        board[i][j] = num\n                        if solve_sudoku(board):\n                            return True\n                        board[i][j] = 0\n                return False\n    return True\n\ndef print_board(board):\n    for row in board:\n        print(\" \".join(map(str, row)))\n\n# Example puzzle\npuzzle = [\n    [5, 3, 0, 0, 7, 0, 0, 0, 0],\n    [6, 0, 0, 1, 9, 5, 0, 0, 8],\n    [0, 9, 8, 0, 0, 0, 0, 6, 0],\n    [8, 0, 0, 0, 6, 0, 0, 0, 3],\n    [4, 0, 0, 8, 0, 3, 0, 0, 1],\n    [7, 0, 0, 0, 2, 0, 6, 0, 0],\n    [0, 6, 0, 0, 0, 0, 2, 8, 0],\n    [0, 0, 0, 4, 1, 9, 0, 0, 5],\n    [0, 0, 0, 8, 0, 7, 9, 0, 6]\n]\n\n# Print the puzzle\nprint(\"Original Sudoku:\")\nprint_board(puzzle)\n\n# Solve the puzzle\nif solve_sudoku(puzzle):\n    print(\"\\nSolved Sudoku:\")\n    print_board(puzzle)\nelse:\n    print(\"No solution exists for the given puzzle.\")\n```\n\nThis code defines a `solve_sudoku` function that uses backtracking to find a solution to a Sudoku puzzle. It includes helper functions to check if a number can be placed in a specific cell, and to print the board. The example puzzle is solved and printed, and the original puzzle is also printed to show the progress of the solver.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 309,
+      "ngram4_ratio": 0.082,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 65,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
