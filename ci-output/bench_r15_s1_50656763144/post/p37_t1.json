@@ -1,0 +1,31 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 299,
+  "latency_s": 13.1,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef evaluate_postfix(expression):\n    stack = []\n    operators = {'+': lambda x, y: x + y, '-': lambda x, y: x - y, '*': lambda x, y: x * y, '/': lambda x, y: x / y}\n\n    for token in expression.split():\n        if token in operators:\n            b = stack.pop()\n            a = stack.pop()\n            result = operators[token](a, b)\n            stack.append(result)\n        else:\n            stack.append(int(token))\n\n    return stack.pop()\n\n# Test cases\nprint(evaluate_postfix('3 4 +'))  # 7\nprint(evaluate_postfix('2 3 -'))  # -1\nprint(evaluate_postfix('5 2 /'))  # 2.5\nprint(evaluate_postfix('10 2 * 3 +'))  # 32\nprint(evaluate_postfix('5 0 /'))  # ZeroDivisionError: integer division or modulo by zero\n```\n\nThis code defines a function `evaluate_postfix` that takes a string of space-separated tokens representing a postfix expression and evaluates it. It uses a stack to keep track of the operands and performs the necessary arithmetic operations. The function supports addition, subtraction, multiplication, and division. If a division operation is performed by dividing by zero, it raises a `ZeroDivisionError`.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 162,
+      "ngram4_ratio": 0.019,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 27,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

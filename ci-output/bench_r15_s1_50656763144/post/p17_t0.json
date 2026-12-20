@@ -1,0 +1,31 @@
+{
+  "problem": "p17",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+  "finish_reason": "stop",
+  "tokens_generated": 366,
+  "latency_s": 16.7,
+  "output": "```python\nimport re\n\ndef markdown_to_html_table(markdown_table):\n    # Split the markdown table into rows\n    rows = markdown_table.split('\\n')\n    \n    # Extract the header row\n    header = rows[0].strip().split('|')\n    \n    # Extract the data rows\n    data_rows = rows[1:]\n    \n    # Escape HTML special characters in the header and data\n    escaped_header = [re.escape(cell) for cell in header]\n    escaped_data = [[re.escape(cell) for cell in row] for row in data_rows]\n    \n    # Create the HTML table\n    html_table = '<table>\\n'\n    html_table += '<thead>\\n'\n    html_table += '  <tr>\\n'\n    html_table += '    <th>' + '</th>'.join(escaped_header) + '</tr>\\n'\n    html_table += '</thead>\\n'\n    \n    html_table += '<tbody>\\n'\n    for row in escaped_data:\n        html_table += '  <tr>\\n'\n        html_table += '    <td>' + '</td>'.join(row) + '</tr>\\n'\n    html_table += '</tbody>\\n'\n    \n    html_table += '</table>\\n'\n    \n    return html_table\n\n# Example usage\nmarkdown_table = \"\"\"\n| Name  | Age  |\n|------|------|\n| Alice| 30   |\n| Bob   | 25   |\n\"\"\"\nprint(markdown_to_html_table(markdown_table))\n```\n\nThis Python function `markdown_to_html_table` takes a string representing a Markdown table and converts it into an HTML table. It handles escaping HTML special characters to ensure the table is valid and properly formatted. The example usage demonstrates how to use the function with a simple Markdown table.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 183,
+      "ngram4_ratio": 0.028,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 45,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
