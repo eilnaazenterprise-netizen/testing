@@ -1,0 +1,31 @@
+{
+  "problem": "p40",
+  "category": "search-backtracking",
+  "trial": 1,
+  "prompt": "Write a Python program that generates all permutations of the letters in 'CODE' as a sorted list of strings, without using itertools.permutations, and prints the count.",
+  "finish_reason": "stop",
+  "tokens_generated": 290,
+  "latency_s": 14.9,
+  "output": "```python\ndef generate_permutations(s):\n    # Base case: if the string is empty, return a list containing an empty string\n    if len(s) == 0:\n        return ['']\n    \n    # Recursive case: generate permutations for the rest of the string\n    perms = generate_permutations(s[1:])\n    \n    # For each permutation, insert the first character of the original string at every possible position\n    result = []\n    for perm in perms:\n        for i in range(len(perm) + 1):\n            result.append(perm[:i] + s[0] + perm[i:])\n    \n    return result\n\n# Example usage\ns = \"CODE\"\npermutations = generate_permutations(s)\nprint(permutations)\nprint(len(permutations))\n```\n\nThis Python program defines a recursive function `generate_permutations` that takes a string `s` and returns a list of all permutations of `s`. It works by first handling the base case where the string is empty, returning a list containing an empty string. For the recursive case, it generates all permutations of the substring `s[1:]` and then inserts the first character of `s` into each of these permutations at every possible position. The function uses a simple loop to insert the first character into each position of the permutations and collects all the resulting permutations in a list. Finally, it prints the list of permutations and the count of permutations.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 195,
+      "ngram4_ratio": 0.026,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 25,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

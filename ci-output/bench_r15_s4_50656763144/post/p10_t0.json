@@ -1,0 +1,31 @@
+{
+  "problem": "p10",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 495,
+  "latency_s": 26.4,
+  "output": "Here is a Python function that implements Kahn's algorithm for topological sorting. It uses a queue to keep track of nodes with no incoming edges and a list to keep track of the order in which nodes are processed.\n\n```python\nfrom collections import deque\n\ndef topological_sort(nodes, edges):\n    # Create a dictionary to store the in-degree of each node\n    in_degree = {node: 0 for node in nodes}\n    \n    # Create a dictionary to store the adjacency list of each node\n    adj_list = {node: [] for node in nodes}\n    \n    # Populate the in-degree dictionary and adjacency list\n    for u, v in edges:\n        adj_list[u].append(v)\n        in_degree[v] += 1\n    \n    # Create a queue with all nodes that have no incoming edges\n    queue = deque([node for node in nodes if in_degree[node] == 0])\n    \n    # Create a list to store the topological order\n    order = []\n    \n    # Perform the topological sort\n    while queue:\n        node = queue.popleft()\n        order.append(node)\n        \n        # Decrease the in-degree of all adjacent nodes\n        for neighbor in adj_list[node]:\n            in_degree[neighbor] -= 1\n            # If a node's in-degree becomes zero, add it to the queue\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n    \n    # If there are any remaining nodes with non-zero in-degree, there is a cycle\n    if len(order) != len(nodes):\n        raise ValueError(\"Graph contains a cycle\")\n    \n    return order\n\n# Demo\nnodes = ['A', 'B', 'C', 'D', 'E', 'F']\nedges = [('A', 'B'), ('A', 'C'), ('B', 'D'), ('C', 'D'), ('D', 'E'), ('E', 'F'), ('F', 'B')]\nprint(topological_sort(nodes, edges))\n```\n\nThis function will raise a ValueError if the graph contains a cycle. The `in_degree` dictionary keeps track of the number of incoming edges for each node, and the `adj_list` dictionary keeps track of the nodes that each node points to. The `queue` is used to keep track of nodes with no incoming edges, and the `order` list keeps track of the nodes in the order they are processed.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 303,
+      "ngram4_ratio": 0.053,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 48,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

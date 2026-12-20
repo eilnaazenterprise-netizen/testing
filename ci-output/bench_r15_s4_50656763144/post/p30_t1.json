@@ -1,0 +1,31 @@
+{
+  "problem": "p30",
+  "category": "search-backtracking",
+  "trial": 1,
+  "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+  "finish_reason": "stop",
+  "tokens_generated": 506,
+  "latency_s": 26.5,
+  "output": "```python\nfrom collections import deque\n\ndef bfs_maze_solver(maze):\n    # Find the start and goal positions\n    start = None\n    goal = None\n    for i in range(len(maze)):\n        for j in range(len(maze[i])):\n            if maze[i][j] == 'S':\n                start = (i, j)\n            elif maze[i][j] == 'G':\n                goal = (i, j)\n    \n    if start is None or goal is None:\n        return \"No start or goal found in the maze.\"\n    \n    # Directions for movement (up, down, left, right)\n    directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]\n    \n    # Initialize the queue with the start position and the path as a list\n    queue = deque([(start, [start])])\n    \n    while queue:\n        current_position, path = queue.popleft()\n        \n        # Check if we have reached the goal\n        if current_position == goal:\n            return path\n        \n        # Explore all possible directions\n        for dx, dy in directions:\n            new_x, new_y = current_position[0] + dx, current_position[1] + dy\n            \n            # Check if the new position is within the maze boundaries and not a wall\n            if 0 <= new_x < len(maze) and 0 <= new_y < len(maze[0]) and maze[new_x][new_y] != '#':\n                # Add the new position and its path to the queue\n                queue.append(((new_x, new_y), path + [(new_x, new_y)]))\n    \n    return \"No path found from start to goal.\"\n\n# Example 10x10 maze\nmaze = [\n    \"########\",\n    \"S#     G#\",\n    \"#   #   #\",\n    \"#########\"\n]\n\nprint(bfs_maze_solver(maze))\n```\n\nThis code defines a function `bfs_maze_solver` that takes a 2D list representing the maze and returns the shortest path from the start 'S' to the goal 'G'. It uses a breadth-first search (BFS) algorithm to explore all possible paths in the maze. The maze is represented as a string where 'S' is the start, 'G' is the goal, and '#' represents a wall. The function returns the path as a list of coordinates.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 282,
+      "ngram4_ratio": 0.007,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 53,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

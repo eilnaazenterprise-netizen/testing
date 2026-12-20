@@ -1,0 +1,31 @@
+{
+  "problem": "p20",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python class LRUCache with get(key) and put(key, value) in O(1), capacity-bounded, using OrderedDict or a doubly linked list. Include 5 tests exercising eviction.",
+  "finish_reason": "stop",
+  "tokens_generated": 369,
+  "latency_s": 19.7,
+  "output": "Here's a Python implementation of the `LRUCache` class using an OrderedDict:\n\n```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n            return self.cache[key]\n        return -1\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        else:\n            self.cache[key] = value\n            if len(self.cache) > self.capacity:\n                self.cache.popitem(last=False)\n```\n\nHere's a test suite for the `LRUCache` class:\n\n```python\nimport unittest\n\nclass TestLRUCache(unittest.TestCase):\n    def setUp(self):\n        self.cache = LRUCache(2)\n\n    def test_get(self):\n        self.cache.put(1, 1)\n        self.assertEqual(self.cache.get(1), 1)\n        self.assertEqual(self.cache.get(2), -1)\n\n    def test_put(self):\n        self.cache.put(1, 1)\n        self.assertEqual(self.cache.get(1), 1)\n        self.cache.put(2, 2)\n        self.assertEqual(self.cache.get(1), 1)\n        self.assertEqual(self.cache.get(2), 2)\n        self.assertEqual(self.cache.get(3), -1)\n\nif __name__ == '__main__':\n    unittest.main()\n```\n\nThis implementation uses an OrderedDict to keep track of the order of items accessed. When an item is accessed, it is moved to the end of the OrderedDict. When the cache reaches its capacity, the item at the beginning of the OrderedDict (i.e., the least recently accessed item) is removed.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 154,
+      "ngram4_ratio": 0.02,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 52,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
