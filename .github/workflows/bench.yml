@@ -12,6 +12,8 @@ on:
   push:
     paths:
       - '.github/bench.yml'
+      - 'bench/run.py'
+      - 'bench/problems.json'
   workflow_dispatch: {}
 
 permissions:

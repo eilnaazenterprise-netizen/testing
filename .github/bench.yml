@@ -9,6 +9,8 @@
 #
 # rerun of round 1: fixed punct-runaway detection, fixed attribution
 # (BatchEncoding), HF download retries
+# rerun 2: derived loop ids for cycle loops, seeded-prefill fallback,
+# logit-lens scalar-index fix, ident_line trigger
 # ---------------------------------------------------------------------------
 round: 1
 phase: baseline
