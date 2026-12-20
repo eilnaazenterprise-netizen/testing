@@ -1,0 +1,26 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 356,
+  "latency_s": 13.4,
+  "output": "Here is a simple Python web crawler that meets your requirements. This code uses the `urllib.request` module to fetch web pages and `set` to keep track of visited pages. It also uses a depth counter to limit the depth of the crawl and a page counter to limit the total number of pages fetched.\n\n```python\nimport urllib.request\nfrom collections import deque\n\ndef fetch_page(url):\n    try:\n        response = urllib.request.urlopen(url)\n        return response.read().decode('utf-8')\n    except urllib.error.HTTPError as e:\n        print(f\"HTTP Error: {e.code}\")\n        return None\n    except urllib.error.URLError as e:\n        print(f\"URL Error: {e.reason}\")\n        return None\n\ndef crawl(url, depth, page_counter, visited):\n    if depth > 3 or page_counter >= 50:\n        return\n\n    visited.add(url)\n    page = fetch_page(url)\n    if page:\n        print(f\"Page fetched: {url}\")\n        page_counter += 1\n\n    links = set()\n    for link in page.split():\n        if link.startswith('http'):\n            links.add(link)\n\n    for link in links:\n        if link not in visited:\n            crawl(link, depth + 1, page_counter, visited)\n\nif __name__ == \"__main__\":\n    start_url = \"https://example.com\"\n    visited = set()\n    page_counter = 0\n\n    crawl(start_url, 0, page_counter, visited)\n```\n\nPlease note that this code is a simple example and does not handle all edge cases, such as relative links, redirects, and different types of content. It also does not handle concurrency or retries, which may be necessary for a more robust crawler.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 199,
+      "ngram4_ratio": 0.005,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 45,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

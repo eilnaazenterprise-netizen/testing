@@ -1,0 +1,26 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 415,
+  "latency_s": 16.6,
+  "output": "Here is a simple Python web crawler that uses the `urllib.request` module to fetch web pages. It follows the same-domain links up to a maximum depth of 3 and a total of 50 pages. It uses a set to keep track of visited pages to avoid revisiting the same page.\n\n```python\nimport urllib.request\nimport re\nfrom collections import deque\n\ndef fetch_page(url):\n    try:\n        response = urllib.request.urlopen(url)\n        return response.read().decode('utf-8')\n    except Exception as e:\n        print(f\"Failed to fetch {url}: {e}\")\n        return None\n\ndef parse_links(html):\n    links = []\n    soup = BeautifulSoup(html, 'html.parser')\n    for link in soup.find_all('a', href=True):\n        href = link['href']\n        if href.startswith('/'):\n            href = 'https://example.com' + href\n        links.append(href)\n    return links\n\ndef crawl(url, depth, max_depth, max_pages, visited):\n    if url in visited:\n        return\n    visited.add(url)\n    print(f\"Fetching {url}\")\n    html = fetch_page(url)\n    if html:\n        parse_links(html, depth, max_depth, max_pages, visited)\n    if depth < max_depth and len(visited) < max_pages:\n        for link in parse_links(html, depth + 1, max_depth, max_pages, visited):\n            crawl(link, depth, max_depth, max_pages, visited)\n\ndef main():\n    start_url = 'https://example.com'\n    max_depth = 3\n    max_pages = 50\n    visited = set()\n\n    crawl(start_url, 0, max_depth, max_pages, visited)\n\nif __name__ == '__main__':\n    main()\n```\n\nPlease replace `'https://example.com'` with the actual URL you want to start the crawl from. This script assumes that the pages are served by a web server that supports HTML parsing and that the links are relative to the current page.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 217,
+      "ngram4_ratio": 0.009,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 50,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

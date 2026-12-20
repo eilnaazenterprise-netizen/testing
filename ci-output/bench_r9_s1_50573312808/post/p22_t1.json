@@ -1,0 +1,26 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 724,
+  "latency_s": 29.9,
+  "output": "Here is a simple Python web crawler that meets your requirements. This script uses the `urllib.request` module to fetch web pages and the `set` data structure to keep track of visited pages.\n\n```python\nimport urllib.request\nfrom urllib.parse import urlparse\nimport sys\n\n# Function to fetch a page and return its content\ndef fetch_page(url):\n    try:\n        response = urllib.request.urlopen(url)\n        return response.read().decode('utf-8')\n    except Exception as e:\n        print(f\"Failed to fetch {url}: {e}\")\n        return None\n\n# Function to parse a URL and return its components\ndef parse_url(url):\n    return urlparse(url)\n\n# Main function to perform the web crawl\ndef web_crawl(start_url, max_depth, max_pages):\n    visited = set()\n    queue = [(start_url, 0)]\n    page_count = 0\n\n    while queue and page_count < max_pages:\n        url, depth = queue.pop(0)\n        if url in visited:\n            continue\n        visited.add(url)\n\n        # Fetch the page content\n        content = fetch_page(url)\n        if content is None:\n            continue\n\n        # Print the page content\n        print(f\"Page content: {content}\")\n\n        # Parse the URL to get the base URL\n        parsed_url = parse_url(url)\n        base_url = parsed_url.scheme + \"://\" + parsed_url.netloc\n\n        # Add links to the queue if they are within the same domain and not already visited\n        for link in parsed_url.get('links', []):\n            if link.startswith('/') and link not in visited:\n                queue.append((base_url + link, depth + 1))\n\n        # Stop if we have reached the maximum depth\n        if depth >= max_depth:\n            break\n\n        # Stop if we have reached the maximum number of pages\n        if page_count >= max_pages:\n            break\n\n        page_count += 1\n\n# Check if the correct number of arguments are provided\nif len(sys.argv) != 4:\n    print(\"Usage: python web_crawler.py <start_url> <max_depth> <max_pages>\")\n    sys.exit(1)\n\n# Start the web crawl\nstart_url = sys.argv[1]\nmax_depth = int(sys.argv[2])\nmax_pages = int(sys.argv[3])\n\nweb_crawl(start_url, max_depth, max_pages)\n```\n\n### Explanation:\n1. **fetch_page**: This function fetches the content of a given URL and returns it as a string.\n2. **parse_url**: This function parses the URL and returns its components.\n3. **web_crawl**: This is the main function that performs the web crawl. It uses a queue to keep track of URLs to visit and a set to keep track of visited URLs. The function stops when it reaches the maximum depth, maximum number of pages, or when it encounters a link that points to a different domain.\n4. **main**: This is the entry point of the program. It parses the command-line arguments and calls `web_crawl` with the provided arguments.\n\n### Usage:\nTo run this script, save it as `web_crawler.py`, and then run it from the command line with the following arguments:\n```sh\npython web_crawler.py https://example.com 3 100\n```\n\nThis will start the web crawl from `https://example.com`, following links within the same domain up to a depth of 3, and stopping after fetching up to 100 pages.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 435,
+      "ngram4_ratio": 0.021,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 85,
+      "max_identical_line_count": 18,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
