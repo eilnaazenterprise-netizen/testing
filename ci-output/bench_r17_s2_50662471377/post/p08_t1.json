@@ -1,0 +1,31 @@
+{
+  "problem": "p08",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function binary_search(sorted_list, target) that returns the index of target or -1. Include an iterative version and a small demo.",
+  "finish_reason": "stop",
+  "tokens_generated": 325,
+  "latency_s": 11.1,
+  "output": "```python\ndef binary_search_iterative(sorted_list, target):\n    left, right = 0, len(sorted_list) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if sorted_list[mid] == target:\n            return mid\n        elif sorted_list[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n\ndef binary_search_recursive(sorted_list, target, left, right):\n    if left > right:\n        return -1\n    mid = (left + right) // 2\n    if sorted_list[mid] == target:\n        return mid\n    elif sorted_list[mid] < target:\n        return binary_search_recursive(sorted_list, target, mid + 1, right)\n    else:\n        return binary_search_recursive(sorted_list, target, left, mid - 1)\n\n# Small demo\nsorted_list = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19]\ntarget = 11\nprint(\"Iterative binary search:\", binary_search_iterative(sorted_list, target))\nprint(\"Recursive binary search:\", binary_search_recursive(sorted_list, target, 0, len(sorted_list) - 1))\n```\n\nIn the iterative version, we use a while loop to repeatedly narrow down the search range. In the recursive version, we use a recursive call to divide the list in half until we find the target or determine it's not present.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 162,
+      "ngram4_ratio": 0.094,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 3,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

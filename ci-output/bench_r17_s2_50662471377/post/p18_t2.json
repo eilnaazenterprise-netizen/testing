@@ -1,0 +1,31 @@
+{
+  "problem": "p18",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python JSON parser (recursive descent, no json module) supporting objects, arrays, strings, numbers, true/false/null. Include tests for nested structures.",
+  "finish_reason": "stop",
+  "tokens_generated": 1090,
+  "latency_s": 40.8,
+  "output": "Here is a Python JSON parser that supports objects, arrays, strings, numbers, true, false, and null. It uses a recursive descent approach to parse the JSON data.\n\n```python\nimport json\n\nclass JSONParser:\n    def __init__(self, data):\n        self.data = data\n        self.index = 0\n\n    def parse(self):\n        return self.parse_value()\n\n    def parse_value(self):\n        if self.index >= len(self.data):\n            raise ValueError(\"Unexpected end of JSON data\")\n\n        char = self.data[self.index]\n        self.index += 1\n\n        if char == '{':\n            return self.parse_object()\n        elif char == '[':\n            return self.parse_array()\n        elif char == '\"':\n            return self.parse_string()\n        elif char.isdigit() or char == '-':\n            return self.parse_number()\n        elif char == 't' or char == 'T':\n            return self.parse_true()\n        elif char == 'f' or char == 'F':\n            return self.parse_false()\n        elif char == 'n' or char == 'N':\n            return self.parse_null()\n        else:\n            raise ValueError(f\"Unexpected character: {char}\")\n\n    def parse_object(self):\n        if self.data[self.index] != '{':\n            raise ValueError(\"Expected '{'\")\n\n        self.index += 1\n        obj = {}\n\n        while self.index < len(self.data):\n            key = self.parse_string()\n            if self.data[self.index] != ':':\n                raise ValueError(\"Expected ':'\")\n            self.index += 1\n            value = self.parse_value()\n            obj[key] = value\n\n            if self.data[self.index] == '}':\n                self.index += 1\n                return obj\n            elif self.data[self.index] == ',':\n                self.index += 1\n            else:\n                raise ValueError(\"Unexpected character after object value\")\n\n    def parse_array(self):\n        if self.data[self.index] != '[':\n            raise ValueError(\"Expected '['\")\n\n        self.index += 1\n        values = []\n\n        while self.index < len(self.data):\n            value = self.parse_value()\n            values.append(value)\n\n            if self.data[self.index] == ']':\n                self.index += 1\n                return values\n            elif self.data[self.index] == ',':\n                self.index += 1\n            else:\n                raise ValueError(\"Expected ',' or ']'\")\n\n    def parse_string(self):\n        if self.data[self.index] != '\"':\n            raise ValueError(\"Expected '\\\"'\")\n\n        self.index += 1\n        string = \"\"\n\n        while self.index < len(self.data):\n            char = self.data[self.index]\n\n            if char == '\"':\n                self.index += 1\n                return string\n            elif char == '\\\\':\n                self.index += 1\n                char = self.data[self.index]\n                if char == '\"':\n                    string += '\"'\n                elif char == '\\\\':\n                    string += '\\\\'\n                elif char == 'n':\n                    string += '\\n'\n                elif char == 't':\n                    string += '\\t'\n                else:\n                    raise ValueError(f\"Unexpected escape character: {char}\")\n            else:\n                string += char\n\n            self.index += 1\n\n    def parse_number(self):\n        if self.data[self.index] == '-':\n            sign = -1\n            self.index += 1\n        else:\n            sign = 1\n\n        if self.data[self.index].isdigit():\n            num = self.parse_number_digits()\n        else:\n            raise ValueError(\"Expected a digit\")\n\n        return num * sign\n\n    def parse_number_digits(self):\n        num = 0\n        while self.index < len(self.data) and self.data[self.index].isdigit():\n            num = num * 10 + int(self.data[self.index])\n            self.index += 1\n        return num\n\n    def parse_true(self):\n        if self.data[self.index:self.index+4] == 'true':\n            self.index += 4\n            return True\n        else:\n            raise ValueError(\"Expected 'true'\")\n\n    def parse_false(self):\n        if self.data[self.index:self.index+5] == 'false':\n            self.index += 5\n            return False\n        else:\n            raise ValueError(\"Expected 'false'\")\n\n    def parse_null(self):\n        if self.data[self.index:self.index+4] == 'null':\n            self.index += 4\n            return None\n        else:\n            raise ValueError(\"Expected 'null'\")\n\n# Test the parser\njson_data = '{\"name\": \"John\", \"age\": 30, \"children\": [\"Alice\", \"Bob\"], \"is_student\": false}'\nparser = JSONParser(json_data)\nparsed_json = parser.parse()\nprint(parsed_json)\n```\n\nThis code defines a `JSONParser` class that can parse JSON data. It uses a recursive descent parser to parse the JSON data. The `parse` method is the entry point for parsing the JSON data. The `parse_value` method is a helper method that parses a single value from the JSON data. The `parse_object` and `parse_array` methods are helper methods that parse objects and arrays, respectively. The `parse_string`, `parse_number`, `parse_true`, `parse_false`, and `parse_null` methods are helper methods that parse the different types of values in JSON.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 517,
+      "ngram4_ratio": 0.053,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 160,
+      "max_identical_line_count": 28,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

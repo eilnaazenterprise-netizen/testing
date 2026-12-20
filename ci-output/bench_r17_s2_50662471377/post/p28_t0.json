@@ -1,0 +1,31 @@
+{
+  "problem": "p28",
+  "category": "search-backtracking",
+  "trial": 0,
+  "prompt": "Write a Python function solve_n_queens(n) that returns all solutions for n=8 as lists of column positions, using backtracking. Report the total count (92).",
+  "finish_reason": "stop",
+  "tokens_generated": 546,
+  "latency_s": 19.6,
+  "output": "Certainly! Below is the Python function `solve_n_queens` that uses backtracking to find all solutions for the 8-queens problem. The function returns a list of lists, where each inner list represents a valid solution to the problem.\n\n```python\ndef solve_n_queens(n):\n    def is_safe(board, row, col):\n        # Check if there is a queen in the same column\n        for i in range(row):\n            if board[i][col] == 1:\n                return False\n        \n        # Check upper left diagonal\n        for i, j in zip(range(row, -1, -1), range(col, -1, -1)):\n            if board[i][j] == 1:\n                return False\n        \n        # Check lower left diagonal\n        for i, j in zip(range(row, n), range(col, -1, -1)):\n            if board[i][j] == 1:\n                return False\n        \n        return True\n\n    def backtrack(board, row):\n        if row == n:\n            solutions.append(board[:])\n            return\n        \n        for col in range(n):\n            if is_safe(board, row, col):\n                board[row][col] = 1\n                backtrack(board, row + 1)\n                board[row][col] = 0\n\n    solutions = []\n    board = [[0] * n for _ in range(n)]\n    backtrack(board, 0)\n    return solutions\n\n# Example usage:\nn = 8\nsolutions = solve_n_queens(n)\nprint(f\"Total solutions for {n}-queens problem: {len(solutions)}\")\n```\n\n### Explanation:\n1. **is_safe Function**: This helper function checks if it is safe to place a queen at a given position (row, col) on the board. It checks for conflicts with other queens in the same column, upper-left diagonal, and lower-left diagonal.\n\n2. **backtrack Function**: This is the main backtracking function that tries to place queens one by one in each row. If a queen is placed successfully, it moves to the next row. If it cannot place a queen in any row, it backtracks to the previous row and tries a different column.\n\n3. **Initialization**: We initialize the board with zeros and start the backtracking process from the first row.\n\n4. **Output**: Finally, we print the total number of solutions found.\n\n### Example Output:\nFor `n = 8`, the function will output the total number of solutions, which is 92.\n\nThis code should work correctly for any value of `n` and will generate all valid solutions for the 8-queens problem.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 327,
+      "ngram4_ratio": 0.049,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 57,
+      "max_identical_line_count": 14,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
