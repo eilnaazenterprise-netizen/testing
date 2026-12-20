@@ -1,0 +1,31 @@
+{
+  "problem": "p10",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 392,
+  "latency_s": 14.7,
+  "output": "Here is a Python function that implements Kahn's algorithm for topological sorting. It uses a queue to keep track of nodes with no incoming edges and a set to keep track of visited nodes. If a cycle is detected, it raises a ValueError.\n\n```python\ndef topological_sort(nodes, edges):\n    # Initialize the graph\n    graph = {node: [] for node in nodes}\n    for u, v in edges:\n        graph[u].append(v)\n\n    # Initialize the queue and visited set\n    queue = []\n    visited = set()\n\n    # Add nodes with no incoming edges to the queue\n    for node in nodes:\n        if not graph[node]:\n            queue.append(node)\n\n    # Perform topological sorting\n    sorted_nodes = []\n    while queue:\n        node = queue.pop(0)\n        sorted_nodes.append(node)\n        visited.add(node)\n\n        # Remove node from all other nodes' adjacency lists\n        for neighbor in graph[node]:\n            graph[neighbor].remove(node)\n            if not graph[neighbor]:\n                queue.append(neighbor)\n\n    # Check if all nodes were visited\n    if len(sorted_nodes) != len(nodes):\n        raise ValueError(\"Cycle detected\")\n\n    return sorted_nodes\n\n# Demo with 6 nodes\nnodes = ['A', 'B', 'C', 'D', 'E', 'F']\nedges = [('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'E'), ('E', 'F'), ('F', 'A')]\nprint(topological_sort(nodes, edges))\n```\n\nThis function first initializes the graph and sets up the queue and visited set. It then adds all nodes with no incoming edges to the queue. It performs topological sorting by removing nodes from the queue and adding them to the sorted list. It also removes the node from all other nodes' adjacency lists. If a cycle is detected, it raises a ValueError.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 237,
+      "ngram4_ratio": 0.073,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 44,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
