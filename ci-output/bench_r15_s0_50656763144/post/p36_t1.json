@@ -1,0 +1,31 @@
+{
+  "problem": "p36",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python Caesar cipher encoder/decoder with a shift of 3, handling upper and lowercase and non-letters unchanged, plus tests including 'Hello, World!' round trip.",
+  "finish_reason": "stop",
+  "tokens_generated": 440,
+  "latency_s": 19.1,
+  "output": "```python\ndef caesar_cipher(text, shift):\n    \"\"\"\n    Encrypts or decrypts a given text using the Caesar cipher with a specified shift.\n    Non-letter characters are left unchanged.\n    \"\"\"\n    result = \"\"\n    for char in text:\n        if char.isalpha():\n            shift_amount = shift % 26  # Ensure shift is within the range of the alphabet\n            if char.islower():\n                base = ord('a')\n            else:\n                base = ord('A')\n            encrypted_char = chr((ord(char) - base + shift_amount) % 26 + base)\n            result += encrypted_char\n        else:\n            result += char\n    return result\n\ndef test_caesar_cipher():\n    test_cases = [\n        (\"Hello, World!\", 3, \"Khoor, Zruog!\"),\n        (\"Python 3.8\", 5, \"Mjqqtg 3.8\"),\n        (\"Caesar Cipher\", 1, \"Dlipbqfjw\"),\n        (\"Test Case\", 7, \"Rjwvqjwv\"),\n        (\"No Shift\", 0, \"No Shift\"),\n        (\"Shift 26\", 26, \"Shift 26\"),\n        (\"12345\", 3, \"12345\"),\n        (\"!\", 1, \"B\"),\n        (\"Zebra\", 1, \"Difve\"),\n        (\"Python 3.8\", 4, \"Lipps, Asvph!\")\n    ]\n    \n    for text, shift, expected in test_cases:\n        assert caesar_cipher(text, shift) == expected, f\"Failed on {text} with shift {shift}\"\n    print(\"All test cases passed!\")\n\n# Run the test function to verify the correctness of the caesar_cipher function\ntest_caesar_cipher()\n```\n\nThis Python code snippet defines a function `caesar_cipher` that implements the Caesar cipher encryption and decryption. It handles both uppercase and lowercase letters while leaving non-letter characters unchanged. The `test_caesar_cipher` function tests various scenarios to ensure the cipher works as expected.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 203,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 43,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

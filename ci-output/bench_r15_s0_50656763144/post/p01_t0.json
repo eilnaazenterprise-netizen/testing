@@ -1,0 +1,31 @@
+{
+  "problem": "p01",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using asyncio and aiohttp to fetch multiple URLs concurrently with a semaphore rate limit and retries.",
+  "finish_reason": "stop",
+  "tokens_generated": 552,
+  "latency_s": 25.6,
+  "output": "Here is a Python script using asyncio and aiohttp to fetch multiple URLs concurrently with a semaphore rate limit and retries. This script uses the `aiohttp` library for making HTTP requests and `asyncio` for handling concurrent tasks.\n\n```python\nimport asyncio\nimport aiohttp\nimport time\n\nasync def fetch(session, url, retries=3):\n    try:\n        async with session.get(url) as response:\n            return await response.text()\n    except aiohttp.ClientError as e:\n        if retries > 0:\n            await asyncio.sleep(1)  # Wait before retrying\n            return await fetch(session, url, retries - 1)\n        else:\n            raise\n\nasync def main(urls, semaphore):\n    async with aiohttp.ClientSession() as session:\n        tasks = [fetch(session, url) for url in urls]\n        results = await asyncio.gather(*tasks, semaphore=semaphore)\n        return results\n\nif __name__ == \"__main__\":\n    urls = [\n        'https://api.example.com/data1',\n        'https://api.example.com/data2',\n        'https://api.example.com/data3',\n        # Add more URLs as needed\n    ]\n\n    # Create a semaphore with a limit of 10 concurrent requests\n    semaphore = asyncio.Semaphore(10)\n\n    start_time = time.time()\n    results = asyncio.run(main(urls, semaphore))\n    end_time = time.time()\n\n    print(f\"Total time taken: {end_time - start_time:.2f} seconds\")\n    print(\"Results:\", results)\n```\n\n### Explanation:\n1. **fetch function**: This function makes a GET request to a URL and retries up to 3 times if it fails. It uses `asyncio.ClientSession` to manage the HTTP session.\n2. **main function**: This function uses `asyncio.gather` to run multiple `fetch` tasks concurrently. It also uses a semaphore to limit the number of concurrent requests to 10.\n3. **run the main function**: The `asyncio.run` function is used to run the `main` function, which initializes the session, makes the requests, and prints the results.\n\n### Notes:\n- The `ClientSession` is used to manage the HTTP session, which can be reused for multiple requests.\n- The `ClientSession` automatically handles connection pooling and retries for failed requests.\n- The `asyncio.gather` function is used to run multiple coroutines concurrently.\n- The `asyncio.Semaphore` is used to limit the number of concurrent requests to the specified number (in this case, 10).\n\nThis script will fetch the data from the specified URLs concurrently, handling retries and rate limiting.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 318,
+      "ngram4_ratio": 0.025,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 55,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

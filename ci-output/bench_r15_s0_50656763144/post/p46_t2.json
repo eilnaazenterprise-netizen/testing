@@ -1,0 +1,31 @@
+{
+  "problem": "p46",
+  "category": "sentinel-loop",
+  "trial": 2,
+  "prompt": "Write a Python script that reads lines from standard input until the line is exactly 'END', and for each input line prints '<n>: <word count> words' where n starts at 1. Use sys.stdin, handle blank lines as '0 words', and print 'done' after END.",
+  "finish_reason": "stop",
+  "tokens_generated": 322,
+  "latency_s": 14.0,
+  "output": "```python\nimport sys\n\ndef main():\n    n = 1\n    for line in sys.stdin:\n        if line.strip() == 'END':\n            print(\"done\")\n            break\n        elif line.strip():\n            print(f\"{n}: {len(line.split())} words\")\n            n += 1\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### Explanation:\n1. **Importing `sys`**: This module provides access to some variables used or maintained by the interpreter and to functions that interact strongly with the interpreter.\n2. **Function `main()`**: This function contains the main logic of the script.\n3. **Variable `n`**: This variable keeps track of the current line number.\n4. **Loop through input**: The `for` loop reads lines from `sys.stdin` until it encounters the line 'END'.\n5. **Check for 'END'**: If the current line is 'END', it prints 'done' and breaks out of the loop.\n6. **Check for non-empty lines**: If the line is not empty, it prints the current line number and the number of words in the line.\n7. **Increment line number**: After processing a line, it increments the line number `n`.\n8. **Main block**: The `if __name__ == \"__main__\":` block ensures that the `main` function is called when the script is executed directly.\n\nThis script will read lines from standard input, count the number of words in each non-empty line, and print the results until it encounters the line 'END'.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 207,
+      "ngram4_ratio": 0.025,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 28,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 285,
+  "latency_s": 12.9,
+  "output": "```python\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for demonstration purposes\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    description: str = None\n    price: float\n    tax: float = None\n\n# GET /items with pagination\n@app.get(\"/items/\")\nasync def read_items(\n    skip: int = 0,\n    limit: int = 10,\n        q: str | None = None,\n        itemsPerPage: int = Query(10, ge=1, le=100)\n):\n    if q:\n        items = [item for item in items if q.lower() in item.name.lower() or q.lower() in item.description.lower()]\n    return items[skip:skip + itemsPerPage]\n\n# POST /items with Pydantic validation\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item.dict())\n    return item\n```\n\nThis code snippet defines a FastAPI application with two endpoints: `/items/` for GET requests with pagination and filtering, and `/items/` for POST requests with Pydantic validation. The items are stored in an in-memory list, and the `Query` parameter `itemsPerPage` is used for pagination.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 155,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 37,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
