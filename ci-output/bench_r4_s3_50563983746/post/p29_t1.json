@@ -1,0 +1,26 @@
+{
+  "problem": "p29",
+  "category": "search-backtracking",
+  "trial": 1,
+  "prompt": "Write a Python program that solves the Tower of Hanoi for 4 disks with 3 pegs, printing each move, using recursion, and reports the minimum number of moves.",
+  "finish_reason": "stop",
+  "tokens_generated": 391,
+  "latency_s": 13.5,
+  "output": "```python\ndef hanoi(n, source, auxiliary, target):\n    if n == 1:\n        print(f\"Move disk 1 from {source} to {target}\")\n        return 1\n    else:\n        moves = 0\n        moves += hanoi(n-1, source, target, auxiliary)\n        moves += hanoi(1, source, auxiliary, target)\n        moves += hanoi(n-1, auxiliary, source, target)\n        return moves\n\n# Number of disks\nn = 4\n\n# Source, auxiliary, and target pegs\nsource = 'A'\nauxiliary = 'B'\ntarget = 'C'\n\n# Calculate the minimum number of moves\nmin_moves = hanoi(n, source, auxiliary, target)\n\n# Print the moves\nprint(f\"Minimum number of moves: {min_moves}\")\n\n# Print each move\nprint(\"Moves:\")\nfor i in range(min_moves):\n    print(f\"Move disk {i+1} from {source} to {target}\")\n```\n\n### Explanation:\n1. **Base Case**: If there is only one disk (`n == 1`), move it directly from the source to the target.\n2. **Recursive Case**: For more than one disk, divide the problem into three subproblems:\n   - Move `n-1` disks from the source to the auxiliary peg using the target peg as an auxiliary.\n   - Move the largest disk from the source to the target peg.\n   - Move the `n-1` disks from the auxiliary peg to the target peg using the source peg as an auxiliary.\n3. **Counting Moves**: The total number of moves is the sum of the moves in each recursive call.\n4. **Output**: Print the minimum number of moves and each move in the sequence.\n\nThis program uses recursion to solve the Tower of Hanoi problem and prints each move, which helps in understanding the process.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 244,
+      "ngram4_ratio": 0.037,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 42,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

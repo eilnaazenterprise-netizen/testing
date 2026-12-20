@@ -1,0 +1,26 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 675,
+  "latency_s": 24.1,
+  "output": "```python\ndef roman_to_int(s):\n    # Mapping of Roman numerals to their integer values\n    roman_to_int = {\n        'M': 1000, 'CM': 900, 'D': 500, 'CD': 400,\n        'C': 100, 'XC': 90, 'L': 50, 'XL': 40,\n        'X': 10, 'IX': 9, 'V': 5, 'IV': 4, 'I': 1\n    }\n    \n    # Initialize the result\n    result = 0\n    \n    # Iterate over the string in reverse order\n    for i in range(len(s) - 1, -1, -1):\n        # Check if the current numeral is smaller than the next numeral\n        if i < len(s) - 1 and roman_to_int[s[i]] < roman_to_int[s[i + 1]]:\n            result -= roman_to_int[s[i]]\n        else:\n            result += roman_to_int[s[i]]\n    \n    return result\n\ndef int_to_roman(n):\n    # Mapping of integers to Roman numerals\n    int_to_roman = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')\n    ]\n    \n    # Initialize the result string\n    roman = ''\n    \n    # Iterate over the mapping in reverse order\n    for value, numeral in int_to_roman:\n        # While the value can be subtracted from the number\n        while n >= value:\n            # Append the numeral to the result\n            roman += numeral\n            # Subtract the value from the number\n            n -= value\n    \n    return roman\n\n# Test cases\ntest_cases = [\n    (1994, 'MCMXCIV'),\n    (58, 'LVIII'),\n    (1999, 'MCMXCIX'),\n    (4, 'IV'),\n    (9, 'IX'),\n    (58, 'LVIII'),\n    (1994, 'MCMXCIV'),\n    (2023, 'MMXXIII'),\n    (1999, 'MCMXCIX')\n]\n\n# Check function to verify the correctness of the solutions\ndef check_solution():\n    for n, expected in test_cases:\n        assert roman_to_int(str(n)) == expected, f\"Failed for {n}\"\n        assert int_to_roman(n) == str(n), f\"Failed for {n}\"\n    print(\"All test cases passed!\")\n\n# Run the check function\ncheck_solution()\n```\n\nThis code snippet defines two functions, `roman_to_int` and `int_to_roman`, which convert Roman numerals to integers and vice versa, respectively. It includes a check function with provided data points to verify the correctness of the generated functions.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 297,
+      "ngram4_ratio": 0.02,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 69,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

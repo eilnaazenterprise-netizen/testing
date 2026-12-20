@@ -1,0 +1,26 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 324,
+  "latency_s": 11.1,
+  "output": "Here is a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters:\n\n```python\nimport re\n\ndef count_words(file_path):\n    with open(file_path, 'r') as file:\n        text = file.read()\n    \n    # Remove punctuation and split text into words\n    words = re.findall(r'\\b\\w+\\b', text.lower())\n    \n    # Count the frequency of each word\n    word_counts = {}\n    for word in words:\n        if len(word) >= 3:\n            if word in word_counts:\n                word_counts[word] += 1\n            else:\n                word_counts[word] = 1\n    \n    # Sort the words by frequency in descending order\n    sorted_words = sorted(word_counts.items(), key=lambda x: x[1], reverse=True)\n    \n    # Print the 10 most frequent words\n    for word, count in sorted_words[:10]:\n        print(f\"{word}: {count}\")\n\n# Example usage\ncount_words('example.txt')\n```\n\nThis script does the following:\n\n1. Opens the specified text file and reads its contents.\n2. Uses regular expressions to find all words in the text. It assumes that words are sequences of letters and numbers.\n3. Counts the frequency of each word, excluding words shorter than 3 characters.\n4. Sorts the words by frequency in descending order.\n5. Prints the 10 most frequent words and their counts.\n\nMake sure to replace `'example.txt'` with the path to your actual text file.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 195,
+      "ngram4_ratio": 0.052,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 41,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

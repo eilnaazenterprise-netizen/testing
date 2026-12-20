@@ -1,0 +1,26 @@
+{
+  "problem": "p04",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script with concurrent.futures.ThreadPoolExecutor that downloads 20 files from URLs http://example.com/file01.bin through http://example.com/file20.bin with retries and a timeout.",
+  "finish_reason": "stop",
+  "tokens_generated": 369,
+  "latency_s": 14.0,
+  "output": "Here is a Python script that uses the `concurrent.futures.ThreadPoolExecutor` to download files from a list of URLs. It includes error handling for retries and timeouts.\n\n```python\nimport concurrent.futures\nimport requests\nimport time\n\ndef download_file(url, retries=3, timeout=10):\n    for _ in range(retries):\n        try:\n            response = requests.get(url, timeout=timeout)\n            response.raise_for_status()  # Raise an exception for bad responses\n            with open(url.split('/')[-1], 'wb') as f:\n                f.write(response.content)\n            print(f\"Downloaded {url}\")\n            return\n        except requests.RequestException as e:\n            print(f\"Failed to download {url}: {e}\")\n            time.sleep(1)  # Wait before retrying\n    print(f\"Failed to download {url} after {retries} retries\")\n\nurls = [\"http://example.com/file01.bin\", \"http://example.com/file02.bin\", ..., \"http://example.com/file20.bin\"]\n\nwith concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:\n    executor.map(download_file, urls)\n```\n\nIn this script, `download_file` is a function that takes a URL and attempts to download the file. If the download fails, it retries up to 3 times with a 1-second delay between retries. If the download still fails after 3 retries, it prints an error message and stops retrying.\n\nThe `concurrent.futures.ThreadPoolExecutor` is used to run the `download_file` function in parallel. The `max_workers` parameter specifies the maximum number of threads that can be used to download the files.\n\nNote: You will need to replace the `urls` list with the actual URLs you want to download.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 190,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

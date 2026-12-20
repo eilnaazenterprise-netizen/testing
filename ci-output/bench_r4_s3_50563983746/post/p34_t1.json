@@ -1,0 +1,26 @@
+{
+  "problem": "p34",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python quicksort implementation with a demo list of 12 unsorted integers, plus its time complexity explanation in 3 sentences.",
+  "finish_reason": "stop",
+  "tokens_generated": 343,
+  "latency_s": 11.8,
+  "output": "```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + middle + quicksort(right)\n\n# Demo list\ndemo_list = [3, 6, 8, 10, 1, 2, 1, 4, 5, 7, 9, 0]\n\n# Sort the list\nsorted_list = quicksort(demo_list)\n\n# Print the sorted list\nprint(sorted_list)\n\n# Time complexity explanation:\n# Quick sort has an average time complexity of O(n log n) in the best case, O(n^2) in the worst case, and O(n log n) in the average case.\n# This is because in the worst case scenario, the pivot is always the smallest or largest element in the list, leading to a skewed partition.\n# The average case occurs when the pivot is chosen randomly, resulting in balanced partitions.\n# The worst case occurs when the list is already sorted or nearly sorted, leading to a highly unbalanced partition.\n```\n\nThis Python code defines a `quicksort` function that sorts a list of integers using the quicksort algorithm. It also includes a `demo_list` of 12 unsorted integers, which is sorted and printed to the console. The time complexity explanation provides a brief overview of how quicksort works and how it can be optimized to handle different scenarios.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 234,
+      "ngram4_ratio": 0.056,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 27,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

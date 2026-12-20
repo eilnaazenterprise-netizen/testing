@@ -1,0 +1,26 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 553,
+  "latency_s": 20.4,
+  "output": "Here is the Python code for the two functions:\n\n```python\ndef roman_to_int(s):\n    roman_values = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    result = 0\n    prev_value = 0\n    for char in s:\n        value = roman_values[char]\n        if value > prev_value:\n            result += value - 2 * prev_value\n        else:\n            result += value\n        prev_value = value\n    return result\n\ndef int_to_roman(n):\n    roman_values = [\n        ('M', 1000), ('CM', 900), ('D', 500), ('CD', 400),\n        ('C', 100), ('XC', 90), ('L', 50), ('XL', 40),\n        ('X', 10), ('IX', 9), ('V', 5), ('IV', 4), ('I', 1)\n    ]\n    result = ''\n    for symbol, value in roman_values:\n        while n >= value:\n            result += symbol\n            n -= value\n    return result\n\n# Test cases\nprint(roman_to_int('MCMXCIV'))  # Output: 1994\nprint(int_to_roman(1994))  # Output: MCMXCIV\n\n# Edge cases\nfor i in range(1, 40):\n    print(roman_to_int(int_to_roman(i)))  # Should print the original number\n```\n\nThe `roman_to_int` function works by iterating over each character in the input string `s`. For each character, it checks if the current value is greater than the previous value. If it is, it subtracts twice the previous value from the current value (to account for the subtraction rule in Roman numerals) and adds the current value to the result. If the current value is not greater than the previous value, it simply adds the current value to the result.\n\nThe `int_to_roman` function works by iterating over a list of tuples containing Roman numeral symbols and their corresponding values. For each tuple, it checks if the input number `n` is greater than or equal to the value. If it is, it appends the Roman numeral to the result and subtracts the value from `n`. This process continues until `n` is less than the value of the next Roman numeral.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 290,
+      "ngram4_ratio": 0.038,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 49,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

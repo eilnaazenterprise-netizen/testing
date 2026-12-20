@@ -1,0 +1,26 @@
+{
+  "problem": "p19",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+  "finish_reason": "stop",
+  "tokens_generated": 602,
+  "latency_s": 22.1,
+  "output": "```python\nimport re\n\ndef validate_email(email):\n    \"\"\"\n    Validates an email address using a regular expression.\n    \n    Args:\n    email (str): The email address to validate.\n    \n    Returns:\n    bool: True if the email is valid, False otherwise.\n    \"\"\"\n    # Regular expression pattern for validating an email\n    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    \n    # Compile the regular expression\n    regex = re.compile(pattern)\n    \n    # Check if the email matches the pattern\n    if regex.match(email):\n        return True\n    else:\n        return False\n\n# Test the function with 5 valid and 5 invalid email addresses\nvalid_emails = [\"example@example.com\", \"user.name@example.co.uk\", \"another.valid.email@domain.com\", \"test123@testdomain.org\", \"test@domain\"]\ninvalid_emails = [\"example.com\", \"user@domain\", \"test@domain.\", \"test@domain..\", \"test@domain\", \"test@domain.com\"]\n\n# Validate each email\nfor email in valid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n\nfor email in invalid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n```\n\n### Explanation:\n1. **Regular Expression Pattern**:\n   - `^[a-zA-Z0-9._%+-]+`: This part matches the local part of the email address.\n     - `^` asserts the start of the string.\n     - `[a-zA-Z0-9._%+-]+` matches one or more characters that are allowed in an email address.\n   - `@`: Matches the '@' symbol.\n   - `[a-zA-Z0-9.-]+`: This part matches the domain name.\n     - `[a-zA-Z0-9.-]+` matches one or more characters that are allowed in a domain name.\n     - `@` matches the '@' symbol.\n     - `[a-zA-Z0-9.-]+` matches one or more characters that are allowed in a domain name.\n   - `\\.` matches the dot character.\n   - `[a-zA-Z]{2,}$`: This part matches the top-level domain (TLD), which must be at least 2 characters long.\n\n2. **Validation**:\n   - The `re.compile(pattern)` function compiles the regular expression pattern into a regular expression object.\n   - The `regex.match(email)` method checks if the email matches the pattern. If it does, the function returns `True`, indicating the email is valid. If it doesn't, it returns `False`.\n\n3. **Testing**:\n   - The function is tested with a list of valid and invalid email addresses. The results are printed to the console.\n\nThis code snippet provides a clear and concise way to validate email addresses using Python's `re` module.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 307,
+      "ngram4_ratio": 0.076,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 58,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}
