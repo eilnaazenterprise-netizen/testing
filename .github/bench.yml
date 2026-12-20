@@ -7,11 +7,10 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 4: 14 heads zeroed (v3's 8 + p01/p19/p30 targets), 9 damped.
-# Post-phase attribution now records surviving-loop heads for round 5.
-# Records: bench/results/*.md
+# ROUND 5: back to the round-3 winning plan (5/120) + zero (0,1) for p30.
+# Round-4 over-ablation (11/120) documented in bench/results/.
 # ---------------------------------------------------------------------------
-round: 4
+round: 5
 phase: post
 trials: 3
 shards: 5
@@ -23,9 +22,9 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 4
-  rationale: 'round3: 8->5 counted loops (p16,p31,p38,p15,p39 FIXED; p01 1, p19 1, p25 new 1, p30 2 runaways). Round 4 strengthens: ZERO p01''s remaining heads (22,10)+(6,2), ZERO p19''s (14,3)+(2,3)+(19,1),
-    ZERO p30''s top self-reinforcement head (0,1); post-phase attribution now collects fresh head data for surviving loops (p25) to feed round 5'
+  version: 5
+  rationale: 'round4 (14 zeros) OVERSHOT: 11/120 with new failures in clean shards (p13,p18,p22) and p16 relapse - loops migrate to compensatory heads after ablation, and layer6 lost 4 heads. Round5 = EXACT
+    round-3 plan (the 5/120 winner) + zero (0,1) only, the single r4 change that helped p30 (2R->1R). One change at a time from here.'
   head_zero:
   - - 8
     - 3
@@ -43,16 +42,6 @@ edit_plan:
     - 9
   - - 5
     - 11
-  - - 22
-    - 10
-  - - 6
-    - 2
-  - - 14
-    - 3
-  - - 2
-    - 3
-  - - 19
-    - 1
   - - 0
     - 1
   head_damp:
@@ -67,6 +56,21 @@ edit_plan:
     - 0.4
   - - 1
     - 4
+    - 0.4
+  - - 6
+    - 2
+    - 0.4
+  - - 22
+    - 10
+    - 0.4
+  - - 14
+    - 3
+    - 0.4
+  - - 2
+    - 3
+    - 0.4
+  - - 19
+    - 1
     - 0.4
   - - 20
     - 3
