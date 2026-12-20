@@ -316,6 +316,9 @@ def run_trials(llm, cfg, mine, trials, subdir, out):
         "per_problem": per_problem,
         "trials": results,
     }
+    # severity breakdown for quick reading
+    sev_counts = Counter(r["severity"] for r in results)
+    summary["severity_counts"] = dict(sev_counts)
     jdump(summary, out / subdir / "shard_summary.json")
     md = [f"# {subdir} shard summary\n",
           f"- problems: {len(mine)}, trials: {len(results)}, "
@@ -549,20 +552,9 @@ def propose_plan(attribs):
     }
 
 
-def run_baseline(cfg, mine, trials, out):
-    from huggingface_hub import hf_hub_download
-
-    gguf = with_retries(
-        lambda: hf_hub_download(repo_id=cfg["model_gguf_repo"],
-                                filename=cfg["model_gguf_file"]),
-        label="gguf download")
-    print(f"model: {gguf}", flush=True)
-    llm = make_llm(cfg, gguf)
-    summary = run_trials(llm, cfg, mine, trials, "baseline", out)
-    del llm
-    gc.collect()
-
-    # attribute one looping trial per looping problem
+def attribute_looped_problems(cfg, mine, summary, out, subdir):
+    """Attribute one looping trial per looping problem (works for both
+    baseline and post phases)."""
     looped_ids = sorted({r["problem"] for r in summary["trials"] if r["loop"]})
     attribs = []
     if looped_ids:
@@ -576,7 +568,7 @@ def run_baseline(cfg, mine, trials, out):
             unit = (loop_r or {}).get("unit", "")
             sampled = ""
             if loop_r is not None:
-                tf = out / "baseline" / f"{pid}_t{loop_r['trial']}.json"
+                tf = out / subdir / f"{pid}_t{loop_r['trial']}.json"
                 if tf.exists():
                     sampled = jload(tf).get("output", "")
             try:
@@ -587,18 +579,34 @@ def run_baseline(cfg, mine, trials, out):
             attribs.append(a)
             jdump(a, out / "attribution" / f"{pid}.json")
             print(f"  attr {pid}: {a.get('error') or 'ok'} "
-                  f"best_layer={a.get('best_layer')} "
+                  f"source={a.get('source')} best_layer={a.get('best_layer')} "
                   f"top_head={(a.get('top_heads') or [[None]])[0]}", flush=True)
         del model, tok
         gc.collect()
     else:
-        print("no loops detected in this shard - no attribution needed",
-              flush=True)
+        print(f"no loops in {subdir} - no attribution needed", flush=True)
 
     plan = propose_plan(attribs)
     jdump(plan, out / "proposed_plan.json")
     jdump({"attribution": attribs}, out / "attribution" / "all.json")
     print("proposed plan:", json.dumps(plan.get("head_damp")), flush=True)
+    return attribs, plan
+
+
+def run_baseline(cfg, mine, trials, out):
+    from huggingface_hub import hf_hub_download
+
+    gguf = with_retries(
+        lambda: hf_hub_download(repo_id=cfg["model_gguf_repo"],
+                                filename=cfg["model_gguf_file"]),
+        label="gguf download")
+    print(f"model: {gguf}", flush=True)
+    llm = make_llm(cfg, gguf)
+    summary = run_trials(llm, cfg, mine, trials, "baseline", out)
+    del llm
+    gc.collect()
+
+    attribute_looped_problems(cfg, mine, summary, out, "baseline")
     return summary
 
 
@@ -724,6 +732,9 @@ def run_post(cfg, mine, trials, out):
     summary = run_trials(llm, cfg, mine, trials, "post", out)
     del llm
     gc.collect()
+
+    # attribute any loops that survived the edit (feeds the next round's plan)
+    attribute_looped_problems(cfg, mine, summary, out, "post")
     return summary
 
 

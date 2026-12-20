@@ -7,12 +7,11 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 3: phase=post, detector v2 (runaway / bounded_degenerate / mild).
-# Round-2 result: 8->9 counted loops; layer-0 damping caused regressions.
-# This plan restores layer-0 heads and ZEROES 8 stubborn heads instead.
-# Records: bench/results/round1_baseline.md, round2_comparison.md
+# ROUND 4: 14 heads zeroed (v3's 8 + p01/p19/p30 targets), 9 damped.
+# Post-phase attribution now records surviving-loop heads for round 5.
+# Records: bench/results/*.md
 # ---------------------------------------------------------------------------
-round: 3
+round: 4
 phase: post
 trials: 3
 shards: 5
@@ -24,10 +23,9 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 3
-  rationale: 'round2 (v2 detector) showed 8->9 counted loops: p19/p39 fixed, p01 3->1, but p31 0->2 runaways, p38 0->1 runaway, p15/p30 bounded regressions - layer-0 head damping is the prime suspect. Round
-    3: RESTORE all layer-0 heads; ZERO the 8 stubborn heads driving p01/p16/p31 runaways; keep the p19/p39/p39-winning deep heads at the same scales; strengthen p01''s cross-problem head (22,10) and layer-6
-    cluster to 0.4'
+  version: 4
+  rationale: 'round3: 8->5 counted loops (p16,p31,p38,p15,p39 FIXED; p01 1, p19 1, p25 new 1, p30 2 runaways). Round 4 strengthens: ZERO p01''s remaining heads (22,10)+(6,2), ZERO p19''s (14,3)+(2,3)+(19,1),
+    ZERO p30''s top self-reinforcement head (0,1); post-phase attribution now collects fresh head data for surviving loops (p25) to feed round 5'
   head_zero:
   - - 8
     - 3
@@ -45,13 +43,19 @@ edit_plan:
     - 9
   - - 5
     - 11
-  head_damp:
   - - 22
     - 10
-    - 0.4
   - - 6
     - 2
-    - 0.4
+  - - 14
+    - 3
+  - - 2
+    - 3
+  - - 19
+    - 1
+  - - 0
+    - 1
+  head_damp:
   - - 6
     - 11
     - 0.4
@@ -61,17 +65,8 @@ edit_plan:
   - - 19
     - 11
     - 0.4
-  - - 14
-    - 3
-    - 0.4
   - - 1
     - 4
-    - 0.4
-  - - 2
-    - 3
-    - 0.4
-  - - 19
-    - 1
     - 0.4
   - - 20
     - 3
@@ -90,4 +85,3 @@ edit_plan:
     - 0.7
   layer_damp: []
   lm_head_damp: []
-  dropped_from_v2: all layer-0 heads (0,8) and (0,1) restored to 1.0
