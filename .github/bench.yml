@@ -7,10 +7,10 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 15: plan v12 = v11 + damp (24,2),(24,5)@0.4 - shared edited-weight
-# drivers of p45 (3/3 batch-reply runaway) and p43 (2/3 dialogue, new in r14).
+# ROUND 16: plan v13 = v11 (reverted from failed v12) + damp (21,3) for p43
+# + damp (25,10) for p45. Layer24 stays untouched (capability-critical).
 # ---------------------------------------------------------------------------
-round: 15
+round: 16
 phase: post
 trials: 3
 shards: 5
@@ -22,9 +22,9 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 12
-  rationale: 'r14 (v11 on 50 probs): 9/150 - p01/p16/p30/p39 fixed vs baseline, but p45 still 3/3 (migrated to L24-25) and p43 NEW 2/3 (dialogue, caused by v11). Edited-weight attribution: (24,2) and (24,5)
-    are shared top drivers of BOTH. Round15 = v11 + damp (24,2),(24,5)@0.4. p19 drivers returned to layer0/1 - capability zone, untouched.'
+  version: 13
+  rationale: 'r15/v12 FAILED: (24,2)+(24,5) damps made things worse (13/150 - p16/p30/p47 newly broke, p43 worse, p45 unfixed) - layer24 is capability-critical, same trap as (20,5). Round16 = v11 + ONE
+    targeted change-set: (21,3)@0.4 = p43''s strongest NON-layer24 driver (8.47), (25,10)@0.4 = p45''s top driver (7.89). If this backfires too, v11 becomes final on the 50-set.'
   head_zero:
   - - 8
     - 3
@@ -101,11 +101,11 @@ edit_plan:
   - - 11
     - 2
     - 0.7
-  - - 24
-    - 2
+  - - 21
+    - 3
     - 0.4
-  - - 24
-    - 5
+  - - 25
+    - 10
     - 0.4
   layer_damp: []
   lm_head_damp: []
