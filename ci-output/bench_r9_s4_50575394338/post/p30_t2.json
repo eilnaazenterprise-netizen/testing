@@ -1,0 +1,29 @@
+{
+  "problem": "p30",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+  "finish_reason": "stop",
+  "tokens_generated": 767,
+  "latency_s": 31.9,
+  "output": "Certainly! Below is a Python implementation of a Breadth-First Search (BFS) maze solver. This code assumes a 10x10 grid with walls represented by `1` and open spaces represented by `0`.\n\n```python\nfrom collections import deque\n\ndef is_valid(x, y, maze):\n    return 0 <= x < len(maze) and 0 <= y < len(maze[0]) and maze[x][y] == 0\n\ndef bfs(maze, start, goal):\n    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]  # Right, Down, Up, Left\n    queue = deque([start])\n    visited = set([start])\n    \n    while queue:\n        x, y = queue.popleft()\n        \n        if (x, y) == goal:\n            return [start] + [node for node in reversed(queue)]\n        \n        for dx, dy in directions:\n            nx, ny = x + dx, y + dy\n            if is_valid(nx, ny, maze) and (nx, ny) not in visited:\n                queue.append((nx, ny))\n                visited.add((nx, ny))\n\n# Example 10x10 maze with walls and start/goal positions\nmaze = [\n    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],\n    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],\n    [1, 0, 1, 1, 1, 1, 1, 1, 0, 1],\n    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],\n    [1, 0, 1, 1, 1, 1, 1, 1, 0, 1],\n    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],\n    [1, 0, 1, 1, 1, 1, 1, 1, 1, 1],\n    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],\n    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],\n    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],\n    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]\n]\n\nstart = (0, 0)\ngoal = (9, 9)\n\npath = bfs(maze, start, goal)\nprint(\"Path:\", path)\n```\n\n### Explanation:\n1. **is_valid**: Checks if a position is within the maze boundaries and is not a wall.\n2. **bfs**: Implements BFS to find the shortest path from the start to the goal.\n3. **maze**: The 10x10 grid representing the maze, where `0` is an open space and `1` is a wall.\n4. **start** and **goal**: The starting and goal positions in the maze.\n\n### Output:\nThe output will be the shortest path from the start to the goal as a list of coordinates.",
+  "loop": {
+    "loop": false,
+    "severity": "mild",
+    "types": [
+      "char_repeat",
+      "mild"
+    ],
+    "unit": "1, 1, ",
+    "metrics": {
+      "n_words": 350,
+      "ngram4_ratio": 0.265,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 55,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 5,
+      "max_repeat_span": 24
+    }
+  }
+}

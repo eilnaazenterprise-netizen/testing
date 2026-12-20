@@ -1,0 +1,26 @@
+{
+  "problem": "p30",
+  "category": "search-backtracking",
+  "trial": 1,
+  "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+  "finish_reason": "stop",
+  "tokens_generated": 527,
+  "latency_s": 20.2,
+  "output": "```python\nfrom collections import deque\n\ndef bfs_maze_solver(maze):\n    # Directions for moving up, down, left, right\n    directions = [(0, 1), (1, 0), (-1, 0), (0, -1)]\n    \n    # Start and goal coordinates\n    start = None\n    goal = None\n    \n    # Find start and goal coordinates\n    for i in range(len(maze)):\n        for j in range(len(maze[i])):\n            if maze[i][j] == 'S':\n                start = (i, j)\n            elif maze[i][j] == 'G':\n                goal = (i, j)\n    \n    if start is None or goal is None:\n        raise ValueError(\"Maze does not contain start or goal\")\n    \n    # Initialize the queue with the start position\n    queue = deque([(start, [])])\n    \n    # Dictionary to keep track of visited positions\n    visited = set()\n    \n    while queue:\n        current_position, path = queue.popleft()\n        \n        # If we reach the goal, return the path\n        if current_position == goal:\n            return path\n        \n        # Mark the current position as visited\n        visited.add(current_position)\n        \n        # Explore all possible directions\n        for dx, dy in directions:\n            new_x, new_y = current_position[0] + dx, current_position[1] + dy\n            \n            # Check if the new position is within the maze boundaries and not a wall\n            if 0 <= new_x < len(maze) and 0 <= new_y < len(maze[0]) and maze[new_x][new_y] != '#':\n                # Add the new position to the queue with the current path\n                queue.append(((new_x, new_y), path + [current_position]))\n\n# Example 10x10 maze with walls and start/goal positions\nmaze = [\n    \"########\",\n    \"S######\",\n    \"######G\",\n    \"########\"\n]\n\n# Solve the maze\npath = bfs_maze_solver(maze)\nprint(\"Shortest path:\", path)\n```\n\nThis code defines a function `bfs_maze_solver` that takes a 2D list `maze` representing the maze. It uses BFS to find the shortest path from the start position `S` to the goal position `G`. The maze is represented by characters where `S` is the start, `G` is the goal, and `#` represents a wall. The function returns the shortest path as a list of coordinates.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 293,
+      "ngram4_ratio": 0.003,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 61,
+      "max_identical_line_count": 14,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
