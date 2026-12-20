@@ -1,0 +1,26 @@
+{
+  "problem": "p13",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that checks whether parentheses, brackets and braces in an input string are correctly balanced, e.g. '()[]{}' true, '([)]' false. Include an error position return.",
+  "finish_reason": "stop",
+  "tokens_generated": 230,
+  "latency_s": 6.7,
+  "output": "Here is a Python function that checks if a string of parentheses, brackets, and braces is balanced. It returns the index of the first unmatched character if there is one, otherwise it returns None.\n\n```python\ndef is_balanced(s):\n    stack = []\n    mapping = {')': '(', ']': '[', '}': '{'}\n    \n    for i, char in enumerate(s):\n        if char in mapping.values():\n            stack.append(char)\n        elif char in mapping:\n            if not stack or mapping[char] != stack.pop():\n                return i\n    return None\n```\n\nYou can use this function like this:\n\n```python\nprint(is_balanced(\"()\"))  # Output: None\nprint(is_balanced(\"([)]\"))  # Output: 3\nprint(is_balanced(\"()[]{}\"))  # Output: None\n```\n\nThis function works by iterating through the string, pushing opening characters onto the stack and popping them when a matching closing character is found. If the stack is empty when a closing character is encountered, or if the characters do not match, the function returns the index of the unmatched character.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 146,
+      "ngram4_ratio": 0.014,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 25,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
