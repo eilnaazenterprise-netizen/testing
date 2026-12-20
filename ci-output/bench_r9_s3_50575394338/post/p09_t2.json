@@ -1,0 +1,26 @@
+{
+  "problem": "p09",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python function merge_intervals(intervals) that merges overlapping intervals like [[1,3],[2,6],[8,10],[15,18]] and returns the merged list sorted by start.",
+  "finish_reason": "stop",
+  "tokens_generated": 200,
+  "latency_s": 7.2,
+  "output": "```python\ndef merge_intervals(intervals):\n    # Sort intervals by start time\n    intervals.sort(key=lambda x: x[0])\n    \n    # Initialize the merged list with the first interval\n    merged = [intervals[0]]\n    \n    # Iterate through the sorted intervals\n    for interval in intervals[1:]:\n        # If the current interval overlaps with the last merged interval\n        if interval[0] <= merged[-1][1]:\n            # Merge the current interval with the last merged interval\n            merged[-1][1] = max(merged[-1][1], interval[1])\n        else:\n            # If no overlap, add the current interval to the merged list\n            merged.append(interval)\n    \n    return merged\n```\n\nThis function first sorts the intervals based on their start times. It then iterates through the sorted intervals, merging overlapping intervals and adding non-overlapping intervals to the result list. The merged intervals are returned sorted by their start times.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 119,
+      "ngram4_ratio": 0.017,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 22,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

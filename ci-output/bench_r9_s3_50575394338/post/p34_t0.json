@@ -1,0 +1,26 @@
+{
+  "problem": "p34",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python quicksort implementation with a demo list of 12 unsorted integers, plus its time complexity explanation in 3 sentences.",
+  "finish_reason": "stop",
+  "tokens_generated": 334,
+  "latency_s": 12.8,
+  "output": "```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + middle + quicksort(right)\n\n# Test the quicksort function\nunsorted_list = [3, 6, 8, 10, 1, 2, 1]\nprint(\"Unsorted list:\", unsorted_list)\nsorted_list = quicksort(unsorted_list)\nprint(\"Sorted list:\", sorted_list)\n\n# Time complexity explanation:\n# Quick sort has an average time complexity of O(n log n), which is the best case scenario.\n# In the worst case, the time complexity is O(n^2), which happens when the pivot is always the smallest or largest element in the array.\n# The average case time complexity is O(n log n), which is the best possible time complexity for an in-place sorting algorithm.\n```\n\nThis Python code snippet defines a `quicksort` function that sorts a list of integers using the quicksort algorithm. The function uses a pivot element to divide the list into three parts: elements less than the pivot, elements equal to the pivot, and elements greater than the pivot. It then recursively sorts the sublists and concatenates the results to produce the sorted list. The time complexity of the quicksort algorithm is O(n log n) on average, making it a popular choice for sorting large datasets.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 230,
+      "ngram4_ratio": 0.062,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 23,
+      "max_identical_line_count": 3,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
