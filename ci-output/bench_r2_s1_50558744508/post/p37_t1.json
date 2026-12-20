@@ -1,0 +1,24 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 387,
+  "latency_s": 17.1,
+  "output": "Here is a Python solution for the problem. It uses a stack to evaluate Reverse Polish Notation (RPN) expressions. The stack is used to keep track of the operands, and the operations are performed when the stack has enough operands.\n\n```python\ndef evaluate_rpn(expression):\n    stack = []\n    for token in expression.split():\n        if token.isdigit():\n            stack.append(int(token))\n        else:\n            b = stack.pop()\n            a = stack.pop()\n            if token == '+':\n                stack.append(a + b)\n            elif token == '-':\n                stack.append(a - b)\n            elif token == '*':\n                stack.append(a * b)\n            elif token == '/':\n                if b == 0:\n                    raise ZeroDivisionError(\"Cannot divide by zero\")\n                stack.append(a / b)\n            else:\n                raise ValueError(f\"Invalid token: {token}\")\n    return stack.pop()\n\n# Test cases\ntest_cases = [\n    \"3 4 + 2 *\",\n    \"5 2 /\",\n    \"10 5 - 3 *\",\n    \"8 2 / 4 +\",\n    \"10 5 / 2 + 3 *\"\n]\n\nfor expression in test_cases:\n    try:\n        result = evaluate_rpn(expression)\n        print(f\"{expression} = {result}\")\n    except Exception as e:\n        print(f\"{expression} = Error: {e}\")\n```\n\nThis script defines a function `evaluate_rpn` that takes a string of RPN expression as input and returns the result. It uses a stack to keep track of the operands. When it encounters an operator, it pops two operands from the stack, performs the operation, and pushes the result back onto the stack. If the operator is a division, it checks for division by zero and raises an exception if it is. The script then tests this function with a few test cases.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 238,
+      "ngram4_ratio": 0.026,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 43,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1
+    }
+  }
+}

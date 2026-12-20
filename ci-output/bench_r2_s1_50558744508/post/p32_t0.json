@@ -1,0 +1,24 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 493,
+  "latency_s": 20.9,
+  "output": "Here is a Python script that uses threading and a bounded queue to run a pool of 4 worker threads processing jobs from a list of 12 job ids. The script uses the `queue` module to create a bounded queue and the `threading` module to create the worker threads.\n\n```python\nimport threading\nimport queue\n\n# Function to process a job\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n\n# Worker thread function\ndef worker():\n    while True:\n        job_id = q.get()\n        if job_id is None:\n            break\n        process_job(job_id)\n        q.task_done()\n\n# Create a bounded queue with a maximum size of 12\nq = queue.Queue(maxsize=12)\n\n# Create 4 worker threads\nfor i in range(4):\n    t = threading.Thread(target=worker)\n    t.daemon = True  # Set the thread as a daemon so it exits when the main program exits\n    t.start()\n\n# List of job ids\njob_ids = list(range(1, 13))\n\n# Add jobs to the queue\nfor job_id in job_ids:\n    q.put(job_id)\n\n# Wait for all jobs to be processed\nq.join()\n\n# Send sentinel value to each worker to indicate they should exit\nfor i in range(4):\n    q.put(None)\n\n# Wait for all worker threads to finish\nfor t in threading.enumerate():\n    if t.is_alive():\n        t.join()\n```\n\nIn this script, we first define a function `process_job` that processes a job. Then, we define a function `worker` that continuously retrieves jobs from the queue, processes them, and then marks them as done using `q.task_done()`. We create a bounded queue `q` with a maximum size of 12 to hold the jobs.\n\nNext, we create 4 worker threads, each of which runs the `worker` function. We set the `daemon` attribute of each thread to `True` so that they exit when the main program exits.\n\nWe then create a list of job ids and add them to the queue using `q.put()`. We wait for all jobs to be processed using `q.join()`.\n\nFinally, we send a sentinel value to each worker thread to indicate that they should exit. We then wait for all worker threads to finish using `t.join()` for each thread.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 330,
+      "ngram4_ratio": 0.046,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 55,
+      "max_identical_line_count": 14,
+      "top_content_line_count": 1
+    }
+  }
+}

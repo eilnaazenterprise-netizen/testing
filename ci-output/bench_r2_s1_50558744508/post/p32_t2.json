@@ -1,0 +1,24 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 518,
+  "latency_s": 21.2,
+  "output": "Here is a Python script that uses threading and a bounded queue to run a pool of 4 worker threads processing jobs from a list of 12 job ids. The script uses the `queue` module for the bounded queue and `threading` module for the worker threads.\n\n```python\nimport queue\nimport threading\nimport time\n\n# Define the job processing function\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n    time.sleep(1)  # Simulate job processing time\n\n# Define the worker thread class\nclass Worker(threading.Thread):\n    def __init__(self, job_queue):\n        super().__init__()\n        self.job_queue = job_queue\n\n    def run(self):\n        while True:\n            try:\n                job_id = self.job_queue.get(timeout=1)  # Get a job from the queue\n                process_job(job_id)  # Process the job\n                self.job_queue.task_done()  # Indicate that the job is done\n            except queue.Empty:\n                break  # No more jobs in the queue, exit the thread\n\n# Create the job queue with a maximum size of 12\njob_queue = queue.Queue(maxsize=12)\n\n# Create the worker threads\nworkers = []\nfor i in range(4):\n    worker = Worker(job_queue)\n    worker.start()\n    workers.append(worker)\n\n# Add jobs to the queue\nfor job_id in range(12):\n    job_queue.put(job_id)\n\n# Wait for all jobs to be processed\njob_queue.join()\n\n# Shutdown the worker threads\nfor worker in workers:\n    worker.join()\n```\n\nIn this script, we define a `process_job` function that simulates job processing. We then define a `Worker` class that inherits from `threading.Thread`. The `Worker` class has a `run` method that continuously retrieves jobs from the queue and processes them. If the queue is empty, the thread waits for a job to be available.\n\nWe create a bounded queue with a maximum size of 12 to hold the jobs. We then create 4 worker threads and add jobs to the queue. We use the `join` method on the queue to wait for all jobs to be processed. Finally, we shutdown the worker threads by calling the `join` method on each worker.\n\nNote that this script assumes that the job processing time is constant and that the jobs are independent of each other. If the jobs have dependencies or if the job processing time varies, you may need to modify the script accordingly.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 339,
+      "ngram4_ratio": 0.027,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 54,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 399,
+  "latency_s": 17.5,
+  "output": "Here is a Python script that uses threading and a bounded queue to run a pool of 4 worker threads processing jobs from a list of 12 job ids. The script includes proper join and sentinel shutdown for the threads.\n\n```python\nimport threading\nimport queue\nimport time\n\n# Define the job processing function\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n    time.sleep(1)  # Simulate job processing time\n    print(f\"Job {job_id} completed\")\n\n# Define the worker function\ndef worker(q):\n    while True:\n        job_id = q.get()\n        if job_id is None:\n            break\n        process_job(job_id)\n        q.task_done()\n\n# Create a bounded queue with a maximum size of 12\nq = queue.Queue(maxsize=12)\n\n# Create 4 worker threads\nthreads = []\nfor i in range(4):\n    t = threading.Thread(target=worker, args=(q,))\n    t.start()\n    threads.append(t)\n\n# Add jobs to the queue\nfor job_id in range(12):\n    q.put(job_id)\n\n# Wait for all jobs to be processed\nq.join()\n\n# Send sentinel value to each worker to indicate they should stop\nfor i in range(4):\n    q.put(None)\n\n# Wait for all threads to finish\nfor t in threads:\n    t.join()\n\nprint(\"All jobs completed\")\n```\n\nIn this script, we define a `process_job` function that simulates job processing. We also define a `worker` function that continuously retrieves jobs from the queue and processes them. We create a bounded queue with a maximum size of 12 to limit the number of concurrent jobs. We then create 4 worker threads and add jobs to the queue. We wait for all jobs to be processed and then send a sentinel value to each worker to indicate they should stop. Finally, we wait for all threads to finish.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 259,
+      "ngram4_ratio": 0.07,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 51,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1
+    }
+  }
+}

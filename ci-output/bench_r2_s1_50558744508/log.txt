@@ -1,0 +1,63 @@
+round=2 phase=post shard=1/5 problems=['p02', 'p07', 'p12', 'p17', 'p22', 'p27', 'p32', 'p37'] trials=3
+Downloading bytes:           |  0.00B            
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s][A[AWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Reconstructing (incomplete total...):   0%|          |  0.00B / 1.52kB            [A
+Reconstructing (incomplete total...):  12%|#1        | 1.52kB / 12.9kB            [A
+Reconstructing (incomplete total...):   8%|8         | 1.52kB / 18.1kB            [A
+Reconstructing (incomplete total...):  99%|#########8| 18.1kB / 18.4kB            [A
+Reconstructing (incomplete total...):   0%|          | 18.4kB / 7.05MB            [A
+Reconstructing (incomplete total...):   0%|          | 19.0kB / 3.09GB            [A
+Reconstructing (incomplete total...):   0%|          | 19.0kB / 3.09GB            [A
+Reconstructing (incomplete total...):   0%|          | 19.0kB / 3.10GB            [A
+Reconstructing (incomplete total...):   0%|          | 19.0kB / 3.10GB            [A
+Reconstructing (incomplete total...):   0%|          | 2.80MB / 3.10GB            [A
+Reconstructing (incomplete total...):   0%|          | 9.83MB / 3.10GB            [ADownloading bytes:           | 9.83MB            
+
+Fetching 10 files:  80%|########  | 8/10 [00:00<00:00, 76.49it/s][A[ADownloading bytes: 3         |  106MB, 97.5MB/s  Downloading bytes: 6         |  201MB,  237MB/s  
+Reconstructing (incomplete total...):   5%|4         |  146MB / 3.10GB            [ADownloading bytes: 8         |  272MB,  412MB/s  
+Reconstructing (incomplete total...):   9%|9         |  280MB / 3.10GB,  223MB/s  [ADownloading bytes: #         |  340MB,  485MB/s  Downloading bytes: #3        |  428MB,  535MB/s  Downloading bytes: #6        |  513MB,  625MB/s  Downloading bytes: #9        |  593MB,  690MB/s  Downloading bytes: ##1       |  671MB,  719MB/s  
+Reconstructing (incomplete total...):  21%|##1       |  655MB / 3.10GB,  426MB/s  [ADownloading bytes: ##4       |  752MB,  695MB/s  Downloading bytes: ##6       |  827MB,  695MB/s  
+Reconstructing (incomplete total...):  27%|##7       |  842MB / 3.10GB,  582MB/s  [ADownloading bytes: ##9       |  914MB,  704MB/s  
+Reconstructing (incomplete total...):  30%|###       |  936MB / 3.10GB,  656MB/s  [ADownloading bytes: ###1      |  990MB,  730MB/s  
+Reconstructing (incomplete total...):  34%|###3      | 1.04GB / 3.10GB,  695MB/s  [ADownloading bytes: ###4      | 1.08GB,  725MB/s  Downloading bytes: ###7      | 1.17GB,  770MB/s  
+Reconstructing (incomplete total...):  40%|####      | 1.24GB / 3.10GB,  744MB/s  [ADownloading bytes: ####2     | 1.33GB,  822MB/s  
+Reconstructing (incomplete total...):  47%|####6     | 1.44GB / 3.10GB,  690MB/s  [ADownloading bytes: ####7     | 1.46GB,  751MB/s  Downloading bytes: #####     | 1.55GB,  724MB/s  Downloading bytes: #####3    | 1.65GB,  760MB/s  Downloading bytes: #####6    | 1.75GB,  779MB/s  
+Reconstructing (incomplete total...):  57%|#####7    | 1.78GB / 3.10GB,  774MB/s  [ADownloading bytes: ######1   | 1.90GB,  826MB/s  
+Reconstructing (incomplete total...):  62%|######1   | 1.91GB / 3.10GB,  708MB/s  [ADownloading bytes: ######6   | 2.06GB,  790MB/s  Downloading bytes: ######9   | 2.15GB,  793MB/s  Downloading bytes: #######2  | 2.24GB,  802MB/s  
+Reconstructing (incomplete total...):  70%|#######   | 2.18GB / 3.10GB,  783MB/s  [ADownloading bytes: #######7  | 2.41GB,  815MB/s  Downloading bytes: ########  | 2.50GB,  828MB/s  Downloading bytes: ########3 | 2.60GB,  845MB/s  Downloading bytes: ########6 | 2.69GB,  866MB/s  
+Reconstructing (incomplete total...):  76%|#######5  | 2.34GB / 3.10GB,  659MB/s  [A
+Reconstructing (incomplete total...):  97%|#########6| 3.00GB / 3.10GB,  523MB/s  [A
+Reconstructing (incomplete total...): 100%|##########| 3.10GB / 3.10GB,  468MB/s  [AFetching 10 files: 100%|##########| 10/10 [00:10<00:00,  1.06s/it]
+Downloading bytes: ##########| 2.69GB,  699MB/s  Download complete: ##########| 2.69GB,  699MB/s  
+Reconstruction complete: 100%|##########| 3.10GB / 3.10GB,  500MB/s               [ADownload complete: ##########| 2.69GB,  699MB/s  
+Reconstruction complete: 100%|##########| 3.10GB / 3.10GB,  500MB/s  
+applied edits: head L8H3 x0.4; head L19H11 x0.4; head L5H11 x0.4; head L14H3 x0.4; head L1H4 x0.4; head L2H3 x0.4; head L0H8 x0.4; head L6H1 x0.4; head L0H1 x0.4; head L19H1 x0.4; head L20H3 x0.7; head L6H3 x0.7; head L6H7 x0.7; head L13H4 x0.7; head L23H11 x0.7; head L6H9 x0.7; head L4H8 x0.7; head L22H10 x0.7; head L11H2 x0.7; head L19H3 x0.7
+edited model ready: /home/runner/work/testing/testing/bench_build/edited-q4_k_m.gguf
+  [post] p02 trial 0: loop=False types=[] tokens=458 20.1s
+  [post] p02 trial 1: loop=False types=[] tokens=280 11.2s
+  [post] p02 trial 2: loop=False types=[] tokens=327 13.4s
+  [post] p07 trial 0: loop=False types=[] tokens=274 12.8s
+  [post] p07 trial 1: loop=False types=[] tokens=263 10.7s
+  [post] p07 trial 2: loop=False types=[] tokens=252 10.0s
+  [post] p12 trial 0: loop=False types=[] tokens=217 9.3s
+  [post] p12 trial 1: loop=False types=[] tokens=232 9.1s
+  [post] p12 trial 2: loop=False types=[] tokens=403 17.6s
+  [post] p17 trial 0: loop=False types=[] tokens=381 15.9s
+  [post] p17 trial 1: loop=False types=[] tokens=377 15.2s
+  [post] p17 trial 2: loop=False types=[] tokens=377 15.1s
+  [post] p22 trial 0: loop=False types=[] tokens=399 18.3s
+  [post] p22 trial 1: loop=False types=[] tokens=409 16.4s
+  [post] p22 trial 2: loop=False types=[] tokens=396 15.9s
+  [post] p27 trial 0: loop=False types=[] tokens=640 28.7s
+  [post] p27 trial 1: loop=False types=[] tokens=909 39.2s
+  [post] p27 trial 2: loop=False types=[] tokens=908 40.6s
+  [post] p32 trial 0: loop=False types=[] tokens=493 20.9s
+  [post] p32 trial 1: loop=False types=[] tokens=399 17.5s
+  [post] p32 trial 2: loop=False types=[] tokens=518 21.2s
+  [post] p37 trial 0: loop=False types=[] tokens=379 15.9s
+  [post] p37 trial 1: loop=False types=[] tokens=387 17.1s
+  [post] p37 trial 2: loop=False types=[] tokens=430 17.6s
+[post] looped trials: 0/24

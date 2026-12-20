@@ -1,0 +1,24 @@
+{
+  "problem": "p02",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python asyncio producer-consumer program using asyncio.Queue with 3 producers and 2 consumers, bounded queue size 10, that stops after 50 items total. Include clean shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 280,
+  "latency_s": 11.2,
+  "output": "Here is a Python asyncio producer-consumer program using asyncio.Queue with a bounded queue size of 10. The program stops after 50 items have been added to the queue.\n\n```python\nimport asyncio\n\nasync def producer(queue):\n    for i in range(50):\n        await queue.put(i)\n        print(f\"Produced: {i}\")\n        await asyncio.sleep(0.1)\n\nasync def consumer(queue):\n    while True:\n        item = await queue.get()\n        print(f\"Consumed: {item}\")\n        await asyncio.sleep(0.1)\n        if queue.qsize() == 0:\n            break\n\nasync def main():\n    queue = asyncio.Queue(maxsize=10)\n    producers = [asyncio.create_task(producer(queue)) for _ in range(3)]\n    consumers = [asyncio.create_task(consumer(queue)) for _ in range(2)]\n\n    await asyncio.gather(*producers)\n    await asyncio.gather(*consumers)\n\n    await queue.join()\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\nThis program creates a queue with a maximum size of 10. It then creates 3 producers and 2 consumers. Each producer adds an item to the queue, and each consumer consumes an item from the queue. The program stops when the queue is empty and all items have been consumed.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 144,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 34,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 2
+    }
+  }
+}

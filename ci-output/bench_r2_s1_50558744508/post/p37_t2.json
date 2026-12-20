@@ -1,0 +1,24 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 430,
+  "latency_s": 17.6,
+  "output": "Here is a Python script that implements a reverse Polish notation calculator. It uses a stack to evaluate expressions. The script supports addition (+), subtraction (-), multiplication (*), and division (/). It also handles division by zero errors.\n\n```python\ndef evaluate_postfix(expression):\n    stack = []\n    operators = {'+': lambda x, y: x + y, '-': lambda x, y: x - y, '*': lambda x, y: x * y, '/': lambda x, y: x / y}\n\n    for token in expression.split():\n        if token in operators:\n            y = stack.pop()\n            x = stack.pop()\n            result = operators[token](x, y)\n            stack.append(result)\n        else:\n            stack.append(float(token))\n\n    return stack.pop()\n\n# Test cases\ntest_cases = [\n    '3 4 +',  # 7\n    '3 4 -',  # -1\n    '3 4 *',  # 12\n    '3 4 /',  # 0.75\n    '3 0 /'   # ZeroDivisionError: division by zero\n]\n\nfor expression in test_cases:\n    try:\n        result = evaluate_postfix(expression)\n        print(f\"{expression} = {result}\")\n    except ZeroDivisionError as e:\n        print(f\"{expression} = {e}\")\n```\n\nIn this script, we define a function `evaluate_postfix` that takes a string `expression` as input and returns the result of evaluating the expression in postfix notation. The function uses a stack to keep track of the operands and applies the operators in the correct order.\n\nThe `operators` dictionary maps operator symbols to their corresponding functions. When an operator is encountered, the function pops the top two operands from the stack, applies the operator, and pushes the result back onto the stack.\n\nThe `test_cases` list contains several test expressions, including a division by zero case. The script attempts to evaluate each expression and prints the result. If a division by zero error occurs, it catches the exception and prints an error message.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 272,
+      "ngram4_ratio": 0.019,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 40,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1
+    }
+  }
+}

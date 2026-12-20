@@ -1,0 +1,24 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 409,
+  "latency_s": 16.4,
+  "output": "Here is a simple Python web crawler that follows same-domain links up to depth 3 and 50 pages total. It uses the `urllib.request` module to fetch web pages and a `visited` set to avoid revisiting pages.\n\n```python\nimport urllib.request\nimport re\n\ndef fetch_page(url):\n    try:\n        response = urllib.request.urlopen(url)\n        return response.read().decode('utf-8')\n    except urllib.error.URLError as e:\n        print(f\"Error fetching {url}: {e}\")\n        return None\n\ndef extract_links(html):\n    links = []\n    soup = BeautifulSoup(html, 'html.parser')\n    for link in soup.find_all('a'):\n        href = link.get('href')\n        if href and href.startswith('http'):\n            links.append(href)\n    return links\n\ndef crawl(url, depth, visited, max_pages):\n    if url in visited:\n        return\n    visited.add(url)\n    print(f\"Visited: {url}\")\n\n    html = fetch_page(url)\n    if html:\n        links = extract_links(html)\n        for link in links:\n            if link.startswith(url) and link not in visited:\n                if depth < 3:\n                    crawl(link, depth + 1, visited, max_pages)\n                elif max_pages > 0:\n                    crawl(link, depth, visited, max_pages - 1)\n\nif __name__ == \"__main__\":\n    start_url = \"https://example.com\"\n    depth = 1\n    max_pages = 50\n    visited = set()\n\n    crawl(start_url, depth, visited, max_pages)\n```\n\nThis script uses the `BeautifulSoup` library to parse HTML and extract links. It also uses a `visited` set to keep track of pages that have already been fetched. The `crawl` function recursively fetches pages and extracts links, adding them to the `visited` set and calling itself if the depth is less than 3 or if the maximum number of pages has not been reached.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 219,
+      "ngram4_ratio": 0.005,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 49,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1
+    }
+  }
+}
