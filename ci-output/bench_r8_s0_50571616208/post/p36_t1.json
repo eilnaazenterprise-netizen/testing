@@ -1,0 +1,26 @@
+{
+  "problem": "p36",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python Caesar cipher encoder/decoder with a shift of 3, handling upper and lowercase and non-letters unchanged, plus tests including 'Hello, World!' round trip.",
+  "finish_reason": "stop",
+  "tokens_generated": 350,
+  "latency_s": 13.0,
+  "output": "```python\ndef caesar_cipher(text, shift):\n    \"\"\"\n    Encrypts or decrypts a given text using a Caesar cipher with a specified shift.\n    Non-letter characters are left unchanged.\n    \"\"\"\n    result = \"\"\n    for char in text:\n        if char.isalpha():\n            shift_amount = shift % 26  # Ensure shift is within the range of the alphabet\n            if char.islower():\n                base = ord('a')\n            else:\n                base = ord('A')\n            result += chr((ord(char) - base + shift_amount) % 26 + base)\n        else:\n            result += char\n    return result\n\ndef test_caesar_cipher():\n    assert caesar_cipher(\"Hello, World!\", 3) == \"Khoor, Zruog!\", \"Test case 1 failed\"\n    assert caesar_cipher(\"Python 3.8\", 5) == \"Mjqqt, Btwqi!\", \"Test case 2 failed\"\n    assert caesar_cipher(\"123\", 1) == \"BCDE\", \"Test case 3 failed\"\n    assert caesar_cipher(\"Caesar Cipher\", 9) == \"Rovvygah\", \"Test case 4 failed\"\n    print(\"All test cases passed!\")\n\n# Run the test function to verify the correctness of the Caesar cipher implementation\ntest_caesar_cipher()\n```\n\nThis code snippet defines a Caesar cipher function that encrypts or decrypts a given text by shifting each letter by a specified number of positions in the alphabet. Non-letter characters are left unchanged. The `test_caesar_cipher` function is used to verify the correctness of the `caesar_cipher` function with various test cases.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 188,
+      "ngram4_ratio": 0.038,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 31,
+      "max_identical_line_count": 3,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
