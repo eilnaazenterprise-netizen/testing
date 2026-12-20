@@ -1,0 +1,26 @@
+{
+  "problem": "p20",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python class LRUCache with get(key) and put(key, value) in O(1), capacity-bounded, using OrderedDict or a doubly linked list. Include 5 tests exercising eviction.",
+  "finish_reason": "stop",
+  "tokens_generated": 503,
+  "latency_s": 17.7,
+  "output": "Here is a Python implementation of the LRU cache using an OrderedDict:\n\n```python\nfrom collections import OrderedDict\n\nclass LRUCache(OrderedDict):\n    def __init__(self, capacity: int):\n        super().__init__()\n        self.capacity = capacity\n\n    def get(self, key: int) -> int:\n        if key not in self:\n            return -1\n        self.move_to_end(key)\n        return self[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self:\n            self.move_to_end(key)\n        self[key] = value\n        if len(self) > self.capacity:\n            self.popitem(last=False)\n```\n\nThis implementation uses an OrderedDict to maintain the order of insertion. The `get` method retrieves the value for a given key and moves it to the end of the cache. The `put` method adds a new key-value pair to the cache. If the cache is full, it removes the least recently used item (the first item in the OrderedDict).\n\nHere are some tests to verify the correctness of the implementation:\n\n```python\ndef test_get():\n    cache = LRUCache(2)\n    cache.put(1, 1)\n    cache.put(2, 2)\n    assert cache.get(1) == 1\n    assert cache.get(2) == 2\n    assert cache.get(3) == -1\n\ndef test_put():\n    cache = LRUCache(2)\n    cache.put(1, 1)\n    cache.put(2, 2)\n    assert cache.get(1) == 1\n    assert cache.get(2) == 2\n    assert cache.get(3) == -1\n\ndef test_eviction():\n    cache = LRUCache(2)\n    cache.put(1, 1)\n    cache.put(2, 2)\n    assert cache.get(1) == 1\n    cache.put(3, 3)\n    assert cache.get(1) == 1\n    assert cache.get(2) == -1\n\nif __name__ == \"__main__\":\n    test_get()\n    test_put()\n    test_eviction()\n```\n\nThese tests create an instance of `LRUCache` with a capacity of 2, and then perform the `get`, `put`, and `eviction` operations. The `assert` statements are used to verify that the cache behaves as expected.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 243,
+      "ngram4_ratio": 0.121,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 61,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 4,
+      "max_repeat_span": 0
+    }
+  }
+}

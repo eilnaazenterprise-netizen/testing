@@ -1,0 +1,29 @@
+{
+  "problem": "p30",
+  "category": "search-backtracking",
+  "trial": 0,
+  "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+  "finish_reason": "stop",
+  "tokens_generated": 734,
+  "latency_s": 26.8,
+  "output": "Here's a Python implementation of a BFS maze solver. This code assumes that the maze is represented as a 2D list where 0 represents an open space and 1 represents a wall. The path is returned as a list of tuples, where each tuple represents a coordinate in the maze.\n\n```python\nfrom collections import deque\n\ndef bfs(maze, start, goal):\n    rows, cols = len(maze), len(maze[0])\n    directions = [(0, 1), (1, 0), (-1, 0), (0, -1)]\n    queue = deque([(start, [])])\n    visited = set()\n\n    while queue:\n        current, path = queue.popleft()\n\n        if current == goal:\n            return path\n\n        if current in visited:\n            continue\n\n        visited.add(current)\n\n        for dx, dy in directions:\n            new_x, new_y = current[0] + dx, current[1] + dy\n\n            if 0 <= new_x < rows and 0 <= new_y < cols and maze[new_x][new_y] == 0:\n                queue.append(((new_x, new_y), path + [current]))\n\n    return None\n\n# Example maze\nmaze = [\n    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],\n    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],\n    [1, 0, 1, 1, 1, 1, 1, 1, 0, 1],\n    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],\n    [1, 0, 1, 1, 1, 1, 1, 1, 1, 1],\n    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],\n    [1, 0, 1, 1, 1, 1, 1, 1, 1, 1],\n    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],\n    [1, 0, 1, 1, 1, 1, 1, 1, 1, 1],\n    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],\n    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]\n]\n\nstart = (0, 0)\ngoal = (9, 9)\n\npath = bfs(maze, start, goal)\nif path:\n    print(\"Path found:\", path)\nelse:\n    print(\"No path found\")\n```\n\nThis code defines a `bfs` function that takes a maze, a start position, and a goal position as input. It uses a queue to perform BFS and returns the shortest path from the start to the goal if it exists. The maze is represented as a 2D list where 0 represents an open space and 1 represents a wall. The path is returned as a list of tuples, where each tuple represents a coordinate in the maze.",
+  "loop": {
+    "loop": false,
+    "severity": "mild",
+    "types": [
+      "char_repeat",
+      "mild"
+    ],
+    "unit": "1, 1, ",
+    "metrics": {
+      "n_words": 353,
+      "ngram4_ratio": 0.343,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 56,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 5,
+      "max_repeat_span": 24
+    }
+  }
+}
