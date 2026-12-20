@@ -1,0 +1,26 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 544,
+  "latency_s": 20.6,
+  "output": "Sure, here's a complete runnable Python script using FastAPI for your requirements:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for items\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n\n# GET /items with pagination\n@app.get(\"/items/\")\nasync def read_items(\n    page: int = Query(1, ge=1),\n    page_size: int = Query(10, ge=1)\n):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n# POST /items with Pydantic validation\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n\n# Example usage:\n# GET /items?page=1&page_size=10\n# POST /items/ with a valid JSON body\n```\n\n### Explanation:\n\n1. **FastAPI Initialization**:\n   - `FastAPI()` initializes the FastAPI application.\n\n2. **In-memory Storage**:\n   - `items` is a list that stores the items. This is a simple in-memory storage for demonstration purposes.\n\n3. **Pagination**:\n   - The `read_items` function handles GET requests to `/items/`. It takes `page` and `page_size` as query parameters.\n   - It calculates the start and end indices for the items to be returned based on the provided page and page size.\n   - It returns the items within the specified range.\n\n4. **Validation**:\n   - The `Item` class is defined using Pydantic to validate the incoming JSON data.\n   - The `create_item` function handles POST requests to `/items/`. It adds the new item to the `items` list and returns the item.\n\n5. **Example Usage**:\n   - You can test the API using tools like `curl` or Postman:\n     ```sh\n     curl -X GET http://127.0.0.1:8000/items?page=1&page_size=10\n     curl -X POST http://127.0.0.1:8000/items/ -H \"Content-Type: application/json\" -d '{\"name\": \"Example Item\", \"description\": \"This is an example item.\"}'\n     ```\n\nThis script provides a basic REST API with pagination and validation using FastAPI and Pydantic.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 289,
+      "ngram4_ratio": 0.003,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 63,
+      "max_identical_line_count": 14,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

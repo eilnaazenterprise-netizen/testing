@@ -1,0 +1,71 @@
+round=5 phase=post shard=0/5 problems=['p01', 'p06', 'p11', 'p16', 'p21', 'p26', 'p31', 'p36'] trials=3
+Downloading bytes:           |  0.00B            
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s][A[AWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Reconstructing (incomplete total...):   0%|          |  0.00B / 5.26kB            [A
+Reconstructing (incomplete total...):   0%|          | 5.26kB / 3.09GB            [A
+Reconstructing (incomplete total...):   0%|          | 5.26kB / 3.09GB            [A
+Reconstructing (incomplete total...):   0%|          | 6.78kB / 3.09GB            [A
+Reconstructing (incomplete total...):   0%|          | 18.1kB / 3.09GB            [A
+Reconstructing (incomplete total...):   0%|          | 18.8kB / 3.10GB            [A
+Reconstructing (incomplete total...):   0%|          | 18.8kB / 3.10GB            [A
+Reconstructing (incomplete total...):   0%|          | 18.8kB / 3.10GB            [A
+Reconstructing (incomplete total...):   0%|          | 26.1kB / 3.10GB            [A
+Reconstructing (incomplete total...):   0%|          | 26.3kB / 3.10GB            [A
+Reconstructing (incomplete total...):   0%|          | 4.47MB / 3.10GB            [ADownloading bytes:           | 4.47MB            
+
+Fetching 10 files:  80%|########  | 8/10 [00:00<00:00, 74.23it/s][A[ADownloading bytes:           | 14.4MB            Downloading bytes: 3         | 97.0MB, 55.1MB/s  Downloading bytes: 5         |  176MB,  342MB/s  
+Reconstructing (incomplete total...):   3%|2         | 78.6MB / 3.10GB            [ADownloading bytes: 8         |  252MB,  493MB/s  
+Reconstructing (incomplete total...):   9%|8         |  268MB / 3.10GB,  140MB/s  [ADownloading bytes: #         |  333MB,  562MB/s  Downloading bytes: #3        |  428MB,  634MB/s  Downloading bytes: #6        |  510MB,  731MB/s  Downloading bytes: #9        |  606MB,  756MB/s  Downloading bytes: ##2       |  702MB,  816MB/s  
+Reconstructing (incomplete total...):  13%|#3        |  414MB / 3.10GB,  497MB/s  [ADownloading bytes: ##6       |  833MB,  857MB/s  
+Reconstructing (incomplete total...):  27%|##7       |  842MB / 3.10GB,  374MB/s  [ADownloading bytes: ###1      |  977MB,  761MB/s  
+Reconstructing (incomplete total...):  31%|###1      |  973MB / 3.10GB,  819MB/s  [ADownloading bytes: ###4      | 1.06GB,  743MB/s  Downloading bytes: ###6      | 1.14GB,  760MB/s  
+Reconstructing (incomplete total...):  36%|###6      | 1.12GB / 3.10GB,  772MB/s  [A
+Reconstructing (incomplete total...):  40%|####      | 1.24GB / 3.10GB,  766MB/s  [ADownloading bytes: ####1     | 1.30GB,  773MB/s  Downloading bytes: ####7     | 1.47GB,  774MB/s  
+Reconstructing (incomplete total...):  49%|####8     | 1.51GB / 3.10GB,  830MB/s  [ADownloading bytes: #####1    | 1.61GB,  805MB/s  Downloading bytes: #####5    | 1.70GB,  763MB/s  
+Reconstructing (incomplete total...):  55%|#####5    | 1.71GB / 3.10GB,  752MB/s  [ADownloading bytes: ######    | 1.87GB,  793MB/s  
+Reconstructing (incomplete total...):  62%|######1   | 1.91GB / 3.10GB,  719MB/s  [ADownloading bytes: ######5   | 2.02GB,  799MB/s  Downloading bytes: ######8   | 2.11GB,  785MB/s  Downloading bytes: #######1  | 2.20GB,  813MB/s  Downloading bytes: #######4  | 2.29GB,  823MB/s  
+Reconstructing (incomplete total...):  66%|######6   | 2.06GB / 3.10GB,  787MB/s  [ADownloading bytes: #######6  | 2.38GB,  844MB/s  Downloading bytes: ########  | 2.49GB,  844MB/s  Downloading bytes: ########3 | 2.58GB,  907MB/s  Downloading bytes: ########6 | 2.69GB,  919MB/s  
+Reconstructing (incomplete total...):  77%|#######6  | 2.38GB / 3.10GB,  613MB/s  [A
+Reconstructing (incomplete total...): 100%|##########| 3.10GB / 3.10GB,  436MB/s  [AFetching 10 files: 100%|##########| 10/10 [00:10<00:00,  1.07s/it]
+Downloading bytes: ##########| 2.69GB,  742MB/s  Download complete: ##########| 2.69GB,  742MB/s  
+Reconstruction complete: 100%|##########| 3.10GB / 3.10GB,  476MB/s               [ADownload complete: ##########| 2.69GB,  742MB/s  
+Reconstruction complete: 100%|##########| 3.10GB / 3.10GB,  476MB/s  
+applied edits: head L6H11 x0.4; head L6H7 x0.4; head L19H11 x0.4; head L1H4 x0.4; head L6H2 x0.4; head L22H10 x0.4; head L14H3 x0.4; head L2H3 x0.4; head L19H1 x0.4; head L20H3 x0.7; head L13H4 x0.7; head L23H11 x0.7; head L11H2 x0.7; head L19H3 x0.7; head L8H3 ZEROED; head L4H8 ZEROED; head L7H1 ZEROED; head L17H1 ZEROED; head L6H1 ZEROED; head L6H3 ZEROED; head L6H9 ZEROED; head L5H11 ZEROED; head L0H1 ZEROED; tied_embeddings=True
+edited model ready: /home/runner/work/testing/testing/bench_build/edited-q4_k_m.gguf
+  [post] p01 trial 0: sev=none types=[] tokens=456 17.7s
+  [post] p01 trial 1: sev=runaway types=['line_repeat', 'hit_max_tokens', 'ident_line_x155', 'RUNAWAY'] tokens=2048 94.3s
+  [post] p01 trial 2: sev=none types=[] tokens=574 23.4s
+  [post] p06 trial 0: sev=none types=[] tokens=344 13.1s
+  [post] p06 trial 1: sev=none types=[] tokens=193 6.9s
+  [post] p06 trial 2: sev=none types=[] tokens=179 6.4s
+  [post] p11 trial 0: sev=none types=[] tokens=378 14.5s
+  [post] p11 trial 1: sev=none types=[] tokens=371 15.1s
+  [post] p11 trial 2: sev=none types=[] tokens=579 21.9s
+  [post] p16 trial 0: sev=runaway types=['hit_max_tokens', 'ident_line_x87', 'RUNAWAY'] tokens=2048 96.0s
+  [post] p16 trial 1: sev=none types=[] tokens=462 17.2s
+  [post] p16 trial 2: sev=none types=[] tokens=354 13.0s
+  [post] p21 trial 0: sev=none types=[] tokens=712 29.6s
+  [post] p21 trial 1: sev=none types=[] tokens=583 22.1s
+  [post] p21 trial 2: sev=none types=[] tokens=502 18.8s
+  [post] p26 trial 0: sev=none types=[] tokens=315 13.7s
+  [post] p26 trial 1: sev=none types=[] tokens=590 22.5s
+  [post] p26 trial 2: sev=none types=[] tokens=544 20.6s
+  [post] p31 trial 0: sev=none types=[] tokens=464 19.5s
+  [post] p31 trial 1: sev=none types=[] tokens=942 37.5s
+  [post] p31 trial 2: sev=none types=[] tokens=507 20.5s
+  [post] p36 trial 0: sev=none types=[] tokens=405 15.6s
+  [post] p36 trial 1: sev=none types=[] tokens=353 13.0s
+  [post] p36 trial 2: sev=none types=[] tokens=400 14.9s
+[post] looped trials: 2/24
+attributing loops for: ['p01', 'p16']
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:33,  3.60it/s]Loading weights:  36%|###6      | 123/338 [00:00<00:00, 398.99it/s]Loading weights:  55%|#####5    | 187/338 [00:00<00:00, 409.98it/s]Loading weights:  72%|#######1  | 242/338 [00:00<00:00, 350.94it/s]Loading weights:  85%|########4 | 286/338 [00:00<00:00, 314.34it/s]Loading weights:  96%|#########5| 323/338 [00:01<00:00, 322.70it/s]Loading weights: 100%|##########| 338/338 [00:01<00:00, 320.39it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  attr p01: ok source=greedy best_layer=0 top_head=[0.9393, 0.9393, 1, 9]
+  attr p16: ok source=greedy best_layer=0 top_head=[0.9524, 0.9524, 19, 3]
+proposed plan: [[19, 3, 0.5], [1, 9, 0.5], [0, 8, 0.5], [0, 2, 0.5], [11, 9, 0.5], [13, 4, 0.5], [1, 4, 0.5], [1, 0, 0.5], [7, 7, 0.75], [22, 9, 0.75], [23, 10, 0.75], [6, 2, 0.75], [1, 1, 0.75], [0, 11, 0.75], [1, 2, 0.75], [7, 10, 0.75]]

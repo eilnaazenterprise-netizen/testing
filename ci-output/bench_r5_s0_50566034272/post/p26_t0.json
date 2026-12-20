@@ -1,0 +1,26 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 315,
+  "latency_s": 13.7,
+  "output": "```python\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for demonstration purposes\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    price: float\n    description: str = None\n\n# GET /items with pagination\n@app.get(\"/items/\")\nasync def read_items(\n    page: int = Query(1, ge=1),\n    page_size: int = Query(10, ge=1)\n):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n# POST /items\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item.dict())\n    return item\n\n# Example usage:\n# GET /items?page=1&page_size=10\n# POST /items/ with a valid JSON body\n```\n\nThis code snippet defines a FastAPI application with three endpoints:\n1. `/items/` for GET requests, which returns a list of items with pagination.\n2. `/items/` for POST requests, which adds a new item to the list.\n3. The items are stored in an in-memory list for simplicity.\n\nThe `Item` class is defined using Pydantic to validate the incoming JSON data. The `read_items` function handles pagination, and the `create_item` function adds a new item to the list.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 178,
+      "ngram4_ratio": 0.023,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 43,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

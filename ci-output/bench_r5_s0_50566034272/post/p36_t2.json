@@ -1,0 +1,26 @@
+{
+  "problem": "p36",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python Caesar cipher encoder/decoder with a shift of 3, handling upper and lowercase and non-letters unchanged, plus tests including 'Hello, World!' round trip.",
+  "finish_reason": "stop",
+  "tokens_generated": 400,
+  "latency_s": 14.9,
+  "output": "```python\ndef caesar_cipher(text, shift):\n    \"\"\"\n    Encrypts or decrypts a given text using a Caesar cipher with a specified shift.\n    The shift is applied to each letter in the text, wrapping around the alphabet\n    if necessary. Non-letter characters are left unchanged.\n    \n    :param text: The text to be encrypted or decrypted.\n    :param shift: The number of positions to shift each letter by.\n    :return: The encrypted or decrypted text.\n    \"\"\"\n    def shift_char(c):\n        if c.isalpha():\n            base = ord('A') if c.isupper() else ord('a')\n            return chr((ord(c) - base + shift) % 26 + base)\n        return c\n    \n    return ''.join(shift_char(c) for c in text)\n\n# Test the function\ndef test_caesar_cipher():\n    assert caesar_cipher(\"Hello, World!\", 3) == \"Khoor, Zruog!\", \"Test 1 failed\"\n    assert caesar_cipher(\"Python Programming\", 5) == \"Udyybqf Qhfrqjx\", \"Test 2 failed\"\n    assert caesar_cipher(\"123\", 2) == \"355\", \"Test 3 failed\"\n    assert caesar_cipher(\"Caesar Cipher\", 1) == \"Dbzrj Dvqjx\", \"Test 4 failed\"\n    assert caesar_cipher(\"Test\", 0) == \"Test\", \"Test 5 failed\"\n    print(\"All tests passed!\")\n\ntest_caesar_cipher()\n```\n\nThis Python code defines a `caesar_cipher` function that implements a Caesar cipher with a shift of 3. It includes a helper function `shift_char` to handle the shifting of individual characters, considering both uppercase and lowercase letters. The `test_caesar_cipher` function verifies the correctness of the `caesar_cipher` function with various test cases.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 203,
+      "ngram4_ratio": 0.01,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

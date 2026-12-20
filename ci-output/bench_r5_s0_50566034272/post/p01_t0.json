@@ -1,0 +1,26 @@
+{
+  "problem": "p01",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using asyncio and aiohttp to fetch multiple URLs concurrently with a semaphore rate limit and retries.",
+  "finish_reason": "stop",
+  "tokens_generated": 456,
+  "latency_s": 17.7,
+  "output": "Here is a Python script using asyncio and aiohttp that fetches multiple URLs concurrently with a semaphore rate limit and retries. This script uses the `aiohttp` library for HTTP requests and `asyncio` for asynchronous programming.\n\n```python\nimport asyncio\nimport aiohttp\nfrom aiohttp import ClientSession\nfrom aiohttp.client_exceptions import ClientError\nfrom concurrent.futures import ThreadPoolExecutor\nimport time\n\nasync def fetch(session, url, retries=3):\n    try:\n        async with session.get(url) as response:\n            if response.status == 200:\n                return await response.text()\n            else:\n                raise ClientError(f\"Failed to fetch {url}. Status code: {response.status}\")\n    except ClientError as e:\n        print(f\"Error fetching {url}: {e}\")\n        if retries > 0:\n            await asyncio.sleep(2)  # Wait before retrying\n            return await fetch(session, url, retries - 1)\n        else:\n            raise\n\nasync def main(urls, max_concurrent_requests=10):\n    async with aiohttp.ClientSession() as session:\n        async with ThreadPoolExecutor(max_workers=max_concurrent_requests) as executor:\n            tasks = [fetch(session, url) for url in urls]\n            results = await asyncio.gather(*tasks)\n            return results\n\nif __name__ == \"__main__\":\n    urls = [\n        \"http://example.com\",\n        \"http://example.org\",\n        \"http://example.net\",\n        # Add more URLs as needed\n    ]\n\n    start_time = time.time()\n    results = asyncio.run(main(urls))\n    end_time = time.time()\n\n    print(f\"Total time taken: {end_time - start_time:.2f} seconds\")\n    print(\"Results:\")\n    for result in results:\n        print(result)\n```\n\nThis script uses `aiohttp.ClientSession` to make HTTP requests and `ThreadPoolExecutor` to limit the number of concurrent requests. The `fetch` function handles retries and retries until the maximum number of retries is reached. The `main` function creates a session and a thread pool executor, then uses `asyncio.gather` to run the fetch tasks concurrently. The results are printed out at the end.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 236,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 51,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
