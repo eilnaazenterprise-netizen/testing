@@ -7,10 +7,10 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 16: plan v13 = v11 (reverted from failed v12) + damp (21,3) for p43
-# + damp (25,10) for p45. Layer24 stays untouched (capability-critical).
+# ROUND 17: plan v14 = v13 + damp (23,6)@0.4 - the single head shared by the
+# three biggest residuals (p15, p43, p45). Layer24 remains forbidden.
 # ---------------------------------------------------------------------------
-round: 16
+round: 17
 phase: post
 trials: 3
 shards: 5
@@ -22,9 +22,9 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 13
-  rationale: 'r15/v12 FAILED: (24,2)+(24,5) damps made things worse (13/150 - p16/p30/p47 newly broke, p43 worse, p45 unfixed) - layer24 is capability-critical, same trap as (20,5). Round16 = v11 + ONE
-    targeted change-set: (21,3)@0.4 = p43''s strongest NON-layer24 driver (8.47), (25,10)@0.4 = p45''s top driver (7.89). If this backfires too, v11 becomes final on the 50-set.'
+  version: 14
+  rationale: 'r16/v13 = BEST so far on 50 probs: 8/150 (base 11), capability parses 92.3% (base 89.5%), finish 139/150. Residuals p15 2/3, p43 2/3, p45 2/3 ALL share (23,6) in their edited-weight top (p15
+    #1 5.76, p43 #5 7.07, p45 #4 6.47) and it is untouched. Layer24 stays forbidden (v12 proved capability-critical). Round17 = v13 + ONE damp (23,6)@0.4 - triple target.'
   head_zero:
   - - 8
     - 3
@@ -106,6 +106,9 @@ edit_plan:
     - 0.4
   - - 25
     - 10
+    - 0.4
+  - - 23
+    - 6
     - 0.4
   layer_damp: []
   lm_head_damp: []
