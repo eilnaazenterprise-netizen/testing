@@ -1,0 +1,133 @@
+{
+  "applied": [
+    "head L8H3 x0.4",
+    "head L19H11 x0.4",
+    "head L5H11 x0.4",
+    "head L14H3 x0.4",
+    "head L1H4 x0.4",
+    "head L2H3 x0.4",
+    "head L0H8 x0.4",
+    "head L6H1 x0.4",
+    "head L0H1 x0.4",
+    "head L19H1 x0.4",
+    "head L20H3 x0.7",
+    "head L6H3 x0.7",
+    "head L6H7 x0.7",
+    "head L13H4 x0.7",
+    "head L23H11 x0.7",
+    "head L6H9 x0.7",
+    "head L4H8 x0.7",
+    "head L22H10 x0.7",
+    "head L11H2 x0.7",
+    "head L19H3 x0.7"
+  ],
+  "plan": {
+    "version": 2,
+    "rationale": "round1 baseline: 12/120 trials looped across p01,p16,p19,p30,p31,p39; merged top self-reinforcement attention heads from all shard attributions; top10 heads damped to 0.4, next10 to 0.7 (direct weight surgery, no training)",
+    "head_damp": [
+      [
+        8,
+        3,
+        0.4
+      ],
+      [
+        19,
+        11,
+        0.4
+      ],
+      [
+        5,
+        11,
+        0.4
+      ],
+      [
+        14,
+        3,
+        0.4
+      ],
+      [
+        1,
+        4,
+        0.4
+      ],
+      [
+        2,
+        3,
+        0.4
+      ],
+      [
+        0,
+        8,
+        0.4
+      ],
+      [
+        6,
+        1,
+        0.4
+      ],
+      [
+        0,
+        1,
+        0.4
+      ],
+      [
+        19,
+        1,
+        0.4
+      ],
+      [
+        20,
+        3,
+        0.7
+      ],
+      [
+        6,
+        3,
+        0.7
+      ],
+      [
+        6,
+        7,
+        0.7
+      ],
+      [
+        13,
+        4,
+        0.7
+      ],
+      [
+        23,
+        11,
+        0.7
+      ],
+      [
+        6,
+        9,
+        0.7
+      ],
+      [
+        4,
+        8,
+        0.7
+      ],
+      [
+        22,
+        10,
+        0.7
+      ],
+      [
+        11,
+        2,
+        0.7
+      ],
+      [
+        19,
+        3,
+        0.7
+      ]
+    ],
+    "head_zero": [],
+    "layer_damp": [],
+    "lm_head_damp": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 423,
+  "latency_s": 21.7,
+  "output": "Here is a simple example of how you can create a REST API using FastAPI with the required endpoints:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query, Path\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n    price: float\n    tax: float = 0.10\n\n# GET /items\n@app.get(\"/items/\", response_model=List[Item])\nasync def read_items(\n    page: int = Query(1, ge=1, le=100),\n    page_size: int = Query(10, ge=1, le=100),\n):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n# POST /items\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n```\n\nIn this example, we have a simple REST API with two endpoints:\n\n1. GET /items/ - This endpoint returns a list of items. It takes two query parameters: `page` and `page_size`. The `page` parameter specifies the page number, and the `page_size` parameter specifies the number of items per page. The items are stored in an in-memory list, and the function returns a list of items from the specified page and page size.\n\n2. POST /items/ - This endpoint adds a new item to the list. It takes a `Item` object as a request body. The `Item` object is defined using Pydantic, which is a data validation and serialization library for Python. The function appends the new item to the list and returns the item.\n\nNote that this is a very basic example and does not include any error handling or authentication. In a real-world application, you would want to add these features.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 264,
+      "ngram4_ratio": 0.011,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 43,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1
+    }
+  }
+}

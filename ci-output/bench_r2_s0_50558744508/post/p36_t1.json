@@ -1,0 +1,24 @@
+{
+  "problem": "p36",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python Caesar cipher encoder/decoder with a shift of 3, handling upper and lowercase and non-letters unchanged, plus tests including 'Hello, World!' round trip.",
+  "finish_reason": "stop",
+  "tokens_generated": 376,
+  "latency_s": 19.1,
+  "output": "```python\ndef caesar_cipher(text, shift):\n    \"\"\"\n    Encrypts or decrypts a given text using a Caesar cipher with a specified shift.\n    Handles uppercase and lowercase letters, and leaves non-letter characters unchanged.\n    \n    :param text: The text to be encrypted or decrypted.\n    :param shift: The number of positions to shift each letter by.\n    :return: The encrypted or decrypted text.\n    \"\"\"\n    result = \"\"\n    for char in text:\n        if char.isalpha():\n            shift_amount = shift % 26\n            if char.islower():\n                base = ord('a')\n            else:\n                base = ord('A')\n            result += chr((ord(char) - base + shift_amount) % 26 + base)\n        else:\n            result += char\n    return result\n\n# Test the function\ndef test_caesar_cipher():\n    assert caesar_cipher(\"Hello, World!\", 3) == \"Khoor, Zruog!\", \"Test case 1 failed\"\n    assert caesar_cipher(\"Python Programming\", 5) == \"Udgnnq Yzqjxj\", \"Test case 2 failed\"\n    assert caesar_cipher(\"123\", 2) == \"355\", \"Test case 3 failed\"\n    assert caesar_cipher(\"Caesar Cipher\", 1) == \"Dbzrj Dzrj\", \"Test case 4 failed\"\n    print(\"All test cases passed!\")\n\ntest_caesar_cipher()\n```\n\nThis Python code snippet defines a function `caesar_cipher` that implements a Caesar cipher with a shift of 3. It handles both uppercase and lowercase letters, leaving non-letter characters unchanged. The `test_caesar_cipher` function verifies the correctness of the `caesar_cipher` function with various test cases.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 193,
+      "ngram4_ratio": 0.016,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 35,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1
+    }
+  }
+}
