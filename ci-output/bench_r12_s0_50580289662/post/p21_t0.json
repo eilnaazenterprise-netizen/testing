@@ -1,0 +1,26 @@
+{
+  "problem": "p21",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+  "finish_reason": "stop",
+  "tokens_generated": 433,
+  "latency_s": 11.6,
+  "output": "Sure, here's a Python implementation of a token bucket rate limiter class:\n\n```python\nimport threading\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        self.capacity = capacity\n        self.tokens = capacity\n        self.refill_rate = refill_rate\n        self.last_refill_time = time.time()\n\n    def consume(self, tokens):\n        now = time.time()\n        elapsed_time = now - self.last_refill_time\n        self.tokens += elapsed_time * self.refill_rate\n        if self.tokens < tokens:\n            return False\n        self.tokens -= tokens\n        self.last_refill_time = now\n        return True\n```\n\nHere's how you can use this class to limit the rate of requests:\n\n```python\nclass RateLimiter:\n    def __init__(self, capacity, refill_rate):\n        self.token_bucket = TokenBucket(capacity, refill_rate)\n        self.lock = threading.Lock()\n\n    def consume(self, tokens):\n        with self.lock:\n            if not self.token_bucket.consume(tokens):\n                raise Exception(\"Rate limit exceeded\")\n\n# Create a rate limiter with a capacity of 10 tokens and a refill rate of 2 tokens per second\nlimiter = RateLimiter(10, 2)\n\n# Simulate 20 requests\nfor i in range(20):\n    try:\n        # Simulate a request\n        print(f\"Request {i+1} consumed\")\n        # Simulate some work\n        time.sleep(1)\n        # Consume a token\n        limiter.consume(1)\n    except Exception as e:\n        print(f\"Request {i+1} rate limited: {e}\")\n```\n\nIn this example, we create a `RateLimiter` class that uses a `TokenBucket` to manage the rate of requests. The `RateLimiter` class has a `consume` method that takes the number of tokens to consume and raises an exception if the rate limit is exceeded. The `TokenBucket` class is a simple implementation of a token bucket algorithm that replenishes tokens over time.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 225,
+      "ngram4_ratio": 0.014,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 54,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}

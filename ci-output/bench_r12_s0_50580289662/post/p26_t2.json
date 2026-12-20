@@ -1,0 +1,26 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 554,
+  "latency_s": 14.7,
+  "output": "Sure, here's a complete example of a FastAPI application that includes the described endpoints:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query, Path\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for demonstration purposes\nitems = [\n    {\"id\": 1, \"name\": \"Item 1\"},\n    {\"id\": 2, \"name\": \"Item 2\"},\n    {\"id\": 3, \"name\": \"Item 3\"},\n    {\"id\": 4, \"name\": \"Item 4\"},\n    {\"id\": 5, \"name\": \"Item 5\"}\n]\n\n# Define the Pydantic model for the item\nclass Item(BaseModel):\n    id: int\n    name: str\n\n@app.get(\"/items/\")\nasync def read_items(\n    page: int = Query(1, ge=1, description=\"Page number\"),\n    page_size: int = Query(10, ge=1, description=\"Number of items per page\")\n):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n```\n\n### Explanation:\n\n1. **FastAPI Initialization**:\n   - We initialize the FastAPI application.\n\n2. **In-memory Storage**:\n   - We use a list `items` to simulate in-memory storage for demonstration purposes. In a real-world application, you would use a database.\n\n3. **GET Endpoint**:\n   - The `/items/` endpoint supports pagination.\n   - `page` is a query parameter that specifies the page number.\n   - `page_size` is another query parameter that specifies the number of items per page.\n   - We calculate the start and end indices based on the page number and page size, then return the corresponding items.\n\n4. **POST Endpoint**:\n   - The `/items/` endpoint accepts a JSON payload containing an `Item` object.\n   - We validate the incoming JSON data using the `Item` Pydantic model.\n   - We append the validated item to the `items` list.\n   - We return the created item.\n\n### Running the Application:\n\nTo run this application, you need to have FastAPI installed. You can install it using pip:\n\n```sh\npip install fastapi uvicorn\n```\n\nThen, you can start the server with:\n\n```sh\nuvicorn main:app --reload\n```\n\nThis will start the FastAPI server, and you can access the endpoints using tools like Postman or curl.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 317,
+      "ngram4_ratio": 0.013,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 73,
+      "max_identical_line_count": 17,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
