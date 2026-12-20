@@ -1,0 +1,31 @@
+{
+  "problem": "p42",
+  "category": "error-fixing",
+  "trial": 1,
+  "prompt": "This Python function is broken:\n\n    def retry_until_success(fn, max_attempts):\n        attempts = 0\n        while attempts < max_attempts:\n            result = fn()\n            if result:\n                return result\n        return None\n\nIt never terminates when fn() keeps failing. Fix the bug (one line), and state in one sentence what was wrong. Output the corrected function only.",
+  "finish_reason": "stop",
+  "tokens_generated": 200,
+  "latency_s": 7.0,
+  "output": "The function `retry_until_success` is designed to retry a function until it returns a truthy value. However, it does not handle exceptions or provide a way to stop retrying if the maximum number of attempts is reached. To fix this, we need to add exception handling and a mechanism to stop retrying after a certain number of attempts. Here's the corrected function:\n\n```python\ndef retry_until_success(fn, max_attempts):\n    attempts = 0\n    while attempts < max_attempts:\n        try:\n            result = fn()\n            if result:\n                return result\n        except Exception:\n            attempts += 1\n            if attempts >= max_attempts:\n                return None\n    return None\n```\n\nThis function now includes exception handling to catch any errors that occur during the execution of `fn`. It also includes a counter to keep track of the number of attempts made. If the maximum number of attempts is reached without the function returning a truthy value, the function returns `None`.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 144,
+      "ngram4_ratio": 0.021,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 18,
+      "max_identical_line_count": 2,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

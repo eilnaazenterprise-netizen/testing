@@ -1,0 +1,31 @@
+{
+  "problem": "p12",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python function length_of_longest_substring(s) that finds the longest substring without repeating characters, with O(n) complexity. Test on 'abcabcbb' and 'bbbbb'.",
+  "finish_reason": "stop",
+  "tokens_generated": 308,
+  "latency_s": 11.4,
+  "output": "```python\ndef length_of_longest_substring(s):\n    if not s:\n        return 0\n    \n    # Dictionary to store the last occurrence of each character\n    last_occurrence = {}\n    # Start of the current substring\n    start = 0\n    # Length of the longest substring found\n    max_length = 0\n    \n    for end, char in enumerate(s):\n        # If the character is already in the dictionary and its last occurrence is within the current substring\n        if char in last_occurrence and last_occurrence[char] >= start:\n            # Move the start to the next character after the last occurrence of the current character\n            start = last_occurrence[char] + 1\n        \n        # Update the last occurrence of the character\n        last_occurrence[char] = end\n        \n        # Update the maximum length of the substring found so far\n        max_length = max(max_length, end - start + 1)\n    \n    return max_length\n\n# Test cases\nprint(length_of_longest_substring(\"abcabcbb\"))  # Output: 3\nprint(length_of_longest_substring(\"bbbbb\"))    # Output: 1\n```\n\nThis solution uses a sliding window approach to find the longest substring without repeating characters. It maintains a dictionary to keep track of the last occurrence of each character and updates the start of the substring whenever a repeating character is found. The time complexity is O(n), where n is the length of the string, making it efficient for large inputs.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 197,
+      "ngram4_ratio": 0.031,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
