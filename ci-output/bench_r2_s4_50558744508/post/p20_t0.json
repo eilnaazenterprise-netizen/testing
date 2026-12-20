@@ -1,0 +1,24 @@
+{
+  "problem": "p20",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python class LRUCache with get(key) and put(key, value) in O(1), capacity-bounded, using OrderedDict or a doubly linked list. Include 5 tests exercising eviction.",
+  "finish_reason": "stop",
+  "tokens_generated": 460,
+  "latency_s": 17.2,
+  "output": "Here's a Python implementation of the LRUCache class using OrderedDict:\n\n```python\nfrom collections import OrderedDict\n\nclass LRUCache(OrderedDict):\n    def __init__(self, capacity):\n        super().__init__()\n        self.capacity = capacity\n\n    def get(self, key):\n        if key not in self:\n            return -1\n        self.move_to_end(key)\n        return self[key]\n\n    def put(self, key, value):\n        if key in self:\n            self.move_to_end(key)\n        self[key] = value\n        if len(self) > self.capacity:\n            self.popitem(last=False)\n```\n\nHere's a test suite for the LRUCache class:\n\n```python\nimport unittest\n\nclass TestLRUCache(unittest.TestCase):\n    def test_get(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        self.assertEqual(cache.get(1), 1)\n        self.assertEqual(cache.get(2), 2)\n        self.assertEqual(cache.get(3), -1)\n\n    def test_put(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(1), 1)\n        self.assertEqual(cache.get(2), 2)\n        self.assertEqual(cache.get(3), -1)\n\n    def test_eviction(self):\n        cache = LRUCache(2)\n        cache.put(1, 1)\n        cache.put(2, 2)\n        cache.put(3, 3)\n        self.assertEqual(cache.get(1), 1)\n        self.assertEqual(cache.get(2), 2)\n        self.assertEqual(cache.get(3), -1)\n        self.assertEqual(cache.get(4), -1)\n\nif __name__ == '__main__':\n    unittest.main()\n```\n\nThis implementation uses an OrderedDict to maintain the order of elements based on their access time. The `get` method moves the accessed element to the end of the list, and the `put` method adds a new element or updates an existing one. If the cache reaches its capacity, the least recently used element is removed.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 180,
+      "ngram4_ratio": 0.113,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 62,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 3
+    }
+  }
+}

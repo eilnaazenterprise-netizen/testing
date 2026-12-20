@@ -1,0 +1,24 @@
+{
+  "problem": "p20",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python class LRUCache with get(key) and put(key, value) in O(1), capacity-bounded, using OrderedDict or a doubly linked list. Include 5 tests exercising eviction.",
+  "finish_reason": "stop",
+  "tokens_generated": 638,
+  "latency_s": 23.1,
+  "output": "Here is a Python implementation of the LRUCache class:\n\n```python\nfrom collections import OrderedDict\n\nclass LRUCache(OrderedDict):\n    def __init__(self, capacity):\n        self.capacity = capacity\n\n    def get(self, key):\n        if key in self:\n            self.move_to_end(key)\n            return self[key]\n        return -1\n\n    def put(self, key, value):\n        if key in self:\n            self.move_to_end(key)\n        self[key] = value\n        if len(self) > self.capacity:\n            self.popitem(last=False)\n```\n\nThis class uses an OrderedDict to maintain the order of the keys. The `get` method moves the key to the end of the list if it exists, and returns the value. The `put` method adds a new key-value pair to the end of the list. If the key already exists, it moves the key to the end of the list. If the length of the list exceeds the capacity, it removes the least recently used item (the first item in the list) using the `popitem(last=False)` method.\n\nHere are 5 tests exercising eviction:\n\n```python\ndef test_get():\n    cache = LRUCache(2)\n    cache.put(1, 1)\n    assert cache.get(1) == 1\n    cache.put(2, 2)\n    assert cache.get(1) == -1\n    assert cache.get(2) == 2\n\ndef test_put():\n    cache = LRUCache(2)\n    cache.put(1, 1)\n    cache.put(2, 2)\n    assert cache.get(1) == 1\n    cache.put(3, 3)\n    assert cache.get(2) == -1\n    assert cache.get(3) == 3\n\ndef test_eviction():\n    cache = LRUCache(2)\n    cache.put(1, 1)\n    cache.put(2, 2)\n    cache.put(3, 3)\n    assert cache.get(1) == 1\n    assert cache.get(2) == 2\n    assert cache.get(3) == 3\n    assert cache.get(4) == -1\n\ndef test_eviction_with_get():\n    cache = LRUCache(2)\n    cache.put(1, 1)\n    cache.put(2, 2)\n    cache.get(1)\n    assert cache.get(2) == 2\n    assert cache.get(3) == -1\n\ndef test_eviction_with_put():\n    cache = LRUCache(2)\n    cache.put(1, 1)\n    cache.put(2, 2)\n    cache.put(3, 3)\n    assert cache.get(1) == 1\n    assert cache.get(2) == 2\n    assert cache.get(3) == 3\n    assert cache.get(4) == -1\n```\n\nThese tests cover the basic functionality of the LRUCache class, including getting and putting items, and the eviction of least recently used items.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 285,
+      "ngram4_ratio": 0.191,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 75,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 4
+    }
+  }
+}

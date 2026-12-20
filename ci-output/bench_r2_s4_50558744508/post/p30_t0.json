@@ -1,0 +1,26 @@
+{
+  "problem": "p30",
+  "category": "search-backtracking",
+  "trial": 0,
+  "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+  "finish_reason": "stop",
+  "tokens_generated": 718,
+  "latency_s": 26.1,
+  "output": "Here's a Python implementation of a BFS maze solver. The maze is represented as a 2D list where 0 represents an open cell and 1 represents a wall. The path is found from the start point (S) to the goal point (G) using a breadth-first search algorithm.\n\n```python\nfrom collections import deque\n\ndef bfs_maze(maze, start, goal):\n    rows, cols = len(maze), len(maze[0])\n    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n    \n    # Initialize the queue with the start point\n    queue = deque([(start, [])])\n    \n    # Dictionary to keep track of visited cells\n    visited = {start}\n    \n    while queue:\n        current, path = queue.popleft()\n        \n        # If we reach the goal, return the path\n        if current == goal:\n            return path\n        \n        # Explore all possible directions\n        for dr, dc in directions:\n            new_row, new_col = current[0] + dr, current[1] + dc\n            \n            # Check if the new cell is within bounds and not a wall\n            if 0 <= new_row < rows and 0 <= new_col < cols and maze[new_row][new_col] == 0:\n                # Add the new cell to the queue and the path\n                queue.append(((new_row, new_col), path + [current]))\n                # Mark the new cell as visited\n                visited.add((new_row, new_col))\n\n# Example maze\nmaze = [\n    [0, 1, 0, 0, 0, 0, 0, 0, 0],\n    [0, 1, 1, 1, 1, 1, 1, 1, 0],\n    [0, 1, 0, 0, 0, 0, 0, 0, 0],\n    [0, 1, 1, 1, 1, 1, 1, 1, 0],\n    [0, 1, 0, 0, 0, 0, 0, 0, 0],\n    [0, 1, 1, 1, 1, 1, 1, 1, 0],\n    [0, 0, 0, 0, 0, 0, 0, 0, 0],\n    [0, 1, 1, 1, 1, 1, 1, 1, 0],\n    [0, 0, 0, 0, 0, 0, 0, 0, 0]\n]\n\n# Start and goal points\nstart = (0, 0)\ngoal = (9, 9)\n\n# Find the shortest path\npath = bfs_maze(maze, start, goal)\n\nif path:\n    print(\"Shortest path:\", path)\nelse:\n    print(\"No path found\")\n```\n\nThis code defines a function `bfs_maze` that takes a maze, a start point, and a goal point as input. It uses a queue to perform BFS and a dictionary to keep track of visited cells. The function returns the shortest path from the start to the goal as a list of coordinates. If no path is found, it returns `None`.",
+  "loop": {
+    "loop": true,
+    "types": [
+      "char_repeat"
+    ],
+    "unit": ", 0, 0",
+    "metrics": {
+      "n_words": 369,
+      "ngram4_ratio": 0.172,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 60,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 4
+    }
+  }
+}

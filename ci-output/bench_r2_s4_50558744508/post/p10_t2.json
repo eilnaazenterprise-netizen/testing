@@ -1,0 +1,24 @@
+{
+  "problem": "p10",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 554,
+  "latency_s": 20.1,
+  "output": "```python\nfrom collections import deque\n\ndef topological_sort(nodes, edges):\n    # Initialize in-degree for each node\n    in_degree = {node: 0 for node in nodes}\n    \n    # Build adjacency list\n    adj_list = {node: [] for node in nodes}\n    for u, v in edges:\n        adj_list[u].append(v)\n        in_degree[v] += 1\n    \n    # Initialize queue with nodes having zero in-degree\n    queue = deque([node for node in nodes if in_degree[node] == 0])\n    \n    # Perform topological sort\n    sorted_nodes = []\n    while queue:\n        node = queue.popleft()\n        sorted_nodes.append(node)\n        \n        # Decrease in-degree for adjacent nodes\n        for neighbor in adj_list[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n    \n    # Check for cycles\n    if len(sorted_nodes) != len(nodes):\n        raise ValueError(\"Cycle detected in the graph\")\n    \n    return sorted_nodes\n\n# Demo with 6 nodes\nnodes = ['A', 'B', 'C', 'D', 'E', 'F']\nedges = [('A', 'B'), ('A', 'C'), ('B', 'D'), ('C', 'E'), ('D', 'F'), ('E', 'F')]\ntry:\n    print(\"Topological Sort:\", topological_sort(nodes, edges))\nexcept ValueError as e:\n    print(e)\n```\n\n### Explanation:\n1. **Initialization**:\n   - `in_degree` dictionary keeps track of the number of incoming edges for each node.\n   - `adj_list` dictionary represents the graph, where each key is a node and its value is a list of nodes it points to.\n   - `queue` deque is used to perform BFS, starting with nodes that have no incoming edges.\n\n2. **BFS**:\n   - Nodes with zero in-degree are added to the queue.\n   - For each node in the queue, it is removed, and its neighbors' in-degree is decremented. If a neighbor's in-degree becomes zero, it is added to the queue.\n   - This process continues until the queue is empty.\n\n3. **Cycle Detection**:\n   - If the number of nodes in the sorted list is less than the total number of nodes, a cycle was detected, and a `ValueError` is raised.\n\n4. **Demo**:\n   - The `topological_sort` function is called with a list of nodes and a list of edges.\n   - The sorted list of nodes is printed, or an error message is displayed if a cycle is detected.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 320,
+      "ngram4_ratio": 0.013,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 60,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1
+    }
+  }
+}
