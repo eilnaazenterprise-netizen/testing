@@ -1,0 +1,31 @@
+{
+  "problem": "p13",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that checks whether parentheses, brackets and braces in an input string are correctly balanced, e.g. '()[]{}' true, '([)]' false. Include an error position return.",
+  "finish_reason": "stop",
+  "tokens_generated": 394,
+  "latency_s": 18.9,
+  "output": "```python\ndef is_balanced(s):\n    # Define the mapping of opening and closing characters\n    mapping = {')': '(', ']': '[', '}': '{'}\n    # Initialize a stack to keep track of opening characters\n    stack = []\n    \n    # Iterate through each character in the string\n    for char in s:\n        # If the character is an opening parenthesis, bracket, or brace, push it onto the stack\n        if char in mapping.values():\n            stack.append(char)\n        # If the character is a closing parenthesis, bracket, or brace, check if the stack is empty\n        elif char in mapping:\n            if not stack or mapping[char] != stack.pop():\n                # If the stack is empty or the top of the stack doesn't match the corresponding opening character, return False\n                return False, s.index(char)  # Return False and the index of the first unmatched character\n        else:\n            # If the character is not a parenthesis, bracket, or brace, return False\n            return False, -1\n    \n    # If the stack is empty, all characters were matched correctly\n    return True, -1\n\n# Test cases\nprint(is_balanced(\"()\"))  # True\nprint(is_balanced(\"([)]\"))  # False, with error position 2\nprint(is_balanced(\"({[]})\"))  # True\nprint(is_balanced(\"([{]\"))  # False, with error position 2\n```\n\nThis Python function `is_balanced` takes a string `s` as input and returns a tuple. The first element of the tuple is a boolean indicating whether the string is balanced (True or False). The second element is the index of the first unmatched character if the string is not balanced, or -1 if the string is balanced. The function uses a stack to keep track of opening characters and ensures that each one is properly closed in the correct order.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 262,
+      "ngram4_ratio": 0.089,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
