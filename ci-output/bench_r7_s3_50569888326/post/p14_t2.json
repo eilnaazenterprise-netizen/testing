@@ -1,0 +1,26 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 654,
+  "latency_s": 17.4,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef roman_to_int(s):\n    # Define the mapping of Roman numerals to their integer values\n    roman_to_int = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    # Initialize the result to 0\n    result = 0\n    \n    # Iterate over the string from right to left\n    for i in range(len(s) - 1, -1, -1):\n        # If the current numeral is less than the next numeral, subtract it from the result\n        if i < len(s) - 1 and roman_to_int[s[i]] < roman_to_int[s[i + 1]]:\n            result -= roman_to_int[s[i]]\n        else:\n            # Otherwise, add the value of the numeral to the result\n            result += roman_to_int[s[i]]\n    \n    return result\n\ndef int_to_roman(n):\n    # Define the mapping of integers to Roman numerals\n    int_to_roman = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')\n    ]\n    \n    # Initialize the result string\n    roman = ''\n    \n    # Iterate over the mapping in reverse order\n    for value, numeral in int_to_roman:\n        # While the value can be subtracted from the number\n        while n >= value:\n            # Append the numeral to the result\n            roman += numeral\n            # Subtract the value from the number\n            n -= value\n    \n    return roman\n\n# Test cases\nprint(roman_to_int('MCMXCIV'))  # Output: 1994\nprint(int_to_roman(1994))  # Output: MCMXCIV\nprint(roman_to_int('LVIII'))  # Output: 58\nprint(roman_to_int('IX'))   # Output: 9\nprint(roman_to_int('XLIX'))  # Output: 49\nprint(roman_to_int('XCIX'))  # Output: 99\nprint(roman_to_int('MCMXCIV'))  # Output: 1994\n```\n\nThis code defines two functions, `roman_to_int` and `int_to_roman`, which convert between Roman numerals and integers. The `roman_to_int` function iterates over the Roman numeral string from right to left, subtracting values when necessary. The `int_to_roman` function constructs the Roman numeral string by iterating over a list of tuples containing integer values and their corresponding Roman numerals.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 299,
+      "ngram4_ratio": 0.03,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 62,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}

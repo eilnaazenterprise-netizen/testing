@@ -1,0 +1,26 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 376,
+  "latency_s": 12.4,
+  "output": "Here is a Python script that reads a text file and prints the 10 most frequent words in the file, excluding words shorter than 3 characters:\n\n```python\nimport re\nfrom collections import Counter\n\ndef count_words(file_path):\n    # Read the file and remove punctuation\n    with open(file_path, 'r') as file:\n        text = file.read()\n        text = re.sub(r'[^\\w\\s]', '', text)\n\n    # Split the text into words\n    words = text.split()\n\n    # Count the frequency of each word\n    word_counts = Counter(words)\n\n    # Filter out words shorter than 3 characters\n    filtered_word_counts = {word: count for word, count in word_counts.items() if len(word) >= 3}\n\n    # Get the 10 most common words\n    most_common_words = filtered_word_counts.most_common(10)\n\n    # Print the results\n    for word, count in most_common_words:\n        print(f'{word}: {count}')\n\n# Example usage\ncount_words('example.txt')\n```\n\nIn this script, we first read the contents of the file and remove any punctuation using a regular expression. We then split the text into words and count the frequency of each word using the `Counter` class from the `collections` module. We filter out words that are shorter than 3 characters using a dictionary comprehension. Finally, we print the 10 most common words and their counts.\n\nTo use this script, save it to a file (e.g., `count_words.py`), and run it from the command line with the path to the text file as an argument:\n\n```sh\npython count_words.py example.txt\n```\n\nThis will output the 10 most common words in the file `example.txt`, excluding any words that are shorter than 3 characters.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 241,
+      "ngram4_ratio": 0.059,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 41,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

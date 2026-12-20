@@ -1,0 +1,26 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 334,
+  "latency_s": 11.0,
+  "output": "Here is a Python script that reads a text file, counts the frequency of each word, and prints the 10 most frequent words:\n\n```python\nimport re\nfrom collections import Counter\n\ndef read_file(filename):\n    with open(filename, 'r') as file:\n        return file.read()\n\ndef count_words(text):\n    words = re.findall(r'\\b\\w+\\b', text.lower())\n    return Counter(words)\n\ndef print_top_words(counts, n):\n    for word, count in counts.most_common(n):\n        print(f\"{word}: {count}\")\n\nif __name__ == \"__main__\":\n    filename = 'input.txt'\n    text = read_file(filename)\n    counts = count_words(text)\n    print_top_words(counts, 10)\n```\n\nIn this script, we first define a function `read_file` that reads the contents of a file and returns it as a string. We then define a function `count_words` that takes a string of text and returns a `Counter` object containing the frequency of each word. The `most_common` method of the `Counter` object is used to get the top `n` most common words.\n\nFinally, we define a `print_top_words` function that takes a `Counter` object and an integer `n`, and prints the top `n` most common words along with their counts.\n\nTo use this script, you would need to create a file called `input.txt` in the same directory as your Python script, and add some text to it. The script will then read the file, count the words, and print the top 10 most frequent words.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 207,
+      "ngram4_ratio": 0.015,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 30,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
