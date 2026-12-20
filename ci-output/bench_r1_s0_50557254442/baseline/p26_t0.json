@@ -1,0 +1,24 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 380,
+  "latency_s": 13.3,
+  "output": "Here is a simple example of a FastAPI REST API with the required endpoints:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query, Path, Body\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n# In-memory storage\nitems = []\n\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n    price: float\n    tax: float = 0.10\n\n@app.get(\"/items\", response_model=list[Item])\nasync def get_items(page: int = Query(1, ge=1), page_size: int = Query(10, ge=1)):\n    start = (page - 1) * page_size\n    end = start + page_size\n    return items[start:end]\n\n@app.post(\"/items\", response_model=Item)\nasync def create_item(item: Item = Body(...)):\n    items.append(item)\n    return item\n```\n\nIn this example, we have a FastAPI app with two endpoints: `/items` and `/items`. The `/items` endpoint returns a list of items, paginated by `page` and `page_size`. The `/items` endpoint also accepts a new item to be created.\n\nThe `Item` class is a Pydantic model that defines the structure of the items. The `Item` class is used to validate the data sent in the request body.\n\nThe `items` list is used as the in-memory storage for the items. When a new item is created, it is added to the list.\n\nTo run the FastAPI app, you can use the following command:\n\n```python\nuvicorn main:app --reload\n```\n\nThis will start the FastAPI app on `http://127.0.0.1:8000`. You can then test the endpoints using tools like Postman or curl.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 218,
+      "ngram4_ratio": 0.005,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 42,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1
+    }
+  }
+}

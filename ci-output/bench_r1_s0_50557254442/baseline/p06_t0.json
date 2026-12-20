@@ -1,0 +1,24 @@
+{
+  "problem": "p06",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python function that returns the first 30 Fibonacci numbers as a list, starting from 0 and 1.",
+  "finish_reason": "stop",
+  "tokens_generated": 602,
+  "latency_s": 20.9,
+  "output": "```python\ndef fibonacci_sequence():\n    \"\"\"\n    Returns the first 30 Fibonacci numbers as a list.\n    \n    The Fibonacci sequence is a series of numbers where each number is the sum of the two preceding ones, usually starting with 0 and 1.\n    \n    Returns:\n    list: A list containing the first 30 Fibonacci numbers.\n    \"\"\"\n    fib_sequence = [0, 1]\n    while len(fib_sequence) < 30:\n        next_fib = fib_sequence[-1] + fib_sequence[-2]\n        fib_sequence.append(next_fib)\n    return fib_sequence\n\n# Check function to verify the correctness of the generated function\ndef check_fibonacci():\n    expected_sequence = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181, 6765, 10946, 17711, 28657, 46368, 75025, 121393, 196418, 317811, 514229, 832040, 1346269, 2178309, 3524578, 5702887, 9227465, 14930352, 24157817, 39088169, 63245986, 102334155, 165580141, 267944194, 433494437, 701408733, 1134903170, 1836311903]\n    assert fibonacci_sequence() == expected_sequence, \"The function did not return the expected Fibonacci sequence.\"\n    print(\"The function works correctly!\")\n\n# Run the check function to verify the solution\ncheck_fibonacci()\n```\n\nThis Python code snippet defines a function `fibonacci_sequence` that generates the first 30 Fibonacci numbers. It uses a while loop to calculate each Fibonacci number by summing the last two numbers in the sequence and appends it to the list. The `check_fibonacci` function is used to verify the correctness of the `fibonacci_sequence` function by comparing its output against the expected Fibonacci sequence.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 217,
+      "ngram4_ratio": 0.033,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 27,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1
+    }
+  }
+}

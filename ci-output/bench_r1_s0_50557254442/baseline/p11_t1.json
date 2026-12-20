@@ -1,0 +1,24 @@
+{
+  "problem": "p11",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python implementation of Dijkstra's shortest path on a weighted directed graph given as adjacency list, returning distances from a source node. Include a demo.",
+  "finish_reason": "stop",
+  "tokens_generated": 455,
+  "latency_s": 15.2,
+  "output": "Here is a Python implementation of Dijkstra's shortest path algorithm. This implementation uses a priority queue to efficiently find the next node to visit.\n\n```python\nimport heapq\n\ndef dijkstra(graph, start):\n    # Initialize distances to infinity\n    distances = {node: float('inf') for node in graph}\n    distances[start] = 0\n    \n    # Priority queue to store nodes to visit\n    priority_queue = [(0, start)]\n    \n    while priority_queue:\n        current_distance, current_node = heapq.heappop(priority_queue)\n        \n        if current_distance > distances[current_node]:\n            continue\n        \n        for neighbor, weight in graph[current_node].items():\n            distance = current_distance + weight\n            \n            if distance < distances[neighbor]:\n                distances[neighbor] = distance\n                heapq.heappush(priority_queue, (distance, neighbor))\n    \n    return distances\n\n# Demo\ngraph = {\n    'A': {'B': 1, 'C': 4},\n    'B': {'A': 1, 'C': 2, 'D': 5},\n    'C': {'A': 4, 'B': 2, 'D': 1},\n    'D': {'B': 5, 'C': 1}\n}\n\nstart = 'A'\nprint(dijkstra(graph, start))\n```\n\nThis code first initializes a dictionary `distances` to store the shortest distance from the source node to each node in the graph. It then initializes a priority queue with the source node and its distance as 0. \n\nThe while loop continues until the priority queue is empty. In each iteration, it pops the node with the smallest distance from the priority queue. If the distance of the current node is greater than the distance stored in the `distances` dictionary, it skips to the next iteration.\n\nIf the distance of the current node is not greater than the distance stored in the `distances` dictionary, it updates the distance of the neighbor node if the new distance is smaller. It then pushes the neighbor node and its new distance to the priority queue.\n\nFinally, the function returns the `distances` dictionary, which contains the shortest distance from the source node to each node in the graph.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 280,
+      "ngram4_ratio": 0.083,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 47,
+      "max_identical_line_count": 14,
+      "top_content_line_count": 1
+    }
+  }
+}

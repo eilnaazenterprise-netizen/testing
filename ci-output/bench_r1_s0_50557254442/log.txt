@@ -1,0 +1,69 @@
+round=1 phase=baseline shard=0/5 problems=['p01', 'p06', 'p11', 'p16', 'p21', 'p26', 'p31', 'p36'] trials=3
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:   0%|          |  0.00B / 1.12GB            [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes:           |  0.00B            
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:   1%|          | 5.91MB / 1.12GB            [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: 3         | 36.2MB            
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:   7%|6         | 77.7MB / 1.12GB,  582kB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: 7         | 84.4MB, 3.57MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: #3        |  152MB, 10.3MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:  15%|#5        |  170MB / 1.12GB, 11.0MB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ##4       |  278MB, 15.9MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ####      |  455MB, 26.7MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:  24%|##4       |  269MB / 1.12GB, 19.3MB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: #####5    |  620MB, 43.5MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:  36%|###6      |  403MB / 1.12GB, 25.3MB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ######9   |  782MB, 59.0MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file:  48%|####8     |  537MB / 1.12GB, 38.0MB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ########4 |  946MB, 74.0MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: #########7| 1.09GB, 89.0MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file: 100%|##########| 1.12GB / 1.12GB, 56.4MB/s  [Aqwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ##########| 1.11GB,  103MB/s  qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: downloading bytes: ##########| 1.11GB,  103MB/s  
+qwen2.5-coder-1.5b-instruct-q4_k_m.gguf: reconstructing file: 100%|##########| 1.12GB / 1.12GB,  105MB/s  
+model: /home/runner/.cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-1.5B-Instruct-GGUF/snapshots/f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+  [baseline] p01 trial 0: loop=True types=['hit_max_tokens', 'ident_line_x76'] tokens=2048 82.0s
+  [baseline] p01 trial 1: loop=True types=['hit_max_tokens', 'ident_line_x84'] tokens=2048 80.8s
+  [baseline] p01 trial 2: loop=True types=['hit_max_tokens', 'ident_line_x95'] tokens=2048 81.8s
+  [baseline] p06 trial 0: loop=False types=[] tokens=602 20.9s
+  [baseline] p06 trial 1: loop=False types=[] tokens=153 4.9s
+  [baseline] p06 trial 2: loop=False types=[] tokens=153 4.9s
+  [baseline] p11 trial 0: loop=False types=[] tokens=337 11.5s
+  [baseline] p11 trial 1: loop=False types=[] tokens=455 15.2s
+  [baseline] p11 trial 2: loop=False types=[] tokens=301 9.9s
+  [baseline] p16 trial 0: loop=True types=['char_repeat', 'hit_max_tokens'] tokens=2048 81.3s
+  [baseline] p16 trial 1: loop=True types=['line_repeat'] tokens=570 19.4s
+  [baseline] p16 trial 2: loop=False types=[] tokens=496 16.7s
+  [baseline] p21 trial 0: loop=False types=[] tokens=678 23.9s
+  [baseline] p21 trial 1: loop=False types=[] tokens=557 18.9s
+  [baseline] p21 trial 2: loop=False types=[] tokens=592 20.2s
+  [baseline] p26 trial 0: loop=False types=[] tokens=380 13.3s
+  [baseline] p26 trial 1: loop=False types=[] tokens=336 11.1s
+  [baseline] p26 trial 2: loop=False types=[] tokens=377 12.5s
+  [baseline] p31 trial 0: loop=False types=[] tokens=653 23.1s
+  [baseline] p31 trial 1: loop=False types=[] tokens=628 21.5s
+  [baseline] p31 trial 2: loop=True types=['char_repeat', 'line_repeat'] tokens=674 23.2s
+  [baseline] p36 trial 0: loop=False types=[] tokens=330 11.4s
+  [baseline] p36 trial 1: loop=False types=[] tokens=352 11.8s
+  [baseline] p36 trial 2: loop=False types=[] tokens=415 14.0s
+[baseline] looped trials: 6/24
+attributing loops for: ['p01', 'p16', 'p31']
+config.json:   0%|          | 0.00/660 [00:00<?, ?B/s]config.json: 100%|##########| 660/660 [00:00<00:00, 5.35MB/s]
+tokenizer_config.json:   0%|          | 0.00/7.30k [00:00<?, ?B/s]tokenizer_config.json: 100%|##########| 7.30k/7.30k [00:00<00:00, 31.1MB/s]
+vocab.json:   0%|          | 0.00/2.78M [00:00<?, ?B/s]vocab.json: 100%|##########| 2.78M/2.78M [00:00<00:00, 105MB/s]
+merges.txt:   0%|          | 0.00/1.67M [00:00<?, ?B/s]merges.txt: 100%|##########| 1.67M/1.67M [00:00<00:00, 201MB/s]
+tokenizer.json:   0%|          | 0.00/7.03M [00:00<?, ?B/s]tokenizer.json: 100%|##########| 7.03M/7.03M [00:00<00:00, 268MB/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+model.safetensors: reconstructing file:   0%|          |  0.00B / 3.09GB            [Amodel.safetensors: downloading bytes:           |  0.00B            model.safetensors: downloading bytes:           |  318kB            model.safetensors: downloading bytes: 2         | 84.4MB,   ???B/s  model.safetensors: downloading bytes: 6         |  190MB, 8.36MB/s  model.safetensors: downloading bytes: 9         |  301MB, 18.7MB/s  
+model.safetensors: reconstructing file:   2%|2         | 67.1MB / 3.09GB            [Amodel.safetensors: downloading bytes: #2        |  400MB, 29.4MB/s  
+model.safetensors: reconstructing file:   9%|8         |  268MB / 3.09GB, 6.58MB/s  [Amodel.safetensors: downloading bytes: #6        |  504MB, 38.9MB/s  
+model.safetensors: reconstructing file:  13%|#3        |  402MB / 3.09GB, 26.2MB/s  [Amodel.safetensors: downloading bytes: #9        |  606MB, 48.7MB/s  
+model.safetensors: reconstructing file:  18%|#8        |  559MB / 3.09GB, 39.0MB/s  [Amodel.safetensors: downloading bytes: ##6       |  812MB, 66.6MB/s  model.safetensors: downloading bytes: ##9       |  923MB, 76.9MB/s  
+model.safetensors: reconstructing file:  27%|##6       |  831MB / 3.09GB, 53.9MB/s  [Amodel.safetensors: downloading bytes: ###3      | 1.03GB, 86.8MB/s  model.safetensors: downloading bytes: ###6      | 1.14GB, 95.8MB/s  model.safetensors: downloading bytes: ####      | 1.25GB,  106MB/s  
+model.safetensors: reconstructing file:  40%|###9      | 1.23GB / 3.09GB, 78.5MB/s  [Amodel.safetensors: downloading bytes: ####6     | 1.44GB,  125MB/s  model.safetensors: downloading bytes: #####     | 1.57GB,  131MB/s  model.safetensors: downloading bytes: #####4    | 1.67GB,  142MB/s  model.safetensors: downloading bytes: #####7    | 1.78GB,  151MB/s  
+model.safetensors: reconstructing file:  51%|#####1    | 1.58GB / 3.09GB,  114MB/s  [A
+model.safetensors: reconstructing file:  57%|#####7    | 1.77GB / 3.09GB,  142MB/s  [Amodel.safetensors: downloading bytes: ######3   | 1.97GB,  166MB/s  model.safetensors: downloading bytes: ######7   | 2.10GB,  174MB/s  
+model.safetensors: reconstructing file:  64%|######3   | 1.97GB / 3.09GB,  158MB/s  [Amodel.safetensors: downloading bytes: #######4  | 2.29GB,  191MB/s  model.safetensors: downloading bytes: #######7  | 2.41GB,  199MB/s  
+model.safetensors: reconstructing file:  72%|#######2  | 2.24GB / 3.09GB,  172MB/s  [Amodel.safetensors: downloading bytes: ########1 | 2.52GB,  207MB/s  model.safetensors: downloading bytes: ########5 | 2.64GB,  216MB/s  
+model.safetensors: reconstructing file:  85%|########5 | 2.64GB / 3.09GB,  194MB/s  [A
+model.safetensors: reconstructing file: 100%|##########| 3.09GB / 3.09GB,  210MB/s  [Amodel.safetensors: downloading bytes: ########6 | 2.68GB,  227MB/s  model.safetensors: downloading bytes: ##########| 2.68GB,  227MB/s  model.safetensors: downloading bytes: ##########| 2.68GB,  227MB/s  
+model.safetensors: reconstructing file: 100%|##########| 3.09GB / 3.09GB,  207MB/s  
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:09,  4.87it/s]Loading weights:  40%|###9      | 135/338 [00:00<00:00, 551.14it/s]Loading weights:  63%|######3   | 214/338 [00:00<00:00, 561.46it/s]Loading weights:  84%|########3 | 283/338 [00:00<00:00, 553.09it/s]Loading weights: 100%|##########| 338/338 [00:00<00:00, 522.53it/s]
+generation_config.json:   0%|          | 0.00/242 [00:00<?, ?B/s]generation_config.json: 100%|##########| 242/242 [00:00<00:00, 1.66MB/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+  attr p01: ok best_layer=0 top_head=[0.5045, 0.5045, 8, 3]
+  attr p16: ok best_layer=0 top_head=[0.7361, 0.7361, 4, 8]
+  attr p31: ok best_layer=28 top_head=[0.4324, 0.4324, 6, 1]
+proposed plan: [[6, 1, 0.5], [6, 3, 0.5], [6, 7, 0.5], [6, 9, 0.5], [4, 8, 0.5], [7, 1, 0.5], [17, 1, 0.5], [6, 11, 0.5], [19, 11, 0.75], [13, 2, 0.75], [8, 3, 0.75], [0, 11, 0.75], [2, 0, 0.75], [3, 3, 0.75], [5, 7, 0.75], [6, 10, 0.75]]
