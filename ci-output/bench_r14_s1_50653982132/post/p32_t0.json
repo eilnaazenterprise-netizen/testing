@@ -1,0 +1,31 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 490,
+  "latency_s": 17.2,
+  "output": "Here is a Python script that uses threading and a bounded queue to process a list of jobs concurrently. The script uses the `queue` module to create a bounded queue and the `threading` module to create worker threads.\n\n```python\nimport queue\nimport threading\n\n# Define the job processing function\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n\n# Create a bounded queue with a maximum size of 4\njob_queue = queue.Queue(maxsize=4)\n\n# Define the number of worker threads\nnum_workers = 4\n\n# Define the list of job IDs\njob_ids = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]\n\n# Function to add jobs to the queue\ndef add_jobs_to_queue():\n    for job_id in job_ids:\n        job_queue.put(job_id)\n\n# Function to run the worker threads\ndef run_workers():\n    for _ in range(num_workers):\n        threading.Thread(target=process_job).start()\n\n# Function to process a job\ndef process_job():\n    while True:\n        try:\n            job_id = job_queue.get(timeout=1)\n            process_job(job_id)\n        except queue.Empty:\n            break\n\n# Function to process a job\ndef process_job(job_id):\n    process_job_function(job_id)\n\n# Function to simulate job processing\ndef process_job_function(job_id):\n    print(f\"Processing job {job_id}\")\n    # Simulate job processing time\n    import time\n    time.sleep(2)\n\n# Main function\ndef main():\n    # Add jobs to the queue\n    add_jobs_to_queue()\n\n    # Start the worker threads\n    run_workers()\n\n    # Wait for all jobs to be processed\n    job_queue.join()\n\n    # Print a sentinel value to indicate the end of the program\n    print(\"All jobs processed.\")\n\n# Run the main function\nif __name__ == \"__main__\":\n    main()\n```\n\nIn this script, we define a `process_job` function that simulates the processing of a job. We then create a bounded queue with a maximum size of 4 jobs. We start 4 worker threads that continuously retrieve jobs from the queue and process them. When all jobs are processed, the main thread prints a sentinel value to indicate the end of the program.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 289,
+      "ngram4_ratio": 0.066,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 69,
+      "max_identical_line_count": 16,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

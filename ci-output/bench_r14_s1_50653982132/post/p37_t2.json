@@ -1,0 +1,31 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 394,
+  "latency_s": 13.8,
+  "output": "Here is a Python script that implements a reverse Polish notation calculator. It uses a stack to evaluate the expressions. It also includes error handling for division by zero and invalid input.\n\n```python\ndef evaluate_postfix(expression):\n    stack = []\n\n    for token in expression.split():\n        if token.isdigit():\n            stack.append(int(token))\n        else:\n            if len(stack) < 2:\n                raise ValueError(\"Invalid expression: not enough operands\")\n\n            b = stack.pop()\n            a = stack.pop()\n\n            if token == '+':\n                stack.append(a + b)\n            elif token == '-':\n                stack.append(a - b)\n            elif token == '*':\n                stack.append(a * b)\n            elif token == '/':\n                if b == 0:\n                    raise ZeroDivisionError(\"Division by zero\")\n                stack.append(a / b)\n\n    if len(stack) != 1:\n        raise ValueError(\"Invalid expression: too many operands\")\n\n    return stack[0]\n\n# Test cases\ntest_cases = [\n    \"3 4 +\",\n    \"10 5 /\",\n    \"2 3 * 4 -\",\n    \"5 2 / 3 +\",\n    \"1 2 3 + *\"\n]\n\nfor expr in test_cases:\n    try:\n        result = evaluate_postfix(expr)\n        print(f\"{expr} = {result}\")\n    except ValueError as e:\n        print(f\"Error: {e}\")\n```\n\nThis script defines a function `evaluate_postfix` that takes a string of space-separated tokens representing a postfix expression and evaluates it. The function uses a stack to keep track of the operands and operators. When it encounters an operator, it pops the last two operands from the stack, applies the operator, and pushes the result back onto the stack. If the expression is valid, the final result is the only element left in the stack. If the expression is invalid, the function raises an appropriate exception.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 241,
+      "ngram4_ratio": 0.025,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 50,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

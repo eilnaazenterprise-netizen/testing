@@ -1,0 +1,31 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 410,
+  "latency_s": 14.0,
+  "output": "Here is a simple Python web crawler that follows the same-domain links up to a depth of 3 and a total of 50 pages. It uses the `urllib.request` module to fetch web pages and the `set` data structure to keep track of visited pages.\n\n```python\nimport urllib.request\nfrom urllib.parse import urlparse, urljoin\n\nvisited = set()\ndepth = 0\ntotal_pages = 0\n\ndef crawl(url):\n    global depth, total_pages\n    if url in visited:\n        return\n    visited.add(url)\n    total_pages += 1\n    print(f\"Visited {url}\")\n\n    try:\n        response = urllib.request.urlopen(url)\n        html = response.read().decode('utf-8')\n        # Process the HTML as needed\n        # For example, extract links from the HTML\n        for link in extract_links(html):\n            if depth < 3 and total_pages < 50:\n                crawl(link)\n    except urllib.error.HTTPError as e:\n        print(f\"Error fetching {url}: {e}\")\n    except urllib.error.URLError as e:\n        print(f\"Error accessing {url}: {e}\")\n\ndef extract_links(html):\n    links = []\n    soup = BeautifulSoup(html, 'html.parser')\n    for a in soup.find_all('a', href=True):\n        link = urljoin(urlparse(url).scheme + '://' + urlparse(url).netloc, a['href'])\n        links.append(link)\n    return links\n\nif __name__ == \"__main__\":\n    start_url = \"https://example.com\"\n    crawl(start_url)\n```\n\nThis code defines a `crawl` function that recursively visits pages, and an `extract_links` function that extracts links from an HTML document. The `visited` set keeps track of pages that have already been crawled, and the `depth` and `total_pages` variables keep track of the current depth and total number of pages visited, respectively. The `main` function starts the crawling process from a specified URL.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 224,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 45,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
