@@ -1,0 +1,26 @@
+{
+  "problem": "p28",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python function solve_n_queens(n) that returns all solutions for n=8 as lists of column positions, using backtracking. Report the total count (92).",
+  "finish_reason": "stop",
+  "tokens_generated": 428,
+  "latency_s": 17.4,
+  "output": "Here is a Python function that uses backtracking to solve the N-Queens problem. It returns all possible solutions and counts them.\n\n```python\ndef solve_n_queens(n):\n    def is_safe(board, row, col):\n        # Check if there is a queen in the same column\n        for i in range(row):\n            if board[i][col] == 1:\n                return False\n        \n        # Check upper left diagonal\n        i, j = row, col\n        while i >= 0 and j >= 0:\n            if board[i][j] == 1:\n                return False\n            i -= 1\n            j -= 1\n        \n        # Check lower left diagonal\n        i, j = row, col\n        while i < n and j >= 0:\n            if board[i][j] == 1:\n                return False\n            i += 1\n            j -= 1\n        \n        return True\n    \n    def backtrack(board, row):\n        if row == n:\n            solutions.append(board[:])\n            return\n        \n        for col in range(n):\n            if is_safe(board, row, col):\n                board[row][col] = 1\n                backtrack(board, row + 1)\n                board[row][col] = 0\n    \n    solutions = []\n    board = [[0 for _ in range(n)] for _ in range(n)]\n    backtrack(board, 0)\n    return solutions\n\n# Test the function\nsolutions = solve_n_queens(8)\nprint(solutions)\nprint(len(solutions))  # Should print 92\n```\n\nThis function works by placing queens one by one in each row, checking if it's safe to place a queen in a given position. If it is, it places the queen and moves to the next row. If it's not safe, it backtracks and tries a different position. When it reaches the end of a row, it means a solution has been found, and it adds the solution to the list of solutions. When all solutions have been found, it returns the list of solutions.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 255,
+      "ngram4_ratio": 0.071,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 51,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}
