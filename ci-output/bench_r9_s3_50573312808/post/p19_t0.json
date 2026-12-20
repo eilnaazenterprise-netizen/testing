@@ -1,0 +1,26 @@
+{
+  "problem": "p19",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+  "finish_reason": "stop",
+  "tokens_generated": 304,
+  "latency_s": 12.2,
+  "output": "```python\nimport re\n\ndef validate_email(email):\n    \"\"\"\n    Validates an email address using a regular expression pattern.\n    \n    Args:\n    email (str): The email address to validate.\n    \n    Returns:\n    bool: True if the email is valid, False otherwise.\n    \"\"\"\n    # Regular expression pattern for validating an email\n    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    \n    # Check if the email matches the pattern\n    if re.match(pattern, email):\n        return True\n    else:\n        return False\n\n# Test the function with 5 valid and 5 invalid email addresses\nvalid_emails = [\"example@example.com\", \"user.name@domain.co.uk\", \"test+user@subdomain.example.com\", \"another.user@example.org\", \"no.tld@domain\"]\ninvalid_emails = [\"no_at_symbol.com\", \"@missing_domain\", \"invalid.email@domain\", \"missing_at_symbol\", \"invalid@domain\"]\n\n# Validate each email\nfor email in valid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n\nfor email in invalid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n```\n\nThis code snippet defines a function `validate_email` that uses a regular expression to check if an email address is valid according to a set of rules. The function is tested with both valid and invalid email addresses to demonstrate its functionality.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 145,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 35,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}

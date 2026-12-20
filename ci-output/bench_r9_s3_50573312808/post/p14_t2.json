@@ -1,0 +1,26 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 582,
+  "latency_s": 23.0,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef roman_to_int(s):\n    # Define the mapping of Roman numerals to their integer values\n    roman_to_int = {\n        'M': 1000, 'CM': 900, 'D': 500, 'CD': 400,\n        'C': 100, 'XC': 90, 'L': 50, 'XL': 40,\n        'X': 10, 'IX': 9, 'V': 5, 'IV': 4, 'I': 1\n    }\n    \n    result = 0\n    i = 0\n    while i < len(s):\n        # Check if the current character is followed by a larger Roman numeral\n        if i + 1 < len(s) and roman_to_int[s[i]] < roman_to_int[s[i+1]]:\n            result += roman_to_int[s[i+1]] - roman_to_int[s[i]]\n            i += 2\n        else:\n            result += roman_to_int[s[i]]\n            i += 1\n    \n    return result\n\ndef int_to_roman(n):\n    # Define the mapping of integers to Roman numerals\n    int_to_roman = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')\n    ]\n    \n    roman = ''\n    for value, numeral in int_to_roman:\n        while n >= value:\n            roman += numeral\n            n -= value\n    \n    return roman\n\n# Test cases\nprint(roman_to_int('MCMXCIV'))  # Output: 1994\nprint(int_to_roman(1994))  # Output: MCMXCIV\n\nfor i in range(1, 4001):\n    print(f\"{i} -> {roman_to_int(int_to_roman(i))}\")\n```\n\nThis code includes two functions: `roman_to_int` and `int_to_roman`. The `roman_to_int` function takes a string of Roman numerals and converts it to an integer. The `int_to_roman` function takes an integer and converts it to a string of Roman numerals. The code also includes tests for edge cases, such as converting 1994 to \"MCMXCIV\" and converting \"MCMXCIV\" back to 1994.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 241,
+      "ngram4_ratio": 0.017,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 49,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
