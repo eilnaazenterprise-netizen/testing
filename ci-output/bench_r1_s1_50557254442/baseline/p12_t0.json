@@ -1,0 +1,24 @@
+{
+  "problem": "p12",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python function length_of_longest_substring(s) that finds the longest substring without repeating characters, with O(n) complexity. Test on 'abcabcbb' and 'bbbbb'.",
+  "finish_reason": "stop",
+  "tokens_generated": 337,
+  "latency_s": 14.1,
+  "output": "Here is a Python function that finds the longest substring without repeating characters:\n\n```python\ndef length_of_longest_substring(s):\n    if not s:\n        return 0\n\n    start = 0\n    max_length = 0\n    char_index_map = {}\n\n    for end in range(len(s)):\n        if s[end] in char_index_map and char_index_map[s[end]] >= start:\n            start = char_index_map[s[end]] + 1\n\n        char_index_map[s[end]] = end\n        max_length = max(max_length, end - start + 1)\n\n    return max_length\n```\n\nThis function works by maintaining a sliding window of characters. The `start` variable keeps track of the beginning of the current window, and `max_length` keeps track of the length of the longest substring found so far. The `char_index_map` dictionary keeps track of the last index at which each character was seen.\n\nAs we iterate through the string, if we encounter a character that is already in the current window, we move the start of the window to the right of the last occurrence of that character. This ensures that the window always contains unique characters.\n\nFinally, we update `max_length` with the length of the current window.\n\nHere are the test cases:\n\n```python\nprint(length_of_longest_substring('abcabcbb'))  # Output: 3\nprint(length_of_longest_substring('bbbbb'))  # Output: 1\n```\n\nThis function should work in O(n) time complexity, as each character is processed at most twice (once when it is first encountered and once when it is encountered again).",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 211,
+      "ngram4_ratio": 0.014,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 35,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1
+    }
+  }
+}
