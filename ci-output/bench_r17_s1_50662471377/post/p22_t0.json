@@ -1,0 +1,31 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 468,
+  "latency_s": 22.7,
+  "output": "Here is a simple Python web crawler that uses the `urllib.request` module to fetch web pages. It follows the same-domain links up to a depth of 3 and a total of 50 pages. It uses a set to keep track of visited pages to avoid revisiting the same page.\n\n```python\nimport urllib.request\nimport re\nfrom collections import deque\n\ndef fetch_page(url):\n    try:\n        response = urllib.request.urlopen(url)\n        return response.read().decode('utf-8')\n    except urllib.error.HTTPError as e:\n        print(f\"Failed to fetch {url}: {e}\")\n        return None\n\ndef extract_links(html):\n    links = []\n    soup = BeautifulSoup(html, 'html.parser')\n    for link in soup.find_all('a', href=True):\n        href = link['href']\n        if href.startswith('http') and href not in visited:\n            links.append(href)\n    return links\n\ndef crawl(url, depth, max_pages):\n    global visited\n    if depth > 3 or len(visited) >= max_pages:\n        return\n    visited.add(url)\n    print(f\"Visiting {url}\")\n    html = fetch_page(url)\n    if html:\n        extract_links = extract_links(html)\n        for link in extract_links:\n            crawl(link, depth + 1, max_pages)\n\nif __name__ == \"__main__\":\n    start_url = \"https://example.com\"\n    max_depth = 3\n    max_pages = 50\n    visited = set()\n    crawl(start_url, 0, max_pages)\n```\n\nThis script does the following:\n\n1. `fetch_page(url)`: Fetches the HTML content of the given URL.\n2. `extract_links(html)`: Extracts all the links from the HTML content.\n3. `crawl(url, depth, max_pages)`: Recursively crawls the web starting from the given URL. It stops if the depth exceeds 3 or if the number of pages visited reaches 50.\n\nPlease note that this is a very basic implementation and does not handle all edge cases. For example, it does not follow relative links, it does not handle redirects, and it does not handle cookies or sessions. You may need to add additional error handling and functionality depending on your specific requirements.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 265,
+      "ngram4_ratio": 0.004,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 51,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

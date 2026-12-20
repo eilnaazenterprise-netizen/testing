@@ -1,0 +1,31 @@
+{
+  "problem": "p42",
+  "category": "error-fixing",
+  "trial": 1,
+  "prompt": "This Python function is broken:\n\n    def retry_until_success(fn, max_attempts):\n        attempts = 0\n        while attempts < max_attempts:\n            result = fn()\n            if result:\n                return result\n        return None\n\nIt never terminates when fn() keeps failing. Fix the bug (one line), and state in one sentence what was wrong. Output the corrected function only.",
+  "finish_reason": "stop",
+  "tokens_generated": 171,
+  "latency_s": 7.7,
+  "output": "The function `retry_until_success` does not handle exceptions. It simply retries the function without any error handling. To fix this, we need to wrap the function call in a try-except block. Here's the corrected function:\n\n```python\ndef retry_until_success(fn, max_attempts):\n    attempts = 0\n    while attempts < max_attempts:\n        try:\n            return fn()\n        except Exception as e:\n            attempts += 1\n            if attempts >= max_attempts:\n                return None\n```\n\nIn this corrected version, the function will keep calling `fn` until it succeeds or until it has reached the maximum number of attempts. If an exception occurs during the function call, the function will increment the attempt count and retry the function. If the maximum number of attempts is reached without the function succeeding, the function will return `None`.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 121,
+      "ngram4_ratio": 0.008,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 15,
+      "max_identical_line_count": 2,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

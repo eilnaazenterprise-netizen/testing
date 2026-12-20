@@ -1,0 +1,31 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 552,
+  "latency_s": 26.8,
+  "output": "Here is a Python script that uses threading and a bounded queue to process a list of jobs. The script creates a pool of 4 worker threads that process jobs from the queue. When all jobs are processed, the main thread sends a sentinel value to the queue to indicate that no more jobs will be added.\n\n```python\nimport threading\nimport time\nimport random\n\n# Define a job class to hold job data\nclass Job:\n    def __init__(self, id):\n        self.id = id\n\n# Define a worker class to process jobs\nclass Worker(threading.Thread):\n    def __init__(self, queue):\n        threading.Thread.__init__(self)\n        self.queue = queue\n\n    def run(self):\n        while True:\n            # Get a job from the queue\n            job = self.queue.get()\n            if job is None:\n                break\n            # Process the job\n            print(f\"Processing job {job.id}\")\n            time.sleep(random.uniform(1, 3))  # Simulate job processing time\n            # Signal that the job is done\n            self.queue.task_done()\n\n# Create a bounded queue with a maximum size of 10\njob_queue = queue.Queue(maxsize=10)\n\n# Create a list of job IDs\njob_ids = [f\"job_{i}\" for i in range(12)]\n\n# Create a pool of worker threads\nworkers = [Worker(job_queue) for _ in range(4)]\n\n# Start all worker threads\nfor worker in workers:\n    worker.start()\n\n# Add jobs to the queue\nfor job_id in job_ids:\n    job = Job(job_id)\n    job_queue.put(job)\n\n# Wait for all jobs to be processed\njob_queue.join()\n\n# Send a sentinel value to indicate that no more jobs will be added\nfor _ in range(4):\n    job_queue.put(None)\n\n# Wait for all worker threads to finish\nfor worker in workers:\n    worker.join()\n```\n\nIn this script, we define a `Job` class to hold the data for each job. We also define a `Worker` class that inherits from `threading.Thread`. The `Worker` class has a `run` method that continuously retrieves jobs from the queue and processes them. When a job is done, it signals the queue that the job is complete using the `task_done` method.\n\nThe main part of the script creates a bounded queue with a maximum size of 10, creates a list of job IDs, and starts 4 worker threads. It then adds jobs to the queue and waits for all jobs to be processed. Finally, it sends a sentinel value to each worker to indicate that no more jobs will be added to the queue.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 370,
+      "ngram4_ratio": 0.071,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 63,
+      "max_identical_line_count": 14,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

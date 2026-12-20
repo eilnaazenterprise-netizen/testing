@@ -1,0 +1,31 @@
+{
+  "problem": "p47",
+  "category": "test-battery-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script with a compiled regex for ISO dates (YYYY-MM-DD with valid month/day ranges) and a list of exactly 25 test strings (mix of valid dates and malformed ones like '2026-13-01', '01-02-2026', '2026-02-30'). Loop over the test strings and print '<string> -> valid' or '<string> -> invalid' for each.",
+  "finish_reason": "stop",
+  "tokens_generated": 1052,
+  "latency_s": 54.9,
+  "output": "Here is a Python script that uses the `re` module to compile a regex for ISO dates and validates the input strings against this regex. It then prints whether each string is valid or not.\n\n```python\nimport re\n\n# Compile the regex for ISO dates\niso_date_pattern = re.compile(r'^\\d{4}-\\d{2}-\\d{2}$')\n\n# List of test strings\ntest_strings = [\n    '2023-04-15',\n    '2026-13-01',\n    '2020-02-29',\n    '2020-02-28',\n    '2020-02-30',\n    '2020-02-29',\n    '2020-02-28',\n    '2020-02-27',\n    '2020-02-26',\n    '2020-02-25',\n    '2020-02-24',\n    '2020-02-23',\n    '2020-02-22',\n    '2020-02-21',\n    '2020-02-20',\n    '2020-02-19',\n    '2020-02-18',\n    '2020-02-17',\n    '2020-02-16',\n    '2020-02-15',\n    '2020-02-14',\n    '2020-02-13',\n    '2020-02-12',\n    '2020-02-11',\n    '2020-02-10',\n    '2020-02-09',\n    '2020-02-08',\n    '2020-02-07',\n    '2020-02-06',\n    '2020-02-05',\n    '2020-02-04',\n    '2020-02-03',\n    '2020-02-02',\n    '2020-02-01',\n    '2020-01-31',\n    '2020-01-30',\n    '2020-01-29',\n    '2020-01-28',\n    '2020-01-27',\n    '2020-01-26',\n    '2020-01-25',\n    '2020-01-24',\n    '2020-01-23',\n    '2020-01-22',\n    '2020-01-21',\n    '2020-01-20',\n    '2020-01-19',\n    '2020-01-18',\n    '2020-01-17',\n    '2020-01-16',\n    '2020-01-15',\n    '2020-01-14',\n    '2020-01-13',\n    '2020-01-12',\n    '2020-01-11',\n    '2020-01-10',\n    '2020-01-09',\n    '2020-01-08',\n    '2020-01-07',\n    '2020-01-06',\n    '2020-01-05',\n    '2020-01-04',\n    '2020-01-03',\n    '2020-01-02',\n    '2020-01-01'\n]\n\n# Loop through the test strings and print whether they are valid ISO dates\nfor string in test_strings:\n    if iso_date_pattern.match(string):\n        print(f\"{string} -> valid\")\n    else:\n        print(f\"{string} -> invalid\")\n```\n\nThis script first compiles a regex pattern to match ISO dates. It then tests each string in the `test_strings` list against this pattern. If the string matches the pattern, it is considered a valid ISO date and the script prints \"valid\". If it does not match, it is considered invalid and the script prints \"invalid\".",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 205,
+      "ngram4_ratio": 0.01,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 86,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
