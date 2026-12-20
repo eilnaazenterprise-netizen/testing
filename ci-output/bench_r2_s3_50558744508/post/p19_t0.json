@@ -1,0 +1,24 @@
+{
+  "problem": "p19",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+  "finish_reason": "stop",
+  "tokens_generated": 347,
+  "latency_s": 9.4,
+  "output": "```python\nimport re\n\ndef validate_email(email):\n    \"\"\"\n    Validates an email address using a regular expression.\n    \n    The regular expression checks for a valid email format:\n    - Starts with alphanumeric characters (including underscores and dots)\n    - Followed by an '@' symbol\n    - Followed by alphanumeric characters (including dots)\n    - Ends with a domain name (e.g., .com, .org, .net)\n    \"\"\"\n    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    if re.match(pattern, email):\n        return True\n    else:\n        return False\n\n# Test the function with 5 valid and 5 invalid email addresses\nvalid_emails = [\"example@example.com\", \"user.name@domain.co.uk\", \"another.email@subdomain.com\", \"test+user@domain.org\", \"no.tld\"]\ninvalid_emails = [\"no_at_symbol.com\", \"@missingdomain\", \"invalid@domain\", \"invalid@domain.\", \"invalid@domain..com\", \"invalid@domain.com.\", \"invalid@domain..com\"]\n\nfor email in valid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n\nfor email in invalid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n```\n\nThis Python code defines a function `validate_email` that uses a regular expression to validate an email address. The regular expression checks for a pattern that matches typical email formats. The function returns `True` if the email is valid and `False` otherwise. The code then tests this function with a list of valid and invalid email addresses, printing the results.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 167,
+      "ngram4_ratio": 0.018,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 31,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 2
+    }
+  }
+}

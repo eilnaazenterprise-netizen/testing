@@ -1,0 +1,24 @@
+{
+  "problem": "p29",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python program that solves the Tower of Hanoi for 4 disks with 3 pegs, printing each move, using recursion, and reports the minimum number of moves.",
+  "finish_reason": "stop",
+  "tokens_generated": 275,
+  "latency_s": 7.2,
+  "output": "```python\ndef hanoi(n, source, auxiliary, target):\n    \"\"\"\n    Solves the Tower of Hanoi problem using recursion.\n    \n    Parameters:\n    n (int): The number of disks.\n    source (str): The source peg.\n    auxiliary (str): The auxiliary peg.\n    target (str): The target peg.\n    \"\"\"\n    if n == 1:\n        print(f\"Move disk 1 from {source} to {target}\")\n        return 1\n    else:\n        moves = 0\n        moves += hanoi(n-1, source, target, auxiliary)\n        print(f\"Move disk {n} from {source} to {target}\")\n        moves += hanoi(n-1, auxiliary, source, target)\n        return moves\n\ndef main():\n    n = 4\n    total_moves = hanoi(n, 'A', 'B', 'C')\n    print(f\"Total moves: {total_moves}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\nThis Python program defines a recursive function `hanoi` to solve the Tower of Hanoi problem for 4 disks. It prints each move and returns the total number of moves required. The `main` function initializes the number of disks and calls `hanoi` to solve the problem, then prints the total number of moves.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 148,
+      "ngram4_ratio": 0.034,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 31,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1
+    }
+  }
+}

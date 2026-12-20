@@ -1,0 +1,24 @@
+{
+  "problem": "p24",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python CLI tool using argparse that counts words, lines and characters in a file, with flags --words --lines --chars, and shows help text. Include a demo invocation.",
+  "finish_reason": "stop",
+  "tokens_generated": 347,
+  "latency_s": 9.2,
+  "output": "```python\nimport argparse\n\ndef count_words(file_path):\n    with open(file_path, 'r') as file:\n        return len(file.read().split())\n\ndef count_lines(file_path):\n    with open(file_path, 'r') as file:\n        return len(file.readlines())\n\ndef count_chars(file_path):\n    with open(file_path, 'r') as file:\n        return len(file.read())\n\ndef main():\n    parser = argparse.ArgumentParser(description='Count words, lines, and characters in a file.')\n    parser.add_argument('file_path', type=str, help='Path to the file to count')\n    parser.add_argument('--words', action='store_true', help='Count words')\n    parser.add_argument('--lines', action='store_true', help='Count lines')\n    parser.add_argument('--chars', action='store_true', help='Count characters')\n\n    args = parser.parse_args()\n\n    if args.words:\n        print(f'Words: {count_words(args.file_path)}')\n    if args.lines:\n        print(f'Lines: {count_lines(args.file_path)}')\n    if args.chars:\n        print(f'Characters: {count_chars(args.file_path)}')\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Demo Invocation**:\n```sh\npython word_line_char_counter.py example.txt --words --lines --chars\n```\n\nThis script defines a CLI tool that counts the number of words, lines, and characters in a specified file. It uses the `argparse` module to handle command-line arguments. The `main` function parses the arguments and calls the appropriate functions to count the specified items. The script is designed to be self-contained and clear, with a straightforward usage example provided.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 152,
+      "ngram4_ratio": 0.06,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 41,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 3
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "subdir": "post",
+  "n_problems": 8,
+  "n_trials": 24,
+  "n_looped_trials": 0,
+  "loop_rate": 0.0,
+  "per_problem": {
+    "p04": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p09": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p14": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p19": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p24": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p29": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p34": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p39": {
+      "trials": 3,
+      "loops": 0
+    }
+  },
+  "trials": [
+    {
+      "problem": "p04",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 508,
+      "finish": "stop",
+      "latency_s": 14.1,
+      "ngram4_ratio": 0.028
+    },
+    {
+      "problem": "p04",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 401,
+      "finish": "stop",
+      "latency_s": 10.4,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p04",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 533,
+      "finish": "stop",
+      "latency_s": 14.2,
+      "ngram4_ratio": 0.013
+    },
+    {
+      "problem": "p09",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 391,
+      "finish": "stop",
+      "latency_s": 10.5,
+      "ngram4_ratio": 0.02
+    },
+    {
+      "problem": "p09",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 182,
+      "finish": "stop",
+      "latency_s": 4.6,
+      "ngram4_ratio": 0.018
+    },
+    {
+      "problem": "p09",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 444,
+      "finish": "stop",
+      "latency_s": 11.6,
+      "ngram4_ratio": 0.038
+    },
+    {
+      "problem": "p14",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 691,
+      "finish": "stop",
+      "latency_s": 19.8,
+      "ngram4_ratio": 0.021
+    },
+    {
+      "problem": "p14",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 543,
+      "finish": "stop",
+      "latency_s": 14.5,
+      "ngram4_ratio": 0.009
+    },
+    {
+      "problem": "p14",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 517,
+      "finish": "stop",
+      "latency_s": 13.7,
+      "ngram4_ratio": 0.071
+    },
+    {
+      "problem": "p19",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 347,
+      "finish": "stop",
+      "latency_s": 9.4,
+      "ngram4_ratio": 0.018
+    },
+    {
+      "problem": "p19",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 447,
+      "finish": "stop",
+      "latency_s": 12.0,
+      "ngram4_ratio": 0.023
+    },
+    {
+      "problem": "p19",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 330,
+      "finish": "stop",
+      "latency_s": 8.7,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p24",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 379,
+      "finish": "stop",
+      "latency_s": 10.2,
+      "ngram4_ratio": 0.055
+    },
+    {
+      "problem": "p24",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 347,
+      "finish": "stop",
+      "latency_s": 9.2,
+      "ngram4_ratio": 0.06
+    },
+    {
+      "problem": "p24",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 375,
+      "finish": "stop",
+      "latency_s": 10.4,
+      "ngram4_ratio": 0.049
+    },
+    {
+      "problem": "p29",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 432,
+      "finish": "stop",
+      "latency_s": 12.3,
+      "ngram4_ratio": 0.069
+    },
+    {
+      "problem": "p29",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 242,
+      "finish": "stop",
+      "latency_s": 6.3,
+      "ngram4_ratio": 0.028
+    },
+    {
+      "problem": "p29",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 275,
+      "finish": "stop",
+      "latency_s": 7.2,
+      "ngram4_ratio": 0.034
+    },
+    {
+      "problem": "p34",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 280,
+      "finish": "stop",
+      "latency_s": 7.4,
+      "ngram4_ratio": 0.068
+    },
+    {
+      "problem": "p34",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 386,
+      "finish": "stop",
+      "latency_s": 10.1,
+      "ngram4_ratio": 0.077
+    },
+    {
+      "problem": "p34",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 290,
+      "finish": "stop",
+      "latency_s": 7.4,
+      "ngram4_ratio": 0.085
+    },
+    {
+      "problem": "p39",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 443,
+      "finish": "stop",
+      "latency_s": 11.9,
+      "ngram4_ratio": 0.008
+    },
+    {
+      "problem": "p39",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 374,
+      "finish": "stop",
+      "latency_s": 9.8,
+      "ngram4_ratio": 0.005
+    },
+    {
+      "problem": "p39",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 310,
+      "finish": "stop",
+      "latency_s": 8.1,
+      "ngram4_ratio": 0.037
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "problem": "p24",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python CLI tool using argparse that counts words, lines and characters in a file, with flags --words --lines --chars, and shows help text. Include a demo invocation.",
+  "finish_reason": "stop",
+  "tokens_generated": 375,
+  "latency_s": 10.4,
+  "output": "```python\nimport argparse\n\ndef count_words(file_path):\n    with open(file_path, 'r') as file:\n        return len(file.read().split())\n\ndef count_lines(file_path):\n    with open(file_path, 'r') as file:\n        return len(file.readlines())\n\ndef count_chars(file_path):\n    with open(file_path, 'r') as file:\n        return len(file.read())\n\ndef main():\n    parser = argparse.ArgumentParser(description='Count words, lines, and characters in a file.')\n    parser.add_argument('file_path', type=str, help='Path to the file to be counted.')\n    parser.add_argument('--words', action='store_true', help='Count words.')\n    parser.add_argument('--lines', action='store_true', help='Count lines.')\n    parser.add_argument('--chars', action='store_true', help='Count characters.')\n\n    args = parser.parse_args()\n\n    if not args.words and not args.lines and not args.chars:\n        parser.error('At least one of --words, --lines, or --chars must be specified.')\n\n    file_path = args.file_path\n\n    if args.words:\n        print(f'Words: {count_words(file_path)}')\n    if args.lines:\n        print(f'Lines: {count_lines(file_path)}')\n    if args.chars:\n        print(f'Characters: {count_chars(file_path)}')\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Demo Invocation**:\n```sh\npython count_file.py example.txt --words --lines --chars\n```\n\nThis script defines a CLI tool that takes a file path and optional flags to count words, lines, and characters in the file. It uses the `argparse` module to handle command-line arguments and file operations. The `main` function parses the arguments, counts the specified elements, and prints the results.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 166,
+      "ngram4_ratio": 0.049,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 46,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 3
+    }
+  }
+}

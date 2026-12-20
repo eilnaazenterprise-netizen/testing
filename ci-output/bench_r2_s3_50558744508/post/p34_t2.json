@@ -1,0 +1,24 @@
+{
+  "problem": "p34",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python quicksort implementation with a demo list of 12 unsorted integers, plus its time complexity explanation in 3 sentences.",
+  "finish_reason": "stop",
+  "tokens_generated": 290,
+  "latency_s": 7.4,
+  "output": "```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + middle + quicksort(right)\n\n# Demo list\ndemo_list = [10, 7, 8, 9, 1, 5]\nprint(\"Unsorted list:\", demo_list)\nsorted_list = quicksort(demo_list)\nprint(\"Sorted list:\", sorted_list)\n\n# Time complexity explanation:\n# The time complexity of quicksort is O(n log n) in the average case, O(n^2) in the worst case, and O(n log n) in the best case.\n# In the average case, the pivot is chosen randomly, which minimizes the number of comparisons needed. In the worst case, the pivot is always the smallest or largest element, leading to a recursive call with a subarray of size n-1, which is the worst-case scenario. In the best case, the pivot is chosen such that it divides the array into two equal halves, resulting in a time complexity of O(n log n).\n# The space complexity of quicksort is O(log n) due to the recursion stack.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 191,
+      "ngram4_ratio": 0.085,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 20,
+      "max_identical_line_count": 2,
+      "top_content_line_count": 1
+    }
+  }
+}

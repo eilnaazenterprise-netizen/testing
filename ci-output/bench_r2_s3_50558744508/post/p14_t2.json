@@ -1,0 +1,24 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 517,
+  "latency_s": 13.7,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef roman_to_int(s):\n    # Mapping of Roman numerals to integers\n    roman_to_int = {\n        'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000\n    }\n    # Initialize the result\n    result = 0\n    # Iterate over the string\n    for i in range(len(s)):\n        # If the current numeral is less than the next numeral, subtract it\n        if i < len(s) - 1 and roman_to_int[s[i]] < roman_to_int[s[i+1]]:\n            result -= roman_to_int[s[i]]\n        else:\n            result += roman_to_int[s[i]]\n    return result\n\ndef int_to_roman(n):\n    # Mapping of integers to Roman numerals\n    int_to_roman = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')\n    ]\n    # Initialize the result\n    result = ''\n    # Iterate over the mapping\n    for value, numeral in int_to_roman:\n        # While the value can be subtracted from n\n        while n >= value:\n            # Add the numeral to the result\n            result += numeral\n            # Subtract the value from n\n            n -= value\n    return result\n\n# Test cases\nprint(roman_to_int('MCMXCIV'))  # Output: 1994\nprint(int_to_roman(1994))  # Output: MCMXCIV\n```\n\nThe `roman_to_int` function works by iterating over the string and adding the corresponding integer value to the result. If the current numeral is less than the next numeral, it subtracts the current numeral's value from the result instead of adding it.\n\nThe `int_to_roman` function works by iterating over the mapping of integers to Roman numerals and adding the corresponding numeral to the result while subtracting the integer value from the input number.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 258,
+      "ngram4_ratio": 0.071,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 46,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 2
+    }
+  }
+}
