@@ -1,0 +1,31 @@
+{
+  "problem": "p28",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python function solve_n_queens(n) that returns all solutions for n=8 as lists of column positions, using backtracking. Report the total count (92).",
+  "finish_reason": "stop",
+  "tokens_generated": 432,
+  "latency_s": 16.3,
+  "output": "Here is a Python function that uses backtracking to solve the N-Queens problem. It returns all possible solutions and counts them.\n\n```python\ndef solve_n_queens(n):\n    def is_safe(board, row, col):\n        # Check this row on left side\n        for i in range(col):\n            if board[row][i] == 1:\n                return False\n\n        # Check upper diagonal on left side\n        for i, j in zip(range(row, -1, -1), range(col, -1, -1)):\n            if board[i][j] == 1:\n                return False\n\n        # Check lower diagonal on left side\n        for i, j in zip(range(row, n, 1), range(col, -1, -1)):\n            if board[i][j] == 1:\n                return False\n\n        return True\n\n    def solve(board, col):\n        # Base case: If all queens are placed\n        if col == n:\n            solutions.append(board[:])\n            return\n\n        # Try placing the queen in all rows one by one\n        for i in range(n):\n            if is_safe(board, i, col):\n                # Place the queen\n                board[i][col] = 1\n\n                # Recur to place rest of the queens\n                solve(board, col + 1)\n\n                # Backtrack\n                board[i][col] = 0\n\n    solutions = []\n    board = [[0 for _ in range(n)] for _ in range(n)]\n    solve(board, 0)\n    return solutions\n\n# Test the function\nsolutions = solve_n_queens(8)\nprint(\"Total solutions:\", len(solutions))\n```\n\nThis code defines a function `solve_n_queens` that uses backtracking to find all possible solutions to the N-Queens problem. It uses a helper function `is_safe` to check if a queen can be placed at a given position. The `solve` function recursively places queens on the board and backtracks when it finds a solution. The total number of solutions is printed at the end.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 244,
+      "ngram4_ratio": 0.079,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 51,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

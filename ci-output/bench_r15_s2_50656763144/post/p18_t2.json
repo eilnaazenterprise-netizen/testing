@@ -1,0 +1,34 @@
+{
+  "problem": "p18",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python JSON parser (recursive descent, no json module) supporting objects, arrays, strings, numbers, true/false/null. Include tests for nested structures.",
+  "finish_reason": "stop",
+  "tokens_generated": 1252,
+  "latency_s": 54.0,
+  "output": "Here is a Python JSON parser that supports objects, arrays, strings, numbers, true, false, and null. It uses recursion to handle nested structures.\n\n```python\nimport json\n\nclass JSONParser:\n    def __init__(self, data):\n        self.data = data\n        self.index = 0\n\n    def parse(self):\n        return self.parse_value()\n\n    def parse_value(self):\n        if self.data[self.index] == '{':\n            return self.parse_object()\n        elif self.data[self.index] == '[':\n            return self.parse_array()\n        elif self.data[self.index] in ['\"', \"'\"]:\n            return self.parse_string()\n        elif self.data[self.index].isdigit():\n            return self.parse_number()\n        elif self.data[self.index] in ['t', 'T']:\n            return self.parse_true()\n        elif self.data[self.index] in ['f', 'F']:\n            return self.parse_false()\n        elif self.data[self.index] in ['n', 'N']:\n            return self.parse_null()\n        else:\n            raise ValueError(f\"Unexpected character at index {self.index}\")\n\n    def parse_object(self):\n        self.index += 1  # Skip opening brace\n        obj = {}\n        while self.data[self.index] != '}':\n            key = self.parse_string()\n            self.index += 1  # Skip colon\n            value = self.parse_value()\n            obj[key] = value\n            if self.data[self.index] == ',':\n                self.index += 1  # Skip comma\n            else:\n                break\n        self.index += 1  # Skip closing brace\n        return obj\n\n    def parse_array(self):\n        self.index += 1  # Skip opening bracket\n        arr = []\n        while self.data[self.index] != ']':\n            value = self.parse_value()\n            arr.append(value)\n            if self.data[self.index] == ',':\n                self.index += 1  # Skip comma\n            else:\n                break\n        self.index += 1  # Skip closing bracket\n        return arr\n\n    def parse_string(self):\n        start = self.index\n        while self.data[self.index] != '\"' and self.index < len(self.data):\n            self.index += 1\n        if self.data[self.index] != '\"':\n            raise ValueError(\"String is not properly closed\")\n        return self.data[start:self.index]\n\n    def parse_number(self):\n        start = self.index\n        while self.index < len(self.data) and self.data[self.index].isdigit():\n            self.index += 1\n        return float(self.data[start:self.index])\n\n    def parse_true(self):\n        self.index += 1\n        return True\n\n    def parse_false(self):\n        self.index += 1\n        return False\n\n    def parse_null(self):\n        self.index += 1\n        return None\n\n    def parse_value(self):\n        return self.parse_number() if self.data[self.index].isdigit() else self.parse_string()\n\n    def parse(self):\n        return self.parse_value()\n\n    def parse_string(self):\n        start = self.index\n        while self.data[self.index] != '\"' and self.index < len(self.data):\n            self.index += 1\n        if self.data[self.index] != '\"':\n            raise ValueError(\"String is not properly closed\")\n        return self.data[start:self.index]\n\n    def parse_number(self):\n        start = self.index\n        while self.index < len(self.data) and self.data[self.index].isdigit():\n            self.index += 1\n        return float(self.data[start:self.index])\n\n    def parse_value(self):\n        if self.data[self.index] in ['\"', \"'\"]:\n            return self.parse_string()\n        elif self.data[self.index] in ['{', '[']:\n            return self.parse_object_or_array()\n        elif self.data[self.index] in ['t', 'T']:\n            return self.parse_true()\n        elif self.data[self.index] in ['f', 'F']:\n            return self.parse_false()\n        elif self.data[self.index] in ['n', 'N']:\n            return self.parse_null()\n        else:\n            raise ValueError(f\"Unexpected character at index {self.index}\")\n\n    def parse_object(self):\n        return self.parse_value()\n\n    def parse_array(self):\n        return self.parse_value()\n\n    def parse_string(self):\n        return self.parse_value()\n\n    def parse_number(self):\n        return self.parse_value()\n\n    def parse_true(self):\n        return self.parse_value()\n\n    def parse_false(self):\n        return self.parse_value()\n\n    def parse_null(self):\n        return self.parse_value()\n\n    def parse_value(self):\n        return self.parse_number() if self.data[self.index].isdigit() else self.parse_string()\n\n    def parse_number(self):\n        return self.parse_integer() if self.data[self.index].isdigit() else self.parse_float()\n\n    def parse_integer(self):\n        start = self.index\n        while self.index < len(self.data) and self.data[self.index].isdigit():\n            self.index += 1\n        return int(self.data[start:self.index])\n\n    def parse_float(self):\n        start = self.index\n        while self.index < len(self.data) and self.data[self.index].isdigit():\n            self.index += 1\n        if self.data[self.index] == '.':\n            self.index += 1\n            while self.index < len(self.data) and self.data[self.index].isdigit():\n                self.index += 1\n            return float(self.data[start:self.index])\n        else:\n            raise ValueError(\"Invalid number format\")\n\n# Test the parser\njson_data = '{\"name\": \"John\", \"age\": 30, \"children\": [\"Alice\", \"Bob\"]}'\nparser = JSONParser(json_data)\nparsed_data = parser.parse()\nprint(parsed_data)\n```\n\nThis code defines a `JSONParser` class that can parse JSON data and convert it into a Python dictionary. It uses recursion to handle nested structures. The `parse` method is the entry point for parsing the JSON data, and it calls the `parse_value` method to handle the actual parsing of the JSON value. The `parse_value` method calls the appropriate parsing method based on the current character in the JSON data.",
+  "loop": {
+    "loop": false,
+    "severity": "mild",
+    "types": [
+      "ident_line_x9",
+      "mild"
+    ],
+    "unit": "return self.parse_value()",
+    "metrics": {
+      "n_words": 539,
+      "ngram4_ratio": 0.271,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 172,
+      "max_identical_line_count": 29,
+      "top_content_line_count": 9,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
