@@ -1,0 +1,26 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 398,
+  "latency_s": 17.0,
+  "output": "Here is a Python script that uses threading and a bounded queue to process a list of 12 job ids in parallel. The script uses a sentinel value to indicate the end of the job list.\n\n```python\nimport threading\nimport queue\n\n# Define a sentinel value\nSENTINEL = object()\n\n# Define a function to process a job\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n\n# Define a function to run the worker threads\ndef worker(q):\n    while True:\n        job = q.get()\n        if job is SENTINEL:\n            break\n        process_job(job)\n        q.task_done()\n\n# Create a bounded queue with a maximum size of 4\nq = queue.Queue(maxsize=4)\n\n# Create a list of job ids\njob_ids = list(range(1, 13))\n\n# Start the worker threads\nfor _ in range(4):\n    t = threading.Thread(target=worker, args=(q,))\n    t.daemon = True\n    t.start()\n\n# Add jobs to the queue\nfor job_id in job_ids:\n    q.put(job_id)\n\n# Add the sentinel value to the queue to indicate the end of the job list\nq.put(SENTINEL)\n\n# Wait for all jobs to be processed\nq.join()\n\nprint(\"All jobs have been processed.\")\n```\n\nIn this script, we define a `process_job` function that simply prints the job id. We also define a `worker` function that continuously retrieves jobs from the queue and processes them until it receives the sentinel value. The `worker` function is a daemon thread, which means it will terminate when the main program exits.\n\nWe then create a list of job ids and start 4 worker threads. We add the job ids to the queue and add the sentinel value to indicate the end of the job list. Finally, we wait for all jobs to be processed using the `join` method of the queue.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 273,
+      "ngram4_ratio": 0.07,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 50,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
