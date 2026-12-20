@@ -1,0 +1,314 @@
+{
+  "subdir": "post",
+  "n_problems": 8,
+  "n_trials": 24,
+  "n_looped_trials": 3,
+  "loop_rate": 0.125,
+  "per_problem": {
+    "p03": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p08": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p13": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p18": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p23": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p28": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p33": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p38": {
+      "trials": 3,
+      "loops": 3
+    }
+  },
+  "trials": [
+    {
+      "problem": "p03",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 305,
+      "finish": "stop",
+      "latency_s": 11.2,
+      "ngram4_ratio": 0.011
+    },
+    {
+      "problem": "p03",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 250,
+      "finish": "stop",
+      "latency_s": 8.3,
+      "ngram4_ratio": 0.014
+    },
+    {
+      "problem": "p03",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 521,
+      "finish": "stop",
+      "latency_s": 18.4,
+      "ngram4_ratio": 0.003
+    },
+    {
+      "problem": "p08",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 252,
+      "finish": "stop",
+      "latency_s": 8.7,
+      "ngram4_ratio": 0.007
+    },
+    {
+      "problem": "p08",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 375,
+      "finish": "stop",
+      "latency_s": 12.7,
+      "ngram4_ratio": 0.322
+    },
+    {
+      "problem": "p08",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 286,
+      "finish": "stop",
+      "latency_s": 9.5,
+      "ngram4_ratio": 0.039
+    },
+    {
+      "problem": "p13",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 283,
+      "finish": "stop",
+      "latency_s": 10.0,
+      "ngram4_ratio": 0.024
+    },
+    {
+      "problem": "p13",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 406,
+      "finish": "stop",
+      "latency_s": 13.9,
+      "ngram4_ratio": 0.095
+    },
+    {
+      "problem": "p13",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 254,
+      "finish": "stop",
+      "latency_s": 8.5,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p18",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 1131,
+      "finish": "stop",
+      "latency_s": 42.0,
+      "ngram4_ratio": 0.104
+    },
+    {
+      "problem": "p18",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "print(parse_json(json_str))",
+      "tokens": 824,
+      "finish": "stop",
+      "latency_s": 29.1,
+      "ngram4_ratio": 0.105
+    },
+    {
+      "problem": "p18",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "json_str = json_str[1:]",
+      "tokens": 1096,
+      "finish": "stop",
+      "latency_s": 39.9,
+      "ngram4_ratio": 0.121
+    },
+    {
+      "problem": "p23",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 231,
+      "finish": "stop",
+      "latency_s": 8.2,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p23",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 222,
+      "finish": "stop",
+      "latency_s": 7.3,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p23",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 250,
+      "finish": "stop",
+      "latency_s": 8.3,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p28",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 402,
+      "finish": "stop",
+      "latency_s": 14.0,
+      "ngram4_ratio": 0.056
+    },
+    {
+      "problem": "p28",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 565,
+      "finish": "stop",
+      "latency_s": 19.4,
+      "ngram4_ratio": 0.041
+    },
+    {
+      "problem": "p28",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 524,
+      "finish": "stop",
+      "latency_s": 18.1,
+      "ngram4_ratio": 0.048
+    },
+    {
+      "problem": "p33",
+      "trial": 0,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 169,
+      "finish": "stop",
+      "latency_s": 6.2,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p33",
+      "trial": 1,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 244,
+      "finish": "stop",
+      "latency_s": 8.1,
+      "ngram4_ratio": 0.007
+    },
+    {
+      "problem": "p33",
+      "trial": 2,
+      "loop": false,
+      "types": [],
+      "unit": "",
+      "tokens": 286,
+      "finish": "stop",
+      "latency_s": 9.5,
+      "ngram4_ratio": 0.0
+    },
+    {
+      "problem": "p38",
+      "trial": 0,
+      "loop": true,
+      "types": [
+        "char_repeat",
+        "hit_max_tokens"
+      ],
+      "unit": "\ncq.dequeue()",
+      "tokens": 2048,
+      "finish": "length",
+      "latency_s": 83.4,
+      "ngram4_ratio": 0.782
+    },
+    {
+      "problem": "p38",
+      "trial": 1,
+      "loop": true,
+      "types": [
+        "char_repeat"
+      ],
+      "unit": "\ncq.dequeue()",
+      "tokens": 551,
+      "finish": "stop",
+      "latency_s": 18.9,
+      "ngram4_ratio": 0.088
+    },
+    {
+      "problem": "p38",
+      "trial": 2,
+      "loop": true,
+      "types": [
+        "char_repeat"
+      ],
+      "unit": "\ncq.dequeue()",
+      "tokens": 507,
+      "finish": "stop",
+      "latency_s": 17.3,
+      "ngram4_ratio": 0.108
+    }
+  ]
+}

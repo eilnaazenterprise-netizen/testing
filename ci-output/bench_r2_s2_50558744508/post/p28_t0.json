@@ -1,0 +1,24 @@
+{
+  "problem": "p28",
+  "category": "search-backtracking",
+  "trial": 0,
+  "prompt": "Write a Python function solve_n_queens(n) that returns all solutions for n=8 as lists of column positions, using backtracking. Report the total count (92).",
+  "finish_reason": "stop",
+  "tokens_generated": 402,
+  "latency_s": 14.0,
+  "output": "```python\ndef solve_n_queens(n):\n    def is_safe(board, row, col):\n        # Check if there is a queen in the same column\n        for i in range(row):\n            if board[i][col] == 1:\n                return False\n        \n        # Check upper left diagonal\n        for i, j in zip(range(row, -1, -1), range(col, -1, -1)):\n            if board[i][j] == 1:\n                return False\n        \n        # Check lower right diagonal\n        for i, j in zip(range(row, n, 1), range(col, -1, -1)):\n            if board[i][j] == 1:\n                return False\n        \n        return True\n\n    def backtrack(board, row):\n        if row == n:\n            solutions.append(board[:])\n            return\n        \n        for col in range(n):\n            if is_safe(board, row, col):\n                board[row][col] = 1\n                backtrack(board, row + 1)\n                board[row][col] = 0\n\n    solutions = []\n    board = [[0] * n for _ in range(n)]\n    backtrack(board, 0)\n    return solutions\n\n# Example usage\nn = 8\nsolutions = solve_n_queens(n)\nprint(f\"Total solutions for n={n}: {len(solutions)}\")\n```\n\nThis Python code defines a function `solve_n_queens` that uses backtracking to find all solutions to the N-Queens problem for a given board size `n`. The `is_safe` function checks if placing a queen at a given position is safe, considering the constraints of the N-Queens problem. The `backtrack` function recursively places queens on the board and backtracks when necessary. The solutions are stored in a list and returned. The example usage at the end demonstrates how to call the function and print the total number of solutions for `n=8`.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 218,
+      "ngram4_ratio": 0.056,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 43,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 2
+    }
+  }
+}
