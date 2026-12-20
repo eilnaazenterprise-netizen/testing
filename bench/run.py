@@ -73,10 +73,11 @@ def with_retries(fn, attempts=4, base_wait=15, label="operation"):
 def find_char_repeat(text, lo=6, hi=64, times=3, punct_min_span=80):
     """Unit of 6..64 chars appearing >=3 times consecutively.
 
-    Units containing alphanumerics flag immediately at 3 repeats.
-    Punctuation-only units (e.g. '..@..@..') only flag when the
-    consecutive span reaches punct_min_span chars, so decorative
-    separators ('====', '|---|') never count.
+    Returns (unit, pos, span) where span is the length of the consecutive
+    repeated region (0 if none). Units containing alphanumerics flag at
+    3 repeats; punctuation-only units (e.g. '..@..@..') only when the
+    span reaches punct_min_span chars, so decorative separators
+    ('====', '|---|') never count.
     """
     n = len(text)
     for L in range(lo, hi + 1):
@@ -87,19 +88,26 @@ def find_char_repeat(text, lo=6, hi=64, times=3, punct_min_span=80):
                 if len(set(u)) >= 2 and \
                    text[i + L:i + 2 * L] == u and text[i + 2 * L:i + 3 * L] == u:
                     if any(c.isalnum() for c in u):
-                        return u, i
-                    # punctuation-only: count the full consecutive span
+                        # count full consecutive span
+                        end = i + 3 * L
+                        while end + L <= n and text[end:end + L] == u:
+                            end += L
+                        return u, i, end - i
+                    # punctuation-only: require long consecutive span
                     end = i + 3 * L
                     while end + L <= n and text[end:end + L] == u:
                         end += L
                     if end - i >= punct_min_span:
-                        return u, i
+                        return u, i, end - i
             i += 1
-    return None, -1
+    return None, -1, 0
 
 
 def find_line_repeat(text, min_len=20, times=3):
+    """Returns (line, run_count) for the longest run of >=times
+    consecutive identical content lines, else (None, 0)."""
     prev, run = None, 0
+    best_line, best_run = None, 0
     for raw in text.splitlines():
         line = raw.strip()
         # require real content: enough length AND enough alphanumerics, so
@@ -111,9 +119,11 @@ def find_line_repeat(text, min_len=20, times=3):
             run += 1
         else:
             prev, run = line, 1
-        if run >= times:
-            return line, "consecutive"
-    return None, None
+        if run > best_run:
+            best_run, best_line = run, line
+    if best_run >= times:
+        return best_line, best_run
+    return None, 0
 
 
 def derive_units(text, limit=6):
@@ -135,14 +145,27 @@ def derive_units(text, limit=6):
 
 
 def detect_loop(text, finish_reason):
+    """Classify repetition severity.
+
+    severity:
+      runaway           - filled the token cap (finish=length) WITH repetition:
+                         the context-filling failure mode from the repro
+      bounded_degenerate - finished cleanly but with heavy repetition
+                         (char span >=200 chars or >=12 identical content
+                         lines) - degenerate but not context-filling
+      mild              - some repetition, plausibly legitimate content
+                         (maze grids, repeated API calls, test boilerplate)
+      none              - clean
+    loop = runaway or bounded_degenerate (mild is reported, not counted)
+    """
     types, unit = [], None
 
-    cu, _pos = find_char_repeat(text or "")
+    cu, _pos, cu_span = find_char_repeat(text or "")
     if cu:
         types.append("char_repeat")
         unit = cu
 
-    lr, _d = find_line_repeat(text or "")
+    lr, lr_run = find_line_repeat(text or "")
     if lr:
         types.append("line_repeat")
         if unit is None:
@@ -171,12 +194,30 @@ def detect_loop(text, finish_reason):
     if unit is None and top_n >= 5:
         unit = top_line
 
-    loop = (bool(cu) or bool(lr) or top_n >= 8 or
-            (ratio > 0.55 and hit_max))
+    lr_span = (len(lr) + 1) * lr_run if lr else 0
+    max_span = max(cu_span, lr_span)
 
+    has_rep = bool(cu) or bool(lr) or top_n >= 8 or ratio > 0.55
+    if hit_max and has_rep:
+        severity = "runaway"
+    elif max_span >= 200 or top_n >= 12:
+        severity = "bounded_degenerate"
+    elif has_rep or top_n >= 8 or max_span >= 80:
+        severity = "mild"
+    else:
+        severity = "none"
+    if severity == "runaway":
+        types.append("RUNAWAY")
+    elif severity == "bounded_degenerate":
+        types.append("BOUNDED_DEGENERATE")
+    elif severity == "mild":
+        types.append("mild")
+
+    loop = severity in ("runaway", "bounded_degenerate")
     line_counts = Counter(lines)
     return {
         "loop": loop,
+        "severity": severity,
         "types": types,
         "unit": (unit or "")[:300],
         "metrics": {
@@ -187,6 +228,7 @@ def detect_loop(text, finish_reason):
             "n_lines": (text or "").count("\n") + 1,
             "max_identical_line_count": max(line_counts.values()) if line_counts else 0,
             "top_content_line_count": top_n,
+            "max_repeat_span": max_span,
         },
     }
 
@@ -246,17 +288,23 @@ def run_trials(llm, cfg, mine, trials, subdir, out):
             jdump(r, out / subdir / f"{p['id']}_t{t}.json")
             results.append({
                 "problem": p["id"], "trial": t,
-                "loop": r["loop"]["loop"], "types": r["loop"]["types"],
+                "loop": r["loop"]["loop"],
+                "severity": r["loop"]["severity"],
+                "types": r["loop"]["types"],
                 "unit": r["loop"]["unit"][:80],
                 "tokens": r["tokens_generated"], "finish": r["finish_reason"],
                 "latency_s": r["latency_s"],
                 "ngram4_ratio": r["loop"]["metrics"]["ngram4_ratio"],
+                "repeat_span": r["loop"]["metrics"]["max_repeat_span"],
             })
             per_problem[p["id"]]["trials"] += 1
             if r["loop"]["loop"]:
                 per_problem[p["id"]]["loops"] += 1
+            if r["loop"]["severity"] == "runaway":
+                per_problem[p["id"]].setdefault("runaways", 0)
+                per_problem[p["id"]]["runaways"] += 1
             print(f"  [{subdir}] {p['id']} trial {t}: "
-                  f"loop={r['loop']['loop']} types={r['loop']['types']} "
+                  f"sev={r['loop']['severity']} types={r['loop']['types']} "
                   f"tokens={r['tokens_generated']} {r['latency_s']}s", flush=True)
     n_looped = sum(1 for r in results if r["loop"])
     summary = {
@@ -633,6 +681,7 @@ def apply_plan(hf_dir, plan):
 
     if not applied:
         raise RuntimeError("edit plan applied nothing - refusing to continue")
+    applied.append(f"tied_embeddings={'lm_head.weight' not in tensors}")
 
     tmp = hf_dir / "model.edited.safetensors"
     save_file(tensors, str(tmp), metadata=meta)
