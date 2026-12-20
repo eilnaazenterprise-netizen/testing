@@ -1,0 +1,26 @@
+{
+  "problem": "p24",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python CLI tool using argparse that counts words, lines and characters in a file, with flags --words --lines --chars, and shows help text. Include a demo invocation.",
+  "finish_reason": "stop",
+  "tokens_generated": 309,
+  "latency_s": 11.4,
+  "output": "```python\nimport argparse\n\ndef count_words(file_path):\n    with open(file_path, 'r', encoding='utf-8') as file:\n        return len(file.read().split())\n\ndef count_lines(file_path):\n    with open(file_path, 'r', encoding='utf-8') as file:\n        return sum(1 for line in file)\n\ndef count_chars(file_path):\n    with open(file_path, 'r', encoding='utf-8') as file:\n        return len(file.read())\n\ndef main():\n    parser = argparse.ArgumentParser(description='Count words, lines, and characters in a file.')\n    parser.add_argument('file_path', help='Path to the file to be processed.')\n    parser.add_argument('--words', '-w', action='store_true', help='Count words.')\n    parser.add_argument('--lines', '-l', action='store_true', help='Count lines.')\n    parser.add_argument('--chars', '-c', action='store_true', help='Count characters.')\n\n    args = parser.parse_args()\n\n    if args.words:\n        print(f'Words: {count_words(args.file_path)}')\n    if args.lines:\n        print(f'Lines: {count_lines(args.file_path)}')\n    if args.chars:\n        print(f'Characters: {count_chars(args.file_path)}')\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Usage**:\n```sh\npython word_counter.py example.txt --words\n```\n\nThis script will output the number of words in `example.txt`.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 110,
+      "ngram4_ratio": 0.075,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 41,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  }
+}

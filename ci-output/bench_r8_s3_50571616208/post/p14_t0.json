@@ -1,0 +1,26 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 604,
+  "latency_s": 24.1,
+  "output": "```python\ndef roman_to_int(s):\n    # Mapping of Roman numerals to their integer values\n    roman_to_int = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    # Initialize the result\n    result = 0\n    \n    # Iterate over the string\n    for i in range(len(s)):\n        # Check if the current numeral is smaller than the next numeral\n        if i + 1 < len(s) and roman_to_int[s[i]] < roman_to_int[s[i+1]]:\n            # Subtract the current numeral's value from the result\n            result -= roman_to_int[s[i]]\n        else:\n            # Add the current numeral's value to the result\n            result += roman_to_int[s[i]]\n    \n    return result\n\ndef int_to_roman(n):\n    # Mapping of integers to Roman numerals\n    int_to_roman = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')\n    ]\n    \n    # Initialize the result string\n    roman = ''\n    \n    # Iterate over the mapping\n    for value, symbol in int_to_roman:\n        # While the value can be subtracted from the number\n        while n >= value:\n            # Append the symbol to the result\n            roman += symbol\n            # Subtract the value from the number\n            n -= value\n    \n    return roman\n\n# Test cases\nprint(roman_to_int(\"MCMXCIV\"))  # Output: 1994\nprint(int_to_roman(1994))     # Output: \"MCMXCIV\"\n\n# Edge cases\nfor i in range(1, 4):\n    print(f\"{i} -> {roman_to_int(int_to_roman(i))}\")\n```\n\nThis code includes two functions: `roman_to_int` which converts a Roman numeral to an integer, and `int_to_roman` which converts an integer to a Roman numeral. The `int_to_roman` function uses a list of tuples to map integers to their corresponding Roman numeral symbols, ensuring that the Roman numeral is constructed in descending order of value. The `roman_to_int` function iterates through the list of tuples, subtracting the integer value from the input number and appending the corresponding Roman numeral to the result string until the input number is reduced to zero.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 299,
+      "ngram4_ratio": 0.01,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 60,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

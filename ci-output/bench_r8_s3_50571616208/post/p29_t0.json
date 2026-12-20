@@ -1,0 +1,26 @@
+{
+  "problem": "p29",
+  "category": "search-backtracking",
+  "trial": 0,
+  "prompt": "Write a Python program that solves the Tower of Hanoi for 4 disks with 3 pegs, printing each move, using recursion, and reports the minimum number of moves.",
+  "finish_reason": "stop",
+  "tokens_generated": 306,
+  "latency_s": 11.9,
+  "output": "```python\ndef hanoi(n, source, auxiliary, target):\n    if n == 1:\n        print(f\"Move disk 1 from {source} to {target}\")\n        return 1\n    else:\n        moves = 0\n        # Move n-1 disks from source to auxiliary using target as auxiliary\n        moves += hanoi(n-1, source, target, auxiliary)\n        # Move the nth disk from source to target\n        print(f\"Move disk {n} from {source} to {target}\")\n        # Recursively move the remaining n-1 disks from auxiliary to target\n        moves += hanoi(n-1, auxiliary, source, target)\n        return moves\n\n# Number of disks\nn = 4\n# Source, auxiliary, and target pegs\nsource = 'A'\nauxiliary = 'B'\ntarget = 'C'\n\n# Calculate the minimum number of moves\nmin_moves = 2 ** n - 1\n\nprint(f\"Minimum number of moves: {min_moves}\")\n\n# Solve the Tower of Hanoi problem\ntotal_moves = hanoi(n, source, auxiliary, target)\nprint(f\"Total moves: {total_moves}\")\n```\n\nThis Python program defines a recursive function `hanoi` that solves the Tower of Hanoi problem for a given number of disks. It prints each move and calculates the total number of moves required. The minimum number of moves for `n` disks is given by \\(2^n - 1\\).",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 181,
+      "ngram4_ratio": 0.022,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 33,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

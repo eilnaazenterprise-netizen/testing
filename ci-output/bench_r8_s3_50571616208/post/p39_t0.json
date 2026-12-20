@@ -1,0 +1,26 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 304,
+  "latency_s": 11.7,
+  "output": "Here is a Python script that reads a text file, filters out words shorter than 3 characters, and prints the 10 most frequent words along with their counts:\n\n```python\nimport re\n\ndef read_file(filename):\n    with open(filename, 'r') as file:\n        return file.read()\n\ndef count_words(text):\n    words = re.findall(r'\\b\\w+\\b', text)\n    return words\n\ndef filter_words(words):\n    return [word for word in words if len(word) >= 3]\n\ndef print_top_words(words, count):\n    top_words = sorted(words, key=lambda x: words.count(x), reverse=True)[:count]\n    for word, count in top_words:\n        print(f\"{word}: {count}\")\n\ndef main():\n    filename = \"input.txt\"\n    text = read_file(filename)\n    words = count_words(text)\n    filtered_words = filter_words(words)\n    print_top_words(filtered_words, 10)\n\nif __name__ == \"__main__\":\n    main()\n```\n\nThis script does the following:\n\n1. Reads the text from the specified file.\n2. Counts the occurrences of each word.\n3. Filters out words that are shorter than 3 characters.\n4. Prints the top 10 most frequent words along with their counts.\n\nYou can replace `\"input.txt\"` with the name of your text file. The script will output the top 10 most frequent words in the file, excluding those that are less than 3 characters long.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 174,
+      "ngram4_ratio": 0.041,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 40,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
