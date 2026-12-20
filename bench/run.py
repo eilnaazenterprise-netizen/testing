@@ -50,8 +50,9 @@ def jload(path):
     return json.loads(Path(path).read_text())
 
 
-def with_retries(fn, attempts=4, base_wait=15, label="operation"):
-    """Retry transient failures (e.g. HuggingFace connection errors)."""
+def with_retries(fn, attempts=6, base_wait=30, label="operation"):
+    """Retry transient failures (e.g. HuggingFace 429/connection errors)
+    with exponential backoff up to ~22 min total."""
     last = None
     for k in range(attempts):
         try:

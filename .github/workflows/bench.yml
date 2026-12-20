@@ -24,9 +24,53 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Single job downloads both models ONCE per run (with long 429 backoff)
+  # and seeds the Actions cache; the matrix then restores from cache and
+  # runs fully offline against HuggingFace (HF_HUB_OFFLINE=1).
+  fetch-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Cache HuggingFace models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-qwen2.5-coder-1.5b-v1
+          restore-keys: hf-qwen2.5-coder-
+
+      - name: Fetch models (long backoff for rate limits)
+        run: |
+          pip install --no-cache-dir -q huggingface_hub pyyaml
+          python - <<'PY'
+          import time, yaml
+          cfg = yaml.safe_load(open('.github/bench.yml'))
+          from huggingface_hub import hf_hub_download, snapshot_download
+          def get():
+              hf_hub_download(repo_id=cfg['model_gguf_repo'],
+                              filename=cfg['model_gguf_file'])
+              snapshot_download(repo_id=cfg['model_hf'])
+          for k in range(6):
+              try:
+                  get()
+                  print('models cached OK')
+                  break
+              except Exception as e:
+                  if k == 5:
+                      raise
+                  wait = 45 * (2 ** k)
+                  print(f'fetch retry {k + 1}/5 in {wait}s: {e}')
+                  time.sleep(wait)
+          PY
+
   bench:
+    needs: fetch-model
     runs-on: ubuntu-latest
     timeout-minutes: 330
+    env:
+      HF_HUB_OFFLINE: "1"
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -37,6 +81,13 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+
+      - name: Restore HuggingFace cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-qwen2.5-coder-1.5b-v1
+          restore-keys: hf-qwen2.5-coder-
 
       - name: Install dependencies
         run: |

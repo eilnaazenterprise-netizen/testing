@@ -7,8 +7,9 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 9: exact r7 plan + damp (16,4)@0.4 only (p19 evidence from r8).
-# One change per round from here - r8's4-damp jump backfired.
+# ROUND 9b: EXACT round-7 plan (5/120) as confirmation run; (16,4) dropped
+# (harmful for p15/p30, useless for p19). Infra: model pre-fetch job +
+# Actions cache + HF_HUB_OFFLINE after HF 429 rate-limit killed r9a's shard0.
 # ---------------------------------------------------------------------------
 round: 9
 phase: post
@@ -23,8 +24,8 @@ model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
   version: 9
-  rationale: 'r8 (9/120) regressed p15/p30 0->3/3; suspect one of the4 new damps (22,0) most likely (layer22 already heavily edited; both failures are structured-data generators). Round9 = EXACT r7 plan
-    + ONE change: damp (16,4)@0.4 - the only r8 change with direct positive evidence (p19 was clean for the first time in r8, the sole round with (16,4) damped; (16,4) is also p25''s shared driver).'
+  rationale: r9a died on HF 429 for shard0; partial data (s1/s2 0/48 clean) plus r8 evidence shows (16,4) damp is net-harmful for p15/p30 (they loop whenever it is present) and did not fix p19. Round 9b
+    = EXACT r7 plan (5/120) as a confirmation run, now with model pre-fetch job + Actions cache + HF_HUB_OFFLINE (one HF API hit per run).
   head_zero:
   - - 8
     - 3
@@ -88,9 +89,6 @@ edit_plan:
     - 0.4
   - - 12
     - 8
-    - 0.4
-  - - 16
-    - 4
     - 0.4
   - - 20
     - 3
