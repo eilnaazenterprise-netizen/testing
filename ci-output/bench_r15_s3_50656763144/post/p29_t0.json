@@ -1,0 +1,31 @@
+{
+  "problem": "p29",
+  "category": "search-backtracking",
+  "trial": 0,
+  "prompt": "Write a Python program that solves the Tower of Hanoi for 4 disks with 3 pegs, printing each move, using recursion, and reports the minimum number of moves.",
+  "finish_reason": "stop",
+  "tokens_generated": 319,
+  "latency_s": 10.9,
+  "output": "```python\ndef hanoi(n, source, auxiliary, target):\n    if n == 1:\n        print(f\"Move disk 1 from {source} to {target}\")\n        return 1\n    else:\n        moves = 0\n        # Move n-1 disks from source to auxiliary\n        moves += hanoi(n - 1, source, target, auxiliary)\n        # Move the nth disk from source to target\n        print(f\"Move disk {n} from {source} to {target}\")\n        # Move n-1 disks from auxiliary to target\n        moves += hanoi(n - 1, auxiliary, source, target)\n        return moves\n\n# Number of disks\nn = 4\n# Source, auxiliary, and target pegs\nsource = 'A'\nauxiliary = 'B'\ntarget = 'C'\n\n# Calculate the minimum number of moves\nmin_moves = hanoi(n, source, auxiliary, target)\n\n# Print the moves\nprint(f\"Total moves: {min_moves}\")\n\n# Print the sequence of moves\nprint(\"Moves:\")\nfor i in range(1, n + 1):\n    print(f\"Move disk {i} from {source} to {target}\")\n```\n\nThis Python program defines a recursive function `hanoi` that calculates the minimum number of moves required to solve the Tower of Hanoi problem for `n` disks. It prints each move and the total number of moves. The `source`, `auxiliary`, and `target` variables represent the pegs used in the game.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 186,
+      "ngram4_ratio": 0.044,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 35,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

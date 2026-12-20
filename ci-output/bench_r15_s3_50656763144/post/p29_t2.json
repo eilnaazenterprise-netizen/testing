@@ -1,0 +1,31 @@
+{
+  "problem": "p29",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python program that solves the Tower of Hanoi for 4 disks with 3 pegs, printing each move, using recursion, and reports the minimum number of moves.",
+  "finish_reason": "stop",
+  "tokens_generated": 478,
+  "latency_s": 15.9,
+  "output": "Certainly! Below is a Python program that solves the Tower of Hanoi problem using recursion and prints each move. The program also reports the minimum number of moves required.\n\n```python\ndef hanoi(n, source, auxiliary, target):\n    if n == 1:\n        print(f\"Move disk 1 from {source} to {target}\")\n        return 1\n    else:\n        # Move n-1 disks from source to auxiliary, so we have 2n-1 disks left on source\n        count = hanoi(n - 1, source, target, auxiliary)\n        # Move the nth disk from source to target\n        print(f\"Move disk {n} from {source} to {target}\")\n        # Count the moves made in the recursive call\n        count += 1\n        # Move the remaining n-1 disks from auxiliary to target\n        count += hanoi(n - 1, auxiliary, source, target)\n        return count\n\n# Number of disks\nn = 4\n# Source, auxiliary, and target pegs\nsource = 'A'\nauxiliary = 'B'\ntarget = 'C'\n\n# Calculate the minimum number of moves\nmin_moves = 2 ** n - 1\n\n# Print the moves\nprint(f\"Minimum number of moves: {min_moves}\")\nprint(\"Moves:\")\nhanoi(n, source, auxiliary, target)\n\n# Print the final position of the disks\nprint(f\"Disks are now in position {target}\")\n```\n\n### Explanation:\n1. **Base Case**: If there is only one disk (`n == 1`), simply move it from the source to the target.\n2. **Recursive Case**: Move `n-1` disks from the source to the auxiliary peg using the target as an auxiliary. Then move the largest disk from the source to the target. Finally, move the `n-1` disks from the auxiliary to the target using the source as an auxiliary.\n3. **Counting Moves**: The total number of moves is the sum of the moves made in each recursive call plus the initial move.\n\n### Output:\nWhen you run this program, it will output the moves required to solve the Tower of Hanoi problem with 4 disks and print the minimum number of moves. It will also print the final positions of the disks after the moves.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 322,
+      "ngram4_ratio": 0.041,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 44,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
