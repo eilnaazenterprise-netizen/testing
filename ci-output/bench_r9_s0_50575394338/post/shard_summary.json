@@ -1,0 +1,370 @@
+{
+  "subdir": "post",
+  "n_problems": 8,
+  "n_trials": 24,
+  "n_looped_trials": 2,
+  "loop_rate": 0.083,
+  "per_problem": {
+    "p01": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p06": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p11": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p16": {
+      "trials": 3,
+      "loops": 2,
+      "runaways": 2
+    },
+    "p21": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p26": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p31": {
+      "trials": 3,
+      "loops": 0
+    },
+    "p36": {
+      "trials": 3,
+      "loops": 0
+    }
+  },
+  "trials": [
+    {
+      "problem": "p01",
+      "trial": 0,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 432,
+      "finish": "stop",
+      "latency_s": 14.7,
+      "ngram4_ratio": 0.013,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p01",
+      "trial": 1,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 531,
+      "finish": "stop",
+      "latency_s": 16.9,
+      "ngram4_ratio": 0.023,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p01",
+      "trial": 2,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 462,
+      "finish": "stop",
+      "latency_s": 15.0,
+      "ngram4_ratio": 0.011,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p06",
+      "trial": 0,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 200,
+      "finish": "stop",
+      "latency_s": 6.7,
+      "ngram4_ratio": 0.0,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p06",
+      "trial": 1,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 158,
+      "finish": "stop",
+      "latency_s": 5.0,
+      "ngram4_ratio": 0.022,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p06",
+      "trial": 2,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 218,
+      "finish": "stop",
+      "latency_s": 6.9,
+      "ngram4_ratio": 0.0,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p11",
+      "trial": 0,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 373,
+      "finish": "stop",
+      "latency_s": 12.5,
+      "ngram4_ratio": 0.009,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p11",
+      "trial": 1,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 402,
+      "finish": "stop",
+      "latency_s": 13.0,
+      "ngram4_ratio": 0.013,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p11",
+      "trial": 2,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 419,
+      "finish": "stop",
+      "latency_s": 13.7,
+      "ngram4_ratio": 0.012,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p16",
+      "trial": 0,
+      "loop": true,
+      "severity": "runaway",
+      "types": [
+        "char_repeat",
+        "hit_max_tokens",
+        "ident_line_x149",
+        "RUNAWAY"
+      ],
+      "unit": "\n\n    def is_quoted(char):\n        return char == '\"'",
+      "tokens": 2048,
+      "finish": "length",
+      "latency_s": 79.7,
+      "ngram4_ratio": 0.927,
+      "repeat_span": 7844
+    },
+    {
+      "problem": "p16",
+      "trial": 1,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 462,
+      "finish": "stop",
+      "latency_s": 15.1,
+      "ngram4_ratio": 0.083,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p16",
+      "trial": 2,
+      "loop": true,
+      "severity": "runaway",
+      "types": [
+        "line_repeat",
+        "hit_max_tokens",
+        "ident_line_x60",
+        "RUNAWAY"
+      ],
+      "unit": "assert parse_csv('a,b\\n\"hello\\nworld\"') == [['a', 'b'], ['\"hello\\nworld\"']]",
+      "tokens": 2048,
+      "finish": "length",
+      "latency_s": 79.0,
+      "ngram4_ratio": 0.726,
+      "repeat_span": 4560
+    },
+    {
+      "problem": "p21",
+      "trial": 0,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 484,
+      "finish": "stop",
+      "latency_s": 16.6,
+      "ngram4_ratio": 0.012,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p21",
+      "trial": 1,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 706,
+      "finish": "stop",
+      "latency_s": 23.9,
+      "ngram4_ratio": 0.025,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p21",
+      "trial": 2,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 717,
+      "finish": "stop",
+      "latency_s": 24.3,
+      "ngram4_ratio": 0.033,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p26",
+      "trial": 0,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 275,
+      "finish": "stop",
+      "latency_s": 9.4,
+      "ngram4_ratio": 0.0,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p26",
+      "trial": 1,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 424,
+      "finish": "stop",
+      "latency_s": 13.8,
+      "ngram4_ratio": 0.004,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p26",
+      "trial": 2,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 593,
+      "finish": "stop",
+      "latency_s": 19.8,
+      "ngram4_ratio": 0.008,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p31",
+      "trial": 0,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 482,
+      "finish": "stop",
+      "latency_s": 16.5,
+      "ngram4_ratio": 0.156,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p31",
+      "trial": 1,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 499,
+      "finish": "stop",
+      "latency_s": 16.5,
+      "ngram4_ratio": 0.137,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p31",
+      "trial": 2,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 436,
+      "finish": "stop",
+      "latency_s": 14.3,
+      "ngram4_ratio": 0.163,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p36",
+      "trial": 0,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 342,
+      "finish": "stop",
+      "latency_s": 11.6,
+      "ngram4_ratio": 0.005,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p36",
+      "trial": 1,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 342,
+      "finish": "stop",
+      "latency_s": 11.0,
+      "ngram4_ratio": 0.0,
+      "repeat_span": 0
+    },
+    {
+      "problem": "p36",
+      "trial": 2,
+      "loop": false,
+      "severity": "none",
+      "types": [],
+      "unit": "",
+      "tokens": 412,
+      "finish": "stop",
+      "latency_s": 13.6,
+      "ngram4_ratio": 0.049,
+      "repeat_span": 0
+    }
+  ],
+  "severity_counts": {
+    "none": 22,
+    "runaway": 2
+  }
+}

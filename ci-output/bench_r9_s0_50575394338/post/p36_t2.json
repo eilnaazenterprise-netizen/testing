@@ -1,0 +1,26 @@
+{
+  "problem": "p36",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python Caesar cipher encoder/decoder with a shift of 3, handling upper and lowercase and non-letters unchanged, plus tests including 'Hello, World!' round trip.",
+  "finish_reason": "stop",
+  "tokens_generated": 412,
+  "latency_s": 13.6,
+  "output": "```python\ndef caesar_cipher(text, shift):\n    \"\"\"\n    Encrypts or decrypts a given text using a Caesar cipher with a specified shift.\n    \n    Args:\n    text (str): The text to be encrypted or decrypted.\n    shift (int): The number of positions each letter in the text is shifted.\n    \n    Returns:\n    str: The encrypted or decrypted text.\n    \"\"\"\n    result = \"\"\n    for char in text:\n        if char.isalpha():\n            shift_amount = shift % 26\n            if char.islower():\n                base = ord('a')\n            else:\n                base = ord('A')\n            result += chr((ord(char) - base + shift_amount) % 26 + base)\n        else:\n            result += char\n    return result\n\n# Test the function\ndef test_caesar_cipher():\n    test_cases = [\n        (\"Hello, World!\", 3, \"Khoor, Zruog!\"),\n        (\"Python 3.8\", 5, \"Udgnvqg 3.8\"),\n        (\"123\", 2, \"Fgvmn 3.8\"),\n        (\"Caesar Cipher\", 1, \"Dvifnq Cvgg\"),\n        (\"Test\", 7, \"Zrjx\")\n    ]\n    \n    for text, shift, expected in test_cases:\n        encrypted = caesar_cipher(text, shift)\n        assert encrypted == expected, f\"Failed on {text} with shift {shift}. Expected {expected}, got {encrypted}.\"\n    print(\"All test cases passed!\")\n\n# Run the test function\ntest_caesar_cipher()\n```\n\nThis code defines a `caesar_cipher` function that encrypts or decrypts a given text using a Caesar cipher with a specified shift. It handles both uppercase and lowercase letters, and leaves non-letter characters unchanged. The `test_caesar_cipher` function tests the `caesar_cipher` function with various inputs to ensure it works as expected.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 206,
+      "ngram4_ratio": 0.049,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 45,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
