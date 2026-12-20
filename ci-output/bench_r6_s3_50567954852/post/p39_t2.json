@@ -1,0 +1,26 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 333,
+  "latency_s": 13.9,
+  "output": "Here is a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters:\n\n```python\nimport re\n\ndef read_file(filename):\n    with open(filename, 'r') as file:\n        return file.read()\n\ndef count_words(text):\n    words = re.findall(r'\\b\\w+\\b', text.lower())\n    return words\n\ndef filter_words(words):\n    return [word for word in words if len(word) >= 3]\n\ndef print_top_words(words, count):\n    word_counts = {}\n    for word in words:\n        if word in word_counts:\n            word_counts[word] += 1\n        else:\n            word_counts[word] = 1\n\n    sorted_word_counts = sorted(word_counts.items(), key=lambda x: x[1], reverse=True)\n\n    for word, count in sorted_word_counts[:count]:\n        print(f\"{word}: {count}\")\n\nif __name__ == \"__main__\":\n    filename = input(\"Enter the filename: \")\n    text = read_file(filename)\n    words = count_words(text)\n    filtered_words = filter_words(words)\n    print_top_words(filtered_words, 10)\n```\n\nThis script does the following:\n\n1. Reads the text from a file.\n2. Counts the frequency of each word.\n3. Filters out words that are shorter than 3 characters.\n4. Prints the 10 most frequent words and their counts.\n\nYou can run this script and enter the filename when prompted. The output will be the 10 most frequent words in the file, excluding those that are shorter than 3 characters.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 184,
+      "ngram4_ratio": 0.039,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 45,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

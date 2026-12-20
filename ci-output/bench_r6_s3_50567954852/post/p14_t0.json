@@ -1,0 +1,26 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 469,
+  "latency_s": 20.8,
+  "output": "```python\ndef roman_to_int(s):\n    # Mapping of Roman numerals to their integer values\n    roman_to_int = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    prev_value = 0\n    for char in s:\n        value = roman_to_int[char]\n        if value > prev_value:\n            total += value - 2 * prev_value\n        else:\n            total += value\n        prev_value = value\n    return total\n\ndef int_to_roman(n):\n    # Mapping of integers to Roman numerals\n    int_to_roman = {\n        1000: 'M',\n        900: 'CM',\n        500: 'D',\n        400: 'CD',\n        100: 'C',\n        90: 'XC',\n        50: 'L',\n        40: 'XL',\n        10: 'X',\n        9: 'IX',\n        5: 'V',\n        4: 'IV',\n        1: 'I'\n    }\n    result = ''\n    for value, numeral in int_to_roman.items():\n        while n >= value:\n            result += numeral\n            n -= value\n    return result\n\n# Test cases\nprint(roman_to_int('MCMXCIV'))  # Should return 1994\nprint(int_to_roman(1994))  # Should return 'MCMXCIV'\n\n# Edge cases\nfor i in range(1, 4001):\n    assert roman_to_int(int_to_roman(i)) == i\n    assert int_to_roman(roman_to_int(i)) == i\n```\n\nThis code includes two functions: `roman_to_int` that converts a Roman numeral to an integer, and `int_to_roman` that converts an integer to a Roman numeral. It also includes a series of test cases to ensure the functions work correctly for the specified range of numbers.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 196,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 58,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

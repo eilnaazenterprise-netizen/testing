@@ -1,0 +1,26 @@
+{
+  "problem": "p29",
+  "category": "search-backtracking",
+  "trial": 0,
+  "prompt": "Write a Python program that solves the Tower of Hanoi for 4 disks with 3 pegs, printing each move, using recursion, and reports the minimum number of moves.",
+  "finish_reason": "stop",
+  "tokens_generated": 466,
+  "latency_s": 18.2,
+  "output": "Certainly! Below is a Python program that solves the Tower of Hanoi problem for 4 disks using recursion. The program will print each move and report the minimum number of moves required.\n\n```python\ndef hanoi(n, source, auxiliary, target):\n    if n == 1:\n        print(f\"Move disk 1 from {source} to {target}\")\n        return 1\n    else:\n        # Move n-1 disks from source to auxiliary, using target as auxiliary\n        moves = hanoi(n - 1, source, target, auxiliary)\n        \n        # Move the nth disk from source to target\n        print(f\"Move disk {n} from {source} to {target}\")\n        moves += 1\n        \n        # Move the n-1 disks from auxiliary to target, using source as auxiliary\n        moves += hanoi(n - 1, auxiliary, source, target)\n        \n        return moves\n\n# Number of disks\nn = 4\n\n# Initialize variables\nsource = 'A'\nauxiliary = 'B'\ntarget = 'C'\n\n# Calculate the minimum number of moves\nmin_moves = hanoi(n, source, auxiliary, target)\n\n# Print the moves\nprint(f\"Minimum number of moves: {min_moves}\")\n\n# Print each move\nfor i in range(1, n + 1):\n    print(f\"Move disk {i} from {source} to {target}\")\n```\n\n### Explanation:\n1. **Base Case**: If there is only one disk (`n == 1`), move it directly from the source to the target.\n2. **Recursive Case**: Move `n-1` disks from the source to the auxiliary peg using the target as an auxiliary peg. Then move the largest disk from the source to the target. Finally, move the `n-1` disks from the auxiliary peg to the target using the source as an auxiliary peg.\n3. **Counting Moves**: Each recursive call to `hanoi` increments the move count by 1.\n4. **Result**: The total number of moves required is stored in `min_moves`.\n\n### Output:\nWhen you run this program, it will output the minimum number of moves required to solve the Tower of Hanoi problem for 4 disks and print each move.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 303,
+      "ngram4_ratio": 0.063,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 47,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

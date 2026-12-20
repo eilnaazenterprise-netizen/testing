@@ -1,0 +1,26 @@
+{
+  "problem": "p24",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python CLI tool using argparse that counts words, lines and characters in a file, with flags --words --lines --chars, and shows help text. Include a demo invocation.",
+  "finish_reason": "stop",
+  "tokens_generated": 396,
+  "latency_s": 14.8,
+  "output": "```python\nimport argparse\nimport os\n\ndef count_words(file_path):\n    with open(file_path, 'r', encoding='utf-8') as file:\n        return len(file.read().split())\n\ndef count_lines(file_path):\n    with open(file_path, 'r', encoding='utf-8') as file:\n        return len(file.readlines())\n\ndef count_chars(file_path):\n    with open(file_path, 'r', encoding='utf-8') as file:\n        return len(file.read())\n\ndef main():\n    parser = argparse.ArgumentParser(description='Count words, lines, and characters in a file.')\n    parser.add_argument('file_path', type=str, help='Path to the file to be processed.')\n    parser.add_argument('--words', action='store_true', help='Count words.')\n    parser.add_argument('--lines', action='store_true', help='Count lines.')\n    parser.add_argument('--chars', action='store_true', help='Count characters.')\n\n    args = parser.parse_args()\n\n    if not os.path.exists(args.file_path):\n        print(f\"Error: File {args.file_path} does not exist.\")\n        return\n\n    if args.words:\n        print(f\"Words: {count_words(args.file_path)}\")\n    if args.lines:\n        print(f\"Lines: {count_lines(args.file_path)}\")\n    if args.chars:\n        print(f\"Characters: {count_chars(args.file_path)}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Usage**:\n```sh\npython word_count.py --words --lines --chars path/to/your/file.txt\n```\n\n**Explanation**:\n- The script uses `argparse` to define command-line arguments.\n- `count_words`, `count_lines`, and `count_chars` functions read the file and count the respective elements.\n- The `main` function parses the arguments, checks if the file exists, and then prints the counts if the corresponding flags are set.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 155,
+      "ngram4_ratio": 0.053,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 49,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  }
+}
