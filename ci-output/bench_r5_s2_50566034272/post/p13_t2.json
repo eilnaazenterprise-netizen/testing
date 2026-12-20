@@ -1,0 +1,26 @@
+{
+  "problem": "p13",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function that checks whether parentheses, brackets and braces in an input string are correctly balanced, e.g. '()[]{}' true, '([)]' false. Include an error position return.",
+  "finish_reason": "stop",
+  "tokens_generated": 357,
+  "latency_s": 11.7,
+  "output": "Here is a Python function that checks if parentheses, brackets, and braces in a string are correctly balanced:\n\n```python\ndef is_balanced(s):\n    stack = []\n    mapping = {')': '(', ']': '[', '}': '{'}\n\n    for i, char in enumerate(s):\n        if char in mapping.values():\n            stack.append(char)\n        elif char in mapping:\n            if not stack or mapping[char] != stack.pop():\n                return False, i\n\n    return True, None\n```\n\nThis function uses a stack to keep track of the opening characters. When it encounters a closing character, it checks if the stack is empty or if the top of the stack does not match the corresponding opening character. If either condition is true, the function returns `False` along with the index of the character that caused the imbalance. If the function completes the iteration without finding any imbalance, it returns `True` and `None`.\n\nHere are some examples of how this function works:\n\n```python\nprint(is_balanced('()'))  # (True, None)\nprint(is_balanced('()[]{}'))  # (True, None)\nprint(is_balanced('(]'))  # (False, 2)\nprint(is_balanced('([)]'))  # (False, 2)\nprint(is_balanced('{[]}'))  # (True, None)\nprint(is_balanced('([)]'))  # (False, 3)\n```\n\nNote that this function assumes that the input string only contains the characters '(', ')', '[', ']', '{', and '}'. If the input string contains other characters, the function will not raise an error, but it will still return `False` and the index of the first character that caused the imbalance.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 220,
+      "ngram4_ratio": 0.014,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 31,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

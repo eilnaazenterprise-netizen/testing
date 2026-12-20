@@ -1,0 +1,144 @@
+{
+  "applied": [
+    "head L6H11 x0.4",
+    "head L6H7 x0.4",
+    "head L19H11 x0.4",
+    "head L1H4 x0.4",
+    "head L6H2 x0.4",
+    "head L22H10 x0.4",
+    "head L14H3 x0.4",
+    "head L2H3 x0.4",
+    "head L19H1 x0.4",
+    "head L20H3 x0.7",
+    "head L13H4 x0.7",
+    "head L23H11 x0.7",
+    "head L11H2 x0.7",
+    "head L19H3 x0.7",
+    "head L8H3 ZEROED",
+    "head L4H8 ZEROED",
+    "head L7H1 ZEROED",
+    "head L17H1 ZEROED",
+    "head L6H1 ZEROED",
+    "head L6H3 ZEROED",
+    "head L6H9 ZEROED",
+    "head L5H11 ZEROED",
+    "head L0H1 ZEROED",
+    "tied_embeddings=True"
+  ],
+  "plan": {
+    "version": 5,
+    "rationale": "round4 (14 zeros) OVERSHOT: 11/120 with new failures in clean shards (p13,p18,p22) and p16 relapse - loops migrate to compensatory heads after ablation, and layer6 lost 4 heads. Round5 = EXACT round-3 plan (the 5/120 winner) + zero (0,1) only, the single r4 change that helped p30 (2R->1R). One change at a time from here.",
+    "head_zero": [
+      [
+        8,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "head_damp": [
+      [
+        6,
+        11,
+        0.4
+      ],
+      [
+        6,
+        7,
+        0.4
+      ],
+      [
+        19,
+        11,
+        0.4
+      ],
+      [
+        1,
+        4,
+        0.4
+      ],
+      [
+        6,
+        2,
+        0.4
+      ],
+      [
+        22,
+        10,
+        0.4
+      ],
+      [
+        14,
+        3,
+        0.4
+      ],
+      [
+        2,
+        3,
+        0.4
+      ],
+      [
+        19,
+        1,
+        0.4
+      ],
+      [
+        20,
+        3,
+        0.7
+      ],
+      [
+        13,
+        4,
+        0.7
+      ],
+      [
+        23,
+        11,
+        0.7
+      ],
+      [
+        11,
+        2,
+        0.7
+      ],
+      [
+        19,
+        3,
+        0.7
+      ]
+    ],
+    "layer_damp": [],
+    "lm_head_damp": []
+  }
+}

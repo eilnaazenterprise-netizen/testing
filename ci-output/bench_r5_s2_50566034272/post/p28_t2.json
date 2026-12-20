@@ -1,0 +1,26 @@
+{
+  "problem": "p28",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python function solve_n_queens(n) that returns all solutions for n=8 as lists of column positions, using backtracking. Report the total count (92).",
+  "finish_reason": "stop",
+  "tokens_generated": 501,
+  "latency_s": 16.9,
+  "output": "```python\ndef solve_n_queens(n):\n    def is_safe(board, row, col):\n        # Check if there is a queen in the same column\n        for i in range(row):\n            if board[i][col] == 1:\n                return False\n        \n        # Check upper left diagonal\n        for i, j in zip(range(row, -1, -1), range(col, -1, -1)):\n            if board[i][j] == 1:\n                return False\n        \n        # Check lower left diagonal\n        for i, j in zip(range(row, n), range(col, -1, -1)):\n            if board[i][j] == 1:\n                return False\n        \n        return True\n\n    def backtrack(board, row):\n        if row == n:\n            solutions.append(board[:])\n            return\n        \n        for col in range(n):\n            if is_safe(board, row, col):\n                board[row][col] = 1\n                backtrack(board, row + 1)\n                board[row][col] = 0\n\n    solutions = []\n    board = [[0] * n for _ in range(n)]\n    backtrack(board, 0)\n    return solutions\n\n# Example usage\nsolutions = solve_n_queens(8)\nprint(solutions)\nprint(len(solutions))  # Output: 92\n```\n\n### Explanation:\n1. **is_safe Function**:\n   - Checks if it's safe to place a queen at the given position `(row, col)`.\n   - It checks the same column, the upper left diagonal, and the lower left diagonal.\n\n2. **backtrack Function**:\n   - Recursively places queens in each column of the current row.\n   - If the row is full (all columns are filled), it adds the current board configuration to the solutions list.\n   - Backtracks by setting the current position to 0 and trying the next column.\n\n3. **Main Function**:\n   - Initializes an empty board and calls the `backtrack` function to find all solutions.\n   - Returns the list of solutions and the total count of solutions.\n\n4. **Example Usage**:\n   - The function `solve_n_queens(8)` is called with `n=8`.\n   - The solutions are printed, and the total count of solutions is printed.\n\nThis code will generate all possible solutions for the 8-queens problem and print them along with the total count.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 281,
+      "ngram4_ratio": 0.054,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 61,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}
