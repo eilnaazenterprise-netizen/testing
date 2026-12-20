@@ -1,0 +1,26 @@
+{
+  "problem": "p25",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python unit test file with pytest for a Stack class (push, pop, peek, is_empty, overflow error), including 8 meaningful test cases with fixtures.",
+  "finish_reason": "stop",
+  "tokens_generated": 418,
+  "latency_s": 17.1,
+  "output": "```python\nimport pytest\n\nclass Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, item):\n        self.items.append(item)\n\n    def pop(self):\n        if not self.is_empty():\n            return self.items.pop()\n        else:\n            raise IndexError(\"pop from empty stack\")\n\n    def peek(self):\n        if not self.is_empty():\n            return self.items[-1]\n        else:\n            raise IndexError(\"peek from empty stack\")\n\n    def is_empty(self):\n        return len(self.items) == 0\n\n    def overflow(self):\n        raise OverflowError(\"Stack overflow\")\n\n# Fixtures for test cases\n@pytest.fixture\ndef empty_stack():\n    return Stack()\n\n@pytest.fixture\ndef stack_with_items():\n    stack = Stack()\n    stack.push(1)\n    stack.push(2)\n    return stack\n\n# Test cases\ndef test_empty_stack(empty_stack):\n    assert empty_stack.is_empty() is True\n\ndef test_push(stack_with_items):\n    stack_with_items.push(3)\n    assert stack_with_items.peek() == 3\n\ndef test_pop(stack_with_items):\n    assert stack_with_items.pop() == 2\n    assert stack_with_items.is_empty() is False\n\ndef test_peek(empty_stack):\n    with pytest.raises(IndexError):\n        empty_stack.peek()\n\ndef test_peek(stack_with_items):\n    assert stack_with_items.peek() == 2\n\ndef test_overflow(empty_stack):\n    with pytest.raises(OverflowError):\n        empty_stack.overflow()\n\ndef test_overflow(stack_with_items):\n    with pytest.raises(OverflowError):\n        stack_with_items.overflow()\n```\n\nIn this solution, we define a `Stack` class with methods for pushing, popping, peeking, checking if the stack is empty, and handling overflow errors. We use fixtures to create empty and non-empty stacks for testing. Each test case checks the expected behavior of the stack operations. The `pytest` framework is used to run the tests, and the `pytest.raises` context manager is used to assert that the stack operations raise the expected exceptions.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 191,
+      "ngram4_ratio": 0.011,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 69,
+      "max_identical_line_count": 16,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}
