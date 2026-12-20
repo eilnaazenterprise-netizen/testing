@@ -1,0 +1,31 @@
+{
+  "problem": "p04",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script with concurrent.futures.ThreadPoolExecutor that downloads 20 files from URLs http://example.com/file01.bin through http://example.com/file20.bin with retries and a timeout.",
+  "finish_reason": "stop",
+  "tokens_generated": 260,
+  "latency_s": 13.8,
+  "output": "```python\nimport concurrent.futures\nimport requests\nimport time\n\ndef download_file(url, retries=3, timeout=5):\n    for _ in range(retries):\n        try:\n            response = requests.get(url, timeout=timeout)\n            response.raise_for_status()  # Raise an exception for bad responses\n            with open(f\"downloaded_{url.split('/')[-1]}\", 'wb') as file:\n                file.write(response.content)\n            print(f\"File downloaded from {url}\")\n            return\n        except requests.RequestException as e:\n            print(f\"Failed to download {url}. Retrying...\")\n            time.sleep(1)  # Wait before retrying\n\nif __name__ == \"__main__\":\n    urls = [f\"http://example.com/file{i}.bin\" for i in range(1, 21)]\n    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:\n        executor.map(download_file, urls)\n```\n\nThis script uses the `concurrent.futures.ThreadPoolExecutor` to download files concurrently. Each file is downloaded up to 3 times with a timeout of 5 seconds between retries. If a file fails to download after all retries, it is skipped. The script prints a message indicating the file that was successfully downloaded.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 121,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 25,
+      "max_identical_line_count": 3,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

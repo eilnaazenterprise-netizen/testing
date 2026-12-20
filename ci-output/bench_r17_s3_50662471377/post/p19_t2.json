@@ -1,0 +1,31 @@
+{
+  "problem": "p19",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+  "finish_reason": "stop",
+  "tokens_generated": 317,
+  "latency_s": 16.1,
+  "output": "```python\nimport re\n\ndef validate_email(email):\n    # Regular expression for validating an Email\n    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    \n    # If the email is empty\n    if email == '':\n        return \"Invalid email address\"\n    \n    # Matching the pattern with the email\n    if re.match(pattern, email):\n        return \"Valid email address\"\n    else:\n        return \"Invalid email address\"\n\n# Test the function with valid and invalid email addresses\nvalid_emails = [\"example@example.com\", \"test123@test.co.uk\", \"user.name@domain.com\", \"another.user@subdomain.domain.com\", \"no.tld\"]\ninvalid_emails = [\"no_at_symbol.com\", \"@missing_domain\", \"invalid_domain@.\", \"missing_at_symbol\", \"invalid_domain@.com\"]\n\nfor email in valid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n\nfor email in invalid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n```\n\nThis Python script defines a function `validate_email` that uses a regular expression to check if a given email address is valid. The regular expression checks for a typical email format, including alphanumeric characters, periods, underscores, plus signs, and at symbols. The function returns \"Valid email address\" if the email matches the pattern, and \"Invalid email address\" otherwise. The script tests this function with both valid and invalid email addresses to demonstrate its correctness.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 158,
+      "ngram4_ratio": 0.026,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 29,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
