@@ -1,0 +1,26 @@
+{
+  "problem": "p08",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function binary_search(sorted_list, target) that returns the index of target or -1. Include an iterative version and a small demo.",
+  "finish_reason": "stop",
+  "tokens_generated": 248,
+  "latency_s": 8.9,
+  "output": "Here is a Python function that implements binary search:\n\n```python\ndef binary_search(sorted_list, target):\n    low = 0\n    high = len(sorted_list) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n\n        if sorted_list[mid] == target:\n            return mid\n        elif sorted_list[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n\n    return -1\n```\n\nHere is a small demo:\n\n```python\nsorted_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\ntarget = 5\n\nprint(binary_search(sorted_list, target))  # Output: 4\n```\n\nIn this demo, the function `binary_search` is called with a sorted list `[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]` and a target value `5`. The function returns the index `4` because `5` is found at the 4th position in the list.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 127,
+      "ngram4_ratio": 0.04,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 30,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

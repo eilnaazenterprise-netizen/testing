@@ -1,0 +1,148 @@
+{
+  "applied": [
+    "head L6H11 x0.4",
+    "head L6H7 x0.4",
+    "head L19H11 x0.4",
+    "head L1H4 x0.4",
+    "head L6H2 x0.4",
+    "head L22H10 x0.4",
+    "head L2H3 x0.4",
+    "head L19H1 x0.4",
+    "head L13H4 x0.4",
+    "head L20H3 x0.7",
+    "head L23H11 x0.7",
+    "head L11H2 x0.7",
+    "head L19H3 x0.7",
+    "head L8H3 ZEROED",
+    "head L4H8 ZEROED",
+    "head L7H1 ZEROED",
+    "head L17H1 ZEROED",
+    "head L6H1 ZEROED",
+    "head L6H3 ZEROED",
+    "head L6H9 ZEROED",
+    "head L5H11 ZEROED",
+    "head L14H3 ZEROED",
+    "head L22H7 ZEROED",
+    "head L22H9 ZEROED",
+    "tied_embeddings=True"
+  ],
+  "plan": {
+    "version": 6,
+    "rationale": "r3=5, r4=11 (over-ablation), r5=7 with (0,1) correlated to p15/p16 regressions and no p30 benefit -> drop (0,1). Base = exact r3 plan + zero (14,3) [p25 clean whenever zeroed: r4] + zero (22,7),(22,9) [p15/p30 shared fresh tops ~0.99] + strengthen (13,4) 0.7->0.4 [p01's only deep survivor]. p19's migrated heads are layer0/1 (unsafe to ablate per r2/r4/r5 evidence) - documented as accepted residual risk.",
+    "head_zero": [
+      [
+        8,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        22,
+        7
+      ],
+      [
+        22,
+        9
+      ]
+    ],
+    "head_damp": [
+      [
+        6,
+        11,
+        0.4
+      ],
+      [
+        6,
+        7,
+        0.4
+      ],
+      [
+        19,
+        11,
+        0.4
+      ],
+      [
+        1,
+        4,
+        0.4
+      ],
+      [
+        6,
+        2,
+        0.4
+      ],
+      [
+        22,
+        10,
+        0.4
+      ],
+      [
+        2,
+        3,
+        0.4
+      ],
+      [
+        19,
+        1,
+        0.4
+      ],
+      [
+        13,
+        4,
+        0.4
+      ],
+      [
+        20,
+        3,
+        0.7
+      ],
+      [
+        23,
+        11,
+        0.7
+      ],
+      [
+        11,
+        2,
+        0.7
+      ],
+      [
+        19,
+        3,
+        0.7
+      ]
+    ],
+    "layer_damp": [],
+    "lm_head_damp": []
+  }
+}
