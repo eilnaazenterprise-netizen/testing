@@ -1,0 +1,26 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 372,
+  "latency_s": 15.7,
+  "output": "Here is a simple Python web crawler that follows same-domain links up to depth 3 and 50 pages total. It uses `urllib.request` to fetch the HTML content of the pages and `set` to keep track of visited pages.\n\n```python\nimport urllib.request\nimport re\nfrom collections import deque\n\ndef fetch_page(url):\n    response = urllib.request.urlopen(url)\n    return response.read().decode('utf-8')\n\ndef is_same_domain(url1, url2):\n    domain1 = url1.split('/')[2]\n    domain2 = url2.split('/')[2]\n    return domain1 == domain2\n\ndef crawl(url, depth, visited, max_pages):\n    if depth > 3 or len(visited) >= max_pages:\n        return\n    visited.add(url)\n    print(f\"Visited {url}\")\n    html_content = fetch_page(url)\n    if html_content:\n        # Extract links from the HTML content\n        links = re.findall(r'<a\\s+href=\"([^\"]+)\"', html_content)\n        for link in links:\n            if is_same_domain(url, link) and link not in visited:\n                crawl(link, depth + 1, visited, max_pages)\n\n# Start the crawl\ncrawl('https://example.com', 0, set(), 50)\n```\n\nThis script starts at `https://example.com`, follows links within the same domain up to a depth of 3, and stops after visiting 50 pages. It uses a set to keep track of visited pages to avoid revisiting them. The `is_same_domain` function checks if two URLs are in the same domain. The `fetch_page` function fetches the HTML content of a page, and the `crawl` function recursively follows links until it reaches the maximum depth or the maximum number of pages.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 205,
+      "ngram4_ratio": 0.015,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 34,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

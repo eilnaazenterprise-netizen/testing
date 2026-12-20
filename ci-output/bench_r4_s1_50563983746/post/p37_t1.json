@@ -1,0 +1,26 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 387,
+  "latency_s": 16.7,
+  "output": "Here is a Python solution for the problem. It uses a stack to evaluate the Reverse Polish Notation (RPN) expression. The RPN expression is a mathematical expression written in a way that the operator comes after its operands. The operators are +, -, *, /, and %.\n\n```python\ndef evaluate_rpn(expression):\n    stack = []\n    operators = {'+': lambda x, y: x + y, '-': lambda x, y: x - y, '*': lambda x, y: x * y, '/': lambda x, y: x / y, '%': lambda x, y: x % y}\n\n    for token in expression.split():\n        if token in operators:\n            y = stack.pop()\n            x = stack.pop()\n            result = operators[token](x, y)\n            stack.append(result)\n        else:\n            stack.append(int(token))\n\n    return stack[0]\n\n# Test cases\ntest_cases = [\n    \"3 4 +\",\n    \"5 3 -\",\n    \"10 2 /\",\n    \"10 2 *\",\n    \"10 2 %\"\n]\n\nfor expression in test_cases:\n    print(f\"{expression} = {evaluate_rpn(expression)}\")\n```\n\nThis script defines a function `evaluate_rpn` that takes an RPN expression as input and returns the result. It uses a stack to keep track of the operands and operators. When it encounters an operator, it pops the last two operands from the stack, applies the operator to them, and pushes the result back onto the stack. When it encounters an operand, it converts it to an integer and pushes it onto the stack. The final result is the only element left in the stack.\n\nThe `test_cases` list contains five test cases, each of which is a string representing an RPN expression. The script then prints out the result of each test case.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 255,
+      "ngram4_ratio": 0.028,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 34,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

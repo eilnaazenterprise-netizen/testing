@@ -1,0 +1,26 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 276,
+  "latency_s": 12.4,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef evaluate_postfix(expression):\n    stack = []\n    operators = {'+': lambda x, y: x + y, '-': lambda x, y: x - y, '*': lambda x, y: x * y, '/': lambda x, y: x / y}\n\n    for token in expression.split():\n        if token in operators:\n            y = stack.pop()\n            x = stack.pop()\n            result = operators[token](x, y)\n            stack.append(result)\n        else:\n            stack.append(int(token))\n\n    return stack.pop()\n\n# Test cases\ntest_cases = [\n    \"3 4 +\",\n    \"5 3 -\",\n    \"10 2 /\",\n    \"4 2 * 3 -\",\n    \"5 0 /\"\n]\n\nfor expression in test_cases:\n    print(f\"{expression}: {evaluate_postfix(expression)}\")\n```\n\nThis script defines a function `evaluate_postfix` that takes a string of space-separated tokens as input and evaluates the postfix expression. It uses a stack to keep track of the operands and performs the operations in the correct order. The `operators` dictionary maps each operator to a function that takes two operands and returns the result of the operation. The `test_cases` list contains several postfix expressions to test the function.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 167,
+      "ngram4_ratio": 0.018,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

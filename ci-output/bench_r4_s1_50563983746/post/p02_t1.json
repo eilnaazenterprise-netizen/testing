@@ -1,0 +1,26 @@
+{
+  "problem": "p02",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python asyncio producer-consumer program using asyncio.Queue with 3 producers and 2 consumers, bounded queue size 10, that stops after 50 items total. Include clean shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 553,
+  "latency_s": 24.1,
+  "output": "Here's a Python asyncio producer-consumer program that meets your requirements:\n\n```python\nimport asyncio\n\nasync def producer(queue, items):\n    for item in items:\n        await queue.put(item)\n        print(f\"Produced: {item}\")\n        await asyncio.sleep(0.1)  # Simulate some work\n\nasync def consumer(queue, items):\n    for _ in range(items):\n        item = await queue.get()\n        print(f\"Consumed: {item}\")\n        await asyncio.sleep(0.1)  # Simulate some work\n\nasync def main():\n    queue = asyncio.Queue(maxsize=10)\n    items = [i for i in range(50)]  # 50 items total\n\n    producers = [producer(queue, items[:10]) for _ in range(3)]  # 3 producers, each producing 10 items\n    consumers = [consumer(queue, items[10:]) for _ in range(2)]  # 2 consumers, each consuming the remaining items\n\n    await asyncio.gather(*producers)\n    await asyncio.gather(*consumers)\n\n    await queue.join()  # Wait for all items to be consumed\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n### Explanation:\n\n1. **Queue Initialization**: We initialize an `asyncio.Queue` with a maximum size of 10.\n\n2. **Producer Function**: This function takes a queue and a list of items. It puts each item into the queue and prints a message indicating that the item has been produced.\n\n3. **Consumer Function**: This function takes a queue and a list of items. It gets items from the queue, prints a message indicating that the item has been consumed, and then waits for a short period to simulate some work.\n\n4. **Main Function**: This function initializes the queue and creates producers and consumers. It then gathers the results of the producers and consumers using `asyncio.gather`. After all items have been produced and consumed, it waits for the queue to be empty using `await queue.join()`.\n\n5. **Shutdown**: The program waits for the queue to be empty before exiting.\n\n### Notes:\n- The `items[:10]` and `items[10:]` slices are used to distribute the items between the producers and consumers. This ensures that each producer produces items in a round-robin fashion and each consumer consumes items in a round-robin fashion.\n- The `asyncio.sleep(0.1)` calls simulate some work. You can replace this with any actual work that you want to perform.\n- The `await queue.join()` call ensures that the program waits for all items to be consumed before exiting.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 339,
+      "ngram4_ratio": 0.086,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 49,
+      "max_identical_line_count": 15,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}

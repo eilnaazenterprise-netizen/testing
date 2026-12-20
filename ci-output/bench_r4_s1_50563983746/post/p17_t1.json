@@ -1,0 +1,26 @@
+{
+  "problem": "p17",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+  "finish_reason": "stop",
+  "tokens_generated": 419,
+  "latency_s": 17.8,
+  "output": "```python\nimport html\n\ndef markdown_to_html_table(markdown_table):\n    \"\"\"\n    Convert a Markdown table into an HTML table.\n    \n    Args:\n    markdown_table (list of lists): A list of lists representing the Markdown table rows.\n    \n    Returns:\n    str: An HTML string representing the table.\n    \"\"\"\n    # Extract the header row\n    header_row = markdown_table[0]\n    # Extract the data rows\n    data_rows = markdown_table[1:]\n    \n    # Escape HTML special characters in the header row\n    escaped_header_row = [html.escape(cell) for cell in header_row]\n    \n    # Create the HTML table structure\n    html_table = \"<table>\\n\"\n    html_table += \"  <thead>\\n    <tr>\\n\"\n    html_table += \"      \" + \"      <th>\" + \"</th>\\n\".join(escaped_header_row) + \"    </tr>\\n  </thead>\\n\"\n    \n    # Create the HTML body with data rows\n    html_table += \"  <tbody>\\n\"\n    for row in data_rows:\n        html_table += \"    <tr>\\n\"\n        html_table += \"      \" + \"      <td>\" + \"</td>\\n\".join(html.escape(cell) for cell in row) + \"    </tr>\\n\"\n    html_table += \"  </tbody>\\n\"\n    \n    html_table += \"</table>\"\n    \n    return html_table\n\n# Example usage\nmarkdown_table = [\n    [\"Name\", \"Age\", \"City\"],\n    [\"Alice\", \"28\", \"New York\"],\n    [\"Bob\", \"32\", \"Los Angeles\"]\n]\n\nhtml_output = markdown_to_html_table(markdown_table)\nprint(html_output)\n```\n\nThis Python function `markdown_to_html_table` takes a list of lists representing a Markdown table and converts it into an HTML table. It handles escaping HTML special characters to ensure the table is rendered correctly in a web browser. The example usage demonstrates how to convert a simple Markdown table into an HTML table.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 216,
+      "ngram4_ratio": 0.047,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 49,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
