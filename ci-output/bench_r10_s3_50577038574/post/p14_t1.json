@@ -1,0 +1,26 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 638,
+  "latency_s": 33.4,
+  "output": "```python\ndef roman_to_int(s: str) -> int:\n    # Mapping of Roman numerals to their integer values\n    roman_to_int = {\n        'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000\n    }\n    result = 0\n    prev_value = 0\n    \n    for char in s:\n        current_value = roman_to_int[char]\n        if current_value > prev_value:\n            result += current_value - 2 * prev_value\n        else:\n            result += current_value\n        prev_value = current_value\n    \n    return result\n\ndef int_to_roman(num: int) -> str:\n    # Mapping of integers to their Roman numeral equivalents\n    int_to_roman = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')\n    ]\n    \n    result = ''\n    for value, numeral in int_to_roman:\n        while num >= value:\n            result += numeral\n            num -= value\n    \n    return result\n\n# Test cases\nprint(roman_to_int('MCMXCIV'))  # Output: 1994\nprint(int_to_roman(1994))      # Output: MCMXCIV\n\n# Additional tests\nfor i in range(1, 4001):\n    assert roman_to_int(int_to_roman(i)) == i, f\"Failed for {i}\"\n```\n\n### Explanation:\n1. **roman_to_int(s)**:\n   - This function converts a Roman numeral string to an integer.\n   - It uses a dictionary to map Roman numerals to their integer values.\n   - It iterates through each character in the input string, adding the value of the current numeral to the result.\n   - If the current numeral is greater than the previous one, it subtracts twice the value of the previous numeral from the total to account for the subtraction rule (e.g., IV for 4).\n\n2. **int_to_roman(n)**:\n   - This function converts an integer to its Roman numeral representation.\n   - It uses a list of tuples, each containing a value and its corresponding Roman numeral.\n   - It iterates through the list, subtracting the value from the input number and appending the Roman numeral to the result until the input number is reduced to zero.\n\n3. **Additional Tests**:\n   - The function includes a series of assertions to test the correctness of the conversion for numbers from 1 to 3999.\n\nThis code ensures that both conversion functions work correctly and efficiently for the specified range of inputs.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 337,
+      "ngram4_ratio": 0.018,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 60,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

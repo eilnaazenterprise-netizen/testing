@@ -1,0 +1,26 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 344,
+  "latency_s": 17.2,
+  "output": "Here is a Python script that reads a text file and prints the 10 most frequent words in the file, excluding words shorter than 3 characters:\n\n```python\nimport re\nfrom collections import Counter\n\ndef count_words(filename):\n    with open(filename, 'r') as file:\n        text = file.read()\n    \n    # Remove punctuation and convert to lowercase\n    text = re.sub(r'[^\\w\\s]', '', text).lower()\n    \n    # Split text into words\n    words = text.split()\n    \n    # Filter out words shorter than 3 characters\n    words = [word for word in words if len(word) >= 3]\n    \n    # Count the frequency of each word\n    word_counts = Counter(words)\n    \n    # Get the 10 most common words\n    top_words = word_counts.most_common(10)\n    \n    return top_words\n\n# Example usage\nfilename = 'example.txt'\ntop_words = count_words(filename)\nfor word, count in top_words:\n    print(f'{word}: {count}')\n```\n\nIn this script, we first open the file and read its contents. We then remove all punctuation and convert all words to lowercase to ensure that words with different cases are counted as the same. We then split the text into individual words and filter out any words that are shorter than 3 characters. We use the `Counter` class from the `collections` module to count the frequency of each word. Finally, we use the `most_common` method of the `Counter` object to get the 10 most common words and print them out.\n\nYou can replace `'example.txt'` with the path to your own text file.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 224,
+      "ngram4_ratio": 0.018,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 37,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

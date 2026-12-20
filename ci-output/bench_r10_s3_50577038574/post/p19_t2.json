@@ -1,0 +1,26 @@
+{
+  "problem": "p19",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+  "finish_reason": "stop",
+  "tokens_generated": 583,
+  "latency_s": 30.1,
+  "output": "```python\nimport re\n\ndef validate_email(email):\n    # Regular expression for validating an Email\n    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    \n    # If the email matches the pattern, it is valid\n    if re.match(pattern, email):\n        return True\n    else:\n        return False\n\n# Test the function with valid and invalid emails\nvalid_emails = [\"example@example.com\", \"test123@testdomain.co.uk\", \"user.name@example.org\", \"another.test@domain.com\", \"test123@domain\"]\ninvalid_emails = [\"example.com\", \"test@.com\", \"user@domain\", \"test@domain.co.uk\", \"user@domain\"]\n\nfor email in valid_emails:\n    print(f\"{email} is valid: {validate_email(email)}\")\n\nfor email in invalid_emails:\n    print(f\"{email} is valid: {validate_email(email)}\")\n```\n\n**Explanation**:\n1. **Regular Expression Pattern**:\n   - `^[a-zA-Z0-9._%+-]+` matches the local part of the email address.\n     - `^` asserts the start of the string.\n     - `[a-zA-Z0-9._%+-]+` matches one or more characters that can be letters, digits, dots, underscores, percent signs, plus signs, or hyphens.\n   - `@` matches the '@' symbol.\n   - `[a-zA-Z0-9.-]+` matches the domain name.\n     - `[a-zA-Z0-9.-]+` matches one or more characters that can be letters, digits, dots, or hyphens.\n     - `\\.` matches the dot character.\n   - `\\.[a-zA-Z]{2,}$` matches a dot followed by two or more alphabetic characters at the end of the string.\n     - `\\.` matches the dot character.\n     - `[a-zA-Z]{2,}` matches two or more alphabetic characters.\n     - `$` asserts the end of the string.\n\n2. **Function `validate_email`**:\n   - The function takes a single argument, `email`.\n   - It uses the `re.match` function to check if the email matches the defined pattern.\n   - If the email matches the pattern, the function returns `True`, indicating that the email is valid.\n   - If the email does not match the pattern, the function returns `False`, indicating that the email is invalid.\n\n3. **Testing the Function**:\n   - The function is tested with a list of valid and invalid email addresses.\n   - For each email, the function is called, and the result is printed to the console.\n\nThis code snippet demonstrates how to use regular expressions to validate email addresses in Python.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 300,
+      "ngram4_ratio": 0.088,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 49,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}
