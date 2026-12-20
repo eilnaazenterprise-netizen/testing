@@ -1,0 +1,26 @@
+{
+  "problem": "p07",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python implementation of the Sieve of Eratosthenes that returns all primes below 200.",
+  "finish_reason": "stop",
+  "tokens_generated": 242,
+  "latency_s": 8.5,
+  "output": "```python\ndef sieve_of_eratosthenes(limit):\n    # Initialize a list to keep track of prime status\n    is_prime = [True] * limit\n    p = 2\n    while p * p < limit:\n        if is_prime[p]:\n            for i in range(p * p, limit, p):\n                is_prime[i] = False\n        p += 1\n    \n    # Collect all prime numbers\n    primes = [p for p in range(2, limit) if is_prime[p]]\n    return primes\n\n# Example usage\nprimes_below_200 = sieve_of_eratosthenes(200)\nprint(primes_below_200)\n```\n\nThis Python code defines a function `sieve_of_eratosthenes` that implements the Sieve of Eratosthenes algorithm to find all prime numbers less than a given limit. The function initializes a list to keep track of prime status for each number up to the limit. It then iterates through the list, marking multiples of each prime number starting from the square of the prime number. Finally, it collects and returns all numbers that are marked as prime.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 142,
+      "ngram4_ratio": 0.036,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 21,
+      "max_identical_line_count": 3,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "problem": "p17",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+  "finish_reason": "stop",
+  "tokens_generated": 431,
+  "latency_s": 14.5,
+  "output": "```python\nimport html\n\ndef markdown_to_html_table(markdown_table):\n    \"\"\"\n    Convert a Markdown table into an HTML table.\n    \n    Args:\n    markdown_table (list of lists): A list of rows in Markdown format.\n    \n    Returns:\n    str: An HTML string representing the table.\n    \"\"\"\n    # Remove the header row if it exists\n    if markdown_table and markdown_table[0][0] == '|':\n        markdown_table.pop(0)\n    \n    # Extract headers and data\n    headers = markdown_table[0]\n    data = markdown_table[1:]\n    \n    # Escape HTML special characters in headers and data\n    escaped_headers = [html.escape(header) for header in headers]\n    escaped_data = [[html.escape(cell) for cell in row] for row in data]\n    \n    # Create the HTML table\n    html_table = '<table>\\n'\n    html_table += '  <thead>\\n'\n    for header in escaped_headers:\n        html_table += f'    <th>{header}</th>\\n'\n    html_table += '  </thead>\\n'\n    \n    html_table += '  <tbody>\\n'\n    for row in escaped_data:\n        html_table += '    <tr>\\n'\n        for cell in row:\n            html_table += f'      <td>{cell}</td>\\n'\n        html_table += '    </tr>\\n'\n    html_table += '  </tbody>\\n'\n    \n    html_table += '</table>'\n    \n    return html_table\n\n# Example usage\nmarkdown_table = [\n    ['Name', 'Age', 'City'],\n    ['Alice', '30', 'New York'],\n    ['Bob', '25', 'Los Angeles']\n]\n\nhtml_output = markdown_to_html(markdown_table)\nprint(html_output)\n```\n\nThis code defines a function `markdown_to_html` that takes a list of lists representing a Markdown table and converts it into an HTML table. It handles the conversion of Markdown table headers and data to HTML, escaping any special HTML characters to ensure the table is rendered correctly in a web browser.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 219,
+      "ngram4_ratio": 0.005,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 56,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

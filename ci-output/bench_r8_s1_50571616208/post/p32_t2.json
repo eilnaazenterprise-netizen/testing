@@ -1,0 +1,26 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 494,
+  "latency_s": 17.0,
+  "output": "Here is a Python script that uses threading and a bounded queue to process a list of jobs in parallel. The script uses the `queue.Queue` class for the bounded queue and `threading.Thread` for the worker threads.\n\n```python\nimport threading\nimport queue\nimport time\n\n# Define the job processing function\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n    time.sleep(1)  # Simulate job processing time\n    print(f\"Job {job_id} completed\")\n\n# Create a bounded queue with a maximum size of 10\njob_queue = queue.Queue(maxsize=10)\n\n# Define the number of worker threads\nnum_workers = 4\n\n# Define a sentinel value to signal the threads to stop\nstop_event = threading.Event()\n\n# Define the worker function\ndef worker():\n    while not stop_event.is_set():\n        try:\n            # Get a job from the queue\n            job_id = job_queue.get(timeout=1)\n            # Process the job\n            process_job(job_id)\n        except queue.Empty:\n            # If the queue is empty, wait for a bit and then check again\n            time.sleep(0.1)\n        except Exception as e:\n            # Handle any exceptions that occur during job processing\n            print(f\"Error processing job {job_id}: {e}\")\n\n# Start the worker threads\nthreads = []\nfor i in range(num_workers):\n    thread = threading.Thread(target=worker)\n    threads.append(thread)\n    thread.start()\n\n# Add jobs to the queue\nfor i in range(12):\n    job_id = f\"job_{i+1}\"\n    job_queue.put(job_id)\n\n# Wait for all jobs to be processed\njob_queue.join()\n\n# Signal the worker threads to stop\nstop_event.set()\n\n# Wait for all threads to finish\nfor thread in threads:\n    thread.join()\n\nprint(\"All jobs completed\")\n```\n\nIn this script, we first define a function `process_job` that simulates the processing of a job. We then create a bounded queue `job_queue` with a maximum size of 10. We define a worker function `worker` that continuously retrieves jobs from the queue and processes them until the queue is empty or a timeout occurs. We start the worker threads and add jobs to the queue. When all jobs are processed, we signal the worker threads to stop and wait for them to complete.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 309,
+      "ngram4_ratio": 0.016,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 63,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

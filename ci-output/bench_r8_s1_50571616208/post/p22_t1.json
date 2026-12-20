@@ -1,0 +1,26 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 443,
+  "latency_s": 14.8,
+  "output": "Here is a simple Python web crawler that meets your requirements. This crawler uses the `urllib.request` module to fetch web pages and follows links within the same domain. It stops after visiting a maximum of 50 pages.\n\n```python\nimport urllib.request\nfrom urllib.parse import urlparse\n\n# Set the maximum number of pages to visit\nmax_pages = 50\n\n# Set the maximum depth of links to follow\nmax_depth = 3\n\n# Set the starting URL\nstart_url = 'https://example.com'\n\n# Set the visited set\nvisited = set()\n\ndef crawl(url, depth=0):\n    # Check if the URL is already visited\n    if url in visited:\n        return\n\n    # Add the URL to the visited set\n    visited.add(url)\n\n    # Fetch the HTML content of the page\n    try:\n        response = urllib.request.urlopen(url)\n        html = response.read().decode('utf-8')\n    except Exception as e:\n        print(f\"Failed to fetch {url}: {e}\")\n        return\n\n    # Parse the URL to get the domain\n    parsed_url = urlparse(url)\n    domain = parsed_url.netloc\n\n    # Print the current page\n    print(f\"Visited: {url}\")\n\n    # Check if we have reached the maximum number of pages\n    if len(visited) >= max_pages:\n        return\n\n    # Find all links on the page\n    links = []\n    for link in html.split('<a href=\"'):\n        if 'href=\"' in link:\n            start = link.index('href=\"') + len('href=\"')\n            end = html.find('\"', start)\n            if end != -1:\n                links.append(link[start:end])\n\n    # Recursively crawl each link\n    for link in links:\n        # Check if the link is within the same domain\n        if domain in link:\n            crawl(link, depth + 1)\n\n# Start the crawling\ncrawl(start_url)\n```\n\nPlease note that this is a very basic implementation and does not handle all edge cases, such as relative links, JavaScript-generated content, or redirects. Additionally, this code does not handle authentication or cookies.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 270,
+      "ngram4_ratio": 0.015,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 65,
+      "max_identical_line_count": 15,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

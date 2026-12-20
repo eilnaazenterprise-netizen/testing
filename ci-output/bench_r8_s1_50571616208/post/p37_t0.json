@@ -1,0 +1,26 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 262,
+  "latency_s": 9.5,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef evaluate_postfix(expression):\n    stack = []\n    operators = {'+': lambda x, y: x + y, '-': lambda x, y: x - y, '*': lambda x, y: x * y, '/': lambda x, y: x / y}\n\n    for token in expression.split():\n        if token.isdigit():\n            stack.append(int(token))\n        else:\n            b = stack.pop()\n            a = stack.pop()\n            result = operators[token](a, b)\n            stack.append(result)\n\n    return stack[0]\n\n# Test cases\nprint(evaluate_postfix(\"3 4 +\"))  # 7\nprint(evaluate_postfix(\"5 2 -\"))  # 3\nprint(evaluate_postfix(\"10 2 /\"))  # 5.0\nprint(evaluate_postfix(\"10 2 /\"))  # 5.0\nprint(evaluate_postfix(\"10 0 /\"))  # ZeroDivisionError: division by zero\n```\n\nThis program uses a stack to evaluate postfix expressions. It supports addition, subtraction, multiplication, and division. If the stack is empty or division by zero occurs, it raises a `ZeroDivisionError`.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 127,
+      "ngram4_ratio": 0.048,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 27,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "problem": "p17",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+  "finish_reason": "stop",
+  "tokens_generated": 349,
+  "latency_s": 12.2,
+  "output": "```python\nimport html\n\ndef markdown_to_html(markdown_table):\n    # Split the markdown table into rows\n    rows = markdown_table.split('\\n')\n    \n    # Extract the header row\n    header = rows[0].strip().split('|')\n    \n    # Create the HTML table structure\n    html_table = '<table>\\n'\n    \n    # Add the header row\n    html_table += '  <thead>\\n'\n    for cell in header:\n        html_table += f'    <th>{html.escape(cell.strip())}</th>\\n'\n    html_table += '  </thead>\\n'\n    \n    # Add the body rows\n    html_table += '  <tbody>\\n'\n    for row in rows[1:]:\n        cells = row.strip().split('|')\n        html_row = '<tr>\\n'\n        for cell in cells:\n            html_row += f'  <td>{html.escape(cell.strip())}</td>\\n'\n        html_table += '</tr>\\n'\n    \n    html_table += '  </tbody>\\n'\n    \n    # Close the table\n    html_table += '</table>\\n'\n    \n    return html_table\n\n# Example usage\nmarkdown_table = \"\"\"\n| Name  | Age  |\n|------|------|\n| Alice| 30   |\n| Bob  | 25   |\n\"\"\"\nprint(markdown_to_html(markdown_table))\n```\n\nThis Python function `markdown_to_html` takes a string representing a Markdown table and converts it into an HTML table. It handles escaping HTML special characters to ensure the table is valid and safe to display in a web browser. The example usage demonstrates how to convert a simple Markdown table into an HTML table.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 173,
+      "ngram4_ratio": 0.006,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 46,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
