@@ -7,14 +7,11 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 13: BASELINE on the EXPANDED 50-problem set (p41-p50 added: traces,
-# error-fixing, dialogue, look-and-say, batch replies, sentinel stdin, regex
-# battery, line-by-line explanation, tree print, sort trace). Collects
-# base-model loops + capability baseline (finish/parse rates) for all 50.
-# edit_plan kept at v11 (current verified best: 4/120) for the next post run.
+# ROUND 14: plan v11 unchanged on the EXPANDED 50-problem set - generalization
+# test + p45 (new batch-reply looper, 3/3 baseline) + capability guard.
 # ---------------------------------------------------------------------------
-round: 13
-phase: baseline
+round: 14
+phase: post
 trials: 3
 shards: 5
 max_tokens: 2048
@@ -26,8 +23,9 @@ model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
   version: 11
-  rationale: 'ROUND 12 = EXACT round-11 plan as confirmation run. r11 result: 4/120 (4R/0B) - best runaway count; p01 clean 5 runs straight; p16 fixed by (27,2) damp; remaining: p18 1R, p19 2R, p15 1R.
-    Reproduce before declaring final.'
+  rationale: 'ROUND 14: plan v11 UNCHANGED (the verified 4/120 config) run on the EXPANDED 50-problem set. Tests (a) generalization of v11 to p41-p50, (b) whether v11''s existing edits already tame p45
+    (its baseline attribution top heads (23,0)Z,(22,9)Z,(22,8)4,(23,4)4 are already in the plan), (c) capability guard on 50 problems. Baseline r13: 11/150 (8R/3B), finish 93.3%, parses 89.5%; only new
+    looper = p45 3/3.'
   head_zero:
   - - 8
     - 3
