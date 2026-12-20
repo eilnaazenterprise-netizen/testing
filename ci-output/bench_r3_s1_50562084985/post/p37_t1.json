@@ -1,0 +1,26 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 249,
+  "latency_s": 9.0,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef evaluate_postfix(expression):\n    stack = []\n    operators = {'+': lambda x, y: x + y, '-': lambda x, y: x - y, '*': lambda x, y: x * y, '/': lambda x, y: x / y}\n\n    for token in expression.split():\n        if token in operators:\n            y = stack.pop()\n            x = stack.pop()\n            result = operators[token](x, y)\n            stack.append(result)\n        else:\n            stack.append(int(token))\n\n    return stack[0]\n\n# Test cases\ntest_cases = [\n    \"3 4 +\",\n    \"3 4 -\",\n    \"3 4 *\",\n    \"3 4 /\",\n    \"0 5 /\"\n]\n\nfor expression in test_cases:\n    print(f\"{expression} = {evaluate_postfix(expression)}\")\n```\n\nThis script defines a function `evaluate_postfix` that takes a string of postfix tokens and evaluates the expression. It uses a stack to keep track of the operands and a dictionary of operators to map operator symbols to their corresponding functions. The script then tests this function with five different postfix expressions.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 148,
+      "ngram4_ratio": 0.021,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

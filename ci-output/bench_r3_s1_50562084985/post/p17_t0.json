@@ -1,0 +1,26 @@
+{
+  "problem": "p17",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+  "finish_reason": "stop",
+  "tokens_generated": 402,
+  "latency_s": 15.6,
+  "output": "```python\nimport html\n\ndef markdown_to_html_table(markdown_table):\n    # Split the markdown table into rows\n    rows = markdown_table.split('\\n')\n    \n    # Extract the header row\n    header_row = rows[0].strip()\n    header_cells = header_row.split('|')\n    \n    # Create the HTML table structure\n    html_table = '<table>\\n'\n    html_table += '<thead>\\n'\n    html_table += '<tr>\\n'\n    \n    # Add header cells with escaped HTML\n    for cell in header_cells:\n        html_table += f'<th>{html.escape(cell.strip())}</th>\\n'\n    \n    html_table += '</tr>\\n'\n    html_table += '</thead>\\n'\n    \n    # Add the body of the table\n    html_table += '<tbody>\\n'\n    \n    # Add the remaining rows\n    for row in rows[1:]:\n        cells = row.split('|')\n        html_table += '<tr>\\n'\n        \n        # Add cells with escaped HTML\n        for cell in cells:\n            html_table += f'<td>{html.escape(cell.strip())}</td>\\n'\n        \n        html_table += '</tr>\\n'\n    \n    html_table += '</tbody>\\n'\n    html_table += '</table>\\n'\n    \n    return html_table\n\n# Example usage\nmarkdown_table = \"\"\"\n| Name  | Age  | City  |\n|------|-----|-------|\n| Alice| 30  | New York|\n| Bob   | 25  | Los Angeles|\n| Charlie| 35 | Chicago|\n\"\"\"\n\nhtml_table = markdown_to_html_table(markdown_table)\nprint(html_table)\n```\n\nThis Python function `markdown_to_html_table` takes a string representing a Markdown table and converts it into an HTML table. It handles escaping HTML special characters to ensure the table is rendered correctly in a web browser. The example usage demonstrates how to convert a simple Markdown table into an HTML table.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 198,
+      "ngram4_ratio": 0.046,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 56,
+      "max_identical_line_count": 14,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}

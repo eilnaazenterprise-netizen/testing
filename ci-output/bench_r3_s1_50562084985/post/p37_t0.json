@@ -1,0 +1,26 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 372,
+  "latency_s": 15.8,
+  "output": "Here is a simple Python script that implements a reverse Polish notation calculator. It uses a stack to keep track of the operands and performs the operations in the correct order.\n\n```python\ndef evaluate(expression):\n    stack = []\n    operators = {'+': lambda x, y: x + y, '-': lambda x, y: x - y, '*': lambda x, y: x * y, '/': lambda x, y: x / y}\n\n    for token in expression.split():\n        if token in operators:\n            y = stack.pop()\n            x = stack.pop()\n            result = operators[token](x, y)\n            stack.append(result)\n        else:\n            stack.append(int(token))\n\n    return stack.pop()\n\n# Test cases\ntest_cases = [\n    \"3 4 +\",\n    \"3 4 -\",\n    \"3 4 *\",\n    \"3 4 /\",\n    \"3 4 / 0\"\n]\n\nfor expression in test_cases:\n    print(f\"{expression} = {evaluate(expression)}\")\n```\n\nThis script defines a function `evaluate` that takes a string of tokens representing a reverse Polish notation expression and evaluates it. It uses a stack to keep track of the operands and a dictionary of operators to perform the operations. The `evaluate` function splits the input string into tokens, iterates over them, and applies the appropriate operation to the operands. If an operand is encountered, it is pushed onto the stack. If an operator is encountered, the function pops the top two operands from the stack, performs the operation, and pushes the result back onto the stack. The final result is the only element left in the stack, which is returned by the function.\n\nThe script then tests the `evaluate` function with a list of test cases, printing the input expression and the result of each test case.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 259,
+      "ngram4_ratio": 0.047,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 34,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
