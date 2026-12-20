@@ -1,0 +1,26 @@
+{
+  "problem": "p40",
+  "category": "search-backtracking",
+  "trial": 1,
+  "prompt": "Write a Python program that generates all permutations of the letters in 'CODE' as a sorted list of strings, without using itertools.permutations, and prints the count.",
+  "finish_reason": "stop",
+  "tokens_generated": 215,
+  "latency_s": 7.8,
+  "output": "```python\ndef generate_permutations(s):\n    # Base case: if the string is empty, return a list containing an empty string\n    if len(s) == 0:\n        return ['']\n    # Recursive case: generate permutations of the substring excluding the first character\n    perms = generate_permutations(s[1:])\n    # For each permutation, prepend the first character to the beginning of each permutation\n    return [s[0] + p for p in perms]\n\n# Example usage\ns = 'CODE'\npermutations = generate_permutations(s)\nprint(permutations)\nprint(len(permutations))\n```\n\nThis Python program defines a recursive function `generate_permutations` that takes a string `s` as input. It uses recursion to generate all permutations of the string, excluding the first character. For each permutation, it prepends the first character to the beginning of the permutation and adds it to the list of permutations. The function returns a list of all permutations of the input string. The program then prints the list of permutations and the count of permutations.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 149,
+      "ngram4_ratio": 0.034,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 18,
+      "max_identical_line_count": 2,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "problem": "p10",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 644,
+  "latency_s": 26.2,
+  "output": "Certainly! Below is the Python function `topological_sort` that implements Kahn's algorithm for topological sorting. This function takes a list of nodes and a list of edges, and returns a valid ordering of the nodes if the graph is acyclic. If a cycle is detected, it raises a `ValueError`.\n\n```python\nfrom collections import deque\n\ndef topological_sort(nodes, edges):\n    # Initialize the in-degree dictionary\n    in_degree = {node: 0 for node in nodes}\n    \n    # Build the adjacency list\n    adj_list = {node: [] for node in nodes}\n    for u, v in edges:\n        adj_list[u].append(v)\n        in_degree[v] += 1\n    \n    # Initialize the queue with nodes having zero in-degree\n    queue = deque([node for node in nodes if in_degree[node] == 0])\n    \n    # Perform topological sorting\n    sorted_nodes = []\n    while queue:\n        node = queue.popleft()\n        sorted_nodes.append(node)\n        \n        # Decrease the in-degree of adjacent nodes\n        for neighbor in adj_list[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n    \n    # Check if there are any unprocessed nodes\n    if len(sorted_nodes) != len(nodes):\n        raise ValueError(\"Graph contains a cycle\")\n    \n    return sorted_nodes\n\n# Demo with 6 nodes and edges\nnodes = ['A', 'B', 'C', 'D', 'E', 'F']\nedges = [('A', 'B'), ('A', 'C'), ('B', 'D'), ('C', 'D'), ('D', 'E'), ('E', 'F'), ('F', 'G')]\n\ntry:\n    sorted_order = topological_sort(nodes, edges)\n    print(\"Topological Sorting:\", sorted_order)\nexcept ValueError as e:\n    print(e)\n```\n\n### Explanation:\n1. **In-degree Dictionary**: We create a dictionary `in_degree` to keep track of the number of incoming edges for each node.\n2. **Adjacency List**: We build an adjacency list `adj_list` to represent the graph.\n3. **Initialization**:\n   - We initialize the queue with nodes that have no incoming edges.\n   - We also initialize a list `sorted_nodes` to store the topological order.\n4. **Topological Sorting**:\n   - We dequeue nodes from the queue and add them to `sorted_nodes`.\n   - For each dequeued node, we decrease the in-degree of its neighbors.\n   - If a neighbor's in-degree becomes zero, we add it to the queue.\n5. **Cycle Detection**:\n   - If we finish processing all nodes and there are still nodes left in the queue, it means there is a cycle in the graph, and we raise a `ValueError`.\n\n### Demo:\nThe demo creates a graph with 6 nodes and 7 edges. It then attempts to perform topological sorting. If the graph is acyclic, it prints the sorted order. If there is a cycle, it raises a `ValueError`.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 380,
+      "ngram4_ratio": 0.011,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 62,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

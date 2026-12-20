@@ -1,0 +1,139 @@
+{
+  "applied": [
+    "head L6H11 x0.4",
+    "head L6H7 x0.4",
+    "head L19H11 x0.4",
+    "head L1H4 x0.4",
+    "head L20H3 x0.7",
+    "head L13H4 x0.7",
+    "head L23H11 x0.7",
+    "head L11H2 x0.7",
+    "head L19H3 x0.7",
+    "head L8H3 ZEROED",
+    "head L4H8 ZEROED",
+    "head L7H1 ZEROED",
+    "head L17H1 ZEROED",
+    "head L6H1 ZEROED",
+    "head L6H3 ZEROED",
+    "head L6H9 ZEROED",
+    "head L5H11 ZEROED",
+    "head L22H10 ZEROED",
+    "head L6H2 ZEROED",
+    "head L14H3 ZEROED",
+    "head L2H3 ZEROED",
+    "head L19H1 ZEROED",
+    "head L0H1 ZEROED",
+    "tied_embeddings=True"
+  ],
+  "plan": {
+    "version": 4,
+    "rationale": "round3: 8->5 counted loops (p16,p31,p38,p15,p39 FIXED; p01 1, p19 1, p25 new 1, p30 2 runaways). Round 4 strengthens: ZERO p01's remaining heads (22,10)+(6,2), ZERO p19's (14,3)+(2,3)+(19,1), ZERO p30's top self-reinforcement head (0,1); post-phase attribution now collects fresh head data for surviving loops (p25) to feed round 5",
+    "head_zero": [
+      [
+        8,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        22,
+        10
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        19,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "head_damp": [
+      [
+        6,
+        11,
+        0.4
+      ],
+      [
+        6,
+        7,
+        0.4
+      ],
+      [
+        19,
+        11,
+        0.4
+      ],
+      [
+        1,
+        4,
+        0.4
+      ],
+      [
+        20,
+        3,
+        0.7
+      ],
+      [
+        13,
+        4,
+        0.7
+      ],
+      [
+        23,
+        11,
+        0.7
+      ],
+      [
+        11,
+        2,
+        0.7
+      ],
+      [
+        19,
+        3,
+        0.7
+      ]
+    ],
+    "layer_damp": [],
+    "lm_head_damp": []
+  }
+}
