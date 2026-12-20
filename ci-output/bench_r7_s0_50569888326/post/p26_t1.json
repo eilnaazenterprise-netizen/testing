@@ -1,0 +1,26 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 424,
+  "latency_s": 18.8,
+  "output": "```python\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for demonstration purposes\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n\n# GET /items with pagination\n@app.get(\"/items/\")\nasync def read_items(\n    page: int = Query(1, ge=1),\n    page_size: int = Query(10, ge=1)\n):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n# POST /items with validation\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item.dict())\n    return item\n\n# Example usage:\n# GET /items?page=1&size=10\n# POST /items/ with JSON body: {\"name\": \"Example Item\", \"description\": \"This is an example item.\"}\n```\n\nThis code snippet defines a FastAPI application with three endpoints:\n\n1. **GET /items**: Retrieves a list of items with pagination. The `page` and `page_size` query parameters are used to specify the current page and the number of items per page, respectively. The items are retrieved from an in-memory list.\n\n2. **POST /items**: Adds a new item to the in-memory list. The item is validated using the `Item` Pydantic model, which ensures that the `name` field is required and the `description` field is optional.\n\n3. **Example Usage**:\n   - To retrieve items, use a GET request to `/items?page=1&size=10`.\n   - To add a new item, use a POST request to `/items/` with a JSON body like `{\"name\": \"New Item\", \"description\": \"This is a new item.\"}`.\n\nThis setup provides a simple REST API with basic validation and pagination capabilities.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 246,
+      "ngram4_ratio": 0.004,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 47,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

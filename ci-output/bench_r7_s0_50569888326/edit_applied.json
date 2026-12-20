@@ -1,0 +1,170 @@
+{
+  "applied": [
+    "head L6H11 x0.4",
+    "head L6H7 x0.4",
+    "head L19H11 x0.4",
+    "head L1H4 x0.4",
+    "head L6H2 x0.4",
+    "head L22H10 x0.4",
+    "head L2H3 x0.4",
+    "head L19H1 x0.4",
+    "head L13H4 x0.4",
+    "head L23H4 x0.4",
+    "head L22H8 x0.4",
+    "head L12H8 x0.4",
+    "head L20H3 x0.7",
+    "head L23H11 x0.7",
+    "head L11H2 x0.7",
+    "head L8H3 ZEROED",
+    "head L4H8 ZEROED",
+    "head L7H1 ZEROED",
+    "head L17H1 ZEROED",
+    "head L6H1 ZEROED",
+    "head L6H3 ZEROED",
+    "head L6H9 ZEROED",
+    "head L5H11 ZEROED",
+    "head L14H3 ZEROED",
+    "head L22H7 ZEROED",
+    "head L22H9 ZEROED",
+    "head L23H0 ZEROED",
+    "head L19H3 ZEROED",
+    "tied_embeddings=True"
+  ],
+  "plan": {
+    "version": 7,
+    "rationale": "r6 = best yet 4/120 (p01 clean!, p25 clean, p30 bounded-only); remaining: p15/p16/p19 single-trial runaways. Round7 targets the SHARED deep heads from r6 attribution: zero (23,0) [p16 0.98 + p15 0.88] and (19,3) [p16 0.84 + p15 0.96, was 0.7 damp]; damp (23,4), (22,8) [p15's third grid head] and (12,8) [p19's only deep survivor] to 0.4. Post attribution now uses EDITED weights (fixed this round).",
+    "head_zero": [
+      [
+        8,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        22,
+        7
+      ],
+      [
+        22,
+        9
+      ],
+      [
+        23,
+        0
+      ],
+      [
+        19,
+        3
+      ]
+    ],
+    "head_damp": [
+      [
+        6,
+        11,
+        0.4
+      ],
+      [
+        6,
+        7,
+        0.4
+      ],
+      [
+        19,
+        11,
+        0.4
+      ],
+      [
+        1,
+        4,
+        0.4
+      ],
+      [
+        6,
+        2,
+        0.4
+      ],
+      [
+        22,
+        10,
+        0.4
+      ],
+      [
+        2,
+        3,
+        0.4
+      ],
+      [
+        19,
+        1,
+        0.4
+      ],
+      [
+        13,
+        4,
+        0.4
+      ],
+      [
+        23,
+        4,
+        0.4
+      ],
+      [
+        22,
+        8,
+        0.4
+      ],
+      [
+        12,
+        8,
+        0.4
+      ],
+      [
+        20,
+        3,
+        0.7
+      ],
+      [
+        23,
+        11,
+        0.7
+      ],
+      [
+        11,
+        2,
+        0.7
+      ]
+    ],
+    "layer_damp": [],
+    "lm_head_damp": []
+  }
+}

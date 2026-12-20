@@ -1,0 +1,26 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 593,
+  "latency_s": 27.1,
+  "output": "Sure, here's a Python code snippet that demonstrates how to create a REST API using FastAPI with the specified requirements:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for demonstration purposes\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    description: str = None\n    price: float\n    tax: float = None\n\n# GET /items with pagination\n@app.get(\"/items/\")\nasync def read_items(\n    page: int = Query(1, ge=1),\n    page_size: int = Query(10, ge=1),\n):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n# POST /items with validation\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n```\n\n### Explanation:\n\n1. **In-memory Storage**: The items are stored in a list named `items`. This is a simple in-memory solution for demonstration purposes. In a real-world application, you would use a database to store items.\n\n2. **GET /items**: This endpoint retrieves items based on pagination. The `page` and `page_size` parameters are used to fetch items from the list. The `Query` class from FastAPI is used to define query parameters.\n\n3. **POST /items**: This endpoint creates a new item using the `Item` Pydantic model. The `Item` model is defined in the `Item` class. The `Item` model includes fields for `name`, `description`, `price`, and `tax`. The `Item` model is used to validate the incoming JSON data.\n\n### Running the API:\n\nTo run the API, you can use the following command:\n\n```sh\nuvicorn main:app --reload\n```\n\nThis command starts the FastAPI application and runs it in development mode. The `--reload` option allows you to automatically restart the server when changes are made to the code.\n\n### Example Usage:\n\n1. **GET /items?page=1&size=10**: This will retrieve the first 10 items from the list.\n2. **POST /items**: You can send a JSON payload to create a new item. For example:\n\n    ```json\n    {\n        \"name\": \"Example Item\",\n        \"description\": \"This is an example item.\",\n        \"price\": 19.99,\n        \"tax\": 1.0\n    }\n    ```\n\nThis code snippet provides a basic implementation of the required REST API using FastAPI and Pydantic. You can expand upon this by adding more features, such as error handling, database integration, and more complex validation.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 360,
+      "ngram4_ratio": 0.008,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 69,
+      "max_identical_line_count": 18,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
