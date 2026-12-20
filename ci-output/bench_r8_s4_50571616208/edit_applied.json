@@ -1,0 +1,194 @@
+{
+  "applied": [
+    "head L6H11 x0.4",
+    "head L6H7 x0.4",
+    "head L19H11 x0.4",
+    "head L1H4 x0.4",
+    "head L6H2 x0.4",
+    "head L22H10 x0.4",
+    "head L2H3 x0.4",
+    "head L19H1 x0.4",
+    "head L13H4 x0.4",
+    "head L23H4 x0.4",
+    "head L22H8 x0.4",
+    "head L12H8 x0.4",
+    "head L19H5 x0.4",
+    "head L16H4 x0.4",
+    "head L22H0 x0.4",
+    "head L18H8 x0.4",
+    "head L20H3 x0.7",
+    "head L23H11 x0.7",
+    "head L11H2 x0.7",
+    "head L8H3 ZEROED",
+    "head L4H8 ZEROED",
+    "head L7H1 ZEROED",
+    "head L17H1 ZEROED",
+    "head L6H1 ZEROED",
+    "head L6H3 ZEROED",
+    "head L6H9 ZEROED",
+    "head L5H11 ZEROED",
+    "head L14H3 ZEROED",
+    "head L22H7 ZEROED",
+    "head L22H9 ZEROED",
+    "head L23H0 ZEROED",
+    "head L19H3 ZEROED",
+    "tied_embeddings=True"
+  ],
+  "plan": {
+    "version": 8,
+    "rationale": "r7=5/120 with p01/p15/p30/p39/p25-clean flickers; first edited-weight attribution identified real drivers: (19,5) p18 0.97, (16,4) p19+p25 0.93/0.62, (22,0) p16, (18,8) p16. Round8 = r7 + DAMPS ONLY on those (no new zeros: r4 proved over-zeroing collapses the model). Attribution scoring now causally weighted by o_proj column norms.",
+    "head_zero": [
+      [
+        8,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        22,
+        7
+      ],
+      [
+        22,
+        9
+      ],
+      [
+        23,
+        0
+      ],
+      [
+        19,
+        3
+      ]
+    ],
+    "head_damp": [
+      [
+        6,
+        11,
+        0.4
+      ],
+      [
+        6,
+        7,
+        0.4
+      ],
+      [
+        19,
+        11,
+        0.4
+      ],
+      [
+        1,
+        4,
+        0.4
+      ],
+      [
+        6,
+        2,
+        0.4
+      ],
+      [
+        22,
+        10,
+        0.4
+      ],
+      [
+        2,
+        3,
+        0.4
+      ],
+      [
+        19,
+        1,
+        0.4
+      ],
+      [
+        13,
+        4,
+        0.4
+      ],
+      [
+        23,
+        4,
+        0.4
+      ],
+      [
+        22,
+        8,
+        0.4
+      ],
+      [
+        12,
+        8,
+        0.4
+      ],
+      [
+        19,
+        5,
+        0.4
+      ],
+      [
+        16,
+        4,
+        0.4
+      ],
+      [
+        22,
+        0,
+        0.4
+      ],
+      [
+        18,
+        8,
+        0.4
+      ],
+      [
+        20,
+        3,
+        0.7
+      ],
+      [
+        23,
+        11,
+        0.7
+      ],
+      [
+        11,
+        2,
+        0.7
+      ]
+    ],
+    "layer_damp": [],
+    "lm_head_damp": []
+  }
+}

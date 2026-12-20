@@ -1,0 +1,29 @@
+{
+  "problem": "p30",
+  "category": "search-backtracking",
+  "trial": 0,
+  "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+  "finish_reason": "stop",
+  "tokens_generated": 661,
+  "latency_s": 24.1,
+  "output": "Here's a Python solution using BFS. This solution assumes that the maze is represented as a 2D list where 'S' is the start, 'G' is the goal, and '#' represents a wall.\n\n```python\nfrom collections import deque\n\ndef bfs(maze):\n    rows, cols = len(maze), len(maze[0])\n    directions = [(0, 1), (1, 0), (-1, 0), (0, -1)]  # Right, Down, Up, Left\n\n    # Find the start and goal positions\n    start = None\n    goal = None\n    for i in range(rows):\n        for j in range(cols):\n            if maze[i][j] == 'S':\n                start = (i, j)\n            elif maze[i][j] == 'G':\n                goal = (i, j)\n\n    if start is None or goal is None:\n        return \"No start or goal found\"\n\n    # Initialize the queue with the start position and a path of length 0\n    queue = deque([(start, [])])\n    visited = set()\n\n    while queue:\n        current_position, path = queue.popleft()\n\n        # If we've reached the goal, return the path\n        if current_position == goal:\n            return path\n\n        # Add the current position to the visited set\n        visited.add(current_position)\n\n        # Explore all possible directions\n        for dx, dy in directions:\n            new_x, new_y = current_position[0] + dx, current_position[1] + dy\n\n            # Check if the new position is within the maze and not a wall\n            if 0 <= new_x < rows and 0 <= new_y < cols and maze[new_x][new_y] != '#':\n                # Add the new position and its path to the queue\n                new_path = path + [(new_x, new_y)]\n                queue.append((new_position, new_path))\n\n    return \"No path found\"\n\n# Example maze\nmaze = [\n    ['S', '#', '#', '#', '#', '#', '#', '#', '#', 'G'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#']\n]\n\nprint(bfs(maze))\n```\n\nThis script will output the shortest path from the start to the goal, or a message indicating that no path was found.",
+  "loop": {
+    "loop": true,
+    "severity": "bounded_degenerate",
+    "types": [
+      "char_repeat",
+      "BOUNDED_DEGENERATE"
+    ],
+    "unit": "'],\n    ['#', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', '#",
+    "metrics": {
+      "n_words": 437,
+      "ngram4_ratio": 0.357,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 66,
+      "max_identical_line_count": 14,
+      "top_content_line_count": 1,
+      "max_repeat_span": 504
+    }
+  }
+}

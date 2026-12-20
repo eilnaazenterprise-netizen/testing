@@ -1,0 +1,26 @@
+{
+  "problem": "p05",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function that prints the numbers from 1 to 100 inclusive, but for multiples of 3 print Fizz, multiples of 5 print Buzz, multiples of both print FizzBuzz. Print one value per line.",
+  "finish_reason": "stop",
+  "tokens_generated": 226,
+  "latency_s": 7.6,
+  "output": "Here is a Python function that prints the numbers from 1 to 100, replacing multiples of 3 with \"Fizz\", multiples of 5 with \"Buzz\", and multiples of both with \"FizzBuzz\":\n\n```python\ndef print_fizz_buzz():\n    for i in range(1, 101):\n        if i % 3 == 0 and i % 5 == 0:\n            print(\"FizzBuzz\")\n        elif i % 3 == 0:\n            print(\"Fizz\")\n        elif i % 5 == 0:\n            print(\"Buzz\")\n        else:\n            print(i)\n\nprint_fizz_buzz()\n```\n\nThis function uses a for loop to iterate through the numbers from 1 to 100. For each number, it checks if it is a multiple of 3 and 5, and prints \"FizzBuzz\" if it is. If it is only divisible by 3, it prints \"Fizz\". If it is only divisible by 5, it prints \"Buzz\". If it is not divisible by either, it simply prints the number.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 136,
+      "ngram4_ratio": 0.06,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 18,
+      "max_identical_line_count": 3,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

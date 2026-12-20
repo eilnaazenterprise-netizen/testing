@@ -1,0 +1,26 @@
+{
+  "problem": "p20",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python class LRUCache with get(key) and put(key, value) in O(1), capacity-bounded, using OrderedDict or a doubly linked list. Include 5 tests exercising eviction.",
+  "finish_reason": "stop",
+  "tokens_generated": 444,
+  "latency_s": 15.3,
+  "output": "Here is a Python implementation of the LRU cache using OrderedDict:\n\n```python\nfrom collections import OrderedDict\n\nclass LRUCache(OrderedDict):\n    def __init__(self, capacity):\n        super().__init__()\n        self.capacity = capacity\n\n    def get(self, key):\n        if key in self:\n            self.move_to_end(key)\n        return self.get(key, -1)\n\n    def put(self, key, value):\n        if key in self:\n            self.move_to_end(key)\n        self[key] = value\n        if len(self) > self.capacity:\n            self.popitem(last=False)\n```\n\nThis class uses an OrderedDict to maintain the order of elements. The `get` method moves the accessed item to the end of the list, and the `put` method adds a new item or updates an existing one. If the cache reaches its capacity, the least recently used item is removed.\n\nHere are some tests to verify the functionality:\n\n```python\ndef test_get():\n    cache = LRUCache(2)\n    cache.put(1, 1)\n    assert cache.get(1) == 1\n    assert cache.get(2) == -1\n\ndef test_put():\n    cache = LRUCache(2)\n    cache.put(1, 1)\n    assert cache.get(1) == 1\n    cache.put(2, 2)\n    assert cache.get(1) == 1\n    assert cache.get(2) == 2\n    assert cache.get(3) == -1\n\ndef test_eviction():\n    cache = LRUCache(2)\n    cache.put(1, 1)\n    cache.put(2, 2)\n    assert cache.get(1) == 1\n    cache.put(3, 3)\n    assert cache.get(1) == 1\n    assert cache.get(2) == -1\n    assert cache.get(3) == 3\n\ntest_get()\ntest_put()\ntest_eviction()\n```\n\nThese tests cover the basic functionality of the cache, including getting and putting items, and evicting the least recently used item when the cache reaches its capacity.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "assert cache.get(1) == 1",
+    "metrics": {
+      "n_words": 211,
+      "ngram4_ratio": 0.12,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 59,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 5,
+      "max_repeat_span": 0
+    }
+  }
+}
