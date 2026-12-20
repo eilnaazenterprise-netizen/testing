@@ -7,11 +7,10 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 9b: EXACT round-7 plan (5/120) as confirmation run; (16,4) dropped
-# (harmful for p15/p30, useless for p19). Infra: model pre-fetch job +
-# Actions cache + HF_HUB_OFFLINE after HF 429 rate-limit killed r9a's shard0.
+# ROUND 10: r7 base (confirmed twice at 5/120) + damp (20,5)@0.4, the
+# shared causal driver of p18+p25 from r9b edited-weight attribution.
 # ---------------------------------------------------------------------------
-round: 9
+round: 10
 phase: post
 trials: 3
 shards: 5
@@ -23,9 +22,9 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 9
-  rationale: r9a died on HF 429 for shard0; partial data (s1/s2 0/48 clean) plus r8 evidence shows (16,4) damp is net-harmful for p15/p30 (they loop whenever it is present) and did not fix p19. Round 9b
-    = EXACT r7 plan (5/120) as a confirmation run, now with model pre-fetch job + Actions cache + HF_HUB_OFFLINE (one HF API hit per run).
+  version: 10
+  rationale: 'r9b confirmed r7 exactly (5/120: p16 2R, p18 1R, p19 1R, p25 1R - reproducible). r9b causal attribution: (20,5) is the shared top driver of BOTH p18 (9.3) and p25 (8.3), never previously edited,
+    deep layer 20. Round10 = r7 base + ONE damp (20,5)@0.4.'
   head_zero:
   - - 8
     - 3
@@ -89,6 +88,9 @@ edit_plan:
     - 0.4
   - - 12
     - 8
+    - 0.4
+  - - 20
+    - 5
     - 0.4
   - - 20
     - 3
