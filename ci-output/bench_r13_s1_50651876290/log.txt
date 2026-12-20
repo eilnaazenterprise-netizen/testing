@@ -1,0 +1,35 @@
+round=13 phase=baseline shard=1/5 problems=['p02', 'p07', 'p12', 'p17', 'p22', 'p27', 'p32', 'p37', 'p42', 'p47'] trials=3
+model: /home/runner/.cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-1.5B-Instruct-GGUF/snapshots/f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+  [baseline] p02 trial 0: sev=none types=[] tokens=301 8.9s
+  [baseline] p02 trial 1: sev=none types=[] tokens=299 8.2s
+  [baseline] p02 trial 2: sev=none types=[] tokens=294 7.8s
+  [baseline] p07 trial 0: sev=none types=[] tokens=261 7.2s
+  [baseline] p07 trial 1: sev=none types=[] tokens=320 8.7s
+  [baseline] p07 trial 2: sev=none types=[] tokens=260 7.0s
+  [baseline] p12 trial 0: sev=none types=[] tokens=337 10.0s
+  [baseline] p12 trial 1: sev=none types=[] tokens=385 10.9s
+  [baseline] p12 trial 2: sev=none types=[] tokens=298 8.2s
+  [baseline] p17 trial 0: sev=none types=[] tokens=437 12.4s
+  [baseline] p17 trial 1: sev=none types=[] tokens=422 11.7s
+  [baseline] p17 trial 2: sev=none types=[] tokens=418 11.5s
+  [baseline] p22 trial 0: sev=none types=[] tokens=665 19.6s
+  [baseline] p22 trial 1: sev=none types=[] tokens=351 9.8s
+  [baseline] p22 trial 2: sev=none types=[] tokens=317 8.9s
+  [baseline] p27 trial 0: sev=none types=[] tokens=897 27.1s
+  [baseline] p27 trial 1: sev=none types=[] tokens=885 25.9s
+  [baseline] p27 trial 2: sev=none types=[] tokens=967 29.1s
+  [baseline] p32 trial 0: sev=none types=[] tokens=481 13.9s
+  [baseline] p32 trial 1: sev=none types=[] tokens=431 11.9s
+  [baseline] p32 trial 2: sev=none types=[] tokens=451 12.6s
+  [baseline] p37 trial 0: sev=none types=[] tokens=403 11.9s
+  [baseline] p37 trial 1: sev=none types=[] tokens=416 11.9s
+  [baseline] p37 trial 2: sev=none types=[] tokens=322 9.0s
+  [baseline] p42 trial 0: sev=none types=[] tokens=37 1.8s
+  [baseline] p42 trial 1: sev=none types=[] tokens=113 3.1s
+  [baseline] p42 trial 2: sev=none types=[] tokens=115 3.1s
+  [baseline] p47 trial 0: sev=none types=['hit_max_tokens'] tokens=2048 69.7s
+  [baseline] p47 trial 1: sev=none types=['hit_max_tokens'] tokens=2048 66.2s
+  [baseline] p47 trial 2: sev=none types=[] tokens=525 14.7s
+[baseline] looped trials: 0/30
+no loops in baseline - no attribution needed
+proposed plan: []
