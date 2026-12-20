@@ -1,0 +1,31 @@
+{
+  "problem": "p46",
+  "category": "sentinel-loop",
+  "trial": 1,
+  "prompt": "Write a Python script that reads lines from standard input until the line is exactly 'END', and for each input line prints '<n>: <word count> words' where n starts at 1. Use sys.stdin, handle blank lines as '0 words', and print 'done' after END.",
+  "finish_reason": "stop",
+  "tokens_generated": 384,
+  "latency_s": 11.6,
+  "output": "```python\nimport sys\n\ndef main():\n    line_count = 0\n    for line in sys.stdin:\n        if line.strip() == 'END':\n            print(\"done\")\n            break\n        elif line.strip():\n            print(f\"{line_count + 1}: {len(line.split())} words\")\n            line_count += 1\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### Explanation:\n1. **Import `sys`**: This module provides access to some variables used or maintained by the interpreter and to functions that interact strongly with the interpreter.\n2. **Define the `main` function**: This function will handle the reading and processing of input lines.\n3. **Initialize `line_count`**: This variable keeps track of the current line number.\n4. **Read lines from stdin**: The `for` loop reads lines from `sys.stdin` until it encounters the line 'END'.\n5. **Process each line**:\n   - If the line is 'END', it prints \"done\" and breaks out of the loop.\n   - If the line is not empty, it prints the current line number and the number of words in the line.\n6. **Increment line count**: After processing each line, `line_count` is incremented.\n7. **Handle blank lines**: If the line is empty (i.e., it consists only of whitespace), it is ignored.\n8. **Run the `main` function**: This is the entry point of the script.\n\n### Usage:\n- Save the script to a file, for example, `process_input.py`.\n- Run the script from the command line: `python process_input.py`.\n- Input lines to the script, and when you're done, type 'END' and press Enter.\n- The script will output the word count for each non-empty line and then print \"done\" when it reaches the END line.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 248,
+      "ngram4_ratio": 0.016,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 34,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

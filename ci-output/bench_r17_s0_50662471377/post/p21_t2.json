@@ -1,0 +1,31 @@
+{
+  "problem": "p21",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+  "finish_reason": "stop",
+  "tokens_generated": 655,
+  "latency_s": 19.3,
+  "output": "Sure, here's a Python implementation of the Token Bucket Algorithm for rate limiting:\n\n```python\nimport threading\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        self.capacity = capacity\n        self.tokens = capacity\n        self.refill_rate = refill_rate\n        self.last_refill_time = time.time()\n\n    def consume(self, tokens):\n        if tokens > self.tokens:\n            raise ValueError(\"Not enough tokens\")\n        \n        current_time = time.time()\n        elapsed_time = current_time - self.last_refill_time\n        self.tokens += elapsed_time * self.refill_rate\n        self.tokens = min(self.tokens, self.capacity)\n        self.last_refill_time = current_time\n        \n        if tokens > 0:\n            self.tokens -= tokens\n\nclass RateLimiter:\n    def __init__(self, capacity, refill_rate):\n        self.bucket = TokenBucket(capacity, refill_rate)\n        self.lock = threading.Lock()\n\n    def consume(self, tokens):\n        with self.lock:\n            self.bucket.consume(tokens)\n\n# Demo usage\nif __name__ == \"__main__\":\n    limiter = RateLimiter(capacity=10, refill_rate=2)\n\n    def simulate_request():\n        try:\n            limiter.consume(1)\n            print(\"Request processed\")\n        except ValueError as e:\n            print(e)\n\n    threads = []\n    for _ in range(20):\n        thread = threading.Thread(target=simulate_request)\n        threads.append(thread)\n        thread.start()\n\n    for thread in threads:\n        thread.join()\n```\n\n### Explanation:\n\n1. **Token Bucket Algorithm**:\n   - The `TokenBucket` class manages the tokens in the bucket.\n   - `tokens` is the current number of tokens in the bucket.\n   - `capacity` is the maximum number of tokens the bucket can hold.\n   - `refill_rate` is the rate at which tokens are added to the bucket.\n   - `last_refill_time` is the time when the last refill occurred.\n\n2. **Consume Tokens**:\n   - The `consume` method checks if there are enough tokens in the bucket.\n   - If there are not enough tokens, it raises a `ValueError`.\n   - It calculates the time elapsed since the last refill and adds that amount of tokens to the bucket.\n   - It ensures the number of tokens does not exceed the capacity.\n   - It then consumes the requested number of tokens.\n\n3. **Rate Limiter**:\n   - The `RateLimiter` class manages the token bucket.\n   - It uses a lock to ensure thread safety when consuming tokens.\n   - The `consume` method is used to request a certain number of tokens.\n\n4. **Demo**:\n   - A `simulate_request` function is defined to simulate a request.\n   - A `RateLimiter` instance is created with a capacity of 10 tokens and a refill rate of 2 tokens per second.\n   - 20 simulated requests are created and started in separate threads.\n   - The main thread waits for all threads to complete.\n\nThis implementation ensures that only a specified number of requests are processed at a time, simulating a rate limiter.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 371,
+      "ngram4_ratio": 0.019,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 84,
+      "max_identical_line_count": 17,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

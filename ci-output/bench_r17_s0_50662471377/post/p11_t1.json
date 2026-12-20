@@ -1,0 +1,31 @@
+{
+  "problem": "p11",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python implementation of Dijkstra's shortest path on a weighted directed graph given as adjacency list, returning distances from a source node. Include a demo.",
+  "finish_reason": "stop",
+  "tokens_generated": 455,
+  "latency_s": 12.5,
+  "output": "```python\nimport heapq\n\ndef dijkstra(graph, start):\n    # Initialize distances from start to all other nodes as infinity\n    distances = {node: float('inf') for node in graph}\n    distances[start] = 0\n    \n    # Priority queue to store nodes to visit, ordered by their distance from start\n    priority_queue = [(0, start)]\n    \n    while priority_queue:\n        current_distance, current_node = heapq.heappop(priority_queue)\n        \n        # If the current distance is greater than the stored distance, skip this node\n        if current_distance > distances[current_node]:\n            continue\n        \n        # Explore all neighbors of the current node\n        for neighbor, weight in graph[current_node].items():\n            distance = current_distance + weight\n            \n            # If a shorter path to the neighbor is found, update the distance and add to priority queue\n            if distance < distances[neighbor]:\n                distances[neighbor] = distance\n                heapq.heappush(priority_queue, (distance, neighbor))\n    \n    return distances\n\n# Example graph represented as an adjacency list\ngraph = {\n    'A': {'B': 1, 'D': 4},\n    'B': {'A': 1, 'C': 2},\n    'C': {'B': 2, 'D': 5},\n    'D': {'A': 4, 'C': 5}\n}\n\n# Source node\nstart_node = 'A'\n\n# Calculate shortest paths from the start node\nshortest_paths = dijkstra(graph, start_node)\n\n# Print the shortest paths from the start node to all other nodes\nfor node, distance in shortest_paths.items():\n    print(f\"Shortest distance from {start_node} to {node}: {distance}\")\n```\n\nThis code defines a function `dijkstra` that takes a graph represented as an adjacency list and a start node, then returns the shortest distances from the start node to all other nodes using Dijkstra's algorithm. The graph is represented as a dictionary where each key is a node and the value is another dictionary of neighbors and their weights. The function uses a priority queue to efficiently select the next node to visit based on the current shortest distance from the start node.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 278,
+      "ngram4_ratio": 0.044,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 49,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
