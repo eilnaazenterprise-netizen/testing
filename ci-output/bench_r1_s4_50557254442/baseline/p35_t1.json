@@ -1,0 +1,24 @@
+{
+  "problem": "p35",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function that multiplies two matrices (list of lists) with dimension checks, and demo it with a 3x3 times 3x2 matrix.",
+  "finish_reason": "stop",
+  "tokens_generated": 347,
+  "latency_s": 16.2,
+  "output": "```python\ndef multiply_matrices(matrix1, matrix2):\n    # Check if the number of columns in the first matrix is equal to the number of rows in the second matrix\n    if len(matrix1[0]) != len(matrix2):\n        raise ValueError(\"The number of columns in the first matrix must be equal to the number of rows in the second matrix\")\n    \n    # Initialize the result matrix with zeros\n    result = [[0 for _ in range(len(matrix2[0]))] for _ in range(len(matrix1))]\n    \n    # Perform matrix multiplication\n    for i in range(len(matrix1)):\n        for j in range(len(matrix2[0])):\n            for k in range(len(matrix2)):\n                result[i][j] += matrix1[i][k] * matrix2[k][j]\n    \n    return result\n\n# Example usage\nmatrix1 = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nmatrix2 = [[1, 2], [3, 4], [5, 6]]\n\ntry:\n    result = multiply_matrices(matrix1, matrix2)\n    print(\"Result of matrix multiplication:\")\n    for row in result:\n        print(row)\nexcept ValueError as e:\n    print(e)\n```\n\nThis Python function `multiply_matrices` takes two matrices as input and returns their product. It first checks if the number of columns in the first matrix matches the number of rows in the second matrix. If not, it raises a `ValueError`. The function then initializes a result matrix with zeros and iterates through the elements of the input matrices to compute the product. Finally, it prints the resulting matrix.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 202,
+      "ngram4_ratio": 0.106,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 31,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1
+    }
+  }
+}

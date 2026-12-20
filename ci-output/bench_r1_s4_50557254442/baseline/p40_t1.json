@@ -1,0 +1,24 @@
+{
+  "problem": "p40",
+  "category": "search-backtracking",
+  "trial": 1,
+  "prompt": "Write a Python program that generates all permutations of the letters in 'CODE' as a sorted list of strings, without using itertools.permutations, and prints the count.",
+  "finish_reason": "stop",
+  "tokens_generated": 286,
+  "latency_s": 13.2,
+  "output": "```python\ndef generate_permutations(s):\n    # Base case: if the string is empty, return a list containing an empty string\n    if len(s) == 0:\n        return ['']\n    \n    # Recursive case: generate permutations for the rest of the string\n    permutations = generate_permutations(s[1:])\n    \n    # Create new permutations by inserting the current character at every position in each permutation of the rest of the string\n    new_permutations = [s[0] + perm for perm in permutations]\n    \n    # Combine the new permutations with the permutations of the rest of the string\n    all_permutations = new_permutations + permutations\n    \n    # Sort the list of permutations\n    all_permutations.sort()\n    \n    return all_permutations\n\n# Generate permutations of 'CODE'\npermutations = generate_permutations('CODE')\n\n# Print the count of permutations\nprint(f\"Count of permutations: {len(permutations)}\")\n```\n\nThis Python program defines a function `generate_permutations` that recursively generates all permutations of a given string. It starts with the base case where the string is empty, returning a list containing an empty string. For each character in the string, it recursively generates permutations of the remaining characters and then inserts the current character at every position in each of these permutations. The resulting permutations are combined and sorted before being returned. The count of permutations is printed at the end.",
+  "loop": {
+    "loop": false,
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 196,
+      "ngram4_ratio": 0.067,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 28,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1
+    }
+  }
+}
