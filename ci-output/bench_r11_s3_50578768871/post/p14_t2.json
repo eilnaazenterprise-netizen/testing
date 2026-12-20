@@ -1,0 +1,26 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 429,
+  "latency_s": 14.5,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef roman_to_int(s):\n    roman_values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    result = 0\n    prev_value = 0\n    for char in s:\n        value = roman_values[char]\n        if value > prev_value:\n            result += value - 2 * prev_value\n        else:\n            result += value\n        prev_value = value\n    return result\n\ndef int_to_roman(num):\n    roman_values = {1000: 'M', 900: 'CM', 500: 'D', 400: 'CD', 100: 'C', 90: 'XC', 50: 'L', 40: 'XL', 10: 'X', 9: 'IX', 5: 'V', 4: 'IV', 1: 'I'}\n    result = ''\n    for value, symbol in roman_values.items():\n        while num >= value:\n            result += symbol\n            num -= value\n    return result\n\n# Test cases\nprint(roman_to_int('MCMXCIV'))  # Output: 1994\nprint(int_to_roman(1994))    # Output: MCMXCIV\n```\n\nThe `roman_to_int` function iterates through the string from left to right, adding the corresponding integer value to the result. If the current value is greater than the previous one, it subtracts twice the previous value from the result to account for the subtraction rule in Roman numerals.\n\nThe `int_to_roman` function works by iterating over a dictionary of Roman numeral values and subtracting the largest possible value from the input number until it reaches zero. It then constructs the Roman numeral string by appending the corresponding symbol to the result string.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 212,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 33,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
