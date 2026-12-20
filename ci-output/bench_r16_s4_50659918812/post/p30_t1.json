@@ -1,0 +1,31 @@
+{
+  "problem": "p30",
+  "category": "search-backtracking",
+  "trial": 1,
+  "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+  "finish_reason": "stop",
+  "tokens_generated": 526,
+  "latency_s": 19.7,
+  "output": "Here is a Python implementation of a BFS maze solver. It uses a queue to keep track of the nodes to be visited and a dictionary to keep track of the parent of each node to reconstruct the path.\n\n```python\nfrom collections import deque\n\ndef bfs_maze(maze, start, goal):\n    # Initialize the queue with the start node\n    queue = deque([start])\n    # Initialize the parent dictionary to keep track of the path\n    parent = {start: None}\n    # Initialize a visited set to keep track of visited nodes\n    visited = set()\n\n    while queue:\n        # Get the current node from the queue\n        current = queue.popleft()\n        # If the current node is the goal, reconstruct the path\n        if current == goal:\n            path = []\n            while current:\n                path.append(current)\n                current = parent[current]\n            return path[::-1]\n        # Mark the current node as visited\n        visited.add(current)\n        # Add the neighbors of the current node to the queue\n        for neighbor in get_neighbors(maze, current):\n            if neighbor not in visited:\n                queue.append(neighbor)\n                parent[neighbor] = current\n\ndef get_neighbors(maze, node):\n    # Get the row and column of the current node\n    row, col = node\n    # Get the possible neighbors of the current node\n    neighbors = [(row-1, col), (row+1, col), (row, col-1), (row, col+1)]\n    # Filter out the neighbors that are out of bounds or walls\n    return [(r, c) for r, c in neighbors if 0 <= r < len(maze) and 0 <= c < len(maze[0]) and maze[r][c] != '#']\n\n# Example maze\nmaze = [\n    \"S....\",\n    \"....#.\",\n    \"....#.\",\n    \"....G.\",\n    \"....#.\"\n]\n\n# Start and goal nodes\nstart = (0, 0)\ngoal = (3, 4)\n\n# Solve the maze\npath = bfs_maze(maze, start, goal)\n\n# Print the path\nprint(\"Path:\", path)\n```\n\nThis code will output the shortest path from the start to the goal in the maze. The maze is represented as a list of strings, where 'S' is the start, '#' is a wall, and 'G' is the goal. The BFS algorithm will find the shortest path from the start to the goal by exploring all possible paths in a breadth-first manner.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 335,
+      "ngram4_ratio": 0.045,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 60,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

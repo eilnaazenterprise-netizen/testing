@@ -1,0 +1,31 @@
+{
+  "problem": "p15",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a pure-Python base64 encoder and decoder (no imports from the standard base64 module) that handles arbitrary bytes with padding. Include round-trip tests.",
+  "finish_reason": "stop",
+  "tokens_generated": 425,
+  "latency_s": 17.6,
+  "output": "```python\ndef encode_base64(data):\n    \"\"\"\n    Encode arbitrary bytes to base64.\n    \n    Args:\n    data (bytes): The bytes to encode.\n    \n    Returns:\n    bytes: The base64 encoded bytes.\n    \"\"\"\n    base64_chars = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\"\n    encoded_data = \"\"\n    remainder = 0\n    \n    for byte in data:\n        remainder = (remainder << 8) | byte\n        encoded_data += base64_chars[remainder & 0x3f]\n        remainder >>= 6\n    \n    # Handle any remaining bits\n    if remainder != 0:\n        encoded_data += base64_chars[remainder]\n    \n    return encoded_data.encode()\n\ndef decode_base64(encoded_data):\n    \"\"\"\n    Decode base64 encoded bytes.\n    \n    Args:\n    encoded_data (bytes): The base64 encoded bytes.\n    \n    Returns:\n    bytes: The decoded bytes.\n    \"\"\"\n    base64_chars = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\"\n    decoded_data = bytearray()\n    remainder = 0\n    \n    for char in encoded_data:\n        remainder = (remainder << 6) | base64_chars.index(char)\n        if remainder & 0x3f == 0:\n            decoded_data.append(remainder >> 2)\n    \n    return decoded_data\n\n# Test the functions\ndef test_encode_decode():\n    test_data = b\"Hello, World!\"\n    encoded = encode_base64(test_data)\n    decoded = decode_base64(encoded)\n    \n    assert test_data == decoded, f\"Test failed: Original data does not match decoded data.\"\n    print(\"All tests passed!\")\n\ntest_encode_decode()\n```\n\nThis code defines two functions, `encode_base64` and `decode_base64`, which encode and decode bytes using the base64 algorithm, respectively. The `test_encode_decode` function is used to verify that the encoding and decoding processes work correctly by comparing the original data with the decoded data.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 192,
+      "ngram4_ratio": 0.026,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 60,
+      "max_identical_line_count": 14,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
