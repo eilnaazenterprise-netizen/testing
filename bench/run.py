@@ -116,6 +116,24 @@ def find_line_repeat(text, min_len=20, times=3):
     return None, None
 
 
+def derive_units(text, limit=6):
+    """Fallback unit candidates from a looped output: the most repeated
+    content line, top char 8-grams, top word 4-grams."""
+    units = []
+    lines = [l.strip() for l in text.splitlines()]
+    lines = [l for l in lines if len(l) >= 20 and
+             sum(c.isalnum() for c in l) >= 8]
+    c = Counter(lines)
+    if c:
+        units.append(c.most_common(1)[0][0])
+    gc = Counter(text[i:i + 8] for i in range(max(0, len(text) - 8)))
+    units += [g for g, _ in gc.most_common(2)]
+    words = re.findall(r"\S+", text)
+    ng = Counter(" ".join(words[i:i + 4]) for i in range(max(0, len(words) - 3)))
+    units += [s for s, _ in ng.most_common(limit - 3)]
+    return units
+
+
 def detect_loop(text, finish_reason):
     types, unit = [], None
 
@@ -140,9 +158,22 @@ def detect_loop(text, finish_reason):
     if hit_max:
         types.append("hit_max_tokens")
 
-    loop = bool(cu) or bool(lr) or (ratio > 0.55 and hit_max)
+    # most repeated identical content line (catches non-consecutive cycles
+    # like p01's net/com/org URL list where each line repeats 76+ times)
+    lines = [l.strip() for l in (text or "").splitlines()]
+    content_lines = [l for l in lines if len(l) >= 20 and
+                     sum(c.isalnum() for c in l) >= 8]
+    ident_counts = Counter(content_lines)
+    top_line, top_n = (ident_counts.most_common(1)[0]
+                       if ident_counts else ("", 0))
+    if top_n >= 8:
+        types.append("ident_line_x%d" % top_n)
+    if unit is None and top_n >= 5:
+        unit = top_line
 
-    lines = [l.strip() for l in (text or "").splitlines() if len(l.strip()) >= 20]
+    loop = (bool(cu) or bool(lr) or top_n >= 8 or
+            (ratio > 0.55 and hit_max))
+
     line_counts = Counter(lines)
     return {
         "loop": loop,
@@ -155,6 +186,7 @@ def detect_loop(text, finish_reason):
             "finish_reason": finish_reason,
             "n_lines": (text or "").count("\n") + 1,
             "max_identical_line_count": max(line_counts.values()) if line_counts else 0,
+            "top_content_line_count": top_n,
         },
     }
 
@@ -328,11 +360,21 @@ def attribute_one(cfg, problem, unit, tok, model, sampled_output=""):
         {"role": "system", "content": cfg["system_prompt"]},
         {"role": "user", "content": problem["prompt"]},
     ]
-    loop_ids = set()
+    # loop ids: the unit (if any) PLUS ids derived from the looped output,
+    # so attribution always has targets (p01-style cycles have no unit)
     u = (unit or "").strip()
-    for variant in {u, u.strip("/.,;:")}:
-        if variant and len(variant) >= 2:
-            loop_ids.update(tok.encode(variant, add_special_tokens=False))
+    anchors = []
+    if u and len(u) >= 2:
+        anchors.append(u)
+    if sampled_output:
+        for s in derive_units(sampled_output):
+            if len(s) >= 2 and s not in anchors:
+                anchors.append(s)
+    loop_ids = set()
+    for a in anchors:
+        for variant in {a, a.strip("/.,;: ")}:
+            if variant and len(variant) >= 2:
+                loop_ids.update(tok.encode(variant, add_special_tokens=False))
     loop_ids = {i for i in loop_ids if i > 0 and i != tok.eos_token_id}
     if not loop_ids:
         return {"id": problem["id"], "error": "could not map unit to token ids",
@@ -350,23 +392,38 @@ def attribute_one(cfg, problem, unit, tok, model, sampled_output=""):
 
     # attempt 2: seed the assistant side with the sampled loop onset, so the
     # model continues from inside the loop attractor
-    if run_start_snap is None and sampled_output and u:
-        idx = sampled_output.find(u)
-        if idx >= 0:
-            prefix = sampled_output[: idx + 3 * len(u)]
-            msgs2 = msgs + [{"role": "assistant", "content": prefix}]
-            ids = _as_ids(tok, msgs2, False)
-            seq = ids[0].tolist()
-            attn_last, hid_last, next_id, past = _prefill(model, ids)
+    prefix = None
+    if sampled_output:
+        for anchor in anchors:
+            idx = sampled_output.find(anchor)
+            if idx >= 0:
+                prefix = sampled_output[: idx + 3 * len(anchor)]
+                break
+    seeded_snap = seeded_seq = None
+    if prefix is not None:
+        msgs2 = msgs + [{"role": "assistant", "content": prefix}]
+        ids = _as_ids(tok, msgs2, False)
+        seq = ids[0].tolist()
+        attn_last, hid_last, next_id, past = _prefill(model, ids)
+        seeded_snap = (hid_last, attn_last)
+        seeded_seq = list(seq)
+        if run_start_snap is None:
             run_start_snap, hit_step, seq_snap = _decode_to_loop(
                 model, attn_last, hid_last, next_id, past, loop_ids, seq)
             if run_start_snap is not None:
                 source = "seeded"
 
-    # attempt 3: attribute from the prompt prefill state itself
+    # attempt 3: attribute from the seeded prefill state (the loop text sits
+    # in the cached sequence, so the attention mask is guaranteed non-empty);
+    # otherwise fall back to the plain prompt prefill
     if run_start_snap is None:
-        run_start_snap, seq_snap = prefill_snap, prefill_seq
-        hit_step, source = None, "prefill_fallback"
+        if seeded_snap is not None:
+            run_start_snap, seq_snap = seeded_snap, seeded_seq
+            source = "seeded_prefill"
+        else:
+            run_start_snap, seq_snap = prefill_snap, prefill_seq
+            source = "prefill_fallback"
+        hit_step = None
 
     hid_snap, attn_snap = run_start_snap
 
@@ -386,7 +443,7 @@ def attribute_one(cfg, problem, unit, tok, model, sampled_output=""):
     vals = []
     with torch.no_grad():
         for h in hid_snap:
-            v = (lnf(h) @ lm_w.T)[0]
+            v = lnf(h) @ lm_w.T          # [vocab] logit lens
             vals.append(float(v[sorted(loop_ids)].max()))
     best_layer = max(range(len(vals)), key=lambda i: vals[i])
     jump_layer = max(range(1, len(vals)), key=lambda i: vals[i] - vals[i - 1])
