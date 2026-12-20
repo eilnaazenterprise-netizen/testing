@@ -1,0 +1,26 @@
+{
+  "problem": "p21",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+  "finish_reason": "stop",
+  "tokens_generated": 449,
+  "latency_s": 13.8,
+  "output": "Sure, here's a Python code snippet that implements a token bucket rate limiter:\n\n```python\nimport threading\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        self.capacity = capacity\n        self.tokens = capacity\n        self.refill_rate = refill_rate\n        self.last_refill_time = time.time()\n\n    def consume(self, n):\n        current_time = time.time()\n        time_since_last_refill = current_time - self.last_refill_time\n\n        # Refill tokens\n        self.tokens += self.refill_rate * time_since_last_refill\n        self.tokens = min(self.tokens, self.capacity)\n\n        # Consume tokens\n        if self.tokens >= n:\n            self.tokens -= n\n            self.last_refill_time = current_time\n            return True\n        else:\n            return False\n\nclass RateLimiter:\n    def __init__(self, capacity, refill_rate):\n        self.bucket = TokenBucket(capacity, refill_rate)\n        self.lock = threading.Lock()\n\n    def consume(self, n):\n        with self.lock:\n            if self.bucket.consume(n):\n                return True\n            else:\n                return False\n\n# Demo\ndef simulate_request():\n    rate_limiter = RateLimiter(capacity=10, refill_rate=1)  # 1 token per second\n    for _ in range(20):\n        if rate_limiter.consume(1):\n            print(\"Request allowed\")\n        else:\n            print(\"Request denied\")\n\nif __name__ == \"__main__\":\n    simulate_request()\n```\n\nIn this code, the `TokenBucket` class represents the token bucket model, which is used to simulate the rate limiting mechanism. The `RateLimiter` class manages the token bucket and provides a `consume` method to allow or deny requests based on the rate limit.\n\nThe `simulate_request` function simulates 20 requests, each with a rate limit of 1 token per second. The `RateLimiter` instance is used to manage the token bucket, and the `consume` method ensures that only 1 token is consumed per request. If the token bucket does not have enough tokens, the request is denied.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 226,
+      "ngram4_ratio": 0.013,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 57,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}

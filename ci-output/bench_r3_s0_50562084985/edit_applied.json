@@ -1,0 +1,140 @@
+{
+  "applied": [
+    "head L22H10 x0.4",
+    "head L6H2 x0.4",
+    "head L6H11 x0.4",
+    "head L6H7 x0.4",
+    "head L19H11 x0.4",
+    "head L14H3 x0.4",
+    "head L1H4 x0.4",
+    "head L2H3 x0.4",
+    "head L19H1 x0.4",
+    "head L20H3 x0.7",
+    "head L13H4 x0.7",
+    "head L23H11 x0.7",
+    "head L11H2 x0.7",
+    "head L19H3 x0.7",
+    "head L8H3 ZEROED",
+    "head L4H8 ZEROED",
+    "head L7H1 ZEROED",
+    "head L17H1 ZEROED",
+    "head L6H1 ZEROED",
+    "head L6H3 ZEROED",
+    "head L6H9 ZEROED",
+    "head L5H11 ZEROED",
+    "tied_embeddings=True"
+  ],
+  "plan": {
+    "version": 3,
+    "rationale": "round2 (v2 detector) showed 8->9 counted loops: p19/p39 fixed, p01 3->1, but p31 0->2 runaways, p38 0->1 runaway, p15/p30 bounded regressions - layer-0 head damping is the prime suspect. Round 3: RESTORE all layer-0 heads; ZERO the 8 stubborn heads driving p01/p16/p31 runaways; keep the p19/p39/p39-winning deep heads at the same scales; strengthen p01's cross-problem head (22,10) and layer-6 cluster to 0.4",
+    "head_zero": [
+      [
+        8,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        5,
+        11
+      ]
+    ],
+    "head_damp": [
+      [
+        22,
+        10,
+        0.4
+      ],
+      [
+        6,
+        2,
+        0.4
+      ],
+      [
+        6,
+        11,
+        0.4
+      ],
+      [
+        6,
+        7,
+        0.4
+      ],
+      [
+        19,
+        11,
+        0.4
+      ],
+      [
+        14,
+        3,
+        0.4
+      ],
+      [
+        1,
+        4,
+        0.4
+      ],
+      [
+        2,
+        3,
+        0.4
+      ],
+      [
+        19,
+        1,
+        0.4
+      ],
+      [
+        20,
+        3,
+        0.7
+      ],
+      [
+        13,
+        4,
+        0.7
+      ],
+      [
+        23,
+        11,
+        0.7
+      ],
+      [
+        11,
+        2,
+        0.7
+      ],
+      [
+        19,
+        3,
+        0.7
+      ]
+    ],
+    "layer_damp": [],
+    "lm_head_damp": [],
+    "dropped_from_v2": "all layer-0 heads (0,8) and (0,1) restored to 1.0"
+  }
+}

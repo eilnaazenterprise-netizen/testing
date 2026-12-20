@@ -1,0 +1,26 @@
+{
+  "problem": "p16",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python CSV parser function parse_csv(text) handling quoted fields, escaped double quotes and newlines inside quotes, without using the csv module. Include tests.",
+  "finish_reason": "stop",
+  "tokens_generated": 563,
+  "latency_s": 18.3,
+  "output": "Here's a Python CSV parser function `parse_csv` that handles quoted fields, escaped double quotes, and newlines inside quotes:\n\n```python\ndef parse_csv(text):\n    lines = text.split('\\n')\n    result = []\n    current_field = ''\n    in_quote = False\n    escape_next = False\n\n    for line in lines:\n        for char in line:\n            if escape_next:\n                current_field += char\n                escape_next = False\n            elif char == '\"':\n                in_quote = not in_quote\n                escape_next = True\n            elif in_quote:\n                if char == '\\\\':\n                    escape_next = True\n                elif char == '\"':\n                    current_field += '\"'\n                else:\n                    current_field += char\n            else:\n                if char == ',':\n                    result.append(current_field)\n                    current_field = ''\n                else:\n                    current_field += char\n        if current_field:\n            result.append(current_field)\n        current_field = ''\n\n    return result\n\n# Test cases\ntest_cases = [\n    (\"apple,banana,cherry\", [\"apple\", \"banana\", \"cherry\"]),\n    (\"apple, \\\"banana\\\", cherry\", [\"apple\", \"banana\", \"cherry\"]),\n    (\"apple, \\\"banana\\\\ncherry\", [\"apple\", \"banana\\ncherry\"]),\n    (\"apple, \\\"banana\\\\ncherry, \\\"date\", [\"apple\", \"banana\\ncherry, \", \"date\"])\n]\n\nfor text, expected in test_cases:\n    assert parse_csv(text) == expected, f\"Failed for {text}\"\nprint(\"All test cases passed!\")\n```\n\n### Explanation:\n1. **Splitting the Text**: The text is split into lines.\n2. **Handling Quotes**: \n   - If the character is a quote (`\"`), it toggles the `in_quote` flag.\n   - If the character is an escape character (`\\\\`), it sets `escape_next` to `True`.\n   - If `in_quote` is `True`, it appends the character to `current_field` unless it's an escaped quote (`\"`).\n   - If `in_quote` is `False`, it appends the character to `current_field` unless it's a comma, in which case it appends `current_field` to the result list and resets `current_field`.\n3. **Handling Newlines**: If `in_quote` is `True`, it appends the newline character to `current_field` unless it's escaped (`\\\\`).\n\n### Test Cases:\n- The first test case is straightforward.\n- The second test case includes an escaped double quote.\n- The third test case includes an escaped backslash.\n- The fourth test case includes a quoted newline.\n\nThis function should correctly parse CSV data according to the specified rules.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 304,
+      "ngram4_ratio": 0.07,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 66,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  }
+}

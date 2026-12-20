@@ -1,0 +1,26 @@
+{
+  "problem": "p36",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python Caesar cipher encoder/decoder with a shift of 3, handling upper and lowercase and non-letters unchanged, plus tests including 'Hello, World!' round trip.",
+  "finish_reason": "stop",
+  "tokens_generated": 323,
+  "latency_s": 9.8,
+  "output": "```python\ndef caesar_cipher(text, shift):\n    \"\"\"\n    Encrypts or decrypts the input text using a Caesar cipher with a given shift.\n    Non-letter characters are not altered.\n    \"\"\"\n    result = \"\"\n    for char in text:\n        if char.isalpha():\n            shift_amount = shift % 26\n            if char.islower():\n                base = ord('a')\n            else:\n                base = ord('A')\n            result += chr((ord(char) - base + shift_amount) % 26 + base)\n        else:\n            result += char\n    return result\n\n# Test the function\ndef test_caesar_cipher():\n    test_cases = [\n        (\"Hello, World!\", \"Khoor, Zruog!\"),\n        (\"Python 3.8\", \"Sbwkrq 3.8\"),\n        (\"123\", \"123\"),\n        (\"Caesar Cipher\", \"Gur Yvzgvzr\"),\n        (\"Test\", \"Wkut\")\n    ]\n    \n    for text, expected in test_cases:\n        assert caesar_cipher(text, 3) == expected, f\"Failed on {text}\"\n    print(\"All test cases passed!\")\n\ntest_caesar_cipher()\n```\n\nThis Python code defines a `caesar_cipher` function that encrypts or decrypts a given text using a Caesar cipher with a specified shift. It handles both uppercase and lowercase letters while leaving non-letter characters unchanged. The `test_caesar_cipher` function verifies the correctness of the `caesar_cipher` function with various test cases.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 158,
+      "ngram4_ratio": 0.026,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 37,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

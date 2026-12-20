@@ -1,0 +1,26 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 667,
+  "latency_s": 20.1,
+  "output": "Here's a simple example of how you can create a REST API using FastAPI with the specified requirements:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query, Path\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage\nitems = []\n\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n\n@app.get(\"/items/\")\nasync def read_items(\n    page: int = Query(1, ge=1),\n    page_size: int = Query(10, ge=1),\n):\n    start = (page - 1) * page_size\n    end = start + page_size\n    return items[start:end]\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    item = next((item for item in items if item.id == item_id), None)\n    if item is None:\n        raise HTTPException(status_code=404, detail=\"Item not found\")\n    return item\n```\n\n### Explanation:\n\n1. **FastAPI Setup**:\n   - We import the necessary modules from FastAPI and define a FastAPI app instance.\n\n2. **In-memory Storage**:\n   - We use a list `items` to store our items. This is a simple in-memory storage solution for demonstration purposes.\n\n3. **Pagination**:\n   - The `page` and `page_size` query parameters are used to paginate the items. The `Query` class from FastAPI is used to define these parameters with default values and validation.\n\n4. **POST Endpoint**:\n   - The `create_item` endpoint uses the `Item` Pydantic model to validate the incoming JSON data. It then adds the item to the `items` list and returns the created item.\n\n5. **GET Endpoint**:\n   - The `read_items` endpoint retrieves items based on the provided page and page size. It uses list slicing to get the appropriate items.\n\n6. **GET Single Item Endpoint**:\n   - The `read_item` endpoint retrieves a single item by its ID. If the item is not found, it raises a 404 error.\n\n### Running the API:\n\nTo run the API, you can use the following command:\n\n```sh\nuvicorn main:app --reload\n```\n\nThis command starts the FastAPI server and reloads the server when changes are made to the code. You can then access the API endpoints using tools like Postman or curl.\n\n### Example Usage:\n\n1. **GET /items/ with pagination**:\n   ```\n   GET /items?page=1&page_size=5\n   ```\n\n2. **POST /items**:\n   ```\n   POST /items/\n   Content-Type: application/json\n\n   {\n       \"name\": \"Example Item\",\n       \"description\": \"This is an example item.\"\n   }\n   ```\n\n3. **GET /items/1**:\n   ```\n   GET /items/1\n   ```\n\nThis setup provides a basic REST API with the required features. You can expand it further by adding more routes, authentication, and error handling as needed.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 391,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 92,
+      "max_identical_line_count": 24,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

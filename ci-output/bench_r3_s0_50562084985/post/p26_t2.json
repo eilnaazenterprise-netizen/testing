@@ -1,0 +1,26 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 442,
+  "latency_s": 12.8,
+  "output": "Here is a simple example of how you can create a REST API with FastAPI that includes the required endpoints:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query, Path\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n\n# GET /items with pagination\n@app.get(\"/items/\", response_model=List[Item], description=\"Get items with pagination\")\nasync def read_items(\n    page: int = Query(1, ge=1, description=\"Page number\"),\n    page_size: int = Query(10, ge=1, description=\"Page size\"),\n):\n    start = (page - 1) * page_size\n    end = start + page_size\n    return items[start:end]\n\n# POST /items with Pydantic validation\n@app.post(\"/items/\", response_model=Item, description=\"Create a new item\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n\n# Run the app\nif __name__ == \"__main__\":\n    import uvicorn\n    uvicorn.run(app, host=\"0.0.0.0\", port=8000)\n```\n\nThis code creates a FastAPI application with two endpoints:\n\n1. `GET /items/`: This endpoint retrieves items from the in-memory storage. It accepts two query parameters: `page` and `page_size`. The `page` parameter specifies the page number, and the `page_size` parameter specifies the number of items per page. The response is a list of items.\n\n2. `POST /items/`: This endpoint creates a new item. It accepts a JSON payload with the `name` and `description` fields. The response is the newly created item.\n\nYou can run this code using the following command:\n\n```bash\nuvicorn main:app --reload\n```\n\nThis will start the FastAPI server on port 8000. You can then access the endpoints using tools like Postman or curl.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 251,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 52,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

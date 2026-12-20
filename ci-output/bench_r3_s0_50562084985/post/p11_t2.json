@@ -1,0 +1,26 @@
+{
+  "problem": "p11",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python implementation of Dijkstra's shortest path on a weighted directed graph given as adjacency list, returning distances from a source node. Include a demo.",
+  "finish_reason": "stop",
+  "tokens_generated": 324,
+  "latency_s": 10.1,
+  "output": "```python\nimport heapq\n\ndef dijkstra(graph, start):\n    # Initialize distances and priority queue\n    distances = {node: float('inf') for node in graph}\n    distances[start] = 0\n    queue = [(0, start)]\n\n    while queue:\n        current_distance, current_node = heapq.heappop(queue)\n\n        # If the current distance is greater than the known distance, skip this node\n        if current_distance > distances[current_node]:\n            continue\n\n        # Explore all neighbors of the current node\n        for neighbor, weight in graph[current_node].items():\n            distance = current_distance + weight\n\n            # If a shorter path is found, update the distance and add to the queue\n            if distance < distances[neighbor]:\n                distances[neighbor] = distance\n                heapq.heappush(queue, (distance, neighbor))\n\n    return distances\n\n# Example usage\ngraph = {\n    'A': {'B': 1, 'C': 4},\n    'B': {'C': 2},\n    'C': {'D': 3}\n}\n\nstart_node = 'A'\nprint(dijkstra(graph, start_node))\n```\n\nThis code defines a function `dijkstra` that takes a weighted directed graph represented as an adjacency list and a starting node. It uses Dijkstra's algorithm to find the shortest path from the start node to all other nodes. The function returns a dictionary where the keys are the nodes and the values are the shortest distances from the start node to each node. The example usage demonstrates how to use the function with a simple graph.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 197,
+      "ngram4_ratio": 0.01,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 39,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
