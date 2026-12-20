@@ -1,0 +1,26 @@
+{
+  "problem": "p20",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python class LRUCache with get(key) and put(key, value) in O(1), capacity-bounded, using OrderedDict or a doubly linked list. Include 5 tests exercising eviction.",
+  "finish_reason": "stop",
+  "tokens_generated": 405,
+  "latency_s": 14.9,
+  "output": "```python\nfrom collections import OrderedDict\n\nclass LRUCache(OrderedDict):\n    def __init__(self, capacity: int):\n        super().__init__()\n        self.capacity = capacity\n\n    def get(self, key: int) -> int:\n        if key not in self:\n            return -1\n        self.move_to_end(key)\n        return self[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self:\n            self.move_to_end(key)\n        self[key] = value\n        if len(self) > self.capacity:\n            self.popitem(last=False)\n\n# Test cases\ncache = LRUCache(2)\n\n# Test 1: Get a key that is not in the cache\nassert cache.get(1) == -1\n\n# Test 2: Put a key-value pair\ncache.put(1, 1)\ncache.put(2, 2)\nassert cache.get(1) == 1\n\n# Test 3: Get a key that is not in the cache\nassert cache.get(3) == -1\n\n# Test 4: Put a key-value pair that evicts the least recently used key\ncache.put(4, 4)\nassert cache.get(1) == -1\n\n# Test 5: Put a key-value pair that evicts the least recently used key\ncache.put(5, 5)\nassert cache.get(2) == -1\n```\n\nIn this solution, we use an `OrderedDict` from the `collections` module to maintain the order of insertion. The `OrderedDict` automatically keeps track of the order in which items were added and allows us to efficiently get and set items. The `get` method moves the accessed item to the end of the list, and the `put` method adds a new item or updates an existing one. If the cache reaches its capacity, the least recently used item is removed using `popitem(last=False)`.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 226,
+      "ngram4_ratio": 0.094,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 45,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}
