@@ -1,0 +1,26 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 468,
+  "latency_s": 13.4,
+  "output": "Here is a Python script that uses threading and a bounded queue to process a list of job ids in parallel. The script uses the `queue` module to create a bounded queue and the `threading` module to create worker threads.\n\n```python\nimport queue\nimport threading\nimport time\n\n# Define a function that processes a job\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n    time.sleep(1)  # Simulate processing time\n    print(f\"Job {job_id} completed\")\n\n# Create a bounded queue with a maximum size of 10\njob_queue = queue.Queue(maxsize=10)\n\n# Define the number of worker threads\nnum_workers = 4\n\n# Create a list of job ids\njob_ids = list(range(1, 13))\n\n# Add jobs to the queue\nfor job_id in job_ids:\n    job_queue.put(job_id)\n\n# Define a function to run the worker threads\ndef worker():\n    while True:\n        # Get a job from the queue\n        job = job_queue.get()\n        if job is None:\n            break\n        # Process the job\n        process_job(job)\n        # Signal that the job is done\n        job_queue.task_done()\n\n# Create the worker threads\nthreads = []\nfor i in range(num_workers):\n    thread = threading.Thread(target=worker)\n    threads.append(thread)\n    thread.start()\n\n# Wait for all jobs to be processed\njob_queue.join()\n\n# Signal the worker threads to stop\nfor i in range(num_workers):\n    job_queue.put(None)\n\n# Wait for all worker threads to finish\nfor thread in threads:\n    thread.join()\n```\n\nIn this script, we first define a function `process_job` that simulates processing a job. We then create a bounded queue with a maximum size of 10 jobs. We add the job ids to the queue and start a worker thread for each available worker. Each worker continuously retrieves jobs from the queue, processes them, and signals that the job is done using the `task_done()` method. We wait for all jobs to be processed by the worker threads using the `join()` method. Finally, we signal the worker threads to stop by putting `None` into the queue and wait for them to finish.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 308,
+      "ngram4_ratio": 0.062,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 58,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}

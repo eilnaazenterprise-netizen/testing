@@ -1,0 +1,26 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 398,
+  "latency_s": 10.8,
+  "output": "Here is a Python script that uses threading and a bounded queue to process a list of job IDs. The script creates a pool of 4 worker threads that process jobs from the queue. When all jobs are processed, the main thread sends a sentinel value to the queue to signal the worker threads to stop.\n\n```python\nimport threading\nimport queue\nimport time\n\n# Define a function to process a job\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n    # Simulate job processing\n    time.sleep(2)\n    print(f\"Job {job_id} completed\")\n\n# Create a bounded queue with a maximum size of 10\njob_queue = queue.Queue(maxsize=10)\n\n# Define the number of worker threads\nnum_workers = 4\n\n# Create a list of worker threads\nthreads = []\nfor i in range(num_workers):\n    thread = threading.Thread(target=process_job, args=(job_queue,))\n    threads.append(thread)\n\n# Start the worker threads\nfor thread in threads:\n    thread.start()\n\n# Add jobs to the queue\nfor i in range(12):\n    job_queue.put(i)\n\n# Wait for all jobs to be processed\njob_queue.join()\n\n# Send a sentinel value to all worker threads to signal they should stop\nfor thread in threads:\n    job_queue.put(None)\n\n# Wait for all worker threads to finish\nfor thread in threads:\n    thread.join()\n```\n\nIn this script, we first define a function `process_job` that simulates the processing of a job. We then create a bounded queue with a maximum size of 10 jobs. We create a list of worker threads, each of which processes jobs from the queue. We start the worker threads and add jobs to the queue. When the queue is full, we send a sentinel value to each worker thread to indicate that they should stop processing jobs. Finally, we wait for all worker threads to complete their tasks.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 278,
+      "ngram4_ratio": 0.058,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 47,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  }
+}
