@@ -1,0 +1,26 @@
+{
+  "problem": "p21",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+  "finish_reason": "stop",
+  "tokens_generated": 605,
+  "latency_s": 25.0,
+  "output": "Sure, here's a Python implementation of the Token Bucket algorithm, which is commonly used for rate limiting in web applications. The `TokenBucket` class is thread-safe and can be used to limit the number of requests per second.\n\n```python\nimport threading\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        # Initialize the token bucket\n        self.capacity = capacity\n        self.tokens = capacity\n        self.refill_rate = refill_rate\n        self.last_refill_time = time.time()\n\n    def consume(self, n):\n        # Calculate the time since the last refill\n        now = time.time()\n        elapsed_time = now - self.last_refill_time\n\n        # Refill the token bucket\n        self.tokens += self.refill_rate * elapsed_time\n        self.tokens = min(self.tokens, self.capacity)\n\n        # Consume tokens\n        if self.tokens >= n:\n            self.tokens -= n\n            self.last_refill_time = now\n            return True\n        else:\n            return False\n\nclass RateLimiter:\n    def __init__(self, capacity, refill_rate):\n        self.token_bucket = TokenBucket(capacity, refill_rate)\n        self.lock = threading.Lock()\n\n    def consume(self, n):\n        with self.lock:\n            if self.token_bucket.consume(n):\n                return True\n            else:\n                return False\n\n# Demo usage\nif __name__ == \"__main__\":\n    # Create a rate limiter with a capacity of 10 tokens and a refill rate of 2 tokens per second\n    limiter = RateLimiter(capacity=10, refill_rate=2)\n\n    # Simulate 20 requests\n    requests = [limiter.consume(1) for _ in range(20)]\n\n    # Print the results\n    print(\"Requests allowed:\", requests.count(True))\n    print(\"Requests denied:\", requests.count(False))\n```\n\n### Explanation:\n\n1. **Token Bucket Algorithm**:\n   - The `TokenBucket` class manages the tokens in the bucket. It has a capacity and a refill rate.\n   - The `consume` method calculates the time since the last refill and refills the bucket accordingly.\n   - If the number of tokens is greater than or equal to `n`, it consumes `n` tokens and returns `True`. Otherwise, it returns `False`.\n\n2. **Rate Limiter**:\n   - The `RateLimiter` class uses the `TokenBucket` to manage the rate of requests.\n   - It uses a lock to ensure thread safety when consuming tokens.\n\n3. **Demo**:\n   - We create a rate limiter with a capacity of 10 tokens and a refill rate of 2 tokens per second.\n   - We simulate 20 requests and print the number of requests allowed and denied.\n\nThis implementation ensures that the rate of requests is controlled by the rate limiter, preventing the system from being overwhelmed by too many requests.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 347,
+      "ngram4_ratio": 0.061,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 72,
+      "max_identical_line_count": 15,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 530,
+  "latency_s": 21.7,
+  "output": "Here's a simple example of how you can create a REST API with FastAPI that includes the requested features:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for items\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n\n# GET /items with pagination\n@app.get(\"/items/\", response_model=List[Item])\nasync def read_items(\n    page: int = Query(1, ge=1),\n    page_size: int = Query(10, ge=1)\n):\n    start = (page - 1) * page_size\n    end = start + page_size\n    return items[start:end]\n\n# POST /items\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n\n# Run the server\nif __name__ == \"__main__\":\n    import uvicorn\n    uvicorn.run(app, host=\"0.0.0.0\", port=8000)\n```\n\n### Explanation:\n1. **FastAPI**: This is the web framework we will use to create our API.\n2. **Items**: This is a list that holds our items. In a real-world scenario, you would use a database to store items.\n3. **Item**: This is a Pydantic model that defines the structure of the items. It includes fields for `name` and `description`.\n4. **GET /items/**: This endpoint retrieves items from the list. It takes two query parameters: `page` and `page_size`. The `page` parameter specifies the page number, and the `page_size` parameter specifies the number of items per page. It returns a list of items that fall within the specified range.\n5. **POST /items/**: This endpoint adds a new item to the list. It expects a JSON payload with the `name` and `description` fields of the item.\n6. **uvicorn**: This is the ASGI server that FastAPI uses to run the application. It is used to serve the API on a local server.\n\n### Running the Server:\nTo run the server, you can use the following command:\n\n```sh\nuvicorn main:app --reload\n```\n\nThis command starts the server on `http://127.0.0.1:8000`. You can then access the API endpoints using tools like Postman or curl.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 317,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 55,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

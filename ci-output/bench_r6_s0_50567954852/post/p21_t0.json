@@ -1,0 +1,26 @@
+{
+  "problem": "p21",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+  "finish_reason": "stop",
+  "tokens_generated": 422,
+  "latency_s": 16.6,
+  "output": "Sure, here's a Python implementation of the Token Bucket Rate Limiter class:\n\n```python\nimport threading\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        self.capacity = capacity\n        self.tokens = capacity\n        self.fill_rate = refill_rate\n        self.last_refill_time = time.time()\n\n    def consume(self, n):\n        current_time = time.time()\n        elapsed_time = current_time - self.last_refill_time\n        self.tokens += elapsed_time * self.fill_rate\n        self.tokens = min(self.tokens, self.capacity)\n        self.last_refill_time = current_time\n\n        if self.tokens >= n:\n            self.tokens -= n\n            return True\n        else:\n            return False\n\nclass RateLimiter:\n    def __init__(self, capacity, refill_rate):\n        self.token_bucket = TokenBucket(capacity, refill_rate)\n        self.lock = threading.Lock()\n\n    def consume(self, n):\n        with self.lock:\n            if self.token_bucket.consume(n):\n                return True\n            else:\n                return False\n\n# Demo\ndef simulate_request():\n    rate_limiter = RateLimiter(capacity=10, refill_rate=2)\n    for _ in range(20):\n        if rate_limiter.consume(1):\n            print(\"Request allowed\")\n        else:\n            print(\"Request denied\")\n\nif __name__ == \"__main__\":\n    simulate_request()\n```\n\nIn this implementation, the `TokenBucket` class represents the token bucket, which holds the tokens and determines how many requests can be made per second. The `RateLimiter` class manages the token bucket and provides a thread-safe `consume` method to allow or deny requests based on the token bucket's state.\n\nThe `simulate_request` function simulates 20 requests, each with a rate limit of 1 request per second. The requests are processed in a loop, and the `RateLimiter` ensures that no more than 10 requests are processed simultaneously by using a lock to synchronize access to the token bucket.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 215,
+      "ngram4_ratio": 0.014,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 54,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}
