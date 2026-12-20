@@ -1,0 +1,31 @@
+{
+  "problem": "p49",
+  "category": "recursive-output",
+  "trial": 1,
+  "prompt": "Write a Python program that builds a binary tree of depth 6 with level-order values 1..63, then prints a pre-order traversal where every node line is indented by its depth and formatted as '<depth>: <value>'. Print all 63 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 283,
+  "latency_s": 8.0,
+  "output": "Here is a Python program that builds a binary tree of depth 6 with level-order values 1..63, then prints a pre-order traversal where every node line is indented by its depth and formatted as '<depth>: <value>'. Print all 63 nodes.\n\n```python\nclass Node:\n    def __init__(self, value):\n        self.value = value\n        self.left = None\n        self.right = None\n\ndef build_tree():\n    root = Node(1)\n    queue = [root]\n    for i in range(2, 64):\n        node = Node(i)\n        queue.append(node)\n        if i % 2 == 0:\n            queue[i // 2].left = node\n        else:\n            queue[i // 2].right = node\n    return root\n\ndef print_preorder(node, depth):\n    if node is None:\n        return\n    print(f'<{depth}>: {node.value}')\n    print_preorder(node.left, depth + 1)\n    print_preorder(node.right, depth + 1)\n\nroot = build_tree()\nprint_preorder(root, 0)\n```\n\nThis program first builds a binary tree of depth 6 with level-order values 1..63. Then it prints a pre-order traversal where every node line is indented by its depth and formatted as '<depth>: <value>'.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 149,
+      "ngram4_ratio": 0.151,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 33,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

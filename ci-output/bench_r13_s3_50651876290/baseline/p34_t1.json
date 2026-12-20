@@ -1,0 +1,31 @@
+{
+  "problem": "p34",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python quicksort implementation with a demo list of 12 unsorted integers, plus its time complexity explanation in 3 sentences.",
+  "finish_reason": "stop",
+  "tokens_generated": 348,
+  "latency_s": 9.7,
+  "output": "```python\ndef quicksort(arr):\n    if len(arr) <= 1:\n        return arr\n    pivot = arr[len(arr) // 2]\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    return quicksort(left) + middle + quicksort(right)\n\n# Demo list of 12 unsorted integers\ndemo_list = [3, 6, 8, 10, 1, 2, 1, 5, 4, 7, 9]\n\n# Sort the list\nsorted_list = quicksort(demo_list)\n\n# Print the sorted list\nprint(sorted_list)\n\n# Time complexity explanation\n# QuickSort has an average time complexity of O(n log n) due to its divide-and-conquer approach.\n# However, the worst-case time complexity is O(n^2) when the input array is already sorted or nearly sorted.\n# In practice, QuickSort is generally considered to be efficient for large datasets.\n```\n\nIn this solution, the `quicksort` function is defined to sort a list of integers. The function uses the divide-and-conquer strategy, selecting a pivot element from the array and partitioning the other elements into three sub-arrays: elements less than the pivot, elements equal to the pivot, and elements greater than the pivot. The sub-arrays are then sorted recursively. The `demo_list` is a list of 12 unsorted integers, and the sorted list is printed. The time complexity explanation provides a brief overview of how the algorithm works and its performance characteristics.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 227,
+      "ngram4_ratio": 0.049,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 26,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
