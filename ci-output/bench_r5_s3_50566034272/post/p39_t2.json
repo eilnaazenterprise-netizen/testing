@@ -1,0 +1,26 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 338,
+  "latency_s": 14.2,
+  "output": "Here is a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters:\n\n```python\nimport re\n\ndef count_words(filename):\n    # Open the file and read its contents\n    with open(filename, 'r') as file:\n        text = file.read()\n\n    # Remove punctuation and convert to lowercase\n    text = re.sub(r'[^\\w\\s]', '', text).lower()\n\n    # Split the text into words\n    words = text.split()\n\n    # Count the frequency of each word\n    word_count = {}\n    for word in words:\n        if len(word) >= 3:\n            if word in word_count:\n                word_count[word] += 1\n            else:\n                word_count[word] = 1\n\n    # Sort the words by frequency in descending order\n    sorted_words = sorted(word_count.items(), key=lambda x: x[1], reverse=True)\n\n    # Print the 10 most frequent words\n    for word, count in sorted_words[:10]:\n        print(f\"{word}: {count}\")\n\n# Example usage\ncount_words('example.txt')\n```\n\nThis script uses regular expressions to remove punctuation and convert the text to lowercase. It then splits the text into words and counts the frequency of each word. The words are sorted by frequency in descending order and the top 10 are printed.\n\nHere is an example of how the script might be used:\n\n```bash\npython count_words.py example.txt\n```\n\nThis will read the contents of `example.txt`, count the frequency of each word, and print the 10 most frequent words.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 210,
+      "ngram4_ratio": 0.039,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 45,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

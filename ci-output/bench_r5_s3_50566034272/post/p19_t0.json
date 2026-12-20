@@ -1,0 +1,26 @@
+{
+  "problem": "p19",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+  "finish_reason": "stop",
+  "tokens_generated": 468,
+  "latency_s": 19.7,
+  "output": "```python\nimport re\n\ndef validate_email(email):\n    \"\"\"\n    Validates an email address using a regular expression pattern.\n    \n    Args:\n    email (str): The email address to validate.\n    \n    Returns:\n    bool: True if the email is valid, False otherwise.\n    \"\"\"\n    # Regular expression pattern for validating an email\n    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    \n    # Compile the pattern\n    regex = re.compile(pattern)\n    \n    # Check if the email matches the pattern\n    if regex.match(email):\n        return True\n    else:\n        return False\n\n# Test the function with 5 valid and 5 invalid email addresses\nvalid_emails = [\"example@example.com\", \"user.name@example.co.uk\", \"another.email@domain.com\", \"test+user@example.org\", \"test@domain\"]\ninvalid_emails = [\"example.com\", \"@example.com\", \"example@.com\", \"example@domain\", \"example@domain.\", \"example@domain..\"]\n\n# Validate each email\nfor email in valid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n\nfor email in invalid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n```\n\n### Explanation of the Regular Expression:\n- `^[a-zA-Z0-9._%+-]+`: This part of the pattern matches the local part of the email address. It allows alphanumeric characters, dots, underscores, percent signs, plus signs, and hyphens.\n- `@`: This matches the '@' symbol.\n- `[a-zA-Z0-9.-]+`: This part matches the domain name. It allows alphanumeric characters, dots, and hyphens.\n- `\\.`: This matches a single dot.\n- `[a-zA-Z]{2,}$`: This part matches the top-level domain (TLD). It requires at least two alphabetic characters at the end of the domain name.\n\n### Testing the Function:\n- The function `validate_email` is tested with both valid and invalid email addresses. It prints whether each email is valid or invalid based on the regular expression pattern.\n- The results are printed to the console, showing the validation status of each email address.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 244,
+      "ngram4_ratio": 0.012,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 47,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}

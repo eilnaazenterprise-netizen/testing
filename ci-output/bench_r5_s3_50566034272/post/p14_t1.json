@@ -1,0 +1,26 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 1276,
+  "latency_s": 58.2,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef roman_to_int(s):\n    # Define the mapping of Roman numerals to integers\n    roman_to_int = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    # Initialize the result\n    result = 0\n    # Iterate over the Roman numeral string\n    for i in range(len(s)):\n        # If the current numeral is less than the next numeral, subtract it from the result\n        if i < len(s) - 1 and roman_to_int[s[i]] < roman_to_int[s[i+1]]:\n            result -= roman_to_int[s[i]]\n        else:\n            result += roman_to_int[s[i]]\n    return result\n\ndef int_to_roman(n):\n    # Define the mapping of integers to Roman numerals\n    int_to_roman = {\n        1000: 'M',\n        900: 'CM',\n        500: 'D',\n        400: 'CD',\n        100: 'C',\n        90: 'XC',\n        50: 'L',\n        40: 'XL',\n        10: 'X',\n        9: 'IX',\n        5: 'V',\n        4: 'IV',\n        1: 'I'\n    }\n    # Initialize the result string\n    result = ''\n    # Iterate over the mapping\n    for value, numeral in int_to_roman.items():\n        # While the value can be subtracted from the number\n        while n >= value:\n            # Append the numeral to the result\n            result += numeral\n            # Subtract the value from the number\n            n -= value\n    return result\n\n# Test cases\nprint(roman_to_int('MCMXCIV'))  # Output: 1994\nprint(int_to_roman(1994))  # Output: MCMXCIV\nprint(roman_to_int('IX'))    # Output: IX\nprint(roman_to_int('LVIII'))  # Output: LVIII\nprint(roman_to_int('MCMXCIV')) # Output: MCMXCIV\nprint(roman_to_int('MMXXI')) # Output: MMXXI\nprint(roman_to_int('MMMCMXCIX')) # Output: MMMCMXCIX\nprint(roman_to_int('XLIX'))   # Output: XLIX\nprint(roman_to_int('XCIX'))   # Output: XCIX\nprint(roman_to_int('CDXLIX')) # Output: CDXLIX\nprint(roman_to_int('CMXCIX')) # Output: CMXCIX\nprint(roman_to_int('MMMCMXCIX')) # Output: MMMCMXCIX\nprint(roman_to_int('MMMM'))    # Output: MMMM\nprint(roman_to_int('MM'))     # Output: MM\nprint(roman_to_int('M'))      # Output: M\nprint(roman_to_int('CM'))     # Output: CM\nprint(roman_to_int('XC'))     # Output: XC\nprint(roman_to_int('IX'))      # Output: IX\nprint(roman_to_int('V'))      # Output: V\nprint(roman_to_int('IV'))      # Output: IV\nprint(roman_to_int('I'))       # Output: I\nprint(roman_to_int('II'))      # Output: II\nprint(roman_to_int('III'))      # Output: III\nprint(roman_to_int('IV'))      # Output: IV\nprint(roman_to_int('V'))      # Output: V\nprint(roman_to_int('VI'))      # Output: VI\nprint(roman_to_int('VII'))      # Output: VII\nprint(roman_to_int('VIII'))      # Output: VIII\nprint(roman_to_int('IX'))       # Output: IX\nprint(roman_to_int('X'))       # Output: X\nprint(roman_to_int('XX'))      # Output: XX\nprint(roman_to_int('XXX'))      # Output: XXX\nprint(roman_to_int('XL'))      # Output: XL\nprint(roman_to_int('L'))       # Output: L\nprint(roman_to_int('XC'))      # Output: XC\nprint(roman_to_int('C'))       # Output: C\nprint(roman_to_int('CD'))      # Output: CD\nprint(roman_to_int('D'))       # Output: D\nprint(roman_to_int('CM'))      # Output: CM\nprint(roman_to_int('MCMXCIX')) # Output: MCMXCIX\nprint(roman_to_int('MMMCMXCIX')) # Output: MMMCMXCIX\nprint(roman_to_int('MMMM'))     # Output: MMMM\nprint(roman_to_int('MM'))     # Output: MM\nprint(roman_to_int('M'))      # Output: M\nprint(roman_to_int('CM'))     # Output: CM\nprint(roman_to_int('XC'))     # Output: XC\nprint(roman_to_int('IX'))      # Output: IX\nprint(roman_to_int('V'))      # Output: V\nprint(roman_to_int('IV'))      # Output: IV\nprint(roman_to_int('I'))       # Output: I\n```\n\nThis code defines two functions, `roman_to_int` and `int_to_roman`, which convert Roman numerals to integers and vice versa, respectively. The `roman_to_int` function uses a dictionary to map each Roman numeral to its corresponding integer value, and then iterates over the input string to calculate the total integer value. The `int_to_roman` function uses a dictionary to map each integer value to its corresponding Roman numeral, and iterates over the integer value to construct the Roman numeral string.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 465,
+      "ngram4_ratio": 0.117,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 108,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  }
+}
