@@ -1,0 +1,31 @@
+{
+  "problem": "p33",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python asyncio WebSocket client that connects to wss://echo.example.com, sends the messages 'ping1' through 'ping10' one per second, prints echoes, then closes cleanly.",
+  "finish_reason": "stop",
+  "tokens_generated": 268,
+  "latency_s": 9.7,
+  "output": "Here is a Python code snippet that uses asyncio to create a WebSocket client that connects to `wss://echo.example.com`, sends messages 'ping1' through 'ping10' one per second, prints echoes, and then closes cleanly.\n\n```python\nimport asyncio\nimport websockets\n\nasync def echo(websocket, path):\n    async for message in websocket:\n        print(f\"Received: {message}\")\n        await websocket.send(message)\n\nasync def main():\n    uri = \"wss://echo.example.com\"\n    async with websockets.connect(uri) as websocket:\n        for i in range(1, 11):\n            await websocket.send(f\"ping{i}\")\n            await asyncio.sleep(1)\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\nThis script uses the `websockets` library to create a WebSocket client. The `echo` coroutine handles incoming messages and prints them. The `main` coroutine connects to the server, sends messages 'ping1' through 'ping10', waits for a second, then closes the connection.\n\nPlease note that you need to install the `websockets` library using pip:\n\n```sh\npip install websockets\n```\n\nThis script assumes that the server at `wss://echo.example.com` is running and echoing back the messages it receives.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 150,
+      "ngram4_ratio": 0.014,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 31,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
