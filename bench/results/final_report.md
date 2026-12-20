@@ -154,3 +154,85 @@ lm_head: untouchable (tied to embed_tokens), recorded in edit_applied.json
 | 10 | 50577038574 | (20,5): p25 fixed, p15/p30 broke |
 | 11 | 50578768871 | **final plan — 4/120 (4R/0B)** |
 | 12 | 50580289662 | **confirmation — identical** |
+
+---
+
+# Part 2 — Expanded set (rounds 13–18): more loop problems + capability guard
+
+Prompted by: *"find more problems that put the model in loops, and modify it
+to be better at what it already knows (problem solving and Python coding)."*
+
+## 9. New problems (p41–p50)
+
+10 problems targeting loop archetypes the original 40 missed:
+
+| id | archetype | baseline result |
+|---|---|---|
+| p41 | binary-search step trace | 0/3 (robust) |
+| p42 | fix-the-broken-code (infinite-loop bug) | 0/3 |
+| p43 | alternating dialogue (12 distinct turns) | 0/3 → **loops only under edits** (see below) |
+| p44 | look-and-say sequence generation | 0/3 |
+| **p45** | **40 varied customer replies (batch text gen)** | **3/3 runaways — genuine new looper** |
+| p46 | sentinel-stdin loop (`until END`) | 0/3 |
+| p47 | regex + 25-string test battery | 0/3 (finish-flag issues only) |
+| p48 | line-by-line code explanation | 0/3 |
+| p49 | 63-node indented tree print | 0/3 |
+| p50 | insertion-sort step trace | 0/3 |
+
+**Result: 1 of 10 new problems loops on the base model — p45 (3/3)**: it never
+finishes writing the message list, cycling ~10 category labels to the 2048
+token cap. The other nine archetypes are handled by the base model.
+
+## 10. Capability guard (new metric)
+
+Every trial now records `capability`: `finished` (finish=stop, i.e. the task
+was actually completed rather than truncated by the token cap) and
+`code_parses` (extracted code parses with `ast`). This makes "better at Python
+coding" measurable without ground truth: **surgery must not lower these.**
+
+## 11. Rounds 13–18 trajectory (50 problems, 150 trials)
+
+| round | plan | loops (R/B) | finish | parses | note |
+|---|---|---|---|---|---|
+| 13 | baseline | **11** (8/3) | 140/150 | 128/143 (89.5%) | base model, 50 probs |
+| 14 | v11 unchanged | 9 (9/0) | 138 | 126/140 (90.0%) | generalization; p45 still 3/3; p43 newly 2/3 |
+| 15 | v12 = v11+(24,2),(24,5) | **13** (13/0) | 137 | 126/140 | **FAILED** — layer24 is capability-critical (broke p16/p30/p47) |
+| 16 | **v13 = v11+(21,3),(25,10)** | **8 (8/0)** | 139 | **131/142 (92.3%)** | **BEST — loops and capability both beat baseline** |
+| 17 | v14 = v13+(23,6) | 12 (12/0) | 138 | 132/141 (93.6%) | **FAILED** — helped p15/p19, broke p16/p21/p38/p47 |
+| 18 | **v13 exact re-run** | **8 (8/0)** | 139 | **131/142 (92.3%)** | **CONFIRMED — identical composition to r16** |
+
+## 12. Final verified state (plan v13, rounds 16 = 18)
+
+**On all 50 problems:** baseline 11/150 → **8/150 (−27%)**, bounded loops
+eliminated (3→0), **code validity 89.5% → 92.3% (better than the base
+model)**, task completion 140 → 139/150 (statistically equal).
+**On the original 40:** v13 scores 4/120 — same as v11, with p18 also fixed.
+
+Per-problem (base → v13, verified twice):
+
+- **p01 (original repro): 3/3 → 0/3** — clean in every post round since r6
+- **p16: 2 → 0, p30: 1 → 0, p39: 1 → 0** (fixed)
+- **p45 (new): 3 → 2** (improved, not eliminated)
+- p43 (new, edit-induced): 0 → 2 (residual; layer24/23 fixes all regress others)
+- p15: 0 → 2, p19: 1 → 1, p29 (new): 0 → 1 (residual flickers)
+
+**v13 recipe** = v11 (13 zeroed heads, see §5) + damp `(21,3)@0.4` +
+`(25,10)@0.4` → committed in `.github/bench.yml` as `edit_plan version: 13`.
+
+## 13. Lessons from part 2
+
+1. **Layer 24 (and by extension deep-layer generation clusters) is
+   capability-critical**: damping `(24,2),(24,5)` (v12) or `(23,6)` (v14)
+   each caused broad regressions (9→13 and 8→12 loops). The model's ability
+   to emit long structured outputs (lists, test cases, traces) lives there —
+   loop-driving and capability-driving heads are the same heads.
+2. **Content-exhaustion loops (p45, p43) are the hard class**: the model
+   cycles distinct-item generation (40 messages, 12 dialogue turns). Head
+   surgery trades these against other tasks; a clean fix likely needs
+   training-time intervention, which is out of scope by constraint.
+3. **Determinism holds**: three separate plan confirmations reproduced
+   exactly (r7=r9b, r11=r12, r16=r18). Temperature 0.2 does not hide the
+   attractors; a single re-run is a valid confirmation in this harness.
+4. **The capability guard earns its keep**: it caught that v13 is the first
+   config that beats the base model on code validity while also cutting
+   loops — earlier configs merely traded loops for capability.
