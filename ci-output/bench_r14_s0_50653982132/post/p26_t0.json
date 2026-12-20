@@ -1,0 +1,31 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 437,
+  "latency_s": 17.2,
+  "output": "```python\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for demonstration purposes\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    description: str = None\n    price: float\n    tax: float = None\n\n# GET /items with pagination\n@app.get(\"/items/\")\nasync def read_items(\n    skip: int = 0,\n    limit: int = 10,\n):\n    return items[skip:skip + limit]\n\n# POST /items with Pydantic validation\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item.dict())\n    return item\n\n# Run the FastAPI app\nif __name__ == \"__main__\":\n    import uvicorn\n    uvicorn.run(app, host=\"0.0.0.0\", port=8000)\n```\n\n### Explanation:\n1. **FastAPI Initialization**:\n   - `FastAPI()` initializes the FastAPI application.\n\n2. **In-memory Storage**:\n   - `items` is a list used to simulate in-memory storage for demonstration purposes. In a real-world scenario, you might use a database.\n\n3. **GET /items**:\n   - `skip` and `limit` are query parameters for pagination.\n   - The function returns a list of items starting from `skip` with a maximum of `limit` items.\n\n4. **POST /items**:\n   - The `Item` class is defined using Pydantic to validate incoming JSON data.\n   - The function adds the validated item to the `items` list and returns the created item.\n\n5. **Run the Application**:\n   - The `uvicorn` command is used to run the FastAPI application. It listens on all network interfaces (`0.0.0.0`) and listens on port 8000 (`--port 8000`).\n\nThis setup provides a simple REST API with basic CRUD operations and validation using FastAPI and Pydantic.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 240,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 56,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
