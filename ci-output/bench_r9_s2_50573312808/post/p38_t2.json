@@ -1,0 +1,26 @@
+{
+  "problem": "p38",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python circular queue class of fixed capacity 5 with enqueue, dequeue, is_full, is_empty, and demonstrate wrapping around with 7 insertions, showing each state.",
+  "finish_reason": "stop",
+  "tokens_generated": 442,
+  "latency_s": 16.8,
+  "output": "Here is a Python implementation of a circular queue with a fixed capacity of 5. The class includes methods for enqueue, dequeue, check if the queue is full, check if the queue is empty, and demonstrate wrapping around when inserting elements.\n\n```python\nclass CircularQueue:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.queue = [None] * capacity\n        self.front = -1\n        self.rear = -1\n\n    def is_full(self):\n        return (self.rear + 1) % self.capacity == self.front\n\n    def is_empty(self):\n        return self.front == -1\n\n    def enqueue(self, item):\n        if self.is_full():\n            print(\"Queue is full\")\n            return\n        if self.is_empty():\n            self.front = 0\n        self.rear = (self.rear + 1) % self.capacity\n        self.queue[self.rear] = item\n        print(f\"Enqueued {item}\")\n\n    def dequeue(self):\n        if self.is_empty():\n            print(\"Queue is empty\")\n            return\n        item = self.queue[self.front]\n        self.front = (self.front + 1) % self.capacity\n        print(f\"Dequeued {item}\")\n\n    def display(self):\n        if self.is_empty():\n            print(\"Queue is empty\")\n            return\n        print(\"Queue elements:\")\n        for i in range(self.front, (self.rear + 1) % self.capacity):\n            print(self.queue[i], end=\" \")\n        print()\n\n# Demonstrate wrapping around with 7 insertions\nq = CircularQueue(5)\nfor i in range(7):\n    q.enqueue(i)\n    q.display()\n```\n\nIn this implementation, the `enqueue` method checks if the queue is full before adding a new element. If it is, it prints a message indicating that the queue is full and does not add the element. If the queue is empty, it sets the front index to 0. The `dequeue` method removes the element at the front of the queue and updates the front index. The `display` method prints all elements in the queue.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 237,
+      "ngram4_ratio": 0.051,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 51,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}
