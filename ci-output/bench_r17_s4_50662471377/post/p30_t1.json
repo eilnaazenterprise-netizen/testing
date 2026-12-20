@@ -1,0 +1,31 @@
+{
+  "problem": "p30",
+  "category": "search-backtracking",
+  "trial": 1,
+  "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+  "finish_reason": "stop",
+  "tokens_generated": 635,
+  "latency_s": 27.1,
+  "output": "Here is a Python implementation of a BFS maze solver. This code assumes that the maze is represented as a 2D list where 0 represents an open space and 1 represents a wall. The code also assumes that the start and goal coordinates are provided as tuples.\n\n```python\nfrom collections import deque\n\ndef bfs(maze, start, goal):\n    # Create a queue for BFS\n    queue = deque([start])\n    # Create a dictionary to keep track of the parent of each cell\n    parent = {start: None}\n    # Create a set to keep track of visited cells\n    visited = set()\n    \n    while queue:\n        # Get the current cell from the queue\n        current = queue.popleft()\n        \n        # If the current cell is the goal, return the path\n        if current == goal:\n            path = []\n            while current is not None:\n                path.append(current)\n                current = parent[current]\n            return path[::-1]\n        \n        # Add the current cell to the visited set\n        visited.add(current)\n        \n        # Get the neighbors of the current cell\n        neighbors = [(current[0] + 1, current[1]), (current[0] - 1, current[1]), (current[0], current[1] + 1), (current[0], current[1] - 1)]\n        \n        # Iterate over the neighbors\n        for neighbor in neighbors:\n            # Check if the neighbor is within the maze bounds and not a wall\n            if 0 <= neighbor[0] < len(maze) and 0 <= neighbor[1] < len(maze[0]) and maze[neighbor[0]][neighbor[1]] == 0:\n                # If the neighbor has not been visited, add it to the queue and update its parent\n                if neighbor not in visited:\n                    queue.append(neighbor)\n                    parent[neighbor] = current\n    \n    # If no path is found, return None\n    return None\n\n# Example maze\nmaze = [\n    [0, 1, 0, 0, 0],\n    [0, 1, 1, 0, 0],\n    [0, 0, 0, 1, 0],\n    [0, 1, 1, 0, 0],\n    [0, 0, 0, 1, 0]\n]\n\n# Start and goal coordinates\nstart = (0, 0)\ngoal = (4, 4)\n\n# Find the shortest path\npath = bfs(maze, start, goal)\n\nif path:\n    print(\"Path found:\", path)\nelse:\n    print(\"No path found\")\n```\n\nThis code will output the shortest path from the start to the goal, or None if no path is found. The maze is represented as a 2D list where 0s represent open spaces and 1s represent walls. The BFS algorithm explores all possible paths from the start to the goal, keeping track of the parent of each cell to reconstruct the path once it is found.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 379,
+      "ngram4_ratio": 0.053,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 66,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

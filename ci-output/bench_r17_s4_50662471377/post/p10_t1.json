@@ -1,0 +1,31 @@
+{
+  "problem": "p10",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 460,
+  "latency_s": 19.2,
+  "output": "Here is a Python function that uses Kahn's algorithm to perform a topological sort on a directed graph. If a cycle is detected, it raises a ValueError.\n\n```python\nfrom collections import deque\n\ndef topological_sort(nodes, edges):\n    # Create a dictionary to store the in-degree of each node\n    in_degree = {node: 0 for node in nodes}\n    \n    # Create a dictionary to store the adjacency list of each node\n    adj_list = {node: [] for node in nodes}\n    \n    # Populate the in-degree dictionary and adjacency list\n    for edge in edges:\n        u, v = edge\n        adj_list[u].append(v)\n        in_degree[v] += 1\n    \n    # Initialize a queue with nodes that have an in-degree of 0\n    queue = deque([node for node in nodes if in_degree[node] == 0])\n    \n    # Perform the topological sort\n    sorted_nodes = []\n    while queue:\n        node = queue.popleft()\n        sorted_nodes.append(node)\n        \n        # Decrease the in-degree of all adjacent nodes\n        for neighbor in adj_list[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n    \n    # If there are remaining nodes in the queue, there is a cycle\n    if len(queue) > 0:\n        raise ValueError(\"Graph contains a cycle\")\n    \n    return sorted_nodes\n\n# Demo\nnodes = ['A', 'B', 'C', 'D', 'E', 'F']\nedges = [('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'E'), ('E', 'F'), ('F', 'A')]\ntry:\n    print(topological_sort(nodes, edges))\nexcept ValueError as e:\n    print(e)\n```\n\nThis code first calculates the in-degree of each node and uses a queue to process nodes with an in-degree of 0. It then decrements the in-degree of each adjacent node and adds it to the queue if its in-degree becomes 0. If a node's in-degree becomes negative, it means there is a cycle in the graph, and the function raises a ValueError.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 270,
+      "ngram4_ratio": 0.037,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 49,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
