@@ -7,11 +7,11 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 6: r3 base + zero (14,3) p25 + zero (22,7)/(22,9) p30/p15 +
-# (13,4) 0.7->0.4 p01. Embeddings are tied (lm_head damping impossible).
-# Residual: p19's migrated heads are layer0/1 - unsafe to ablate.
+# ROUND 7: r6 base (best: 4/120, p01 clean) + zero shared p15/p16 heads
+# (23,0),(19,3) + damp (23,4),(22,8),(12,8). Attribution now runs against
+# the EDITED weights. Records: bench/results/*.md
 # ---------------------------------------------------------------------------
-round: 6
+round: 7
 phase: post
 trials: 3
 shards: 5
@@ -23,10 +23,10 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 6
-  rationale: 'r3=5, r4=11 (over-ablation), r5=7 with (0,1) correlated to p15/p16 regressions and no p30 benefit -> drop (0,1). Base = exact r3 plan + zero (14,3) [p25 clean whenever zeroed: r4] + zero (22,7),(22,9)
-    [p15/p30 shared fresh tops ~0.99] + strengthen (13,4) 0.7->0.4 [p01''s only deep survivor]. p19''s migrated heads are layer0/1 (unsafe to ablate per r2/r4/r5 evidence) - documented as accepted residual
-    risk.'
+  version: 7
+  rationale: 'r6 = best yet 4/120 (p01 clean!, p25 clean, p30 bounded-only); remaining: p15/p16/p19 single-trial runaways. Round7 targets the SHARED deep heads from r6 attribution: zero (23,0) [p16 0.98
+    + p15 0.88] and (19,3) [p16 0.84 + p15 0.96, was 0.7 damp]; damp (23,4), (22,8) [p15''s third grid head] and (12,8) [p19''s only deep survivor] to 0.4. Post attribution now uses EDITED weights (fixed
+    this round).'
   head_zero:
   - - 8
     - 3
@@ -50,6 +50,10 @@ edit_plan:
     - 7
   - - 22
     - 9
+  - - 23
+    - 0
+  - - 19
+    - 3
   head_damp:
   - - 6
     - 11
@@ -78,6 +82,15 @@ edit_plan:
   - - 13
     - 4
     - 0.4
+  - - 23
+    - 4
+    - 0.4
+  - - 22
+    - 8
+    - 0.4
+  - - 12
+    - 8
+    - 0.4
   - - 20
     - 3
     - 0.7
@@ -86,9 +99,6 @@ edit_plan:
     - 0.7
   - - 11
     - 2
-    - 0.7
-  - - 19
-    - 3
     - 0.7
   layer_damp: []
   lm_head_damp: []

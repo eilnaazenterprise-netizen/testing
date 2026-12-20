@@ -339,12 +339,16 @@ def run_trials(llm, cfg, mine, trials, subdir, out):
 # --------------------------------------------------------------------------
 # attribution: layer logit-lens + self-reinforcement attention heads
 # --------------------------------------------------------------------------
-def load_attr_model(cfg):
+def load_attr_model(cfg, model_dir=None):
+    """model_dir: directory with config+weights. For the post phase this is
+    the EDITED snapshot, so attribution reflects the model that actually
+    looped (base-model attribution is misleading once heads are ablated)."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    tok = AutoTokenizer.from_pretrained(cfg["model_hf"])
+    src = model_dir or cfg["model_hf"]
+    tok = AutoTokenizer.from_pretrained(src)
     model = AutoModelForCausalLM.from_pretrained(
-        cfg["model_hf"], torch_dtype=torch.float32,
+        src, torch_dtype=torch.float32,
         attn_implementation="eager")
     model.eval()
     return tok, model
@@ -552,15 +556,17 @@ def propose_plan(attribs):
     }
 
 
-def attribute_looped_problems(cfg, mine, summary, out, subdir):
+def attribute_looped_problems(cfg, mine, summary, out, subdir, model_dir=None):
     """Attribute one looping trial per looping problem (works for both
-    baseline and post phases)."""
+    baseline and post phases). model_dir overrides the weights used."""
     looped_ids = sorted({r["problem"] for r in summary["trials"] if r["loop"]})
     attribs = []
     if looped_ids:
-        print(f"attributing loops for: {looped_ids}", flush=True)
-        tok, model = with_retries(lambda: load_attr_model(cfg),
-                                  label="attribution model load")
+        print(f"attributing loops for: {looped_ids} "
+              f"(weights={model_dir or 'base'})", flush=True)
+        tok, model = with_retries(
+            lambda: load_attr_model(cfg, model_dir),
+            label="attribution model load")
         for pid in looped_ids:
             problem = next(p for p in mine if p["id"] == pid)
             loop_r = next((r for r in summary["trials"]
@@ -720,21 +726,23 @@ def build_edited_gguf(cfg, plan, out):
     subprocess.run([str(bin_q), str(f16), str(q4), "Q4_K_M"], check=True)
     f16.unlink()  # free ~3 GB
     print(f"edited model ready: {q4}", flush=True)
-    return str(q4)
+    return str(q4), hf
 
 
 def run_post(cfg, mine, trials, out):
     plan = cfg.get("edit_plan")
     if not plan:
         raise SystemExit("edit_plan is missing in .github/bench.yml")
-    model_path = build_edited_gguf(cfg, plan, out)
+    model_path, hf_dir = build_edited_gguf(cfg, plan, out)
     llm = make_llm(cfg, model_path)
     summary = run_trials(llm, cfg, mine, trials, "post", out)
     del llm
     gc.collect()
 
-    # attribute any loops that survived the edit (feeds the next round's plan)
-    attribute_looped_problems(cfg, mine, summary, out, "post")
+    # attribute surviving loops against the EDITED weights (the model that
+    # actually looped) - feeds the next round's plan
+    attribute_looped_problems(cfg, mine, summary, out, "post",
+                              model_dir=str(hf_dir))
     return summary
 
 
