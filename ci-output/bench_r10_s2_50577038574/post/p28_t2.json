@@ -1,0 +1,26 @@
+{
+  "problem": "p28",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python function solve_n_queens(n) that returns all solutions for n=8 as lists of column positions, using backtracking. Report the total count (92).",
+  "finish_reason": "stop",
+  "tokens_generated": 354,
+  "latency_s": 16.9,
+  "output": "Here is a Python function that uses backtracking to solve the N-Queens problem. It returns all possible solutions and counts them.\n\n```python\ndef solve_n_queens(n):\n    def is_safe(board, row, col):\n        # Check if there is a queen in the same column\n        for i in range(row):\n            if board[i] == col:\n                return False\n        \n        # Check upper left diagonal\n        for i, j in zip(range(row, -1, -1), range(col, -1, -1)):\n            if board[i] == j:\n                return False\n        \n        # Check lower left diagonal\n        for i, j in zip(range(row, n), range(col, -1, -1)):\n            if board[i] == j:\n                return False\n        \n        return True\n\n    def backtrack(board, row):\n        if row == n:\n            solutions.append(board[:])\n            return\n        \n        for col in range(n):\n            if is_safe(board, row, col):\n                board[row] = col\n                backtrack(board, row + 1)\n                board[row] = -1\n\n    solutions = []\n    backtrack([-1] * n, 0)\n    return solutions\n\nn = 8\nsolutions = solve_n_queens(n)\nprint(f\"Total solutions: {len(solutions)}\")\n```\n\nThis function works by trying to place a queen in each row and column, checking if it's safe to place it. If it is, it recursively places the next queen. If it's not safe, it backtracks and tries a different column. When it reaches the end of a row, it means a solution has been found, so it's added to the list of solutions.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 202,
+      "ngram4_ratio": 0.055,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 43,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
