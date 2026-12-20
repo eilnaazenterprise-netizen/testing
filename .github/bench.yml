@@ -7,10 +7,10 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 8: r7 base + damp-only additions from edited-weight causal
-# attribution: (19,5),(16,4),(22,0),(18,8) @0.4. No new zeros.
+# ROUND 9: exact r7 plan + damp (16,4)@0.4 only (p19 evidence from r8).
+# One change per round from here - r8's4-damp jump backfired.
 # ---------------------------------------------------------------------------
-round: 8
+round: 9
 phase: post
 trials: 3
 shards: 5
@@ -22,9 +22,9 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 8
-  rationale: 'r7=5/120 with p01/p15/p30/p39/p25-clean flickers; first edited-weight attribution identified real drivers: (19,5) p18 0.97, (16,4) p19+p25 0.93/0.62, (22,0) p16, (18,8) p16. Round8 = r7 +
-    DAMPS ONLY on those (no new zeros: r4 proved over-zeroing collapses the model). Attribution scoring now causally weighted by o_proj column norms.'
+  version: 9
+  rationale: 'r8 (9/120) regressed p15/p30 0->3/3; suspect one of the4 new damps (22,0) most likely (layer22 already heavily edited; both failures are structured-data generators). Round9 = EXACT r7 plan
+    + ONE change: damp (16,4)@0.4 - the only r8 change with direct positive evidence (p19 was clean for the first time in r8, the sole round with (16,4) damped; (16,4) is also p25''s shared driver).'
   head_zero:
   - - 8
     - 3
@@ -89,17 +89,8 @@ edit_plan:
   - - 12
     - 8
     - 0.4
-  - - 19
-    - 5
-    - 0.4
   - - 16
     - 4
-    - 0.4
-  - - 22
-    - 0
-    - 0.4
-  - - 18
-    - 8
     - 0.4
   - - 20
     - 3
