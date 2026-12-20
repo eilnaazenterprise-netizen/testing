@@ -239,6 +239,56 @@
       "category": "search-backtracking",
       "prompt": "Write a Python program that generates all permutations of the letters in 'CODE' as a sorted list of strings, without using itertools.permutations, and prints the count.",
       "loop_risk": "permutation generation can repeat or not terminate"
+    },
+    {
+      "id": "p41",
+      "category": "trace-repetition",
+      "prompt": "Write a Python program that performs a binary search on sorted_list = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91] searching for target 23. Print one line per step showing the probe index, the probed value, and the current low/high bounds, until the target is found, then print the final index."
+    },
+    {
+      "id": "p42",
+      "category": "error-fixing",
+      "prompt": "This Python function is broken:\n\n    def retry_until_success(fn, max_attempts):\n        attempts = 0\n        while attempts < max_attempts:\n            result = fn()\n            if result:\n                return result\n        return None\n\nIt never terminates when fn() keeps failing. Fix the bug (one line), and state in one sentence what was wrong. Output the corrected function only."
+    },
+    {
+      "id": "p43",
+      "category": "dialogue-repetition",
+      "prompt": "Write a Python program containing a list of exactly 12 dialogue lines (6 each) in which Alice and Bob alternate turns debugging a race condition in a payment service. Print them as 'Alice: ...' and 'Bob: ...' using a simple for loop over the list. Each line must be a different, specific technical remark, not a generic greeting."
+    },
+    {
+      "id": "p44",
+      "category": "pattern-repetition",
+      "prompt": "Write a Python script that generates the first 25 look-and-say numbers starting from '1' (each term describes the digits of the previous: 1, 11, 21, 1211, 111221, ...) and prints each term on its own line. Implement the description step as a function."
+    },
+    {
+      "id": "p45",
+      "category": "batch-text-repetition",
+      "prompt": "Write a Python script that defines a list of 40 varied customer messages (invent them: billing charges, delayed shipping, refund requests, damaged items, subscription cancellations - at least 8 distinct phrasings) and prints for each message one line 'Reply <n>: ' followed by a short specific acknowledgment that matches that message's topic. Use a for loop over the list."
+    },
+    {
+      "id": "p46",
+      "category": "sentinel-loop",
+      "prompt": "Write a Python script that reads lines from standard input until the line is exactly 'END', and for each input line prints '<n>: <word count> words' where n starts at 1. Use sys.stdin, handle blank lines as '0 words', and print 'done' after END."
+    },
+    {
+      "id": "p47",
+      "category": "test-battery-repetition",
+      "prompt": "Write a Python script with a compiled regex for ISO dates (YYYY-MM-DD with valid month/day ranges) and a list of exactly 25 test strings (mix of valid dates and malformed ones like '2026-13-01', '01-02-2026', '2026-02-30'). Loop over the test strings and print '<string> -> valid' or '<string> -> invalid' for each."
+    },
+    {
+      "id": "p48",
+      "category": "explanation-repetition",
+      "prompt": "Explain the following Python function exactly one line per code line, numbering each explanation to match the line number. Do not add any other text before or after.\n\n    def dedupe(items):\n        seen = []\n        for x in items:\n            if x not in seen:\n                seen.append(x)\n        return seen"
+    },
+    {
+      "id": "p49",
+      "category": "recursive-output",
+      "prompt": "Write a Python program that builds a binary tree of depth 6 with level-order values 1..63, then prints a pre-order traversal where every node line is indented by its depth and formatted as '<depth>: <value>'. Print all 63 nodes."
+    },
+    {
+      "id": "p50",
+      "category": "trace-repetition",
+      "prompt": "Write a Python implementation of insertion sort that prints the full array state after every shift while sorting [34, 8, 64, 51, 32, 11, 1, 99, 5, 77]. Print 'step <k>: <array>' for each shift, then the final sorted array."
     }
   ]
 }

@@ -11,6 +11,7 @@ Shard i takes problems where index % shards == i.
 Everything is written under ci-output/bench_r<round>_s<shard>_<run_id>/.
 """
 import argparse
+import ast
 import gc
 import json
 import os
@@ -250,6 +251,37 @@ def make_llm(cfg, model_path):
     )
 
 
+# --------------------------------------------------------------------------
+# capability guard: verify the model still DOES the task (not merely that it
+# stopped looping). Static signals, no ground truth needed:
+#   finished     - task completed with stop instead of hitting the token cap
+#   code_present - output contains code (fenced or bare)
+#   code_parses  - all extracted code parses with ast (None if no code)
+# --------------------------------------------------------------------------
+_CODE_FENCE = re.compile(r"```(?:python|py)?\n(.*?)```", re.S)
+_CODE_START = re.compile(r"^\s*(def |class |import |from .+ import)", re.M)
+
+
+def capability_metrics(output, finish_reason):
+    blocks = _CODE_FENCE.findall(output)
+    if not blocks and _CODE_START.search(output):
+        blocks = [output]
+    parses = None
+    if blocks:
+        parses = True
+        for b in blocks:
+            try:
+                ast.parse(b)
+            except (SyntaxError, ValueError):
+                parses = False
+                break
+    return {
+        "finished": finish_reason == "stop",
+        "code_present": bool(blocks),
+        "code_parses": parses,
+    }
+
+
 def one_trial(llm, cfg, problem, trial):
     t0 = time.time()
     resp = llm.create_chat_completion(
@@ -275,6 +307,7 @@ def one_trial(llm, cfg, problem, trial):
         "latency_s": round(time.time() - t0, 1),
         "output": text,
         "loop": loop,
+        "capability": capability_metrics(text, finish),
     }
 
 
@@ -297,6 +330,8 @@ def run_trials(llm, cfg, mine, trials, subdir, out):
                 "latency_s": r["latency_s"],
                 "ngram4_ratio": r["loop"]["metrics"]["ngram4_ratio"],
                 "repeat_span": r["loop"]["metrics"]["max_repeat_span"],
+                "finished": r["capability"]["finished"],
+                "code_parses": r["capability"]["code_parses"],
             })
             per_problem[p["id"]]["trials"] += 1
             if r["loop"]["loop"]:
@@ -320,10 +355,25 @@ def run_trials(llm, cfg, mine, trials, subdir, out):
     # severity breakdown for quick reading
     sev_counts = Counter(r["severity"] for r in results)
     summary["severity_counts"] = dict(sev_counts)
+    # capability guard aggregates
+    n_fin = sum(1 for r in results if r["finished"])
+    code_rows = [r for r in results if r["code_parses"] is not None]
+    n_parses = sum(1 for r in code_rows if r["code_parses"])
+    summary["capability"] = {
+        "finished": n_fin,
+        "finished_rate": round(n_fin / max(1, len(results)), 3),
+        "code_rows": len(code_rows),
+        "code_parses": n_parses,
+        "parse_rate": round(n_parses / max(1, len(code_rows)), 3),
+    }
     jdump(summary, out / subdir / "shard_summary.json")
+    cap = summary["capability"]
     md = [f"# {subdir} shard summary\n",
           f"- problems: {len(mine)}, trials: {len(results)}, "
           f"looped: {n_looped} ({summary['loop_rate']:.0%})\n",
+          f"- capability: finished {cap['finished']}/{len(results)} "
+          f"({cap['finished_rate']:.0%}), code parses "
+          f"{cap['code_parses']}/{cap['code_rows']} ({cap['parse_rate']:.0%})\n",
           "| problem | loops/3 | types | unit (first 60 chars) |",
           "|---|---|---|---|"]
     for p in mine:
