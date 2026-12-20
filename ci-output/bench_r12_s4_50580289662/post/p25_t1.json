@@ -1,0 +1,26 @@
+{
+  "problem": "p25",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python unit test file with pytest for a Stack class (push, pop, peek, is_empty, overflow error), including 8 meaningful test cases with fixtures.",
+  "finish_reason": "stop",
+  "tokens_generated": 407,
+  "latency_s": 14.3,
+  "output": "```python\nimport pytest\n\nclass Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, item):\n        self.items.append(item)\n\n    def pop(self):\n        if not self.is_empty():\n            return self.items.pop()\n        else:\n            raise IndexError(\"pop from empty stack\")\n\n    def peek(self):\n        if not self.is_empty():\n            return self.items[-1]\n        else:\n            raise IndexError(\"peek from empty stack\")\n\n    def is_empty(self):\n        return len(self.items) == 0\n\n# Fixtures for testing\n@pytest.fixture\ndef empty_stack():\n    return Stack()\n\n@pytest.fixture\ndef stack_with_items():\n    s = Stack()\n    s.push(1)\n    s.push(2)\n    s.push(3)\n    return s\n\n# Test cases\ndef test_empty_stack(empty_stack):\n    assert empty_stack.is_empty() == True\n\ndef test_push(empty_stack):\n    empty_stack.push(1)\n    assert empty_stack.peek() == 1\n\ndef test_pop(empty_stack):\n    with pytest.raises(IndexError):\n        empty_stack.pop()\n\ndef test_pop(stack_with_items):\n    assert stack_with_items.pop() == 3\n    assert stack_with_items.peek() == 2\n\ndef test_peek(stack_with_items):\n    assert stack_with_items.peek() == 3\n\ndef test_overflow(empty_stack):\n    with pytest.raises(IndexError):\n        empty_stack.push(100)\n\ndef test_is_empty(empty_stack):\n    assert empty_stack.is_empty() == True\n\ndef test_is_empty_with_items(stack_with_items):\n    assert stack_with_items.is_empty() == False\n```\n\nThis code defines a `Stack` class with methods to push, pop, peek, and check if the stack is empty. It includes fixtures for creating an empty stack and a stack with items. The test cases cover various scenarios, including pushing items, popping items, peeking at the top item, handling empty stacks, and raising appropriate exceptions for invalid operations.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 179,
+      "ngram4_ratio": 0.023,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 69,
+      "max_identical_line_count": 16,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  }
+}

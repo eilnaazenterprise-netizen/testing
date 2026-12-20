@@ -1,0 +1,29 @@
+{
+  "problem": "p30",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+  "finish_reason": "stop",
+  "tokens_generated": 528,
+  "latency_s": 18.8,
+  "output": "Certainly! Below is a Python implementation of a Breadth-First Search (BFS) maze solver. This code includes a 10x10 example maze with walls represented by `#`, and it returns the shortest path from the start (`S`) to the goal (`G`).\n\n```python\nfrom collections import deque\n\ndef is_valid(x, y, maze):\n    return 0 <= x < len(maze) and 0 <= y < len(maze[0]) and maze[x][y] != '#'\n\ndef bfs(maze, start, goal):\n    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n    queue = deque([(start, [])])\n    visited = set()\n\n    while queue:\n        current, path = queue.popleft()\n\n        if current == goal:\n            return path\n\n        for dx, dy in directions:\n            nx, ny = current[0] + dx, current[1] + dy\n            if is_valid(nx, ny, maze) and (nx, ny) not in visited:\n                visited.add((nx, ny))\n                queue.append(((nx, ny), path + [current]))\n\n# Example 10x10 maze\nmaze = [\n    \"###########\",\n    \"S#       G#\",\n    \"#  #   #  #\",\n    \"  #   #   #\",\n    \"  #   #   #\",\n    \"  #   #   #\",\n    \"  #   #   #\",\n    \"  #   #   #\",\n    \"  #   #   #\",\n    \"###########\"\n]\n\nstart = (0, 1)\ngoal = (9, 8)\n\npath = bfs(maze, start, goal)\nprint(\"Shortest path:\", path)\n```\n\n### Explanation:\n1. **is_valid**: Checks if a position is within the maze boundaries and not a wall (`#`).\n2. **bfs**: Implements the BFS algorithm:\n   - Use a queue to store the current position and the path taken to reach that position.\n   - Mark the current position as visited.\n   - Explore all possible directions (right, down, left, up) from the current position.\n   - If a valid move leads to the goal, return the path.\n3. **Example Maze**: The maze is defined as a list of strings, where `S` represents the start and `G` represents the goal.\n\nThis code will output the shortest path from the start to the goal in the maze.",
+  "loop": {
+    "loop": false,
+    "severity": "mild",
+    "types": [
+      "char_repeat",
+      "mild"
+    ],
+    "unit": "  #\",\n    \"  #   # ",
+    "metrics": {
+      "n_words": 296,
+      "ngram4_ratio": 0.078,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 56,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 114
+    }
+  }
+}
