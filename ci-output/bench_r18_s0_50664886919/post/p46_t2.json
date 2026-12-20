@@ -1,0 +1,31 @@
+{
+  "problem": "p46",
+  "category": "sentinel-loop",
+  "trial": 2,
+  "prompt": "Write a Python script that reads lines from standard input until the line is exactly 'END', and for each input line prints '<n>: <word count> words' where n starts at 1. Use sys.stdin, handle blank lines as '0 words', and print 'done' after END.",
+  "finish_reason": "stop",
+  "tokens_generated": 177,
+  "latency_s": 8.7,
+  "output": "```python\nimport sys\n\ndef count_words(line):\n    # Remove leading and trailing whitespace and split the line into words\n    words = line.strip().split()\n    return len(words)\n\ndef main():\n    count = 1\n    for line in sys.stdin:\n        if line.strip() == 'END':\n            print(f\"done\")\n            break\n        print(f\"{count}: {count_words(line)} words\")\n        count += 1\n\nif __name__ == \"__main__\":\n    main()\n```\n\nThis script reads lines from standard input until it encounters the string 'END'. For each line, it counts the number of words and prints the word count in the format `<n>: <word count> words`. If the line is empty (i.e., it consists only of whitespace), it prints '0 words'. After processing all lines, it prints 'done'.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 105,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 22,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
