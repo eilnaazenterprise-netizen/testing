@@ -512,7 +512,23 @@ def attribute_one(cfg, problem, unit, tok, model, sampled_output=""):
         frac = s / total
         for h in range(row.shape[0]):
             cand.append((float(s[h]), float(frac[h]), li, h))
-    cand.sort(reverse=True)
+
+    # causal weighting: scale each head's attention score by the norm of its
+    # o_proj column slice - heads we zeroed get norm 0 and drop out, damped
+    # heads are proportionally reduced. This makes attribution under edited
+    # weights actually reflect which heads still influence the output.
+    n_heads = model.config.num_attention_heads
+    w_cache = {}
+    weighted = []
+    for s, f, li, h in cand:
+        if li not in w_cache:
+            w = model.model.layers[li].self_attn.o_proj.weight
+            w_cache[li] = (w, w.shape[1] // n_heads)
+        w, hd = w_cache[li]
+        n = float(w[:, h * hd:(h + 1) * hd].norm())
+        weighted.append((s * n, f, li, h))
+    weighted.sort(reverse=True)
+    cand = weighted
 
     return {
         "id": problem["id"],

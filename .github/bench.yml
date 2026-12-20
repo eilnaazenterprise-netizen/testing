@@ -7,11 +7,10 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 7: r6 base (best: 4/120, p01 clean) + zero shared p15/p16 heads
-# (23,0),(19,3) + damp (23,4),(22,8),(12,8). Attribution now runs against
-# the EDITED weights. Records: bench/results/*.md
+# ROUND 8: r7 base + damp-only additions from edited-weight causal
+# attribution: (19,5),(16,4),(22,0),(18,8) @0.4. No new zeros.
 # ---------------------------------------------------------------------------
-round: 7
+round: 8
 phase: post
 trials: 3
 shards: 5
@@ -23,10 +22,9 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 7
-  rationale: 'r6 = best yet 4/120 (p01 clean!, p25 clean, p30 bounded-only); remaining: p15/p16/p19 single-trial runaways. Round7 targets the SHARED deep heads from r6 attribution: zero (23,0) [p16 0.98
-    + p15 0.88] and (19,3) [p16 0.84 + p15 0.96, was 0.7 damp]; damp (23,4), (22,8) [p15''s third grid head] and (12,8) [p19''s only deep survivor] to 0.4. Post attribution now uses EDITED weights (fixed
-    this round).'
+  version: 8
+  rationale: 'r7=5/120 with p01/p15/p30/p39/p25-clean flickers; first edited-weight attribution identified real drivers: (19,5) p18 0.97, (16,4) p19+p25 0.93/0.62, (22,0) p16, (18,8) p16. Round8 = r7 +
+    DAMPS ONLY on those (no new zeros: r4 proved over-zeroing collapses the model). Attribution scoring now causally weighted by o_proj column norms.'
   head_zero:
   - - 8
     - 3
@@ -89,6 +87,18 @@ edit_plan:
     - 8
     - 0.4
   - - 12
+    - 8
+    - 0.4
+  - - 19
+    - 5
+    - 0.4
+  - - 16
+    - 4
+    - 0.4
+  - - 22
+    - 0
+    - 0.4
+  - - 18
     - 8
     - 0.4
   - - 20
