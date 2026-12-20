@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "head_damp": [],
+  "head_zero": [],
+  "layer_damp": [],
+  "lm_head_damp": [],
+  "rationale": "no loop attribution data from this shard"
+}

@@ -1,0 +1,31 @@
+{
+  "problem": "p08",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python function binary_search(sorted_list, target) that returns the index of target or -1. Include an iterative version and a small demo.",
+  "finish_reason": "stop",
+  "tokens_generated": 375,
+  "latency_s": 14.0,
+  "output": "Here's a Python function that implements binary search both iteratively and recursively.\n\n```python\ndef binary_search_iterative(sorted_list, target):\n    low = 0\n    high = len(sorted_list) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n        if sorted_list[mid] == target:\n            return mid\n        elif sorted_list[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n\n    return -1\n\ndef binary_search_recursive(sorted_list, target, low=0, high=None):\n    if high is None:\n        high = len(sorted_list) - 1\n\n    if low > high:\n        return -1\n\n    mid = (low + high) // 2\n\n    if sorted_list[mid] == target:\n        return mid\n    elif sorted_list[mid] < target:\n        return binary_search_recursive(sorted_list, target, mid + 1, high)\n    else:\n        return binary_search_recursive(sorted_list, target, low, mid - 1)\n\n# Demo\nsorted_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]\ntarget = 7\n\nprint(\"Iterative:\", binary_search_iterative(sorted_list, target))  # Output: 6\nprint(\"Recursive:\", binary_search_recursive(sorted_list, target))  # Output: 6\n```\n\nIn this code, `binary_search_iterative` uses a while loop to repeatedly divide the search interval in half until the target is found or the interval is empty. `binary_search_recursive` uses a recursive approach to achieve the same result. Both functions return the index of the target if it is found, otherwise they return -1.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 192,
+      "ngram4_ratio": 0.09,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 43,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

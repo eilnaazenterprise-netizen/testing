@@ -1,0 +1,31 @@
+{
+  "problem": "p13",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function that checks whether parentheses, brackets and braces in an input string are correctly balanced, e.g. '()[]{}' true, '([)]' false. Include an error position return.",
+  "finish_reason": "stop",
+  "tokens_generated": 393,
+  "latency_s": 16.6,
+  "output": "Here is a Python function that checks whether parentheses, brackets and braces in an input string are correctly balanced. It also returns the error position if the string is not balanced.\n\n```python\ndef is_balanced(s):\n    stack = []\n    error_pos = None\n\n    for i, char in enumerate(s):\n        if char in '([{':\n            stack.append(char)\n        elif char in ')]}':\n            if not stack:\n                error_pos = i\n                break\n            top = stack.pop()\n            if not (top == '(' and char == ')') or (top == '[' and char == ']') or (top == '{' and char == '}'):\n                error_pos = i\n                break\n\n    if stack:\n        error_pos = len(s)\n\n    return stack == [], error_pos\n\n# Test the function\nprint(is_balanced('()[]{}'))  # True\nprint(is_balanced('([)]'))  # False\nprint(is_balanced('({[]})'))  # True\nprint(is_balanced('({[)]'))  # False\nprint(is_balanced('()[]{}['))  # False\nprint(is_balanced('()[]{}[)]'))  # False\n```\n\nThis function uses a stack to keep track of the opening characters. When it encounters a closing character, it checks if the stack is empty. If it is, the string is not balanced and the error position is set to the current index. If the stack is not empty, it pops the top character from the stack and checks if it matches the corresponding opening character. If it does not, the string is not balanced and the error position is set to the current index. After processing all characters, if the stack is not empty, the string is not balanced and the error position is set to the length of the string. If the stack is empty, the string is balanced and the error position is set to None.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 255,
+      "ngram4_ratio": 0.135,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 34,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

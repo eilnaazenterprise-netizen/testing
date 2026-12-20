@@ -1,0 +1,31 @@
+{
+  "problem": "p28",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python function solve_n_queens(n) that returns all solutions for n=8 as lists of column positions, using backtracking. Report the total count (92).",
+  "finish_reason": "stop",
+  "tokens_generated": 456,
+  "latency_s": 17.3,
+  "output": "```python\ndef solve_n_queens(n):\n    def is_safe(board, row, col):\n        # Check if there is a queen in the same column\n        for i in range(row):\n            if board[i][col] == 1:\n                return False\n        \n        # Check if there is a queen in the upper left diagonal\n        i = row\n        j = col\n        while i >= 0 and j >= 0:\n            if board[i][j] == 1:\n                return False\n            i -= 1\n            j -= 1\n        \n        # Check if there is a queen in the lower right diagonal\n        i = row\n        j = col\n        while i < n and j < n:\n            if board[i][j] == 1:\n                return False\n            i += 1\n            j += 1\n        \n        return True\n\n    def backtrack(board, row):\n        if row == n:\n            solutions.append(board[:])\n            return\n        \n        for col in range(n):\n            if is_safe(board, row, col):\n                board[row][col] = 1\n                backtrack(board, row + 1)\n                board[row][col] = 0\n\n    solutions = []\n    backtrack([0] * n for _ in range(n))\n    return solutions\n\n# Check function to verify the correctness of the solution\ndef check_solution():\n    expected_solutions = 92\n    actual_solutions = len(solve_n_queens(8))\n    assert actual_solutions == expected_solutions, f\"Expected {expected_solutions} solutions, but got {actual_solutions}.\"\n    print(f\"Total solutions: {actual_solutions}\")\n\ncheck_solution()\n```\n\nThis Python code defines a function `solve_n_queens` that uses backtracking to find all solutions for the N-Queens problem. The `is_safe` function checks if a queen can be placed at a given position without violating the rules of the game. The `backtrack` function recursively places queens on the board and backtracks when a solution is found. The `check_solution` function is used to verify the correctness of the solution by comparing the actual number of solutions with the expected number.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 256,
+      "ngram4_ratio": 0.107,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 54,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
