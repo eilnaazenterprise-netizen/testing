@@ -1,0 +1,26 @@
+{
+  "problem": "p17",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+  "finish_reason": "stop",
+  "tokens_generated": 404,
+  "latency_s": 19.8,
+  "output": "```python\nimport html\n\ndef markdown_to_html_table(markdown_table):\n    \"\"\"\n    Convert a Markdown table in a list of rows into an HTML <table>.\n    \n    Args:\n    markdown_table (list of lists): A list where each sublist represents a row in the table.\n    \n    Returns:\n    str: An HTML string representing the table.\n    \"\"\"\n    # Split the Markdown table into rows\n    rows = markdown_table[1:]  # Skip the header row\n    \n    # Extract the header row\n    header = rows[0]\n    \n    # Create the HTML table structure\n    html_table = '<table>\\n'\n    \n    # Create the table header\n    html_table += '<thead>\\n'\n    for cell in header:\n        html_table += f'  <th>{html.escape(cell)}</th>\\n'\n    html_table += '</thead>\\n'\n    \n    # Create the table body\n    html_table += '<tbody>\\n'\n    for row in rows:\n        html_table += '  <tr>\\n'\n        for cell in row:\n            html_table += f'    <td>{html.escape(cell)}</td>\\n'\n        html_table += '  </tr>\\n'\n    html_table += '</tbody>\\n'\n    \n    # Close the table\n    html_table += '</table>\\n'\n    \n    return html_table\n\n# Example usage\nmarkdown_table = [\n    ['Name', 'Age', 'City'],\n    ['Alice', '25', 'New York'],\n    ['Bob', '30', 'Los Angeles']\n]\n\nhtml_output = markdown_to_html_table(markdown_table)\nprint(html_output)\n```\n\nThis code defines a function `markdown_to_html_table` that takes a list of lists (representing a Markdown table) and converts it into an HTML table. It handles escaping HTML special characters to ensure the table is rendered correctly in a web browser. The example usage demonstrates how to use this function with a sample Markdown table.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 212,
+      "ngram4_ratio": 0.005,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 54,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

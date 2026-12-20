@@ -1,0 +1,26 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 319,
+  "latency_s": 15.8,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef evaluate_postfix(expression):\n    stack = []\n    operators = {'+': lambda x, y: x + y, '-': lambda x, y: x - y, '*': lambda x, y: x * y, '/': lambda x, y: x / y}\n\n    for token in expression.split():\n        if token in operators:\n            y = stack.pop()\n            x = stack.pop()\n            result = operators[token](x, y)\n            stack.append(result)\n        else:\n            stack.append(int(token))\n\n    return stack.pop()\n\n# Test cases\ntest_cases = [\n    '3 4 + 2 *',  # 14\n    '5 2 /',      # 2.5\n    '8 4 / 2 *', # 8\n    '10 5 -',     # 5\n    '10 2 / 1 +', # 12\n]\n\nfor expression in test_cases:\n    print(f\"{expression} = {evaluate_postfix(expression)}\")\n```\n\nThis program works by iterating over the input string, which is a postfix expression. For each token, if it is an operator, it pops the last two numbers from the stack, performs the operation, and pushes the result back onto the stack. If it is a number, it is converted to an integer and pushed onto the stack. At the end, the result is the only number left on the stack, which is the result of the postfix expression.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 192,
+      "ngram4_ratio": 0.016,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}

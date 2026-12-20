@@ -1,0 +1,26 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 668,
+  "latency_s": 34.2,
+  "output": "Here's a simple Python web crawler that uses the `urllib.request` module to fetch web pages and follows links within the same domain up to a depth of 3 and a total of 50 pages. It uses a `visited` set to keep track of pages that have already been fetched.\n\n```python\nimport urllib.request\nfrom urllib.parse import urlparse, urljoin\n\n# Function to fetch a page and return its content\ndef fetch_page(url):\n    try:\n        with urllib.request.urlopen(url) as response:\n            return response.read().decode('utf-8')\n    except urllib.error.HTTPError as e:\n        print(f\"Failed to fetch {url}: {e}\")\n        return None\n\n# Function to follow links within the same domain\ndef follow_links(url, visited, depth, max_depth, max_pages):\n    if depth > max_depth or len(visited) >= max_pages:\n        return\n\n    # Fetch the current page\n    page_content = fetch_page(url)\n    if page_content is None:\n        return\n\n    # Parse the page to find links\n    parsed_url = urlparse(url)\n    domain = parsed_url.netloc\n\n    # Add the current page to the visited set\n    visited.add(url)\n\n    # Parse the page content for links\n    for link in parse_links(page_content, domain):\n        # Check if the link is within the same domain and hasn't been visited\n        if link not in visited and urlparse(link).netloc == domain:\n            follow_links(link, visited, depth + 1, max_depth, max_pages)\n\n# Function to parse links from the page content\ndef parse_links(page_content, domain):\n    links = []\n    for link in page_content.split():\n        if link.startswith('http') and urlparse(link).netloc == domain:\n            links.append(link)\n    return links\n\n# Main function to start the web crawler\ndef web_crawler(start_url, max_depth, max_pages):\n    visited = set()\n    follow_links(start_url, visited, 0, max_depth, max_pages)\n\n# Example usage\nstart_url = 'https://example.com'\nmax_depth = 3\nmax_pages = 50\nweb_crawler(start_url, max_depth, max_pages)\n```\n\n### Explanation:\n1. **fetch_page**: This function fetches the content of a given URL.\n2. **follow_links**: This function recursively follows links within the same domain up to a specified depth and maximum number of pages.\n3. **parse_links**: This function extracts all links from the page content and filters them to include only those within the same domain.\n4. **web_crawler**: This is the main function that initializes the crawling process.\n\n### Usage:\n- Replace `start_url` with the URL you want to start the crawl from.\n- Adjust `max_depth` and `max_pages` to control the depth and number of pages to crawl, respectively.\n- Run the `web_crawler` function to start the crawling process.\n\nThis code is a basic example and does not handle all edge cases, such as redirects, cookies, or more complex HTML structures. For a more robust crawler, you might want to use a library like `scrapy` or `BeautifulSoup` for parsing HTML and handling more complex scenarios.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 408,
+      "ngram4_ratio": 0.035,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 70,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  }
+}
