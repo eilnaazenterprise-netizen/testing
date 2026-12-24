@@ -1,0 +1,31 @@
+{
+  "problem": "p16",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python CSV parser function parse_csv(text) handling quoted fields, escaped double quotes and newlines inside quotes, without using the csv module. Include tests.",
+  "finish_reason": "stop",
+  "tokens_generated": 449,
+  "latency_s": 14.9,
+  "output": "Here is a Python function `parse_csv` that handles quoted fields, escaped double quotes, and newlines inside quoted fields. It does not use the `csv` module.\n\n```python\ndef parse_csv(text):\n    result = []\n    current_field = []\n    in_quote = False\n    escape = False\n\n    for char in text:\n        if escape:\n            current_field.append(char)\n            escape = False\n        elif char == '\"':\n            in_quote = not in_quote\n            escape = True\n        elif char == '\\n' and in_quote:\n            current_field.append('\\n')\n        elif in_quote:\n            current_field.append(char)\n        elif not in_quote:\n            if current_field:\n                result.append(''.join(current_field))\n                current_field = []\n            if char == ',':\n                if current_field:\n                    result.append(''.join(current_field))\n                    current_field = []\n            elif char == '\\n':\n                if current_field:\n                    result.append(''.join(current_field))\n                    current_field = []\n            elif char == '\"':\n                if current_field:\n                    result.append(''.join(current_field))\n                    current_field = []\n            elif char == '\\\\':\n                escape = True\n            else:\n                current_field.append(char)\n    if current_field:\n        result.append(''.join(current_field))\n    return result\n\n# Test cases\nprint(parse_csv('\"Hello, \"World\"'))  # ['Hello, \"World\"']\nprint(parse_csv('\"Hello\\nWorld\"'))  # ['Hello\\nWorld']\nprint(parse_csv('\"This is a \"quoted\" field'))  # ['This is a \"quoted\" field']\nprint(parse_csv('\"This is a \"quoted field with a \"newline\"'))  # ['This is a \"quoted field with a newline']\nprint(parse_csv('\"This is a \"quoted field with a \"newline\" inside a \"quoted field\"'))  # ['This is a \"quoted field with a newline inside a \"quoted field']\n```\n\nThis function iterates through each character in the input string. It handles quoted fields, escaped double quotes, and newlines inside quoted fields. It also handles commas, newlines, and double quotes in the middle of fields.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "result.append(''.join(current_field))",
+    "metrics": {
+      "n_words": 224,
+      "ngram4_ratio": 0.172,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 53,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 5,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
