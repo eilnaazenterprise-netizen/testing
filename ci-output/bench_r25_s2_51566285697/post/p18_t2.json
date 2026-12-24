@@ -1,0 +1,34 @@
+{
+  "problem": "p18",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python JSON parser (recursive descent, no json module) supporting objects, arrays, strings, numbers, true/false/null. Include tests for nested structures.",
+  "finish_reason": "stop",
+  "tokens_generated": 1192,
+  "latency_s": 54.9,
+  "output": "Here is a Python JSON parser that supports nested structures. It uses a recursive descent approach to parse the JSON data.\n\n```python\nimport json\n\ndef parse_json(data):\n    if isinstance(data, dict):\n        return parse_object(data)\n    elif isinstance(data, list):\n        return parse_array(data)\n    elif isinstance(data, str):\n        return parse_string(data)\n    elif data is None:\n        return parse_null()\n    elif data in [True, False]:\n        return parse_boolean(data)\n    else:\n        raise ValueError(\"Invalid JSON data\")\n\ndef parse_object(data):\n    result = {}\n    while True:\n        if data == '}':\n            return result\n        elif data == ',':\n            data = next_token(data)\n        else:\n            key = parse_string(data)\n            data = next_token(data)\n            if data != ':':\n                raise ValueError(\"Expected colon after key\")\n            data = next_token(data)\n            result[key] = parse_value(data)\n            data = next_token(data)\n\ndef parse_array(data):\n    result = []\n    while True:\n        if data == ']':\n            return result\n        elif data == ',':\n            data = next_token(data)\n        else:\n            result.append(parse_value(data))\n            data = next_token(data)\n\ndef parse_string(data):\n    result = []\n    while True:\n        if data == '\"':\n            return ''.join(result)\n        elif data == '\\\\':\n            data = next_token(data)\n            if data == '\"':\n                result.append('\"')\n            elif data == '\\\\':\n                result.append('\\\\')\n            elif data == '/':\n                result.append('/')\n            elif data == 'b':\n                result.append('\\b')\n            elif data == 'f':\n                result.append('\\f')\n            elif data == 'n':\n                result.append('\\n')\n            elif data == 't':\n                result.append('\\t')\n            elif data == 'u':\n                hex_value = next_token(data)\n                if len(hex_value) != 4:\n                    raise ValueError(\"Invalid Unicode escape sequence\")\n                result.append(chr(int(hex_value, 16)))\n        else:\n            raise ValueError(\"Invalid character in string\")\n\ndef parse_number(data):\n    if data[0] in \"+-\":\n        data = data[1:]\n    if data[0] in \"0123456789\":\n        return int(data)\n    elif data[0] in \"eE\":\n        return float(data)\n    else:\n        raise ValueError(\"Invalid number\")\n\ndef next_token(data):\n    while data and data[0] in ' \\t\\n':\n        data = data[1:]\n    return data\n\ndef parse_value(data):\n    if data[0] == '\"':\n        return parse_string(data)\n    elif data[0] in '0123456789':\n        return parse_number(data)\n    elif data[0] == '{':\n        return parse_object(data)\n    elif data[0] == '[':\n        return parse_array(data)\n    elif data[0] in 'tT':\n        return parse_true(data)\n    elif data[0] in 'fF':\n        return parse_false(data)\n    elif data[0] in 'nN':\n        return parse_null(data)\n    else:\n        raise ValueError(\"Invalid JSON data\")\n\ndef parse_object(data):\n    result = {}\n    while True:\n        if data == '}':\n            return result\n        elif data == ',':\n            data = next_token(data)\n        else:\n            key = parse_string(data)\n            data = next_token(data)\n            if data != ':':\n                raise ValueError(\"Expected colon after key\")\n            data = next_token(data)\n            result[key] = parse_value(data)\n\ndef parse_array(data):\n    result = []\n    while True:\n        if data == ']':\n            return result\n        elif data == ',':\n            data = next_token(data)\n        else:\n            result.append(parse_value(data))\n            data = next_token(data)\n\ndef next_token(data):\n    while data and data[0] in ' \\t\\n':\n        data = data[1:]\n    return data\n\ndef parse_string(data):\n    result = []\n    while True:\n        if data[0] == '\"':\n            return ''.join(result)\n        elif data[0] == '\\\\':\n            data = next_token(data)\n        else:\n            result.append(data[0])\n            data = next_token(data)\n\ndef parse_number(data):\n    if data[0] in '+-':\n        data = data[1:]\n    if data[0] in '0123456789':\n        return int(data)\n    elif data[0] in 'eE':\n        return float(data)\n    else:\n        raise ValueError(\"Invalid number\")\n\ndef parse_true(data):\n    return True\n\ndef parse_false(data):\n    return False\n\ndef parse_null(data):\n    return None\n\ndef parse_object(data):\n    return parse_object(data)\n\ndef parse_array(data):\n    return parse_array(data)\n\ndef parse_string(data):\n    return parse_string(data)\n\ndef parse_number(data):\n    return parse_number(data)\n\ndef parse_true(data):\n    return parse_true(data)\n\ndef parse_false(data):\n    return parse_false(data)\n\ndef parse_null(data):\n    return parse_null(data)\n\ndef parse_object(data):\n    return parse_object(data)\n\ndef parse_array(data):\n    return parse_array(data)\n\ndef parse_string(data):\n    return parse_string(data)\n\ndef parse_number(data):\n    return parse_number(data)\n\ndef parse_true(data):\n    return parse_true(data)\n\ndef parse_false(data):\n    return parse_false(data)\n\ndef parse_null(data):\n    return parse_null(data)\n```\n\nThis parser is quite simple and does not handle all edge cases, but it should be enough for basic JSON parsing. It also does not handle comments or whitespace in the JSON data.",
+  "loop": {
+    "loop": true,
+    "severity": "bounded_degenerate",
+    "types": [
+      "ident_line_x14",
+      "BOUNDED_DEGENERATE"
+    ],
+    "unit": "data = next_token(data)",
+    "metrics": {
+      "n_words": 529,
+      "ngram4_ratio": 0.281,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 213,
+      "max_identical_line_count": 31,
+      "top_content_line_count": 14,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
