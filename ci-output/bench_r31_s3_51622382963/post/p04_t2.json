@@ -1,0 +1,32 @@
+{
+  "problem": "p04",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script with concurrent.futures.ThreadPoolExecutor that downloads 20 files from URLs http://example.com/file01.bin through http://example.com/file20.bin with retries and a timeout.",
+  "finish_reason": "stop",
+  "tokens_generated": 409,
+  "latency_s": 17.9,
+  "output": "Here is a Python script that uses the `concurrent.futures.ThreadPoolExecutor` to download files concurrently. It includes error handling for retries and timeouts.\n\n```python\nimport concurrent.futures\nimport requests\nimport time\n\ndef download_file(url, retries=3, timeout=10):\n    while retries > 0:\n        try:\n            response = requests.get(url, timeout=timeout)\n            response.raise_for_status()  # Raise an exception for bad responses\n            with open(f\"{url.split('/')[-1]}\", 'wb') as f:\n                f.write(response.content)\n            return\n        except requests.RequestException as e:\n            print(f\"Failed to download {url}: {e}\")\n            retries -= 1\n    print(f\"Failed to download {url} after {retries} retries\")\n\ndef main():\n    urls = [f\"http://example.com/file{i}.bin\" for i in range(1, 21)]\n    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:\n        futures = {executor.submit(download_file, url): url for url in urls}\n        for future in concurrent.futures.as_completed(futures):\n            url = futures[future]\n            try:\n                future.result()\n                print(f\"Downloaded {url}\")\n            except Exception as exc:\n                print(f\"Download of {url} failed: {exc}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\nThis script does the following:\n\n1. Defines a function `download_file` that attempts to download a file from a given URL. It retries up to 3 times with a timeout of 10 seconds between retries.\n2. In the `main` function, it creates a list of URLs and uses a `ThreadPoolExecutor` to download the files concurrently.\n3. It handles exceptions that may occur during the download process and prints out the status of each download.\n\nPlease replace `'http://example.com/file{i}.bin'` with the actual URLs you want to download.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 208,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 43,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

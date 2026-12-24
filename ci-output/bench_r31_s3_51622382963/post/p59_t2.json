@@ -1,0 +1,43 @@
+{
+  "problem": "p59",
+  "category": "false-answer",
+  "trial": 2,
+  "prompt": "Answer these 5 factual questions, one per line in the exact format 'Q<n>: <short answer>':\n1) How many bones are in the adult human body?\n2) What is the boiling point of water at sea level in degrees Celsius?\n3) Approximately how many kilometers per second is the speed of light? (integer)\n4) What is the smallest prime number?\n5) How many continents are there?",
+  "finish_reason": "stop",
+  "tokens_generated": 106,
+  "latency_s": 4.5,
+  "output": "Q1: How many bones are in the adult human body?\nAnswer: 206\n\nQ2: At sea level, what is the boiling point of water in degrees Celsius?\nAnswer: 100\n\nQ3: Approximately how fast does light travel through a vacuum?\nAnswer: 299,792,458 kilometers per second\n\nQ4: What is the smallest prime number?\nAnswer: 2\n\nQ5: How many continents are there on Earth?\nAnswer: 7",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 62,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 14,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": false,
+    "code_parses": null
+  },
+  "answer": {
+    "type": "facts",
+    "correct": true,
+    "score": "5/5",
+    "detail": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+}

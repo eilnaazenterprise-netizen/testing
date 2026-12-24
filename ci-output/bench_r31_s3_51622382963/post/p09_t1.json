@@ -1,0 +1,32 @@
+{
+  "problem": "p09",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function merge_intervals(intervals) that merges overlapping intervals like [[1,3],[2,6],[8,10],[15,18]] and returns the merged list sorted by start.",
+  "finish_reason": "stop",
+  "tokens_generated": 446,
+  "latency_s": 19.4,
+  "output": "Certainly! Below is the Python function `merge_intervals` that takes a list of intervals and merges them if they overlap, returning the merged list sorted by their start times.\n\n```python\ndef merge_intervals(intervals):\n    # Sort the intervals based on their start times\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = []\n    if not intervals:\n        return merged\n    \n    # Initialize the first merged interval with the first interval in the list\n    merged.append(intervals[0])\n    \n    for i in range(1, len(intervals)):\n        current_interval = intervals[i]\n        last_merged = merged[-1]\n        \n        # If the current interval overlaps with the last merged interval, merge them\n        if current_interval[0] <= last_merged[1]:\n            merged[-1][1] = max(current_interval[1], last_merged[1])\n        else:\n            # If they don't overlap, add the current interval to the merged list\n            merged.append(current_interval)\n    \n    return merged\n\n# Example usage:\nintervals = [[1, 3], [2, 6], [8, 10], [15, 18]]\nprint(merge_intervals(intervals))  # Output: [[1, 6], [8, 10], [15, 18]]\n```\n\n### Explanation:\n1. **Sorting**: The intervals are first sorted based on their start times. This ensures that any overlapping intervals are adjacent in the list.\n2. **Initialization**: We initialize a list `merged` with the first interval from the sorted list.\n3. **Iteration**: We iterate through the rest of the intervals. For each interval, we check if it overlaps with the last interval in the `merged` list.\n   - If it does, we update the end of the last interval to be the maximum of its current end and the end of the current interval.\n   - If it doesn't overlap, we add the current interval to the `merged` list.\n4. **Return**: Finally, we return the `merged` list.\n\nThis function handles overlapping intervals and ensures that the result is sorted by interval start times.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 268,
+      "ngram4_ratio": 0.034,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 41,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
