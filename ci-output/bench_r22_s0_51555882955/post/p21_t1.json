@@ -1,0 +1,31 @@
+{
+  "problem": "p21",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+  "finish_reason": "stop",
+  "tokens_generated": 487,
+  "latency_s": 24.3,
+  "output": "Sure, here's a Python implementation of the `TokenBucket` class with a thread-safe `consume` method. The `TokenBucket` class uses a queue to manage tokens and a semaphore to control access to the queue.\n\n```python\nimport threading\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        self.capacity = capacity\n        self.tokens = capacity\n        self.fill_rate = refill_rate\n        self.lock = threading.Lock()\n        self.queue = threading.Queue()\n\n    def refill(self):\n        while self.tokens < self.capacity:\n            if self.fill_rate > 0:\n                tokens_to_add = min(self.capacity - self.tokens, self.fill_rate * time.time() - self.last_refill_time)\n                self.tokens += tokens_to_add\n                self.last_refill_time = time.time()\n            else:\n                break\n\n    def consume(self, tokens):\n        with self.lock:\n            self.refill()\n            if self.tokens >= tokens:\n                self.tokens -= tokens\n                return True\n            else:\n                return False\n\n    def consume(self, n):\n        return self.consume(tokens)\n\n    def __repr__(self):\n        return f\"TokenBucket(capacity={self.capacity}, tokens={self.tokens})\"\n```\n\nTo use the `TokenBucket` class, you can create an instance and call the `consume` method with the number of tokens you want to consume.\n\n```python\ndef simulate_request(token_bucket):\n    while not token_bucket.consume(1):\n        time.sleep(0.1)\n\nif __name__ == \"__main__\":\n    token_bucket = TokenBucket(capacity=10, refill_rate=0.1)\n\n    threads = []\n    for _ in range(20):\n        t = threading.Thread(target=simulate_request, args=(token_bucket,))\n        threads.append(t)\n        t.start()\n\n    for t in threads:\n        t.join()\n\n    print(\"All requests processed.\")\n```\n\nIn this example, we create a `TokenBucket` with a capacity of 10 tokens and a refill rate of 0.1 tokens per second. We then create 20 simulated requests, each consuming 1 token. The `simulate_request` function checks if there are enough tokens in the bucket before attempting to consume them. If not, it sleeps for a short amount of time to mimic the time it takes to process a request.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 245,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 62,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

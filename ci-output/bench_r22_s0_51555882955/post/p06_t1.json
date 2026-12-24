@@ -1,0 +1,31 @@
+{
+  "problem": "p06",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function that returns the first 30 Fibonacci numbers as a list, starting from 0 and 1.",
+  "finish_reason": "stop",
+  "tokens_generated": 166,
+  "latency_s": 7.9,
+  "output": "```python\ndef fibonacci_sequence():\n    # Initialize the first two Fibonacci numbers\n    a, b = 0, 1\n    # List to store the Fibonacci sequence\n    fibonacci_sequence = []\n    \n    # Generate the first 30 Fibonacci numbers\n    for _ in range(30):\n        fibonacci_sequence.append(a)\n        # Update the next Fibonacci number\n        a, b = b, a + b\n    \n    return fibonacci_sequence\n\n# Example usage\nprint(fibonacci_sequence())\n```\n\nThis Python function `fibonacci_sequence` generates the first 30 numbers of the Fibonacci sequence, starting from 0 and 1. It uses a simple loop to calculate each Fibonacci number by summing the previous two numbers in the sequence. The sequence is stored in a list, which is then returned.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 105,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 20,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
