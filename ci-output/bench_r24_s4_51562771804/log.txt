@@ -1,0 +1,47 @@
+round=24 phase=post shard=4/5 problems=['p05', 'p10', 'p15', 'p20', 'p25', 'p30', 'p35', 'p40', 'p45', 'p50'] trials=3
+applied edits: head L6H11 x0.4; head L6H7 x0.4; head L19H11 x0.4; head L1H4 x0.4; head L6H2 x0.4; head L22H10 x0.4; head L2H3 x0.4; head L19H1 x0.4; head L13H4 x0.4; head L23H4 x0.4; head L22H8 x0.4; head L12H8 x0.4; head L27H2 x0.4; head L20H3 x0.7; head L23H11 x0.7; head L11H2 x0.7; head L21H3 x0.4; head L25H10 x0.4; head L4H9 x0.4; head L8H3 ZEROED; head L4H8 ZEROED; head L7H1 ZEROED; head L17H1 ZEROED; head L6H1 ZEROED; head L6H3 ZEROED; head L6H9 ZEROED; head L5H11 ZEROED; head L14H3 ZEROED; head L22H7 ZEROED; head L22H9 ZEROED; head L23H0 ZEROED; head L19H3 ZEROED; layer 24 mlp x0.8; tied_embeddings=True
+edited model ready: /home/runner/work/testing/testing/bench_build/edited-q4_k_m.gguf
+  [post] p05 trial 0: sev=none types=[] tokens=187 5.4s
+  [post] p05 trial 1: sev=none types=[] tokens=362 9.2s
+  [post] p05 trial 2: sev=none types=[] tokens=190 4.8s
+  [post] p10 trial 0: sev=none types=[] tokens=451 12.1s
+  [post] p10 trial 1: sev=none types=[] tokens=534 14.5s
+  [post] p10 trial 2: sev=none types=[] tokens=567 15.7s
+  [post] p15 trial 0: sev=runaway types=['hit_max_tokens', 'ident_line_x55', 'RUNAWAY'] tokens=2048 62.9s
+  [post] p15 trial 1: sev=runaway types=['char_repeat', 'line_repeat', 'hit_max_tokens', 'ident_line_x71', 'RUNAWAY'] tokens=2048 61.3s
+  [post] p15 trial 2: sev=none types=[] tokens=368 9.3s
+  [post] p20 trial 0: sev=none types=[] tokens=393 10.4s
+  [post] p20 trial 1: sev=none types=[] tokens=344 8.9s
+  [post] p20 trial 2: sev=none types=[] tokens=324 8.1s
+  [post] p25 trial 0: sev=none types=[] tokens=450 11.8s
+  [post] p25 trial 1: sev=none types=[] tokens=517 13.4s
+  [post] p25 trial 2: sev=none types=[] tokens=440 11.2s
+  [post] p30 trial 0: sev=mild types=['char_repeat', 'mild'] tokens=750 20.1s
+  [post] p30 trial 1: sev=mild types=['char_repeat', 'mild'] tokens=523 13.6s
+  [post] p30 trial 2: sev=runaway types=['char_repeat', 'hit_max_tokens', 'RUNAWAY'] tokens=2048 61.2s
+  [post] p35 trial 0: sev=none types=[] tokens=378 10.0s
+  [post] p35 trial 1: sev=none types=[] tokens=342 8.7s
+  [post] p35 trial 2: sev=none types=[] tokens=366 9.2s
+  [post] p40 trial 0: sev=none types=[] tokens=196 5.3s
+  [post] p40 trial 1: sev=none types=[] tokens=231 5.7s
+  [post] p40 trial 2: sev=none types=[] tokens=223 5.5s
+  [post] p45 trial 0: sev=runaway types=['char_repeat', 'line_repeat', 'hit_max_tokens', 'ident_line_x151', 'RUNAWAY'] tokens=2048 62.6s
+  [post] p45 trial 1: sev=runaway types=['hit_max_tokens', 'ident_line_x36', 'RUNAWAY'] tokens=2048 62.8s
+  [post] p45 trial 2: sev=runaway types=['hit_max_tokens', 'ident_line_x82', 'RUNAWAY'] tokens=2048 63.9s
+  [post] p50 trial 0: sev=none types=[] tokens=429 12.2s
+  [post] p50 trial 1: sev=none types=[] tokens=185 4.9s
+  [post] p50 trial 2: sev=none types=[] tokens=179 4.6s
+[post] looped trials: 6/30
+attributing loops for: ['p15', 'p30', 'p45'] (weights=/home/runner/.cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-1.5B-Instruct/snapshots/2e1fd397ee46e1388853d2af2c993145b0f1098a)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:22,  4.11it/s]Loading weights:  47%|####7     | 159/338 [00:00<00:00, 584.83it/s]Loading weights:  75%|#######4  | 252/338 [00:00<00:00, 561.87it/s]Loading weights:  97%|#########6| 327/338 [00:00<00:00, 421.48it/s]Loading weights: 100%|##########| 338/338 [00:00<00:00, 424.44it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/home/runner/work/testing/testing/bench/run.py:579: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  n = float(w[:, h * hd:(h + 1) * hd].norm())
+  attr p15: ok source=greedy best_layer=28 top_head=[3.1457, 0.2905, 25, 11]
+  attr p30: ok source=greedy best_layer=28 top_head=[7.3903, 0.7328, 21, 11]
+  attr p45: ok source=greedy best_layer=26 top_head=[7.9821, 0.7347, 24, 3]
+proposed plan: [[24, 3, 0.5], [24, 5, 0.5], [24, 2, 0.5], [21, 11, 0.5], [14, 2, 0.5], [19, 4, 0.5], [27, 1, 0.5], [23, 6, 0.5], [21, 6, 0.75], [16, 3, 0.75], [10, 0, 0.75], [15, 8, 0.75], [23, 2, 0.75], [15, 11, 0.75], [26, 7, 0.75], [12, 3, 0.75]]

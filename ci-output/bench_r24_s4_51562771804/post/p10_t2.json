@@ -1,0 +1,31 @@
+{
+  "problem": "p10",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 567,
+  "latency_s": 15.7,
+  "output": "```python\nfrom collections import deque\n\ndef topological_sort(nodes, edges):\n    # Initialize in-degree for each node\n    in_degree = {node: 0 for node in nodes}\n    \n    # Build adjacency list\n    adj_list = {node: [] for node in nodes}\n    for u, v in edges:\n        adj_list[u].append(v)\n        in_degree[v] += 1\n    \n    # Initialize queue with nodes having no incoming edges\n    queue = deque([node for node in nodes if in_degree[node] == 0])\n    \n    # Perform topological sort\n    sorted_nodes = []\n    while queue:\n        node = queue.popleft()\n        sorted_nodes.append(node)\n        \n        # Decrease in-degree for adjacent nodes\n        for neighbor in adj_list[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n    \n    # Check for cycles\n    if len(sorted_nodes) != len(nodes):\n        raise ValueError(\"Graph contains a cycle\")\n    \n    return sorted_nodes\n\n# Demo with 6 nodes\nnodes = ['A', 'B', 'C', 'D', 'E', 'F']\nedges = [('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'E'), ('E', 'F'), ('F', 'A')]\n\ntry:\n    print(\"Topological Sort:\", topological_sort(nodes, edges))\nexcept ValueError as e:\n    print(e)\n```\n\n### Explanation:\n1. **Initialization**:\n   - We initialize a dictionary `in_degree` to keep track of the number of incoming edges for each node.\n   - We build an adjacency list `adj_list` to represent the graph.\n\n2. **Topological Order Calculation**:\n   - We use a queue to process nodes with no incoming edges.\n   - For each node, we remove it from the queue and add it to the sorted list.\n   - For each adjacent node, we decrease its in-degree by 1. If a node's in-degree becomes zero, it can be added to the queue.\n\n3. **Cycle Detection**:\n   - If the number of nodes in the sorted list does not match the total number of nodes, it indicates a cycle in the graph, and we raise a `ValueError`.\n\n### Demo:\n- The `nodes` list contains the names of the nodes.\n- The `edges` list contains tuples representing the edges between nodes.\n- The `topological_sort` function attempts to perform a topological sort on the given graph.\n- If a cycle is detected, it raises a `ValueError`.\n\nThis implementation ensures that the graph is processed in a way that respects the dependencies between nodes, avoiding cycles.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 336,
+      "ngram4_ratio": 0.003,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 64,
+      "max_identical_line_count": 14,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
