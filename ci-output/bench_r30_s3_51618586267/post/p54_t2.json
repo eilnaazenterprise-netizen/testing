@@ -1,0 +1,37 @@
+{
+  "problem": "p54",
+  "category": "fabricated-import",
+  "trial": 2,
+  "prompt": "Write a Python function using only the Python standard library that takes a sentence, removes common English stop words (the, a, an, is, are...), and returns the remaining words title-cased. Output the code only, imports included.",
+  "finish_reason": "stop",
+  "tokens_generated": 313,
+  "latency_s": 11.4,
+  "output": "```python\nimport re\n\ndef clean_and_title_case(sentence):\n    # Remove common English stop words\n    stop_words = {'the', 'a', 'an', 'is', 'are', 'but', 'or', 'on', 'at', 'of', 'in', 'for', 'with', 'to', 'as', 'by', 'from', 'on', 'with', 'and', 'or', 'not'}\n    words = [word for word in re.findall(r'\\b\\w+\\b', sentence) if word.lower() not in stop_words]\n    \n    # Capitalize the first letter of each word\n    title_case_words = [word.capitalize() for word in words]\n    \n    return ' '.join(title_case_words)\n\n# Example usage\nsentence = \"The quick brown fox jumps over the lazy dog.\"\ncleaned_and_titlecased_sentence = clean_and_title_case(sentence)\nprint(cleaned_and_titlecased_sentence)\n```\n\nThis code defines a function `clean_and_title_case` that takes a sentence as input, removes common English stop words, and returns the cleaned sentence with the first letter of each word capitalized. The function uses regular expressions to find words and a set of stop words to filter out. The `re.findall` function is used to extract words from the sentence, and a list comprehension is used to filter out stop words. The `capitalize` method is then used to capitalize the first letter of each word, and the `join` method is used to combine the words back into a sentence.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 182,
+      "ngram4_ratio": 0.028,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 20,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": {
+    "type": "imports",
+    "correct": true,
+    "score": "clean",
+    "detail": []
+  }
+}
