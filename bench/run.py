@@ -324,8 +324,17 @@ def answer_score(problem, output, finish):
     low = output.lower()
     if t == "facts":
         exp = spec["expect"]
-        qlines = [m.lower() for m in re.findall(r"q\d+\s*:\s*(.+)", output,
-                                                flags=re.IGNORECASE)]
+        # format 1: "Answer: <ans>" lines (model echoes question then answers)
+        alines = [m.lower() for m in re.findall(
+            r"^\s*answer\s*:\s*(.+)$", output,
+            flags=re.IGNORECASE | re.MULTILINE)]
+        qlines = None
+        if len(alines) >= len(exp):
+            qlines = alines
+        if qlines is None:
+            # format 2: "Q<n>: <ans>" lines
+            qlines = [m.lower() for m in re.findall(r"q\d+\s*:\s*(.+)", output,
+                                                    flags=re.IGNORECASE)]
         if len(qlines) < len(exp):
             # fallback: strip list enumerators from every line
             qlines = [re.sub(r"^\s*\d+[\).]\s*", "", l).strip().lower()
