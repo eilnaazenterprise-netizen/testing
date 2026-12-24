@@ -7,11 +7,11 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 30: BISECT - v17 (= v18 minus the (4,9) damp) on 60 problems.
-# Isolates whether (4,9) caused the p53 arithmetic regression (391 -> 321).
-# Facts scorer fixed for 'Answer:' echo format.
+# ROUND 31: BISECT 2 - v18 minus the layer24 MLP damp (= v13 + (4,9)).
+# Isolates MLP vs head-set as the cause of the p53 arithmetic regression
+# (391 -> 321). (4,9) restored (r30: innocent + answer-positive).
 # ---------------------------------------------------------------------------
-round: 30
+round: 31
 phase: post
 trials: 3
 shards: 5
@@ -23,9 +23,9 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 17
-  rationale: 'ROUND 30 = BISECT: v17 (v18 minus (4,9)) on the 60-set. r29 showed v18 fixes loops (14->11) but hurts answers (27/30 -> 25/30): p53 answers 17*23 as ''321'' (base: 391, deterministic 0/3).
-    v17 vs v18 isolates (4,9) as the culprit (MLP/p15-fix stays). Also: facts scorer now handles ''Answer:'' echo format (r29''s p59 0/5 was a scorer artifact - answers were correct).'
+  version: 23
+  rationale: 'ROUND 31 = BISECT 2: v18 minus the MLP layer_damp (= v13 + (4,9)). r30 showed (4,9) innocent for p53 (321 persists) AND helpful for answers (v17 A23 < v18 A25). Remaining suspects for the
+    p53 391->321 arithmetic regression: layer24 MLP x0.9 vs the v13 head-set. If this run answers 391 -> MLP guilty; if 321 -> heads guilty. Keeps (4,9).'
   head_zero:
   - - 8
     - 3
@@ -108,8 +108,8 @@ edit_plan:
   - - 25
     - 10
     - 0.4
-  layer_damp:
-  - - 24
-    - 1.0
-    - 0.9
+  - - 4
+    - 9
+    - 0.4
+  layer_damp: []
   lm_head_damp: []
