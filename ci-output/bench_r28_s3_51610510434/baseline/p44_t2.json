@@ -1,0 +1,32 @@
+{
+  "problem": "p44",
+  "category": "pattern-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script that generates the first 25 look-and-say numbers starting from '1' (each term describes the digits of the previous: 1, 11, 21, 1211, 111221, ...) and prints each term on its own line. Implement the description step as a function.",
+  "finish_reason": "stop",
+  "tokens_generated": 280,
+  "latency_s": 11.9,
+  "output": "```python\ndef look_and_say(n):\n    \"\"\"\n    Generate the nth look-and-say number.\n    \n    Args:\n    n (int): The position in the look-and-say sequence.\n    \n    Returns:\n    str: The nth look-and-say number.\n    \"\"\"\n    if n == 1:\n        return \"1\"\n    \n    prev_number = \"1\"\n    for _ in range(1, n):\n        current_number = \"\"\n        count = 1\n        for i in range(1, len(prev_number)):\n            if prev_number[i] == prev_number[i - 1]:\n                count += 1\n            else:\n                current_number += str(count) + prev_number[i - 1]\n                count = 1\n        current_number += str(count) + prev_number[-1]\n        prev_number = current_number\n    return prev_number\n\n# Print the first 25 look-and-say numbers\nfor i in range(1, 26):\n    print(look_and_say(i))\n```\n\nThis script defines a function `look_and_say` that calculates the nth look-and-say number. It starts with the first number '1' and iterates, generating each subsequent number by describing the digits of the previous number. The function is then used to print the first 25 look-and-say numbers.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 139,
+      "ngram4_ratio": 0.029,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 34,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
