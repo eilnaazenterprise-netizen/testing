@@ -1,0 +1,31 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 769,
+  "latency_s": 20.4,
+  "output": "Sure, here's a complete example of a FastAPI application that includes the required endpoints:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for demonstration purposes\nitems = []\n\nclass Item(BaseModel):\n    name: str\n    description: Optional[str] = None\n\n@app.get(\"/items/\")\nasync def read_items(\n    page: int = Query(1, ge=1),\n    page_size: int = Query(10, ge=1),\n):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n\n@app.put(\"/items/{item_id}\")\nasync def update_item(item_id: int, item: Item):\n    item_index = next((i for i, x in enumerate(items) if x.name == item.name), None)\n    if item_index is None:\n        raise HTTPException(status_code=404, detail=\"Item not found\")\n    items[item_index] = item\n    return item\n\n@app.delete(\"/items/{item_id}\")\nasync def delete_item(item_id: int):\n    global items\n    items = [x for i, x in enumerate(items) if i != item_id]\n    return {\"message\": \"Item deleted\"}\n```\n\n### Explanation:\n\n1. **In-memory Storage**: The items are stored in a list `items` for demonstration purposes. In a real-world application, you would use a database.\n\n2. **GET /items/**:\n   - **Query Parameters**:\n     - `page`: The page number (default is 1).\n     - `page_size`: The number of items per page (default is 10).\n   - **Response**:\n     - Returns a list of items based on the provided page and page size.\n\n3. **POST /items/**:\n   - **Request Body**:\n     - `Item` model defined using Pydantic.\n   - **Response**:\n     - Returns the created item.\n\n4. **PUT /items/{item_id}**:\n   - **Request Body**:\n     - `Item` model defined using Pydantic.\n   - **Response**:\n     - Returns the updated item.\n\n5. **DELETE /items/{item_id}**:\n   - **Request Parameters**:\n     - `item_id`: The ID of the item to delete.\n   - **Response**:\n     - Returns a success message indicating that the item has been deleted.\n\n### Running the Application:\n\nTo run the FastAPI application, you can use the following command:\n\n```sh\nuvicorn main:app --reload\n```\n\nThis command will start the FastAPI server and automatically reload the application when changes are made to the code.\n\n### Example Usage:\n\n1. **GET /items/1?page=1&page_size=10**:\n   - Returns the first page of items with 10 items per page.\n\n2. **POST /items/**:\n   - Example request body:\n     ```json\n     {\n       \"name\": \"Example Item\",\n       \"description\": \"This is an example item.\"\n     }\n     ```\n   - Returns the created item.\n\n3. **PUT /items/1**:\n   - Example request body:\n     ```json\n     {\n       \"name\": \"Updated Item\",\n       \"description\": \"This is an updated item.\"\n     }\n     ```\n   - Returns the updated item.\n\n4. **DELETE /items/1**:\n   - Returns a success message indicating that the item has been deleted.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 399,
+      "ngram4_ratio": 0.098,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 111,
+      "max_identical_line_count": 23,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": false
+  }
+}

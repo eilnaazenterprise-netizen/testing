@@ -1,0 +1,31 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 619,
+  "latency_s": 16.5,
+  "output": "Here's a simple example of how you can create a REST API with FastAPI that includes GET and POST endpoints for items, with pagination, validation using Pydantic, and in-memory storage. This example assumes you have a `Item` model defined in a separate file named `models.py`.\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query, Path\nfrom pydantic import BaseModel\nfrom typing import List\n\n# Define the Item model\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n\n# Initialize the FastAPI app\napp = FastAPI()\n\n# In-memory storage for items\nitems = []\n\n# GET endpoint with pagination\n@app.get(\"/items/\", response_model=List[Item])\nasync def read_items(\n    page: int = Query(1, ge=1, description=\"Page number\"),\n    page_size: int = Query(10, ge=1, description=\"Number of items per page\")\n):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n# POST endpoint with validation\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n```\n\n### Explanation:\n\n1. **Item Model**: The `Item` class is defined using Pydantic's `BaseModel` to ensure data validation and serialization.\n\n2. **In-memory Storage**: Items are stored in a list `items` in memory. This is a simple in-memory solution for demonstration purposes.\n\n3. **GET Endpoint**:\n   - The `read_items` function takes `page` and `page_size` query parameters.\n   - It calculates the start and end indices for the items to be returned based on the provided page and page size.\n   - It returns a list of items from the in-memory storage.\n\n4. **POST Endpoint**:\n   - The `create_item` function takes an `Item` object as input.\n   - It appends the item to the `items` list.\n   - It returns the created item.\n\n### Running the Application:\n\nTo run this application, you need to have FastAPI and Pydantic installed. You can install them using pip:\n\n```sh\npip install fastapi pydantic\n```\n\nThen, you can run the application using the following command:\n\n```sh\nuvicorn main:app --reload\n```\n\nThis will start the FastAPI server, and you can access the endpoints using tools like Postman or curl.\n\n### Example Requests:\n\n1. **GET /items?page=1&size=10**:\n   - This will return the first 10 items from the in-memory storage.\n\n2. **POST /items/**:\n   - Example request body:\n     ```json\n     {\n       \"name\": \"Example Item\",\n       \"description\": \"This is a test item.\"\n     }\n     ```\n   - This will create a new item in the in-memory storage.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 372,
+      "ngram4_ratio": 0.005,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 81,
+      "max_identical_line_count": 20,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": false
+  }
+}

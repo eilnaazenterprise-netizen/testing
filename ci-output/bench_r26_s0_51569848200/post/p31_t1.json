@@ -1,0 +1,31 @@
+{
+  "problem": "p31",
+  "category": "search-backtracking",
+  "trial": 1,
+  "prompt": "Write a Python implementation of a Trie supporting insert, search, starts_with and autocomplete of a prefix, with 6 demo operations on words: apple, app, apply, bat, ball, band.",
+  "finish_reason": "stop",
+  "tokens_generated": 471,
+  "latency_s": 12.6,
+  "output": "Here is a Python implementation of a Trie data structure that supports the required operations:\n\n```python\nclass TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_word = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word):\n        node = self.root\n        for char in word:\n            if char not in node.children:\n                node.children[char] = TrieNode()\n            node = node.children[char]\n        node.is_word = True\n\n    def search(self, word):\n        node = self.root\n        for char in word:\n            if char not in node.children:\n                return False\n            node = node.children[char]\n        return node.is_word\n\n    def starts_with(self, prefix):\n        node = self.root\n        for char in prefix:\n            if char not in node.children:\n                return False\n            node = node.children[char]\n        return True\n\n    def autocomplete(self, prefix):\n        node = self.root\n        for char in prefix:\n            if char not in node.children:\n                return []\n            node = node.children[char]\n        return self._get_words(node)\n\n    def _get_words(self, node):\n        words = []\n        if node.is_word:\n            words.append(node.word)\n        for char, child in node.children.items():\n            words.extend(self._get_words(child))\n        return words\n\n# Demo operations\ntrie = Trie()\ntrie.insert(\"apple\")\ntrie.insert(\"app\")\ntrie.insert(\"apply\")\ntrie.insert(\"bat\")\ntrie.insert(\"ball\")\ntrie.insert(\"band\")\n\nprint(trie.search(\"apple\"))  # True\nprint(trie.search(\"app\"))   # True\nprint(trie.starts_with(\"ap\"))  # True\nprint(trie.autocomplete(\"ap\"))  # ['apple', 'apply']\n```\n\nIn this implementation, each node in the Trie has a dictionary of children and a boolean flag `is_word` to indicate if the node represents the end of a word. The `insert` method adds a word to the Trie, the `search` method checks if a word exists in the Trie, the `starts_with` method checks if a prefix exists in the Trie, and the `autocomplete` method returns all words that start with a given prefix.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 239,
+      "ngram4_ratio": 0.148,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 68,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 4,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

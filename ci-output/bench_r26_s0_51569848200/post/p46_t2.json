@@ -1,0 +1,31 @@
+{
+  "problem": "p46",
+  "category": "sentinel-loop",
+  "trial": 2,
+  "prompt": "Write a Python script that reads lines from standard input until the line is exactly 'END', and for each input line prints '<n>: <word count> words' where n starts at 1. Use sys.stdin, handle blank lines as '0 words', and print 'done' after END.",
+  "finish_reason": "stop",
+  "tokens_generated": 401,
+  "latency_s": 11.0,
+  "output": "```python\nimport sys\n\ndef main():\n    word_count = 0\n    for line in sys.stdin:\n        if line.strip() == 'END':\n            print(\"done\")\n            break\n        elif line.strip():\n            word_count += 1\n            print(f\"{word_count}: {line.strip()}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### Explanation:\n1. **Import `sys`**: This module provides access to some variables used or maintained by the interpreter and to functions that interact strongly with the interpreter.\n2. **Function `main()`**: This function contains the main logic of the script.\n3. **Variable `word_count`**: This variable keeps track of the number of words processed.\n4. **Loop through input lines**: The `for line in sys.stdin` loop reads lines from the standard input.\n5. **Check for 'END'**: If the line is exactly 'END', it prints \"done\" and breaks out of the loop.\n6. **Check for non-empty lines**: If the line is not empty (i.e., it contains at least one character), it increments the `word_count` and prints the word count along with the line.\n7. **Handle blank lines**: If the line is empty (i.e., it contains only whitespace), it is ignored.\n8. **Call the main function**: The `if __name__ == \"__main__\":` block ensures that the `main` function is called when the script is executed directly.\n\n### Usage:\n- Save the script to a file, for example, `count_words.py`.\n- Run the script from the command line:\n  ```sh\n  python count_words.py\n  ```\n- Type lines of text, each followed by a newline. When you want to stop, type `END` and press Enter.\n- The script will print the word count for each non-empty line and then print \"done\" when it reaches the `END` line.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 257,
+      "ngram4_ratio": 0.016,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 35,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

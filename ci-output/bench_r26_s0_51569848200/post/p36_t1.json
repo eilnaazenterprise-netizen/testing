@@ -1,0 +1,31 @@
+{
+  "problem": "p36",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python Caesar cipher encoder/decoder with a shift of 3, handling upper and lowercase and non-letters unchanged, plus tests including 'Hello, World!' round trip.",
+  "finish_reason": "stop",
+  "tokens_generated": 421,
+  "latency_s": 11.4,
+  "output": "```python\ndef caesar_cipher(text, shift):\n    \"\"\"\n    Encrypts or decrypts a given text using the Caesar cipher with a specified shift.\n    Handles uppercase and lowercase letters, and leaves non-letter characters unchanged.\n    \"\"\"\n    result = \"\"\n    for char in text:\n        if char.isalpha():\n            shift_amount = shift % 26  # Ensure shift is within the range of the alphabet\n            if char.islower():\n                base = ord('a')\n            else:\n                base = ord('A')\n            result += chr((ord(char) - base + shift_amount) % 26 + base)\n        else:\n            result += char\n    return result\n\n# Test the function\noriginal_text = \"Hello, World!\"\nshift = 3\nencrypted_text = caesar_cipher(original_text, shift)\ndecrypted_text = caesar_cipher(encrypted_text, -shift)\n\nprint(f\"Original: {original_text}\")\nprint(f\"Encrypted: {encrypted_text}\")\nprint(f\"Decrypted: {decrypted_text}\")\n```\n\n### Explanation:\n1. **Function Definition**: `caesar_cipher` takes two parameters: `text` (the string to be encrypted or decrypted) and `shift` (the number of positions each letter in the text should be shifted).\n2. **Loop Through Characters**: The function iterates through each character in the input text.\n3. **Check for Letters**: If the character is a letter, it calculates the new character by shifting it by the specified amount. The modulo operation ensures that the shift wraps around the alphabet.\n4. **Non-Letter Characters**: If the character is not a letter, it is added to the result without modification.\n5. **Test**: The function is tested with the string \"Hello, World!\" and a shift of 3. The original text, encrypted text, and decrypted text are printed to verify the correctness of the function.\n\nThis code snippet is self-contained, clear, and demonstrates how to implement a Caesar cipher in Python, handling both uppercase and lowercase letters and non-letter characters.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 260,
+      "ngram4_ratio": 0.004,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 38,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
