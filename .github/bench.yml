@@ -7,10 +7,10 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 22: plan v18 = v17 (keeps L24 MLP x0.9 = p15 fix) + damp (4,9)@0.4
-# for the p18+p30 collateral flickers (shared driver, r21 attribution).
+# ROUND 23: plan v19 = v18 with layer24 MLP strengthened 0.9 -> 0.8 (single
+# parameter on the proven mechanism; targets p43+p45 = 4 of 8 loops).
 # ---------------------------------------------------------------------------
-round: 22
+round: 23
 phase: post
 trials: 3
 shards: 5
@@ -22,9 +22,10 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 18
-  rationale: 'v17 (v13 + L24 MLP x0.9) = 9/150: FIXED p15 (2->0, first ever clean post round) and p29, but added flickers p16 (weak, scores <3.5), p18, p30. r21 attribution: p18+p30 SHARE (4,9) (8.2, untouched,
-    layer4 which already carries safe (4,8)Z). Round22 = v17 + damp (4,9)@0.4 to remove the collateral while keeping the MLP p15 fix. Target ~7/150.'
+  version: 19
+  rationale: 'v18 = best so far: 8/150 (7R+1B, fewest runaways), capability RECORD parses 93.7% + finish 142/150 (both beat base). p15/p16/p18/p29 clean. Residual: p43 2 + p45 2 (L24-attention hubs, unfixable
+    head-side) + p47 2 (new, (5,9)) + p19 1 + p30 1. Head-picks failed 4x (v14-v16); the MLP mechanism worked (p15). Round23 = ONE parameter change: layer24 MLP 0.9 -> 0.8, attacking the p43/p45 block via
+    the proven lever.'
   head_zero:
   - - 8
     - 3
