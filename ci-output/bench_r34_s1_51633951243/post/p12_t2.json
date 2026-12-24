@@ -1,0 +1,32 @@
+{
+  "problem": "p12",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python function length_of_longest_substring(s) that finds the longest substring without repeating characters, with O(n) complexity. Test on 'abcabcbb' and 'bbbbb'.",
+  "finish_reason": "stop",
+  "tokens_generated": 357,
+  "latency_s": 11.7,
+  "output": "Here is a Python function that solves the problem:\n\n```python\ndef length_of_longest_substring(s):\n    if not s:\n        return 0\n\n    start = 0\n    max_length = 0\n    char_index_map = {}\n\n    for end in range(len(s)):\n        if s[end] in char_index_map and char_index_map[s[end]] >= start:\n            start = char_index_map[s[end]] + 1\n\n        char_index_map[s[end]] = end\n        max_length = max(max_length, end - start + 1)\n\n    return max_length\n```\n\nThis function works as follows:\n\n1. If the input string is empty, it returns 0.\n\n2. It initializes `start` to 0, `max_length` to 0, and `char_index_map` to an empty dictionary.\n\n3. It iterates over the string using the `end` index.\n\n4. For each character at index `end`, it checks if the character is already in `char_index_map`.\n\n5. If the character is found, it updates `start` to the index of the last occurrence of the character plus 1.\n\n6. It then updates `char_index_map` with the current index of the character.\n\n7. It calculates the length of the current substring and updates `max_length` if the current substring is longer.\n\n8. Finally, it returns `max_length`.\n\nHere are the test cases:\n\n```python\nprint(length_of_longest_substring('abcabcbb'))  # Output: 3\nprint(length_of_longest_substring('bbbbb'))    # Output: 1\n```\n\nThis function runs in O(n) time complexity, where n is the length of the input string.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 200,
+      "ngram4_ratio": 0.005,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 47,
+      "max_identical_line_count": 17,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

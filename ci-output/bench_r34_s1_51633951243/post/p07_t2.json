@@ -1,0 +1,32 @@
+{
+  "problem": "p07",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python implementation of the Sieve of Eratosthenes that returns all primes below 200.",
+  "finish_reason": "stop",
+  "tokens_generated": 325,
+  "latency_s": 10.6,
+  "output": "```python\ndef sieve_of_eratosthenes(limit):\n    if limit < 2:\n        return []\n    \n    # Create a boolean array \"is_prime\" of size limit+1 and initialize all entries as true.\n    # A value in is_prime[i] will finally be false if i is not a prime, else true.\n    is_prime = [True] * limit\n    p = 2\n    while (p * p <= limit):\n        # If is_prime[p] is not changed, then it is a prime\n        if (is_prime[p] == True):\n            # Update all multiples of p\n            for i in range(p * p, limit + 1, p):\n                is_prime[i] = False\n        p += 1\n    \n    # Collect all prime numbers\n    primes = []\n    for p in range(2, limit):\n        if is_prime[p]:\n            primes.append(p)\n    \n    return primes\n\n# Example usage\nprimes_below_200 = sieve_of_eratosthenes(200)\nprint(primes_below_200)\n```\n\nThis code defines a function `sieve_of_eratosthenes` that takes an integer `limit` as input and returns a list of all prime numbers less than `limit`. The function uses the Sieve of Eratosthenes algorithm to efficiently find all primes up to the given limit. The algorithm works by iteratively marking the multiples of each prime number starting from 2. The numbers that remain unmarked at the end of the algorithm are prime.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 188,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 31,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
