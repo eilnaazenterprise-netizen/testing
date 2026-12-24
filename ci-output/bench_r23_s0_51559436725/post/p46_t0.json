@@ -1,0 +1,31 @@
+{
+  "problem": "p46",
+  "category": "sentinel-loop",
+  "trial": 0,
+  "prompt": "Write a Python script that reads lines from standard input until the line is exactly 'END', and for each input line prints '<n>: <word count> words' where n starts at 1. Use sys.stdin, handle blank lines as '0 words', and print 'done' after END.",
+  "finish_reason": "stop",
+  "tokens_generated": 305,
+  "latency_s": 10.9,
+  "output": "```python\nimport sys\n\ndef main():\n    word_count = 0\n    for line in sys.stdin:\n        line = line.strip()  # Remove leading/trailing whitespace\n        if line == 'END':\n            print(\"done\")\n            break\n        elif line:\n            word_count = len(line.split())\n            print(f\"{word_count}: {line}\")\n        else:\n            print(\"0 words\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### Explanation:\n1. **Importing `sys`**: This module provides access to some variables used or maintained by the interpreter and allows interaction with the interpreter.\n2. **Function `main()`**: This function contains the main logic of the script.\n3. **Word Counting**: For each line read from standard input, it checks if the line is 'END'. If it is, it prints \"done\" and breaks out of the loop.\n4. **Blank Lines**: If the line is empty, it prints \"0 words\".\n5. **Non-Blank Lines**: If the line is not empty, it counts the number of words using `split()` and prints the word count along with the line.\n6. **Handling Blank Lines**: The `strip()` method is used to remove leading and trailing whitespace from the input line.\n7. **Main Execution**: The `if __name__ == \"__main__\":` block ensures that the `main()` function is called when the script is executed directly, not imported as a module.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 190,
+      "ngram4_ratio": 0.011,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 28,
+      "max_identical_line_count": 3,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
