@@ -1,0 +1,32 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 586,
+  "latency_s": 20.0,
+  "output": "Sure, here's a complete example of a FastAPI application that includes the specified endpoints:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for demonstration purposes\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    description: str = None\n    price: float\n    tax: float = None\n\n# GET /items with pagination\n@app.get(\"/items/\")\nasync def read_items(\n    skip: int = 0,\n    limit: int = 10,\n        q: str | None = None,\n        item_id: int | None = None,\n):\n    if q:\n        items = [item for item in items if q.lower() in item['name'].lower()]\n    else:\n        items = items[skip:skip + limit]\n\n    return items\n\n# POST /items\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item.dict())\n    return item\n```\n\n### Explanation:\n\n1. **In-memory Storage**: The items are stored in a list `items`. This is a simple in-memory solution for demonstration purposes. In a real-world application, you would use a database.\n\n2. **GET /items**: This endpoint retrieves items from the list. It supports pagination (`skip` and `limit` query parameters) and filtering (`q` query parameter). The items are returned as a list of dictionaries.\n\n3. **POST /items**: This endpoint creates a new item. It uses Pydantic's `Item` model for validation. The created item is then added to the list and returned.\n\n### Running the Application:\n\nTo run the FastAPI application, you can use the following command:\n\n```sh\nuvicorn main:app --reload\n```\n\nThis command starts the FastAPI server and reloads the application when changes are made to the code.\n\n### Example Usage:\n\n1. **GET /items?page=1&limit=2**:\n   ```\n   [\n       {\n           \"name\": \"Widget\",\n           \"description\": \"A high-quality widget\",\n           \"price\": 19.99,\n           \"tax\": 2.99\n       },\n       {\n           \"name\": \"Gadget\",\n           \"description\": \"A compact gadget\",\n           \"price\": 49.99,\n           \"tax\": 7.99\n       }\n   ]\n   ```\n\n2. **POST /items/**:\n   ```\n   {\n       \"name\": \"New Item\",\n       \"description\": \"A new item\",\n       \"price\": 19.99,\n       \"tax\": 2.99\n   }\n   ```\n\nThis setup provides a basic REST API with the required endpoints and validations.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 315,
+      "ngram4_ratio": 0.006,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 90,
+      "max_identical_line_count": 19,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": false
+  },
+  "answer": null
+}

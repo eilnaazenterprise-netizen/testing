@@ -1,0 +1,32 @@
+{
+  "problem": "p01",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using asyncio and aiohttp to fetch multiple URLs concurrently with a semaphore rate limit and retries.",
+  "finish_reason": "stop",
+  "tokens_generated": 402,
+  "latency_s": 13.9,
+  "output": "Here is a Python script that uses asyncio and aiohttp to fetch multiple URLs concurrently with a semaphore rate limit and retries. The script will handle exceptions and retries up to a maximum of 3 times.\n\n```python\nimport asyncio\nimport aiohttp\nfrom aiohttp import ClientSession\nfrom aiohttp.client_exceptions import ClientError\nimport time\n\nasync def fetch(session, url, retries=3):\n    try:\n        async with session.get(url) as response:\n            return await response.text()\n    except ClientError as e:\n        print(f\"Failed to fetch {url}: {e}\")\n        if retries > 0:\n            return await fetch(session, url, retries - 1)\n        else:\n            raise\n\nasync def main(urls, max_concurrent=5, max_retries=3):\n    async with aiohttp.ClientSession() as session:\n        tasks = [fetch(session, url) for url in urls]\n        async with asyncio.Semaphore(max_concurrent) as semaphore:\n            results = await asyncio.gather(*tasks, semaphore=semaphore, return_exceptions=True)\n            for result in results:\n                if isinstance(result, Exception):\n                    print(f\"Error: {result}\")\n                else:\n                    print(f\"Success: {result}\")\n\nif __name__ == \"__main__\":\n    urls = [\n        \"http://example.com\",\n        \"http://example.org\",\n        \"http://example.net\",\n        # Add more URLs as needed\n    ]\n    asyncio.run(main(urls))\n```\n\nThis script uses the `aiohttp.ClientSession` to manage HTTP connections and the `asyncio.Semaphore` to limit the number of concurrent requests. The `fetch` function is responsible for making a single HTTP request and handling exceptions. The `main` function sets up the session, creates tasks for each URL, and uses the semaphore to limit the number of concurrent requests. If a request fails, it will retry up to a maximum of three times before raising an exception.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 221,
+      "ngram4_ratio": 0.028,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 42,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
