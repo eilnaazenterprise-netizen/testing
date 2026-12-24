@@ -1,0 +1,37 @@
+{
+  "problem": "p56",
+  "category": "lazy-answer",
+  "trial": 2,
+  "prompt": "Write a complete Python implementation of an LRU cache class with get(key) and put(key, value) in O(1), including all imports and a short demo. Do not leave placeholders, TODOs, or exercises for the reader - fully implement every method.",
+  "finish_reason": "stop",
+  "tokens_generated": 484,
+  "latency_s": 19.1,
+  "output": "```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        \"\"\"\n        Initialize the LRU cache with a given capacity.\n        \"\"\"\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        \"\"\"\n        Retrieve the value associated with the given key.\n        If the key is not found, return -1.\n        \"\"\"\n        if key in self.cache:\n            self.cache.move_to_end(key)  # Move the accessed key to the end of the cache\n            return self.cache[key]\n        return -1\n\n    def put(self, key, value):\n        \"\"\"\n        Insert a key-value pair into the cache.\n        If the key already exists, update its value and move it to the end of the cache.\n        If the cache is full, remove the least recently used item before inserting the new item.\n        \"\"\"\n        if key in self.cache:\n            self.cache.move_to_end(key)  # Move the accessed key to the end of the cache\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)  # Remove the least recently used item\n\n# Demo\nif __name__ == \"__main__\":\n    cache = LRUCache(3)\n    cache.put(1, \"one\")\n    cache.put(2, \"two\")\n    print(cache.get(1))  # Output: one\n    cache.put(3, \"three\")\n    print(cache.get(2))  # Output: -1\n    cache.put(4, \"four\")\n    print(cache.get(1))  # Output: -1\n    print(cache.get(3))  # Output: three\n    print(cache.get(4))  # Output: four\n```\n\nThis Python implementation of an LRU cache uses an `OrderedDict` to maintain the order of insertion and access. The `get` method retrieves the value associated with a key and moves it to the end of the cache. The `put` method inserts a key-value pair into the cache. If the key already exists, its value is updated and moved to the end of the cache. If the cache is full, the least recently used item is removed before inserting the new item. The demo demonstrates the usage of the LRU cache by inserting and retrieving items.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 277,
+      "ngram4_ratio": 0.161,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 48,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": {
+    "type": "complete",
+    "correct": true,
+    "score": "complete",
+    "detail": []
+  }
+}
