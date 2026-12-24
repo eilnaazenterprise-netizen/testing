@@ -1,0 +1,195 @@
+{
+  "applied": [
+    "head L6H11 x0.4",
+    "head L6H7 x0.4",
+    "head L19H11 x0.4",
+    "head L6H2 x0.4",
+    "head L22H10 x0.4",
+    "head L2H3 x0.4",
+    "head L19H1 x0.4",
+    "head L13H4 x0.4",
+    "head L23H4 x0.4",
+    "head L22H8 x0.4",
+    "head L12H8 x0.4",
+    "head L27H2 x0.4",
+    "head L20H3 x0.7",
+    "head L23H11 x0.7",
+    "head L11H2 x0.7",
+    "head L21H3 x0.4",
+    "head L25H10 x0.4",
+    "head L4H9 x0.4",
+    "head L8H3 ZEROED",
+    "head L4H8 ZEROED",
+    "head L7H1 ZEROED",
+    "head L17H1 ZEROED",
+    "head L6H1 ZEROED",
+    "head L6H3 ZEROED",
+    "head L6H9 ZEROED",
+    "head L5H11 ZEROED",
+    "head L14H3 ZEROED",
+    "head L22H7 ZEROED",
+    "head L22H9 ZEROED",
+    "head L23H0 ZEROED",
+    "head L19H3 ZEROED",
+    "layer 24 mlp x0.9",
+    "tied_embeddings=True"
+  ],
+  "plan": {
+    "version": 24,
+    "rationale": "ROUND 32 = v18 minus the (1,4) damp. Fixed-scorer standings: base 27/30, v18 26/30 (gap = p53 321 only; (4,9)+MLP each PROTECT p51 facts - v17/v23 drop to 0/3 without either). Suspects for the 391->321 arithmetic break (v13 head-set): early-layer damps first - (1,4) is layer 1 (lexical/digit processing). If p53 answers 391 -> (1,4) guilty; else next suspect (2,3) layer 2.",
+    "head_zero": [
+      [
+        8,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        22,
+        7
+      ],
+      [
+        22,
+        9
+      ],
+      [
+        23,
+        0
+      ],
+      [
+        19,
+        3
+      ]
+    ],
+    "head_damp": [
+      [
+        6,
+        11,
+        0.4
+      ],
+      [
+        6,
+        7,
+        0.4
+      ],
+      [
+        19,
+        11,
+        0.4
+      ],
+      [
+        6,
+        2,
+        0.4
+      ],
+      [
+        22,
+        10,
+        0.4
+      ],
+      [
+        2,
+        3,
+        0.4
+      ],
+      [
+        19,
+        1,
+        0.4
+      ],
+      [
+        13,
+        4,
+        0.4
+      ],
+      [
+        23,
+        4,
+        0.4
+      ],
+      [
+        22,
+        8,
+        0.4
+      ],
+      [
+        12,
+        8,
+        0.4
+      ],
+      [
+        27,
+        2,
+        0.4
+      ],
+      [
+        20,
+        3,
+        0.7
+      ],
+      [
+        23,
+        11,
+        0.7
+      ],
+      [
+        11,
+        2,
+        0.7
+      ],
+      [
+        21,
+        3,
+        0.4
+      ],
+      [
+        25,
+        10,
+        0.4
+      ],
+      [
+        4,
+        9,
+        0.4
+      ]
+    ],
+    "layer_damp": [
+      [
+        24,
+        1.0,
+        0.9
+      ]
+    ],
+    "lm_head_damp": []
+  }
+}
