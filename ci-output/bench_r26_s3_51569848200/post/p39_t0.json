@@ -1,0 +1,31 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 303,
+  "latency_s": 14.3,
+  "output": "Here is a simple Python script that reads a text file, counts the frequency of each word, and prints the 10 most frequent words:\n\n```python\nimport re\nfrom collections import Counter\n\ndef count_words(file_path):\n    with open(file_path, 'r') as file:\n        text = file.read()\n    \n    # Remove punctuation and split into words\n    words = re.findall(r'\\b\\w+\\b', text.lower())\n    \n    # Count the frequency of each word\n    word_counts = Counter(words)\n    \n    # Filter out words with less than 3 characters\n    filtered_word_counts = {word: count for word, count in word_counts.items() if len(word) >= 3}\n    \n    # Print the 10 most common words\n    for word, count in filtered_word_counts.most_common(10):\n        print(f\"{word}: {count}\")\n\n# Example usage\ncount_words('example.txt')\n```\n\nThis script uses the `re` module to remove punctuation and split the text into words. It then uses the `Counter` class from the `collections` module to count the frequency of each word. The `most_common` method of the `Counter` class is used to get the 10 most common words.\n\nYou can replace `'example.txt'` with the path to your text file. The script will print out the 10 most frequent words in the file, excluding any words that are less than 3 characters long.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 185,
+      "ngram4_ratio": 0.033,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 30,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

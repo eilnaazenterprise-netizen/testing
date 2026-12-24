@@ -1,0 +1,31 @@
+{
+  "problem": "p24",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python CLI tool using argparse that counts words, lines and characters in a file, with flags --words --lines --chars, and shows help text. Include a demo invocation.",
+  "finish_reason": "stop",
+  "tokens_generated": 475,
+  "latency_s": 22.0,
+  "output": "```python\nimport argparse\nimport os\n\ndef count_words(file_path):\n    with open(file_path, 'r') as file:\n        return sum(1 for line in file)\n\ndef count_lines(file_path):\n    with open(file_path, 'r') as file:\n        return len(file.readlines())\n\ndef count_chars(file_path):\n    with open(file_path, 'r') as file:\n        return len(file.read())\n\ndef main():\n    parser = argparse.ArgumentParser(description='Count words, lines, and characters in a file.')\n    parser.add_argument('file', type=str, help='The file to count words, lines, and characters in.')\n    parser.add_argument('--words', action='store_true', help='Count words in the file.')\n    parser.add_argument('--lines', action='store_true', help='Count lines in the file.')\n    parser.add_argument('--chars', action='store_true', help='Count characters in the file.')\n\n    args = parser.parse_args()\n\n    if not os.path.isfile(args.file):\n        print(f\"Error: The file {args.file} does not exist.\")\n        return\n\n    if args.words and not args.lines and not args.chars:\n        print(f\"Counting words in {args.file}:\")\n        print(f\"Words: {count_words(args.file)}\")\n    elif args.lines and not args.words and not args.chars:\n        print(f\"Counting lines in {args.file}:\")\n        print(f\"Lines: {count_lines(args.file)}\")\n    elif args.chars and not args.words and not args.lines:\n        print(f\"Counting characters in {args.file}:\")\n        print(f\"Characters: {count_chars(args.file)}\")\n    else:\n        print(\"Please specify at least one of --words, --lines, or --chars.\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Usage**:\n```sh\npython word_counter.py --help\n```\n\nThis will display the help message, which includes the usage instructions for the `--words`, `--lines`, and `--chars` flags.\n\n**Demo**:\n```sh\npython word_counter.py --words example.txt\npython word_counter.py --lines example.txt\npython word_counter.py --chars example.txt\n```\n\nThis will count the words, lines, and characters in the specified file, respectively.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 205,
+      "ngram4_ratio": 0.059,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 60,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 327,
+  "latency_s": 15.0,
+  "output": "Here is a Python script that reads a text file and prints the 10 most frequent words, excluding words shorter than 3 characters:\n\n```python\nimport re\nfrom collections import Counter\n\ndef count_words(file_path):\n    # Read the file and remove punctuation\n    with open(file_path, 'r') as file:\n        text = file.read()\n        text = re.sub(r'[^\\w\\s]', '', text)\n\n    # Split the text into words\n    words = text.split()\n\n    # Filter out words shorter than 3 characters\n    filtered_words = [word for word in words if len(word) >= 3]\n\n    # Count the frequency of each word\n    word_counts = Counter(filtered_words)\n\n    # Print the 10 most common words\n    for word, count in word_counts.most_common(10):\n        print(f\"{word}: {count}\")\n\n# Example usage\ncount_words('example.txt')\n```\n\nIn this script, we first read the contents of the file into a string. We then remove any punctuation from the text using a regular expression. We split the text into individual words and filter out any words that are shorter than 3 characters. We use the `Counter` class from the `collections` module to count the frequency of each word. Finally, we print the 10 most common words and their counts.\n\nTo use this script, you need to have a text file named `example.txt` in the same directory as the script. The script will read this file, count the frequency of each word, and print the 10 most common words.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 219,
+      "ngram4_ratio": 0.037,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
