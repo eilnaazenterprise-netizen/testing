@@ -1,0 +1,31 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 296,
+  "latency_s": 13.1,
+  "output": "Here is a simple Python script that reads a text file, counts the frequency of each word (excluding those shorter than 3 characters), and then prints the 10 most frequent words along with their counts.\n\n```python\nimport re\nfrom collections import Counter\n\ndef count_words(file_path):\n    # Open the file and read its contents\n    with open(file_path, 'r') as file:\n        text = file.read()\n\n    # Use regular expression to find all words, excluding those shorter than 3 characters\n    words = re.findall(r'\\b\\w{3,}\\b', text.lower())\n\n    # Count the frequency of each word\n    word_counts = Counter(words)\n\n    # Get the 10 most common words\n    most_common = word_counts.most_common(10)\n\n    # Print the results\n    for word, count in most_common:\n        print(f\"{word}: {count}\")\n\n# Example usage\ncount_words('example.txt')\n```\n\nIn this script, `re.findall(r'\\b\\w{3,}\\b', text)` is used to find all words in the text that are at least 3 characters long. The `Counter` class from the `collections` module is used to count the frequency of each word. The `most_common()` method is then used to get the 10 most common words.\n\nMake sure to replace `'example.txt'` with the path to your actual text file.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 177,
+      "ngram4_ratio": 0.029,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 31,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
