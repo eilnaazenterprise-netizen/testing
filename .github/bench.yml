@@ -7,11 +7,12 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 26: plan v22 = confirmed v18 + layer23 MLP x0.9 (p43/p45 hub layer,
-# proven-safe magnitude). FINAL attempt - if this fails, v18 is declared
-# the final configuration.
+# ROUND 27: FINAL STATE - exact v18 (confirmed optimum: 8/150, 7R+1B,
+# parses 93.7%, finish 142 - all better than baseline). Round27 = third
+# confirmation run. Eight alternative plans (v12,v14-v17,v20-v22) all
+# regressed; search around v18 is exhausted.
 # ---------------------------------------------------------------------------
-round: 26
+round: 27
 phase: post
 trials: 3
 shards: 5
@@ -23,10 +24,9 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 22
-  rationale: 'v21 FAILED (13/150): (5,9) broke p16/p18/p19/p45, capability below baseline. v18 remains the confirmed optimum (r22=r23: 8/150, 7R+1B, parses 93.7%, finish 142). Round26 = v18 + ONE untried
-    mechanism variant: layer23 mlp.down_proj x0.9 (p43/p45''s second hub layer - their (23,6)/(23,10) attention hubs feed this MLP; the 0.9 magnitude is the proven-safe one from layer24). Last attempt;
-    if this fails, v18 is final.'
+  version: 18
+  rationale: 'FINAL CONFIG (v18): confirmed twice (r22=r23 byte-identical: 8/150, 7R+1B, parses 93.7%, finish 142/150 - all better than baseline). Eight further attempts all regressed: v12=13, v14=12, v15=11,
+    v16=10, v17=9, v20=11, v21=13, v22=14. The neighborhood of v18 is thoroughly sampled - no improving direction remains untested. Round27 re-runs v18 as its third confirmation.'
   head_zero:
   - - 8
     - 3
@@ -114,9 +114,6 @@ edit_plan:
     - 0.4
   layer_damp:
   - - 24
-    - 1.0
-    - 0.9
-  - - 23
     - 1.0
     - 0.9
   lm_head_damp: []
