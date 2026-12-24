@@ -1,0 +1,31 @@
+{
+  "problem": "p29",
+  "category": "search-backtracking",
+  "trial": 1,
+  "prompt": "Write a Python program that solves the Tower of Hanoi for 4 disks with 3 pegs, printing each move, using recursion, and reports the minimum number of moves.",
+  "finish_reason": "stop",
+  "tokens_generated": 422,
+  "latency_s": 14.6,
+  "output": "Certainly! Below is a Python program that solves the Tower of Hanoi problem for 4 disks using recursion. The program will print each move and report the minimum number of moves required.\n\n```python\ndef hanoi(n, source, auxiliary, target):\n    if n == 1:\n        print(f\"Move disk 1 from {source} to {target}\")\n        return 1\n    else:\n        # Move n-1 disks from source to auxiliary, using target as auxiliary\n        count = hanoi(n - 1, source, target, auxiliary)\n        \n        # Move the nth disk from source to target\n        print(f\"Move disk {n} from {source} to {target}\")\n        count += 1\n        \n        # Move the remaining n-1 disks from auxiliary to target using source as auxiliary\n        count += hanoi(n - 1, auxiliary, source, target)\n        \n        return count\n\n# Number of disks\nn = 4\n\n# Source, auxiliary, and target pegs\nsource = 'A'\nauxiliary = 'B'\ntarget = 'C'\n\n# Calculate the minimum number of moves\nmin_moves = hanoi(n, source, auxiliary, target)\n\nprint(f\"Minimum number of moves: {min_moves}\")\n```\n\n### Explanation:\n1. **Base Case**: If there is only one disk (`n == 1`), simply move it from the source to the target.\n2. **Recursive Case**: Move `n-1` disks from the source to the auxiliary peg using the target as an auxiliary. Then move the largest disk from the source to the target. Finally, move the `n-1` disks from the auxiliary peg to the target using the source as an auxiliary.\n3. **Counting Moves**: Each recursive call to `hanoi` increments the move count by 1. The total number of moves is the sum of moves made in each recursive call.\n\nThis program will output the sequence of moves and the minimum number of moves required to solve the Tower of Hanoi problem for 4 disks.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 281,
+      "ngram4_ratio": 0.054,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 40,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

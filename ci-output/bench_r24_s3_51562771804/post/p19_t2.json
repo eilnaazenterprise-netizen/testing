@@ -1,0 +1,31 @@
+{
+  "problem": "p19",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+  "finish_reason": "stop",
+  "tokens_generated": 381,
+  "latency_s": 13.2,
+  "output": "Here is a Python function that validates an email address using a regular expression. The regular expression checks for a valid email address format, including the presence of an '@' symbol, a domain name, and a top-level domain.\n\n```python\nimport re\n\ndef validate_email(email):\n    # Regular expression for validating an Email\n    regex = r'^[a-z0-9]+[\\._]?[a-z0-9]+[@]\\w+[.]\\w{2,}$'\n    \n    # Compile the ReGex\n    pattern = re.compile(regex)\n    \n    # If the string is empty\n    if email == '':\n        return \"Please enter an email address.\"\n    \n    # Matching the regex against the email\n    if re.search(pattern, email):\n        return \"Valid Email\"\n    else:\n        return \"Invalid Email\"\n\n# Test the function with 5 valid and 5 invalid emails\nvalid_emails = [\"example@example.com\", \"test@test.com\", \"test123@test.com\", \"test@test.co.uk\", \"test@test.org\"]\ninvalid_emails = [\"example.com\", \"@example.com\", \"example@test\", \"example@test.\", \"example@test.co.uk\", \"example@test\"]\n\nfor email in valid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n\nfor email in invalid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n```\n\nThis function uses a regular expression to validate an email address. The regular expression checks for the following:\n\n- The start of the string, followed by one or more lowercase letters, digits, or underscores.\n- An optional period or underscore.\n- Another set of lowercase letters or digits.\n- An '@' symbol.\n- A domain name, which can contain lowercase letters and digits.\n- A dot followed by a top-level domain (e.g., .com, .org, .net).",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 207,
+      "ngram4_ratio": 0.01,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 41,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

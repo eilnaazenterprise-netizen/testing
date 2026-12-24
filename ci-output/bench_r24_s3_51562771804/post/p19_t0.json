@@ -1,0 +1,31 @@
+{
+  "problem": "p19",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+  "finish_reason": "stop",
+  "tokens_generated": 350,
+  "latency_s": 12.6,
+  "output": "```python\nimport re\n\ndef validate_email(email):\n    \"\"\"\n    Validates an email address using a regular expression.\n    \n    The regular expression checks for the following:\n    - Starts with a letter or underscore\n    - Followed by any number of letters, digits, underscores, or dots\n    - Ends with an '@' symbol\n    - Followed by a domain name that can include letters, digits, and hyphens\n    - Ends with a period followed by 2 or 3 letters (for example, .com, .org, .net)\n    \"\"\"\n    pattern = r'^[a-zA-Z_][a-zA-Z0-9_.+-]*@[a-zA-Z0-9-]+\\.[a-zA-Z]{2,}(\\.[a-zA-Z]{2,3})?$'\n    if re.match(pattern, email):\n        return \"Valid email\"\n    else:\n        return \"Invalid email\"\n\n# Test the function with valid and invalid emails\nemails = [\n    \"example@test.com\",\n    \"user.name@domain.co.uk\",\n    \"no_at_symbol.com\",\n    \"invalid@domain\",\n    \"another.valid.email@example.com\"\n]\n\nfor email in emails:\n    print(f\"{email}: {validate_email(email)}\")\n```\n\nThis code snippet defines a function `validate_email` that uses a regular expression to check if the provided email address is valid according to the specified pattern. The function returns \"Valid email\" for addresses that match the pattern and \"Invalid email\" for those that do not. The `re.match` function is used to ensure the entire string matches the pattern. The test cases include both valid and invalid email addresses to demonstrate the function's ability to distinguish between them.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 190,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 34,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

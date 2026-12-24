@@ -1,0 +1,31 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 504,
+  "latency_s": 18.2,
+  "output": "Here is the Python code for the two functions:\n\n```python\ndef roman_to_int(s):\n    roman_values = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    prev_value = 0\n    for char in s:\n        value = roman_values[char]\n        if value > prev_value:\n            total += value - 2 * prev_value\n        else:\n            total += value\n        prev_value = value\n    return total\n\ndef int_to_roman(n):\n    roman_values = [\n        ('M', 1000), ('CM', 900), ('D', 500), ('CD', 400),\n        ('C', 100), ('XC', 90), ('L', 50), ('XL', 40),\n        ('X', 10), ('IX', 9), ('V', 5), ('IV', 4), ('I', 1)\n    ]\n    result = ''\n    for numeral, value in roman_values:\n        while n >= value:\n            result += numeral\n            n -= value\n    return result\n\n# Test cases\nprint(roman_to_int('MCMXCIV'))  # Output: 1994\nprint(int_to_roman(1994))  # Output: MCMXCIV\n\nfor i in range(1, 4000):\n    print(f\"{i} in Roman: {int_to_roman(i)}\")\n    print(f\"{int_to_roman(i)} in Integer: {roman_to_int(int_to_roman(i))}\")\n    assert roman_to_int(int_to_roman(i)) == i, f\"Test failed for {i}\"\n```\n\nThis code defines two functions, `roman_to_int` and `int_to_roman`, which convert between Roman numerals and integers, respectively. The `int_to_roman` function works by iterating over a list of tuples containing Roman numerals and their corresponding integer values, subtracting the value from the integer and adding the Roman numeral to the result until the integer is reduced to zero. The `roman_to_int` function works similarly, but in reverse.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 212,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 48,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
