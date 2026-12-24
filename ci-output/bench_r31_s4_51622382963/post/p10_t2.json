@@ -1,0 +1,32 @@
+{
+  "problem": "p10",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 505,
+  "latency_s": 24.6,
+  "output": "```python\nfrom collections import deque\n\ndef topological_sort(nodes, edges):\n    # Initialize in_degree for each node\n    in_degree = {node: 0 for node in nodes}\n    \n    # Build adjacency list\n    adj_list = {node: [] for node in nodes}\n    for u, v in edges:\n        adj_list[u].append(v)\n        in_degree[v] += 1\n    \n    # Initialize queue with nodes having zero in-degree\n    queue = deque([node for node in nodes if in_degree[node] == 0])\n    \n    # Perform topological sort\n    sorted_nodes = []\n    while queue:\n        node = queue.popleft()\n        sorted_nodes.append(node)\n        \n        # Decrease in-degree for adjacent nodes\n        for neighbor in adj_list[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n    \n    # If there are remaining nodes with non-zero in-degree, there's a cycle\n    if len(sorted_nodes) != len(nodes):\n        raise ValueError(\"Cycle detected in the graph\")\n    \n    return sorted_nodes\n\n# Demo with 6 nodes\nnodes = [0, 1, 2, 3, 4, 5]\nedges = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 0)]  # Cycle: 0 -> 1 -> 2 -> 3 -> 4 -> 5 -> 0\ntry:\n    print(\"Topological Sort:\", topological_sort(nodes, edges))\nexcept ValueError as e:\n    print(e)\n```\n\nThis code defines a function `topological_sort` that takes a list of nodes and a list of edges to construct a directed graph. It uses Kahn's algorithm to determine if the graph has a cycle and returns a valid topological ordering if it does not. If a cycle is detected, it raises a `ValueError`. The `topological_sort` function first calculates the in-degrees of each node and uses a queue to process nodes with zero in-degree. It then iteratively removes nodes from the queue, updating the in-degrees of their neighbors. If at any point a node's in-degree becomes zero, it is added to the queue. If the number of nodes processed does not match the total number of nodes, it indicates a cycle.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 290,
+      "ngram4_ratio": 0.003,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 44,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
