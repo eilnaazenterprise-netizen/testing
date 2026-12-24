@@ -1,0 +1,32 @@
+{
+  "problem": "p09",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python function merge_intervals(intervals) that merges overlapping intervals like [[1,3],[2,6],[8,10],[15,18]] and returns the merged list sorted by start.",
+  "finish_reason": "stop",
+  "tokens_generated": 334,
+  "latency_s": 14.4,
+  "output": "```python\ndef merge_intervals(intervals):\n    # Sort intervals based on their start time\n    intervals.sort(key=lambda x: x[0])\n    \n    merged = []\n    for interval in intervals:\n        if not merged or merged[-1][1] < interval[0]:\n            # If no interval is merged or the current interval does not overlap with the last merged interval,\n            # append the current interval to the merged list\n            merged.append(interval)\n        else:\n            # If the current interval overlaps with the last merged interval, update the end time of the last merged interval\n            merged[-1][1] = max(merged[-1][1], interval[1])\n    \n    return merged\n```\n\n**Explanation**:\n1. **Sorting**: The intervals are first sorted based on their start times using the `sort` method with a lambda function as the key. This ensures that all intervals are processed in ascending order of their start times.\n2. **Initialization**: An empty list `merged` is initialized to store the merged intervals.\n3. **Iteration**: The function iterates through each interval in the sorted list.\n   - If the `merged` list is empty or the current interval does not overlap with the last merged interval, it is appended to the `merged` list.\n   - If the current interval overlaps with the last merged interval, the end time of the last merged interval is updated to be the maximum of its current end time and the end time of the current interval.\n4. **Return**: The function returns the list of merged intervals.\n\nThis approach ensures that the intervals are merged correctly and sorted by their start times.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 236,
+      "ngram4_ratio": 0.116,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 27,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

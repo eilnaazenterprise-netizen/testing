@@ -1,0 +1,32 @@
+{
+  "problem": "p19",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+  "finish_reason": "stop",
+  "tokens_generated": 413,
+  "latency_s": 16.7,
+  "output": "```python\nimport re\n\ndef validate_email(email):\n    \"\"\"\n    Validates an email address using a regular expression.\n    \n    The regular expression checks for the following:\n    - Starts with alphanumeric characters, dots, or underscores\n    - Followed by an '@' symbol\n    - Followed by alphanumeric characters, dots, or underscores\n    - Ends with a domain name that is 2 to 6 characters long\n    - Ends with a top-level domain (e.g., .com, .org, .net)\n    \n    Args:\n    email (str): The email address to validate.\n    \n    Returns:\n    bool: True if the email is valid, False otherwise.\n    \"\"\"\n    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,6}$'\n    return bool(re.match(pattern, email))\n\n# Test the function with valid and invalid email addresses\nvalid_emails = [\"example@test.com\", \"user.name@example.co.uk\", \"info@domain.net\"]\ninvalid_emails = [\"noatsign.com\", \"user@domain\", \"user@domain.\", \"user@domain..\", \"user@domain.com.\", \"user@domain.com\"]\n\nfor email in valid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n\nfor email in invalid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n```\n\nThis code snippet defines a function `validate_email` that uses a regular expression to validate an email address. The function returns `True` if the email matches the pattern, indicating it is valid, and `False` otherwise. The regular expression checks for a sequence of alphanumeric characters, dots, underscores, and percent signs before the '@' symbol, followed by another sequence of alphanumeric characters, dots, or underscores, and finally a domain name that is between 2 and 6 characters long followed by a top-level domain. The function is tested with a list of valid and invalid email addresses to demonstrate its functionality.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 225,
+      "ngram4_ratio": 0.059,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 35,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

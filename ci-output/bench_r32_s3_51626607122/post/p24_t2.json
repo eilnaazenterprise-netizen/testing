@@ -1,0 +1,32 @@
+{
+  "problem": "p24",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python CLI tool using argparse that counts words, lines and characters in a file, with flags --words --lines --chars, and shows help text. Include a demo invocation.",
+  "finish_reason": "stop",
+  "tokens_generated": 400,
+  "latency_s": 15.7,
+  "output": "```python\nimport argparse\nimport os\n\ndef count_words(file_path):\n    with open(file_path, 'r') as file:\n        return len(file.read().split())\n\ndef count_lines(file_path):\n    with open(file_path, 'r') as file:\n        return sum(1 for _ in file)\n\ndef count_chars(file_path):\n    with open(file_path, 'r') as file:\n        return len(file.read())\n\ndef main():\n    parser = argparse.ArgumentParser(description='Count words, lines, and characters in a file.')\n    parser.add_argument('file_path', type=str, help='Path to the file to be analyzed.')\n    parser.add_argument('--words', action='store_true', help='Count the number of words.')\n    parser.add_argument('--lines', action='store_true', help='Count the number of lines.')\n    parser.add_argument('--chars', action='store_true', help='Count the number of characters.')\n\n    args = parser.parse_args()\n\n    if not os.path.isfile(args.file_path):\n        print(f\"Error: The file {args.file_path} does not exist.\")\n        return\n\n    if args.words:\n        print(f\"Words: {count_words(args.file_path)}\")\n    if args.lines:\n        print(f\"Lines: {count_lines(args.file_path)}\")\n    if args.chars:\n        print(f\"Chars: {count_chars(args.file_path)}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Usage**:\n```sh\npython word_count.py path/to/your/file.txt --words --lines --chars\n```\n\nThis script defines a command-line tool that takes a file path as an argument and counts the number of words, lines, and characters in the file. It uses the `argparse` module to handle command-line arguments and file operations. The `main` function sets up the parser, checks if the file exists, and then calls the appropriate functions to count words, lines, and characters.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 181,
+      "ngram4_ratio": 0.067,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 46,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
