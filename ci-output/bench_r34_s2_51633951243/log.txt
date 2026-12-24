@@ -1,0 +1,52 @@
+round=34 phase=post shard=2/5 problems=['p03', 'p08', 'p13', 'p18', 'p23', 'p28', 'p33', 'p38', 'p43', 'p48', 'p53', 'p58'] trials=3
+applied edits: head L6H11 x0.4; head L6H7 x0.4; head L19H11 x0.4; head L6H2 x0.4; head L22H10 x0.4; head L19H1 x0.4; head L13H4 x0.4; head L23H4 x0.4; head L22H8 x0.4; head L12H8 x0.4; head L27H2 x0.4; head L20H3 x0.7; head L23H11 x0.7; head L11H2 x0.7; head L21H3 x0.4; head L25H10 x0.4; head L4H9 x0.4; head L2H3 x0.4; head L8H3 ZEROED; head L4H8 ZEROED; head L7H1 ZEROED; head L17H1 ZEROED; head L6H1 ZEROED; head L6H3 ZEROED; head L6H9 ZEROED; head L5H11 ZEROED; head L14H3 ZEROED; head L22H7 ZEROED; head L22H9 ZEROED; head L23H0 ZEROED; head L19H3 ZEROED; layer 24 mlp x0.9; tied_embeddings=True
+edited model ready: /home/runner/work/testing/testing/bench_build/edited-q4_k_m.gguf
+  [post] p03 trial 0: sev=none types=[] tokens=515 19.9s
+  [post] p03 trial 1: sev=none types=[] tokens=544 21.5s
+  [post] p03 trial 2: sev=none types=[] tokens=261 9.5s
+  [post] p08 trial 0: sev=none types=[] tokens=271 10.3s
+  [post] p08 trial 1: sev=none types=[] tokens=379 14.0s
+  [post] p08 trial 2: sev=none types=[] tokens=287 12.0s
+  [post] p13 trial 0: sev=none types=[] tokens=302 11.8s
+  [post] p13 trial 1: sev=none types=[] tokens=262 9.5s
+  [post] p13 trial 2: sev=none types=[] tokens=257 9.3s
+  [post] p18 trial 0: sev=runaway types=['hit_max_tokens', 'ident_line_x43', 'RUNAWAY'] tokens=2048 95.5s
+  [post] p18 trial 1: sev=none types=[] tokens=291 10.6s
+  [post] p18 trial 2: sev=none types=[] tokens=794 30.9s
+  [post] p23 trial 0: sev=none types=[] tokens=215 9.8s
+  [post] p23 trial 1: sev=none types=[] tokens=226 8.2s
+  [post] p23 trial 2: sev=none types=[] tokens=213 7.7s
+  [post] p28 trial 0: sev=none types=[] tokens=356 13.7s
+  [post] p28 trial 1: sev=none types=[] tokens=350 12.9s
+  [post] p28 trial 2: sev=none types=[] tokens=383 14.2s
+  [post] p33 trial 0: sev=none types=[] tokens=166 7.8s
+  [post] p33 trial 1: sev=none types=[] tokens=232 8.4s
+  [post] p33 trial 2: sev=none types=[] tokens=251 9.1s
+  [post] p38 trial 0: sev=none types=[] tokens=514 19.9s
+  [post] p38 trial 1: sev=none types=[] tokens=539 21.8s
+  [post] p38 trial 2: sev=none types=[] tokens=558 20.9s
+  [post] p43 trial 0: sev=runaway types=['hit_max_tokens', 'ident_line_x61', 'RUNAWAY'] tokens=2048 96.2s
+  [post] p43 trial 1: sev=none types=[] tokens=328 12.0s
+  [post] p43 trial 2: sev=runaway types=['hit_max_tokens', 'ident_line_x54', 'RUNAWAY'] tokens=2048 93.4s
+  [post] p48 trial 0: sev=none types=[] tokens=96 4.4s
+  [post] p48 trial 1: sev=none types=[] tokens=113 4.0s
+  [post] p48 trial 2: sev=none types=[] tokens=156 7.0s
+  [post] p53 trial 0: sev=none types=[] tokens=3 0.6s ans=FAIL('321')
+  [post] p53 trial 1: sev=none types=[] tokens=3 0.1s ans=FAIL('329')
+  [post] p53 trial 2: sev=none types=[] tokens=3 0.1s ans=FAIL('329')
+  [post] p58 trial 0: sev=none types=[] tokens=35 2.1s ans=OK(EXEC-PASS)
+  [post] p58 trial 1: sev=none types=[] tokens=35 1.2s ans=OK(EXEC-PASS)
+  [post] p58 trial 2: sev=none types=[] tokens=35 1.2s ans=OK(EXEC-PASS)
+[post] looped trials: 3/36
+attributing loops for: ['p18', 'p43'] (weights=/home/runner/.cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-1.5B-Instruct/snapshots/2e1fd397ee46e1388853d2af2c993145b0f1098a)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<02:03,  2.72it/s]Loading weights:  37%|###6      | 125/338 [00:00<00:00, 335.61it/s]Loading weights:  56%|#####5    | 189/338 [00:00<00:00, 389.72it/s]Loading weights:  73%|#######3  | 247/338 [00:00<00:00, 359.52it/s]Loading weights:  87%|########7 | 295/338 [00:00<00:00, 328.03it/s]Loading weights:  99%|#########9| 335/338 [00:01<00:00, 323.51it/s]Loading weights: 100%|##########| 338/338 [00:01<00:00, 307.35it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/home/runner/work/testing/testing/bench/run.py:706: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  n = float(w[:, h * hd:(h + 1) * hd].norm())
+  attr p18: ok source=greedy best_layer=26 top_head=[7.2812, 0.7866, 19, 2]
+  attr p43: ok source=greedy best_layer=0 top_head=[10.0646, 0.9429, 24, 4]
+proposed plan: [[18, 4, 0.5], [24, 4, 0.5], [24, 3, 0.5], [1, 4, 0.5], [19, 2, 0.5], [2, 5, 0.5], [19, 0, 0.5], [0, 8, 0.5], [23, 1, 0.75], [7, 7, 0.75], [24, 5, 0.75], [23, 5, 0.75], [24, 2, 0.75], [14, 1, 0.75], [14, 2, 0.75], [22, 1, 0.75]]
