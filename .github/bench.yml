@@ -7,10 +7,11 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 32: v18 minus the (1,4) damp (layer1 suspect for the p53 321
-# arithmetic regression). MLP + (4,9) restored (both protect answers).
+# ROUND 33: r32 minus (2,3) - last early-layer suspect for p53 (391->321).
+# r32 already set the loop record (9/180). If p53 recovers here we have
+# few-loops + full-answers; if not, p53 = cumulative zero-set loss.
 # ---------------------------------------------------------------------------
-round: 32
+round: 33
 phase: post
 trials: 3
 shards: 5
@@ -22,9 +23,10 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 24
-  rationale: 'ROUND 32 = v18 minus the (1,4) damp. Fixed-scorer standings: base 27/30, v18 26/30 (gap = p53 321 only; (4,9)+MLP each PROTECT p51 facts - v17/v23 drop to 0/3 without either). Suspects for
-    the 391->321 arithmetic break (v13 head-set): early-layer damps first - (1,4) is layer 1 (lexical/digit processing). If p53 answers 391 -> (1,4) guilty; else next suspect (2,3) layer 2.'
+  version: 25
+  rationale: 'ROUND 33 = r32 minus the (2,3) damp (layer 2, last early-layer suspect for the p53 arithmetic break). r32 result: loops 9/180 NEW BEST (base 14, v18 11) - dropping (1,4) helped loops - but
+    p53 still wrong (321/329). If this run answers 391: early-layer damps were the arithmetic killers, answers recover, loops hopefully stay ~9-11. If still wrong: p53 is cumulative capacity loss from the
+    zero-set, bisect ends here.'
   head_zero:
   - - 8
     - 3
@@ -67,9 +69,6 @@ edit_plan:
     - 0.4
   - - 22
     - 10
-    - 0.4
-  - - 2
-    - 3
     - 0.4
   - - 19
     - 1
