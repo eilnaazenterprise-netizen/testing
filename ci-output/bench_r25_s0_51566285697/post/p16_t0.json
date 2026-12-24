@@ -1,0 +1,31 @@
+{
+  "problem": "p16",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python CSV parser function parse_csv(text) handling quoted fields, escaped double quotes and newlines inside quotes, without using the csv module. Include tests.",
+  "finish_reason": "stop",
+  "tokens_generated": 396,
+  "latency_s": 10.9,
+  "output": "Here's a Python function that parses CSV data without using the built-in `csv` module. It handles quoted fields, escaped double quotes, and newlines inside quoted fields.\n\n```python\nimport re\n\ndef parse_csv(text):\n    lines = text.split('\\n')\n    parsed_data = []\n    current_row = []\n    in_quote = False\n    escaped = False\n\n    for line in lines:\n        for char in line:\n            if escaped:\n                current_row.append(char)\n                escaped = False\n            elif char == '\"':\n                if in_quote:\n                    in_quote = False\n                else:\n                    in_quote = True\n            elif char == '\\\\':\n                escaped = True\n            elif char == '\\n':\n                if in_quote:\n                    current_row.append('\\\\n')\n                else:\n                    parsed_data.append(current_row)\n                    current_row = []\n            else:\n                if in_quote:\n                    current_row.append(char)\n                else:\n                    parsed_data.append(char)\n                    current_row = [char]\n        if in_quote:\n            current_row.append('\"')\n        parsed_data.append(current_row)\n        current_row = []\n        in_quote = False\n        escaped = False\n\n    return parsed_data\n\n# Test the function\ntest_text = \"\"\"\nname,age\n\"John Doe\",30\n\"John \\\"Doe\\\"\",40\n\"John\\nDoe\",50\n\"\"\"\nparsed_data = parse_csv(test_text)\nfor row in parsed_data:\n    print(row)\n```\n\nThis function splits the input text into lines and then iterates through each character of each line. It keeps track of whether it's inside a quoted field, whether it's escaped, and whether it's at the beginning of a new row. When it encounters a newline character, it checks if it's inside a quoted field and appends a newline character to the current row if so. Otherwise, it appends the current row to the parsed data and starts a new row.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 219,
+      "ngram4_ratio": 0.046,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 58,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "problem": "p01",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script using asyncio and aiohttp to fetch multiple URLs concurrently with a semaphore rate limit and retries.",
+  "finish_reason": "stop",
+  "tokens_generated": 643,
+  "latency_s": 17.7,
+  "output": "```python\nimport asyncio\nimport aiohttp\nfrom aiohttp import ClientSession\nfrom concurrent.futures import ThreadPoolExecutor\nimport time\n\n# Define the URL list\nurls = [\n    \"http://example.com\",\n    \"http://example.org\",\n    \"http://example.net\",\n    # Add more URLs as needed\n]\n\n# Set up a semaphore to limit the number of concurrent requests\nsemaphore = asyncio.Semaphore(10)\n\n# Define a function to fetch a URL using aiohttp\nasync def fetch(session, url):\n    async with semaphore:\n        async with session.get(url) as response:\n            if response.status == 200:\n                print(f\"Successfully fetched {url}\")\n            else:\n                print(f\"Failed to fetch {url}, status code: {response.status}\")\n            return response.text()\n\n# Define a function to handle retries\nasync def retry_fetch(session, url, max_retries=3):\n    for _ in range(max_retries):\n        try:\n            return await fetch(session, url)\n        except aiohttp.ClientError as e:\n            print(f\"Retry failed for {url}: {e}\")\n            await asyncio.sleep(2)  # Wait before retrying\n    return None\n\n# Main function to run the fetches concurrently\nasync def main():\n    async with ClientSession() as session:\n        tasks = [retry_fetch(session, url) for url in urls]\n        await asyncio.gather(*tasks)\n\n# Define a function to handle retries\nasync def retry_fetch(session, url):\n    while True:\n        response = await retry(session, url)\n        if response:\n            return response\n        await asyncio.sleep(1)  # Wait before retrying\n\n# Define a function to handle retries\nasync def retry(session, url):\n    for _ in range(3):\n        try:\n            async with session.get(url) as response:\n                return await response.text()\n        except aiohttp.ClientError as e:\n            print(f\"Failed to fetch {url}: {e}\")\n            await asyncio.sleep(2)  # Wait before retrying\n    return None\n\n# Run the main function\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n### Explanation:\n1. **URL List**: The `urls` list contains the URLs to be fetched.\n2. **Semaphore**: A semaphore is used to limit the number of concurrent requests to the server. This helps in managing the rate of requests and prevents overwhelming the server.\n3. **Fetch Function**: The `fetch` function uses the `aiohttp.ClientSession` to make HTTP requests. It uses the semaphore to ensure that only a limited number of requests are made concurrently.\n4. **Retry Function**: The `retry` function is used to handle retries in case of network issues or other exceptions.\n5. **Main Function**: The `main` function sets up the event loop and runs the fetch tasks concurrently.\n6. **Error Handling**: The script includes basic error handling for network issues and retries.\n\nThis script demonstrates how to use asyncio for concurrent HTTP requests with rate limiting and retries, which can be useful for handling high-volume data fetching tasks.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 379,
+      "ngram4_ratio": 0.082,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 77,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
