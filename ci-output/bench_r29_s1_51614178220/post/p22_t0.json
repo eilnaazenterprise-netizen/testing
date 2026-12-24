@@ -1,0 +1,32 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 592,
+  "latency_s": 31.5,
+  "output": "Here is a simple Python web crawler that uses the `urllib.request` module to fetch web pages and follows links within the same domain up to a specified depth and number of pages. It uses a set to keep track of visited pages to avoid revisiting the same page.\n\n```python\nimport urllib.request\nimport re\nfrom collections import deque\n\ndef fetch_page(url):\n    try:\n        response = urllib.request.urlopen(url)\n        return response.read().decode('utf-8')\n    except urllib.error.HTTPError as e:\n        print(f\"Error fetching {url}: {e}\")\n        return None\n\ndef parse_links(html):\n    links = re.findall(r'<a\\s+href=\"([^\"]+)\"', html)\n    return links\n\ndef crawl(url, depth, max_pages, visited):\n    if url in visited:\n        return\n    visited.add(url)\n    print(f\"Visited: {url}\")\n\n    html = fetch_page(url)\n    if html is None:\n        return\n\n    parse_links(html, url, depth, max_pages, visited)\n\ndef parse_links(html, base_url, depth, max_pages, visited):\n    links = parse_links(html, base_url, depth, max_pages, visited)\n    if depth >= 3 or len(links) >= max_pages:\n        return\n    for link in links:\n        crawl(link, depth + 1, max_pages, visited)\n\ndef main():\n    start_url = \"https://example.com\"\n    max_depth = 3\n    max_pages = 50\n\n    visited = set()\n    crawl(start_url, 0, max_pages, visited)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### Explanation:\n1. **fetch_page(url)**: This function fetches the HTML content of the given URL.\n2. **parse_links(html)**: This function uses a regular expression to find all links in the HTML content.\n3. **crawl(url, depth, max_pages, visited)**: This is the main function that starts the crawling process. It checks if the URL has already been visited, fetches the page, and then parses the links. It also keeps track of the depth of the crawl and the number of pages visited.\n4. **main()**: This function initializes the starting URL, maximum depth, and maximum number of pages to crawl. It then calls the `crawl` function to start the crawling process.\n\n### Notes:\n- This is a very basic implementation and does not handle all edge cases, such as relative links, redirects, or malformed HTML.\n- The `parse_links` function is a placeholder for the actual parsing logic, which would depend on the structure of the HTML.\n- The `max_pages` parameter is hard-coded to 50, but you can modify it to any desired value.\n- The `max_depth` parameter is set to 3, but you can adjust it to any desired depth.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 350,
+      "ngram4_ratio": 0.006,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 61,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

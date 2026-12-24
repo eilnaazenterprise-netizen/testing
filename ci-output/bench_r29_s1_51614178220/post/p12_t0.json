@@ -1,0 +1,32 @@
+{
+  "problem": "p12",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python function length_of_longest_substring(s) that finds the longest substring without repeating characters, with O(n) complexity. Test on 'abcabcbb' and 'bbbbb'.",
+  "finish_reason": "stop",
+  "tokens_generated": 243,
+  "latency_s": 12.9,
+  "output": "```python\ndef length_of_longest_substring(s):\n    if not s:\n        return 0\n    \n    char_index_map = {}\n    start = 0\n    max_length = 0\n    \n    for end, char in enumerate(s):\n        if char in char_index_map and char_index_map[char] >= start:\n            start = char_index_map[char] + 1\n        \n        char_index_map[char] = end\n        max_length = max(max_length, end - start + 1)\n    \n    return max_length\n\n# Test cases\nprint(length_of_longest_substring(\"abcabcbb\"))  # Output: 3\nprint(length_of_longest_substring(\"bbbbb\"))     # Output: 1\n```\n\nThis solution uses a sliding window approach to find the longest substring without repeating characters. It maintains a dictionary to keep track of the last seen index of each character. As it iterates through the string, it adjusts the start of the window if a repeating character is found, ensuring the window always contains unique characters. The time complexity is O(n) because each character is processed at most twice (once when it's first seen and once when it's encountered again).",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 140,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 24,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

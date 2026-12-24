@@ -1,0 +1,32 @@
+{
+  "problem": "p02",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python asyncio producer-consumer program using asyncio.Queue with 3 producers and 2 consumers, bounded queue size 10, that stops after 50 items total. Include clean shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 287,
+  "latency_s": 14.1,
+  "output": "Here is a simple Python asyncio producer-consumer program that uses a bounded queue with a maximum size of 10 items. The program stops after producing 50 items.\n\n```python\nimport asyncio\n\nasync def producer(queue):\n    for i in range(50):\n        await queue.put(i)\n        print(f\"Produced {i}\")\n        await asyncio.sleep(0.1)  # Simulate some delay\n\nasync def consumer(queue):\n    while True:\n        item = await queue.get()\n        print(f\"Consumed {item}\")\n        if queue.qsize() == 0:\n            break\n\nasync def main():\n    queue = asyncio.Queue(maxsize=10)\n    \n    producers = [asyncio.create_task(producer(queue)) for _ in range(3)]\n    consumers = [asyncio.create_task(consumer(queue)) for _ in range(2)]\n    \n    await asyncio.gather(*producers)\n    await queue.join()\n    \n    for consumer in consumers:\n        consumer.cancel()\n\nasyncio.run(main())\n```\n\nThis program creates a bounded queue with a maximum size of 10 items. It then creates three producers that each produce items and put them into the queue. The consumers each take items from the queue and print them. The program stops when all items have been produced and consumed.\n\nThe `queue.join()` method is used to wait for all items in the queue to be processed.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 160,
+      "ngram4_ratio": 0.045,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 36,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
