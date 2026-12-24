@@ -1,0 +1,32 @@
+{
+  "problem": "p44",
+  "category": "pattern-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script that generates the first 25 look-and-say numbers starting from '1' (each term describes the digits of the previous: 1, 11, 21, 1211, 111221, ...) and prints each term on its own line. Implement the description step as a function.",
+  "finish_reason": "stop",
+  "tokens_generated": 281,
+  "latency_s": 11.7,
+  "output": "```python\ndef look_and_say(n):\n    \"\"\"\n    Generates the nth look-and-say sequence.\n    \n    Args:\n    n (int): The position in the look-and-say sequence.\n    \n    Returns:\n    str: The nth look-and-say sequence.\n    \"\"\"\n    if n == 1:\n        return \"1\"\n    \n    prev_sequence = \"1\"\n    for _ in range(1, n):\n        current_sequence = \"\"\n        count = 1\n        for i in range(1, len(prev_sequence) + 1):\n            if i == len(prev_sequence) or prev_sequence[i] != prev_sequence[i-1]:\n                current_sequence += str(count) + prev_sequence[i-1]\n                count = 1\n            else:\n                count += 1\n        prev_sequence = current_sequence\n    return prev_sequence\n\n# Generate the first 25 look-and-say numbers\nfor i in range(1, 26):\n    print(look_and_say(i))\n```\n\nThis Python script defines a function `look_and_say` that calculates the nth look-and-say sequence. It starts with the initial sequence \"1\" and iteratively generates the next sequence by counting consecutive identical digits and appending the count followed by the digit to the result. The script then prints the first 25 look-and-say numbers.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 142,
+      "ngram4_ratio": 0.022,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 33,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
