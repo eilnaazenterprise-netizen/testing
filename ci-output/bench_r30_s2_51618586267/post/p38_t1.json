@@ -1,0 +1,32 @@
+{
+  "problem": "p38",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python circular queue class of fixed capacity 5 with enqueue, dequeue, is_full, is_empty, and demonstrate wrapping around with 7 insertions, showing each state.",
+  "finish_reason": "stop",
+  "tokens_generated": 452,
+  "latency_s": 17.0,
+  "output": "Here is a Python circular queue class with the required functionalities:\n\n```python\nclass CircularQueue:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.queue = [None] * capacity\n        self.front = -1\n        self.rear = -1\n\n    def is_empty(self):\n        return self.front == -1\n\n    def is_full(self):\n        return (self.rear + 1) % self.capacity == self.front\n\n    def enqueue(self, item):\n        if self.is_full():\n            print(\"Queue is full\")\n            return\n        if self.is_empty():\n            self.front = 0\n        self.rear = (self.rear + 1) % self.capacity\n        self.queue[self.rear] = item\n\n    def dequeue(self):\n        if self.is_empty():\n            print(\"Queue is empty\")\n            return\n        item = self.queue[self.front]\n        self.front = (self.front + 1) % self.capacity\n        return item\n\n    def display(self):\n        if self.is_empty():\n            print(\"Queue is empty\")\n            return\n        i = self.front\n        while i != self.rear:\n            print(self.queue[i], end=\" \")\n            i = (i + 1) % self.capacity\n        print(self.queue[self.rear])\n\n# Testing the Circular Queue\nq = CircularQueue(5)\nq.enqueue(1)\nq.enqueue(2)\nq.enqueue(3)\nq.enqueue(4)\nq.enqueue(5)\nq.display()  # Output: 1 2 3 4 5\n\nq.dequeue()\nq.display()  # Output: 2 3 4 5\n\nq.enqueue(6)\nq.enqueue(7)\nq.display()  # Output: 2 3 4 5 6\n```\n\nThis code defines a `CircularQueue` class with the required functionalities. The `enqueue` method adds an item to the queue, and the `dequeue` method removes an item from the queue. The `is_empty` and `is_full` methods check if the queue is empty or full, respectively. The `display` method prints the current state of the queue.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 210,
+      "ngram4_ratio": 0.063,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 61,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

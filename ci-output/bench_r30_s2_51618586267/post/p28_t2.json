@@ -1,0 +1,32 @@
+{
+  "problem": "p28",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python function solve_n_queens(n) that returns all solutions for n=8 as lists of column positions, using backtracking. Report the total count (92).",
+  "finish_reason": "stop",
+  "tokens_generated": 444,
+  "latency_s": 18.0,
+  "output": "```python\ndef solve_n_queens(n):\n    def is_safe(board, row, col):\n        # Check this row on left side\n        for i in range(col):\n            if board[row][i] == 1:\n                return False\n\n        # Check upper diagonal on left side\n        for i, j in zip(range(row, -1, -1), range(col, -1, -1)):\n            if board[i][j] == 1:\n                return False\n\n        # Check lower diagonal on left side\n        for i, j in zip(range(row, n), range(col, -1, -1)):\n            if board[i][j] == 1:\n                return False\n\n        return True\n\n    def backtrack(board, col):\n        # Base case: If all queens are placed\n        if col == n:\n            solutions.append(board[:])\n            return\n\n        # Try placing the queen in all rows one by one\n        for i in range(n):\n            if is_safe(board, i, col):\n                # Place the queen in board[i][col]\n                board[i][col] = 1\n\n                # Recur to place rest of the queens\n                backtrack(board, col + 1)\n\n                # Backtrack: Remove queen from board[i][col]\n                board[i][col] = 0\n\n    solutions = []\n    board = [[0] * n for _ in range(n)]\n    backtrack(board, 0)\n    return solutions\n\n# Test the function\nsolutions = solve_n_queens(8)\nprint(solutions)\nprint(len(solutions))  # Should print 92\n```\n\nThis Python code defines a function `solve_n_queens` that uses backtracking to find all solutions to the N-Queens problem. The function `is_safe` checks if a queen can be placed at a given position on the board. The `backtrack` function recursively places queens in the board and backtracks when necessary. The main function initializes the board and calls `backtrack` to find all solutions. The total number of solutions for `n=8` is printed, which should be 92.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 241,
+      "ngram4_ratio": 0.067,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 50,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
