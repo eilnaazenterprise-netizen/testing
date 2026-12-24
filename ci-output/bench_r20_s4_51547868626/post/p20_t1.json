@@ -1,0 +1,31 @@
+{
+  "problem": "p20",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python class LRUCache with get(key) and put(key, value) in O(1), capacity-bounded, using OrderedDict or a doubly linked list. Include 5 tests exercising eviction.",
+  "finish_reason": "stop",
+  "tokens_generated": 329,
+  "latency_s": 11.2,
+  "output": "Here is a Python implementation of the LRUCache class using OrderedDict:\n\n```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n            return self.cache[key]\n        return -1\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n```\n\nHere is a test function to exercise the cache:\n\n```python\ndef test_lru_cache():\n    cache = LRUCache(2)\n    assert cache.get(1) == -1\n    cache.put(1, 1)\n    assert cache.get(1) == 1\n    assert cache.get(2) == -1\n    cache.put(2, 2)\n    assert cache.get(1) == 1\n    assert cache.get(2) == 2\n    assert len(cache.cache) == 2\n    cache.put(3, 3)\n    assert cache.get(1) == -1\n    assert len(cache.cache) == 2\n    assert cache.get(3) == 3\n    assert len(cache.cache) == 1\n\ntest_lru_cache()\n```\n\nThis test function creates a cache with a capacity of 2, adds some items, and then checks that the cache behaves as expected.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 143,
+      "ngram4_ratio": 0.057,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 47,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

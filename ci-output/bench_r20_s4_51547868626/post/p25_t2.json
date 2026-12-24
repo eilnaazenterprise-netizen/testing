@@ -1,0 +1,31 @@
+{
+  "problem": "p25",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python unit test file with pytest for a Stack class (push, pop, peek, is_empty, overflow error), including 8 meaningful test cases with fixtures.",
+  "finish_reason": "stop",
+  "tokens_generated": 512,
+  "latency_s": 18.3,
+  "output": "```python\nimport pytest\n\nclass Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, item):\n        self.items.append(item)\n\n    def pop(self):\n        if not self.is_empty():\n            return self.items.pop()\n        else:\n            raise IndexError(\"pop from empty stack\")\n\n    def peek(self):\n        if not self.is_empty():\n            return self.items[-1]\n        else:\n            raise IndexError(\"peek from empty stack\")\n\n    def is_empty(self):\n        return len(self.items) == 0\n\n    def overflow(self, item):\n        if not self.is_empty():\n            raise IndexError(\"Stack overflow\")\n        else:\n            self.push(item)\n\n# Fixtures for test cases\n@pytest.fixture\ndef empty_stack():\n    return Stack()\n\n@pytest.fixture\ndef stack_with_items():\n    s = Stack()\n    s.push(1)\n    s.push(2)\n    return s\n\n# Test cases\ndef test_empty_stack(empty_stack):\n    assert empty_stack.is_empty() == True\n    with pytest.raises(IndexError):\n        empty_stack.pop()\n\ndef test_push(empty_stack):\n    empty_stack.push(1)\n    assert empty_stack.peek() == 1\n\ndef test_pop(empty_stack):\n    with pytest.raises(IndexError):\n        empty_stack.pop()\n\ndef test_peek(stack_with_items):\n    assert stack_with_items.peek() == 2\n\ndef test_is_empty(stack_with_items):\n    assert stack_with_items.is_empty() == False\n\ndef test_overflow(stack_with_items):\n    with pytest.raises(IndexError):\n        stack_with_items.overflow(3)\n\ndef test_pop(stack_with_items):\n    assert stack_with_items.pop() == 2\n    assert stack_with_items.pop() == 1\n    with pytest.raises(IndexError):\n        stack_with_items.pop()\n\ndef test_peek_empty_stack(empty_stack):\n    with pytest.raises(IndexError):\n        empty_stack.peek()\n\ndef test_pop_empty_stack(empty_stack):\n    with pytest.raises(IndexError):\n        empty_stack.pop()\n\ndef test_peek_empty_stack(empty_stack):\n    with pytest.raises(IndexError):\n        empty_stack.peek()\n\ndef test_is_empty(empty_stack):\n    assert empty_stack.is_empty() == True\n\ndef test_is_empty_not_empty(stack_with_items):\n    assert stack_with_items.is_empty() == False\n```\n\nThis code defines a `Stack` class with methods to push, pop, peek, check if the stack is empty, and handle overflow errors. It includes fixtures for creating empty and non-empty stacks, and test cases for various operations.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "with pytest.raises(IndexError):",
+    "metrics": {
+      "n_words": 196,
+      "ngram4_ratio": 0.047,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 93,
+      "max_identical_line_count": 21,
+      "top_content_line_count": 7,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
