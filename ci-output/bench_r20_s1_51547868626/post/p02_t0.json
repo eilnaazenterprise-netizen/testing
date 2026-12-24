@@ -1,0 +1,31 @@
+{
+  "problem": "p02",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python asyncio producer-consumer program using asyncio.Queue with 3 producers and 2 consumers, bounded queue size 10, that stops after 50 items total. Include clean shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 393,
+  "latency_s": 14.8,
+  "output": "```python\nimport asyncio\nimport random\n\nasync def producer(queue):\n    for i in range(50):\n        item = random.randint(1, 100)\n        await queue.put(item)\n        print(f\"Produced {item}\")\n        await asyncio.sleep(random.uniform(0.1, 1))\n\nasync def consumer(queue):\n    while True:\n        item = await queue.get()\n        print(f\"Consumed {item}\")\n        if queue.qsize() == 0:\n            break\n\nasync def main():\n    queue = asyncio.Queue(maxsize=10)\n    \n    producers = [asyncio.create_task(producer(queue)) for _ in range(3)]\n    consumers = [asyncio.create_task(consumer(queue)) for _ in range(2)]\n    \n    await asyncio.gather(*producers)\n    await asyncio.sleep(5)  # Wait for 5 seconds\n    print(\"Shutting down producers and consumers...\")\n    \n    for producer in producers:\n        producer.cancel()\n    \n    for consumer in consumers:\n        await consumer\n        print(\"Consumer stopped\")\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n### Explanation:\n1. **Queue Initialization**: We initialize a bounded queue with a maximum size of 10 items.\n2. **Producers**: Each producer generates a random number between 1 and 100, puts it into the queue, and prints a message indicating the item produced.\n3. **Consumers**: Each consumer retrieves an item from the queue, prints it, and checks if the queue is empty. If it is, the consumer stops.\n4. **Shutdown**: The main function starts all producers and consumers. After 5 seconds, it cancels all producers and waits for all consumers to complete their tasks before shutting down.\n\nThis program ensures that the queue is bounded, and it handles clean shutdowns by cancelling producers and waiting for consumers to complete their tasks.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 212,
+      "ngram4_ratio": 0.005,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 46,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

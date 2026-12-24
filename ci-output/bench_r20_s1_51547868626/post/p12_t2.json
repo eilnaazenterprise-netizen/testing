@@ -1,0 +1,31 @@
+{
+  "problem": "p12",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python function length_of_longest_substring(s) that finds the longest substring without repeating characters, with O(n) complexity. Test on 'abcabcbb' and 'bbbbb'.",
+  "finish_reason": "stop",
+  "tokens_generated": 297,
+  "latency_s": 10.8,
+  "output": "Here is a Python function that solves the problem:\n\n```python\ndef length_of_longest_substring(s):\n    if len(s) == 0:\n        return 0\n\n    start = 0\n    max_length = 0\n    char_index_map = {}\n\n    for end in range(len(s)):\n        if s[end] in char_index_map and char_index_map[s[end]] >= start:\n            start = char_index_map[s[end]] + 1\n\n        char_index_map[s[end]] = end\n        max_length = max(max_length, end - start + 1)\n\n    return max_length\n```\n\nThis function uses a sliding window approach to find the longest substring without repeating characters. It maintains a dictionary `char_index_map` that maps each character to its last seen index. When it encounters a character that is already in the dictionary and its index is greater than or equal to the current start of the window, it moves the start of the window to the right of the last occurrence of that character. The maximum length of the window is tracked and returned.\n\nHere are the test cases:\n\n```python\nprint(length_of_longest_substring('abcabcbb'))  # Output: 3\nprint(length_of_longest_substring('bbbbb'))     # Output: 1\n```\n\nThe function works in O(n) time because each character is processed at most twice (once when it is first seen and once when it is encountered again).",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 182,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 31,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
