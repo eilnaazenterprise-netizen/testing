@@ -1,0 +1,31 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 416,
+  "latency_s": 17.6,
+  "output": "Here is a Python script that uses threading and a bounded queue to process a list of job ids. The script creates a pool of 4 worker threads that process jobs from the queue. When all jobs are processed, a sentinel value is added to the queue to indicate the end of the processing.\n\n```python\nimport threading\nimport queue\nimport time\n\n# Define the job processing function\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n    time.sleep(1)  # Simulate job processing time\n    print(f\"Job {job_id} completed\")\n\n# Create a bounded queue with a maximum size of 10\njob_queue = queue.Queue(maxsize=10)\n\n# Define the number of worker threads\nnum_workers = 4\n\n# Define a sentinel value to indicate the end of the processing\nsentinel = 'END'\n\n# Create a list of job ids\njob_ids = list(range(1, 13))\n\n# Add the sentinel value to the queue\njob_queue.put(sentinel)\n\n# Create a list to hold the worker threads\nworker_threads = []\n\n# Create the worker threads\nfor i in range(num_workers):\n    worker = threading.Thread(target=process_job, args=(job_queue,))\n    worker.start()\n    worker_threads.append(worker)\n\n# Wait for all worker threads to complete\nfor worker in worker_threads:\n    worker.join()\n\n# Print a message indicating that all jobs have been processed\nprint(\"All jobs have been processed\")\n```\n\nIn this script, we first define a function `process_job` that simulates the processing of a job. We then create a bounded queue with a maximum size of 10 jobs. We add the sentinel value to the queue to indicate the end of the processing.\n\nNext, we create a list of worker threads and start them by calling the `start` method on each thread. We then wait for all worker threads to complete by calling the `join` method on each thread.\n\nFinally, we print a message indicating that all jobs have been processed.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 289,
+      "ngram4_ratio": 0.105,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 50,
+      "max_identical_line_count": 14,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

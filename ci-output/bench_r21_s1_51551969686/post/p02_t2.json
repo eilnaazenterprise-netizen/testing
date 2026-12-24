@@ -1,0 +1,31 @@
+{
+  "problem": "p02",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python asyncio producer-consumer program using asyncio.Queue with 3 producers and 2 consumers, bounded queue size 10, that stops after 50 items total. Include clean shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 342,
+  "latency_s": 14.3,
+  "output": "Here is a Python asyncio producer-consumer program that uses a bounded queue of size 10. The program stops after producing 50 items.\n\n```python\nimport asyncio\n\nasync def producer(queue):\n    for i in range(50):\n        await queue.put(i)\n        print(f\"Produced {i}\")\n        await asyncio.sleep(0.1)  # Simulate some delay\n\nasync def consumer(queue):\n    while True:\n        item = await queue.get()\n        print(f\"Consumed {item}\")\n        if queue.qsize() == 0:\n            break\n\nasync def main():\n    queue = asyncio.Queue(maxsize=10)\n    \n    producers = [asyncio.create_task(producer(queue)) for _ in range(3)]\n    consumers = [asyncio.create_task(consumer(queue)) for _ in range(2)]\n    \n    await asyncio.gather(*producers, *consumers)\n    \n    print(\"All tasks completed\")\n\nasyncio.run(main())\n```\n\nIn this program, we have two main tasks: `producer` and `consumer`. The `producer` task puts items into the queue, and the `consumer` task takes items from the queue. The queue is bounded to a size of 10, so it will stop accepting new items once it reaches its maximum size.\n\nThe `main` function creates 3 producers and 2 consumers, and then waits for all tasks to complete. When all tasks are done, it prints \"All tasks completed\".\n\nNote that this program does not handle exceptions or errors. In a real-world application, you would want to add error handling to manage cases where the queue is full or items cannot be consumed.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 197,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 36,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
