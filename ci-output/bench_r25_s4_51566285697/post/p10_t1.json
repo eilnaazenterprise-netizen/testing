@@ -1,0 +1,31 @@
+{
+  "problem": "p10",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 431,
+  "latency_s": 16.1,
+  "output": "Here is a Python function that implements Kahn's algorithm for topological sorting:\n\n```python\nfrom collections import deque\n\ndef topological_sort(nodes, edges):\n    # Initialize the in-degree of each node to 0\n    in_degree = {node: 0 for node in nodes}\n    \n    # Create a list of lists to represent the adjacency list\n    adj_list = [[] for _ in nodes]\n    \n    # Populate the adjacency list and calculate the in-degree of each node\n    for u, v in edges:\n        adj_list[u].append(v)\n        in_degree[v] += 1\n    \n    # Create a queue to store nodes with in-degree 0\n    queue = deque([node for node in nodes if in_degree[node] == 0])\n    \n    # Perform topological sorting\n    sorted_nodes = []\n    while queue:\n        node = queue.popleft()\n        sorted_nodes.append(node)\n        \n        # Decrease the in-degree of all adjacent nodes\n        for neighbor in adj_list[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n    \n    # If there are any nodes left in the queue, there is a cycle\n    if len(sorted_nodes) != len(nodes):\n        raise ValueError(\"Cycle detected in the graph\")\n    \n    return sorted_nodes\n\n# Demo usage\nnodes = [0, 1, 2, 3, 4, 5]\nedges = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 0)]\nprint(topological_sort(nodes, edges))\n```\n\nThis function first calculates the in-degree of each node and uses a queue to store nodes with an in-degree of zero. It then repeatedly removes nodes from the queue, decrements the in-degree of their neighbors, and adds them to the queue if their in-degree becomes zero. If a node's in-degree becomes negative, it means there is a cycle in the graph, and the function raises a ValueError.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 251,
+      "ngram4_ratio": 0.032,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 45,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

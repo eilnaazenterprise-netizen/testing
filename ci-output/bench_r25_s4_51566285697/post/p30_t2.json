@@ -1,0 +1,34 @@
+{
+  "problem": "p30",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+  "finish_reason": "stop",
+  "tokens_generated": 522,
+  "latency_s": 19.6,
+  "output": "Certainly! Below is a Python implementation of a Breadth-First Search (BFS) maze solver. This code assumes a 10x10 grid with walls represented by `#` and the start and goal positions marked by `S` and `G` respectively.\n\n```python\nfrom collections import deque\n\ndef is_valid_move(grid, x, y):\n    return 0 <= x < len(grid) and 0 <= y < len(grid[0]) and grid[x][y] != '#'\n\ndef bfs(grid, start, goal):\n    queue = deque([(start, [])])\n    visited = set()\n    \n    while queue:\n        current_position, path = queue.popleft()\n        \n        if current_position == goal:\n            return path\n        \n        if current_position in visited:\n            continue\n        \n        visited.add(current_position)\n        \n        for dx, dy in [(0, 1), (1, 0), (0, -1), (-1, 0)]:\n            new_x, new_y = current_position[0] + dx, current_position[1] + dy\n            if is_valid_move(grid, new_x, new_y):\n                queue.append(((new_x, new_y), path + [current_position]))\n\n# Example 10x10 maze\nmaze = [\n    \"##########\",\n    \"S#       G\",\n    \"##       #\",\n    \"##       #\",\n    \"##       #\",\n    \"##       #\",\n    \"##       #\",\n    \"##       #\",\n    \"##       #\",\n    \"##########\"\n]\n\nstart = (0, 1)\ngoal = (9, 8)\n\npath = bfs(maze, start, goal)\nprint(\"Path found:\", path)\n```\n\n### Explanation:\n1. **is_valid_move**: Checks if a move is valid by ensuring it is within the grid bounds and not a wall (`#`).\n2. **bfs**: Implements the BFS algorithm:\n   - Use a queue to store the current position and the path taken to reach that position.\n   - Mark the current position as visited.\n   - Explore all possible moves (up, down, left, right) from the current position.\n3. **Goal check**: If the current position matches the goal, return the path.\n4. **Cycle detection**: Avoid revisiting positions to prevent infinite loops.\n\n### Example Output:\nFor the given maze, the output will be the shortest path from `S` to `G`. The exact path may vary depending on the starting and goal positions.",
+  "loop": {
+    "loop": false,
+    "severity": "mild",
+    "types": [
+      "char_repeat",
+      "mild"
+    ],
+    "unit": "\",\n    \"##       #",
+    "metrics": {
+      "n_words": 282,
+      "ngram4_ratio": 0.032,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 60,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 1,
+      "max_repeat_span": 126
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
