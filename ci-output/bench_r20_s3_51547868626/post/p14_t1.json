@@ -1,0 +1,31 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 574,
+  "latency_s": 15.3,
+  "output": "```python\ndef roman_to_int(s: str) -> int:\n    # Mapping of Roman numerals to their integer values\n    roman_to_int = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    \n    # Initialize the result\n    result = 0\n    \n    # Iterate through the string\n    i = 0\n    while i < len(s):\n        # Check if the current numeral is followed by a larger numeral\n        if i + 1 < len(s) and roman_to_int[s[i]] < roman_to_int[s[i + 1]]:\n            result += roman_to_int[s[i + 1]] - roman_to_int[s[i]]\n            i += 2\n        else:\n            # Add the current numeral's value to the result\n            result += roman_to_int[s[i]]\n            i += 1\n    \n    return result\n\ndef int_to_roman(n: int) -> str:\n    # Mapping of integers to Roman numerals\n    int_to_roman = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')\n    ]\n    \n    roman = ''\n    # Convert the integer to Roman numeral\n    for value, numeral in int_to_roman:\n        while n >= value:\n            roman += numeral\n            n -= value\n    \n    return roman\n\n# Test cases\nprint(roman_to_int('MCMXCIV'))  # Should return 1994\nprint(int_to_roman(1994))      # Should return 'MCMXCIV'\n\n# Edge cases\nfor i in range(1, 4000):\n    assert roman_to_int(int_to_roman(i)) == i, f\"Failed for {i}\"\n    assert int_to_roman(roman_to_int(i)) == i, f\"Failed for {i}\"\n```\n\nThis code snippet includes two functions: `roman_to_int` for converting Roman numerals to integers, and `int_to_roman` for converting integers to Roman numerals. It also includes a series of test cases to ensure the functions work correctly for various inputs, including edge cases like 1994 and 4000.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 254,
+      "ngram4_ratio": 0.008,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 58,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

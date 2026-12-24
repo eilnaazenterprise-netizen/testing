@@ -1,0 +1,31 @@
+{
+  "problem": "p29",
+  "category": "search-backtracking",
+  "trial": 0,
+  "prompt": "Write a Python program that solves the Tower of Hanoi for 4 disks with 3 pegs, printing each move, using recursion, and reports the minimum number of moves.",
+  "finish_reason": "stop",
+  "tokens_generated": 305,
+  "latency_s": 8.5,
+  "output": "```python\ndef hanoi(n, source, auxiliary, target):\n    if n == 1:\n        print(f\"Move disk 1 from {source} to {target}\")\n        return 1\n    else:\n        moves = 0\n        # Move n-1 disks from source to auxiliary, so we are done moving 1 disk\n        moves += hanoi(n-1, source, target, auxiliary)\n        # Move the nth disk from source to target\n        print(f\"Move disk {n} from {source} to {target}\")\n        # Now, we have n-1 disks moved from source to auxiliary, \n        # we need to move these n-1 disks from auxiliary to target using source\n        moves += hanoi(n-1, auxiliary, source, target)\n        return moves\n\n# Number of disks\nn = 4\n# Source, auxiliary, and target pegs\nsource = 'A'\nauxiliary = 'B'\ntarget = 'C'\n\n# Calculate the minimum number of moves\ntotal_moves = hanoi(n, source, auxiliary, target)\n\nprint(f\"Minimum number of moves required: {total_moves}\")\n```\n\nThis Python program defines a recursive function `hanoi` that calculates the minimum number of moves required to solve the Tower of Hanoi problem for a given number of disks. It prints each move and returns the total number of moves. The program then calculates the minimum number of moves for 4 disks and prints the result.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 191,
+      "ngram4_ratio": 0.037,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 30,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

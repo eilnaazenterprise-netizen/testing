@@ -1,0 +1,31 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 378,
+  "latency_s": 10.1,
+  "output": "Here is a Python script that reads a text file, filters out words shorter than 3 characters, counts the frequency of each word, and then prints the 10 most frequent words along with their counts.\n\n```python\nimport re\n\ndef count_words(filename):\n    # Open the file and read its contents\n    with open(filename, 'r') as file:\n        text = file.read()\n\n    # Use regular expression to find all words in the text\n    words = re.findall(r'\\b\\w+\\b', text)\n\n    # Filter out words shorter than 3 characters\n    filtered_words = [word for word in words if len(word) >= 3]\n\n    # Count the frequency of each word\n    word_counts = {}\n    for word in filtered_words:\n        if word in word_counts:\n            word_counts[word] += 1\n        else:\n            word_counts[word] = 1\n\n    # Sort the words by frequency in descending order\n    sorted_word_counts = sorted(word_counts.items(), key=lambda x: x[1], reverse=True)\n\n    # Print the 10 most frequent words\n    for word, count in sorted_word_counts[:10]:\n        print(f\"{word}: {count}\")\n\n# Example usage\ncount_words('example.txt')\n```\n\nIn this script, we first open the file and read its contents. We then use a regular expression to find all words in the text. We filter out any words that are shorter than 3 characters. We then count the frequency of each word and sort the words by frequency in descending order. Finally, we print the 10 most frequent words and their counts.\n\nYou can replace `'example.txt'` with the name of your text file. The script will read the file, count the words, and print the 10 most frequent words along with their counts.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 245,
+      "ngram4_ratio": 0.107,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 38,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

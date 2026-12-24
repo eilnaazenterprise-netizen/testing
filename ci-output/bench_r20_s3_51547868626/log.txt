@@ -1,0 +1,45 @@
+round=20 phase=post shard=3/5 problems=['p04', 'p09', 'p14', 'p19', 'p24', 'p29', 'p34', 'p39', 'p44', 'p49'] trials=3
+applied edits: head L6H11 x0.4; head L6H7 x0.4; head L19H11 x0.4; head L1H4 x0.4; head L6H2 x0.4; head L22H10 x0.4; head L2H3 x0.4; head L19H1 x0.4; head L13H4 x0.4; head L23H4 x0.4; head L22H8 x0.4; head L12H8 x0.4; head L27H2 x0.4; head L20H3 x0.7; head L23H11 x0.7; head L11H2 x0.7; head L21H3 x0.4; head L25H10 x0.4; head L19H7 x0.4; head L8H3 ZEROED; head L4H8 ZEROED; head L7H1 ZEROED; head L17H1 ZEROED; head L6H1 ZEROED; head L6H3 ZEROED; head L6H9 ZEROED; head L5H11 ZEROED; head L14H3 ZEROED; head L22H7 ZEROED; head L22H9 ZEROED; head L23H0 ZEROED; head L19H3 ZEROED; tied_embeddings=True
+edited model ready: /home/runner/work/testing/testing/bench_build/edited-q4_k_m.gguf
+  [post] p04 trial 0: sev=none types=[] tokens=463 12.7s
+  [post] p04 trial 1: sev=none types=[] tokens=383 9.8s
+  [post] p04 trial 2: sev=none types=[] tokens=355 9.4s
+  [post] p09 trial 0: sev=none types=[] tokens=468 13.2s
+  [post] p09 trial 1: sev=none types=[] tokens=422 11.9s
+  [post] p09 trial 2: sev=none types=[] tokens=413 10.8s
+  [post] p14 trial 0: sev=none types=[] tokens=578 15.9s
+  [post] p14 trial 1: sev=none types=[] tokens=574 15.3s
+  [post] p14 trial 2: sev=none types=[] tokens=606 16.3s
+  [post] p19 trial 0: sev=none types=[] tokens=487 13.2s
+  [post] p19 trial 1: sev=runaway types=['char_repeat', 'hit_max_tokens', 'RUNAWAY'] tokens=2048 62.8s
+  [post] p19 trial 2: sev=none types=[] tokens=312 8.4s
+  [post] p24 trial 0: sev=none types=[] tokens=366 10.4s
+  [post] p24 trial 1: sev=none types=[] tokens=417 11.0s
+  [post] p24 trial 2: sev=none types=[] tokens=367 9.7s
+  [post] p29 trial 0: sev=none types=[] tokens=305 8.5s
+  [post] p29 trial 1: sev=none types=[] tokens=579 15.8s
+  [post] p29 trial 2: sev=none types=[] tokens=617 16.7s
+  [post] p34 trial 0: sev=none types=[] tokens=326 9.0s
+  [post] p34 trial 1: sev=none types=[] tokens=251 6.7s
+  [post] p34 trial 2: sev=none types=[] tokens=289 7.6s
+  [post] p39 trial 0: sev=none types=[] tokens=289 8.0s
+  [post] p39 trial 1: sev=none types=[] tokens=370 10.0s
+  [post] p39 trial 2: sev=none types=[] tokens=378 10.1s
+  [post] p44 trial 0: sev=none types=[] tokens=312 9.1s
+  [post] p44 trial 1: sev=none types=[] tokens=236 6.5s
+  [post] p44 trial 2: sev=none types=[] tokens=284 7.7s
+  [post] p49 trial 0: sev=none types=[] tokens=307 9.0s
+  [post] p49 trial 1: sev=none types=[] tokens=262 6.9s
+  [post] p49 trial 2: sev=none types=[] tokens=357 10.1s
+[post] looped trials: 1/30
+attributing loops for: ['p19'] (weights=/home/runner/.cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-1.5B-Instruct/snapshots/2e1fd397ee46e1388853d2af2c993145b0f1098a)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:32,  3.64it/s]Loading weights:  40%|###9      | 135/338 [00:00<00:00, 456.65it/s]Loading weights:  63%|######3   | 213/338 [00:00<00:00, 498.07it/s]Loading weights:  83%|########3 | 281/338 [00:00<00:00, 443.84it/s]Loading weights: 100%|#########9| 337/338 [00:00<00:00, 428.92it/s]Loading weights: 100%|##########| 338/338 [00:00<00:00, 401.96it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/home/runner/work/testing/testing/bench/run.py:579: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  n = float(w[:, h * hd:(h + 1) * hd].norm())
+  attr p19: ok source=greedy best_layer=0 top_head=[6.0194, 0.5542, 16, 1]
+proposed plan: [[16, 1, 0.5], [26, 6, 0.5], [15, 2, 0.5], [27, 1, 0.5], [26, 8, 0.5], [16, 4, 0.5], [10, 10, 0.5], [0, 1, 0.5], [8, 6, 0.75], [13, 7, 0.75], [1, 8, 0.75], [21, 9, 0.75]]

@@ -1,0 +1,31 @@
+{
+  "problem": "p49",
+  "category": "recursive-output",
+  "trial": 2,
+  "prompt": "Write a Python program that builds a binary tree of depth 6 with level-order values 1..63, then prints a pre-order traversal where every node line is indented by its depth and formatted as '<depth>: <value>'. Print all 63 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 357,
+  "latency_s": 10.1,
+  "output": "Here is a Python program that builds a binary tree of depth 6 with level-order values from 1 to 63, then prints a pre-order traversal of the tree with each node indented by its depth.\n\n```python\nclass Node:\n    def __init__(self, value):\n        self.value = value\n        self.left = None\n        self.right = None\n\ndef build_tree(level, values):\n    if level == 0:\n        return None\n    root = Node(values[level])\n    root.left = build_tree(level - 1, values[:2 ** level])\n    root.right = build_tree(level - 1, values[2 ** level:])\n    return root\n\ndef print_tree(node, depth):\n    if node is None:\n        return\n    print(f\"{depth}: {node.value}\")\n    print_tree(node.left, depth + 1)\n    print_tree(node.right, depth + 1)\n\nvalues = list(range(1, 65))\nroot = build_tree(5, values)\nprint_tree(root, 0)\n```\n\nThis program first builds the binary tree using a recursive function `build_tree`. The function takes the current level and the list of values for that level. It creates a new node with the value from the list and recursively builds the left and right subtrees.\n\nThe `print_tree` function is used to print the tree in pre-order traversal. It takes the current node and the current depth. It first prints the current node's value, then recursively prints the left subtree, and finally prints the right subtree.\n\nThe `build_tree` function is called with the root node and the list of values, and the `print_tree` function is called with the root node and the initial depth of 0.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 224,
+      "ngram4_ratio": 0.036,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 34,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

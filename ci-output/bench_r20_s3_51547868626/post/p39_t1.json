@@ -1,0 +1,31 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 370,
+  "latency_s": 10.0,
+  "output": "Here is a Python script that reads a text file, filters out words shorter than 3 characters, counts the frequency of each word, and then prints the 10 most frequent words along with their counts.\n\n```python\nimport re\n\ndef count_words(filename):\n    # Open the file and read its contents\n    with open(filename, 'r') as file:\n        text = file.read()\n\n    # Use regular expression to find all words\n    words = re.findall(r'\\b\\w+\\b', text)\n\n    # Filter out words shorter than 3 characters\n    words = [word for word in words if len(word) >= 3]\n\n    # Count the frequency of each word\n    word_count = {}\n    for word in words:\n        if word in word_count:\n            word_count[word] += 1\n        else:\n            word_count[word] = 1\n\n    # Sort the words by frequency in descending order\n    sorted_words = sorted(word_count.items(), key=lambda x: x[1], reverse=True)\n\n    # Print the top 10 most frequent words\n    for word, count in sorted_words[:10]:\n        print(f\"{word}: {count}\")\n\n# Example usage\ncount_words('example.txt')\n```\n\nIn this script, `count_words` is a function that takes a filename as an argument. It reads the file, extracts words using a regular expression, filters out words shorter than 3 characters, counts the frequency of each word, sorts the words by frequency in descending order, and prints the top 10 words along with their counts.\n\nYou can replace `'example.txt'` with the path to your actual text file. The script will output the 10 most frequent words in the file, excluding any words that are less than 3 characters long.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 237,
+      "ngram4_ratio": 0.09,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 38,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
