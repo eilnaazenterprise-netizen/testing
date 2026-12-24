@@ -1,0 +1,31 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 310,
+  "latency_s": 13.3,
+  "output": "Here is a Python script that reads a text file and prints the 10 most frequent words, excluding words shorter than 3 characters:\n\n```python\nimport re\nfrom collections import Counter\n\ndef count_words(file_path):\n    # Open the file and read its contents\n    with open(file_path, 'r') as file:\n        text = file.read()\n\n    # Remove punctuation and convert to lowercase\n    text = re.sub(r'[^\\w\\s]', '', text).lower()\n\n    # Split the text into words\n    words = text.split()\n\n    # Count the frequency of each word\n    word_counts = Counter(words)\n\n    # Filter out words with less than 3 characters\n    filtered_word_counts = {word: count for word, count in word_counts.items() if len(word) >= 3}\n\n    # Get the 10 most common words\n    top_10_words = filtered_word_counts.most_common(10)\n\n    # Print the results\n    for word, count in top_10_words:\n        print(f\"{word}: {count}\")\n\n# Example usage\ncount_words('example.txt')\n```\n\nIn this script, we use the `re` module to remove punctuation from the text and the `collections.Counter` class to count the frequency of each word. We then filter out words that are less than 3 characters long. Finally, we print the 10 most common words and their counts.\n\nYou can replace `'example.txt'` with the path to your text file.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 186,
+      "ngram4_ratio": 0.027,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 37,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
