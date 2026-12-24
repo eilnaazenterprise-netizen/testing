@@ -1,0 +1,201 @@
+{
+  "applied": [
+    "head L6H11 x0.4",
+    "head L6H7 x0.4",
+    "head L19H11 x0.4",
+    "head L1H4 x0.4",
+    "head L6H2 x0.4",
+    "head L22H10 x0.4",
+    "head L2H3 x0.4",
+    "head L19H1 x0.4",
+    "head L13H4 x0.4",
+    "head L23H4 x0.4",
+    "head L22H8 x0.4",
+    "head L12H8 x0.4",
+    "head L27H2 x0.4",
+    "head L20H3 x0.7",
+    "head L23H11 x0.7",
+    "head L11H2 x0.7",
+    "head L21H3 x0.4",
+    "head L25H10 x0.4",
+    "head L4H9 x0.4",
+    "head L8H3 ZEROED",
+    "head L4H8 ZEROED",
+    "head L7H1 ZEROED",
+    "head L17H1 ZEROED",
+    "head L6H1 ZEROED",
+    "head L6H3 ZEROED",
+    "head L6H9 ZEROED",
+    "head L5H11 ZEROED",
+    "head L14H3 ZEROED",
+    "head L22H7 ZEROED",
+    "head L22H9 ZEROED",
+    "head L23H0 ZEROED",
+    "head L19H3 ZEROED",
+    "layer 24 mlp x0.8",
+    "tied_embeddings=True"
+  ],
+  "plan": {
+    "version": 20,
+    "rationale": "v18 CONFIRMED twice (r22=r23: 8/150, 7R+1B, parses 93.7%, finish 142 - best config). Round24 = v18 with layer24 MLP strengthened 0.9->0.8 (single parameter on the mechanism that fixed p15), targeting the p43+p45 block (4 of 8 loops, both anchored on layer24 attention hubs that cannot be touched head-side).",
+    "head_zero": [
+      [
+        8,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        22,
+        7
+      ],
+      [
+        22,
+        9
+      ],
+      [
+        23,
+        0
+      ],
+      [
+        19,
+        3
+      ]
+    ],
+    "head_damp": [
+      [
+        6,
+        11,
+        0.4
+      ],
+      [
+        6,
+        7,
+        0.4
+      ],
+      [
+        19,
+        11,
+        0.4
+      ],
+      [
+        1,
+        4,
+        0.4
+      ],
+      [
+        6,
+        2,
+        0.4
+      ],
+      [
+        22,
+        10,
+        0.4
+      ],
+      [
+        2,
+        3,
+        0.4
+      ],
+      [
+        19,
+        1,
+        0.4
+      ],
+      [
+        13,
+        4,
+        0.4
+      ],
+      [
+        23,
+        4,
+        0.4
+      ],
+      [
+        22,
+        8,
+        0.4
+      ],
+      [
+        12,
+        8,
+        0.4
+      ],
+      [
+        27,
+        2,
+        0.4
+      ],
+      [
+        20,
+        3,
+        0.7
+      ],
+      [
+        23,
+        11,
+        0.7
+      ],
+      [
+        11,
+        2,
+        0.7
+      ],
+      [
+        21,
+        3,
+        0.4
+      ],
+      [
+        25,
+        10,
+        0.4
+      ],
+      [
+        4,
+        9,
+        0.4
+      ]
+    ],
+    "layer_damp": [
+      [
+        24,
+        1.0,
+        0.8
+      ]
+    ],
+    "lm_head_damp": []
+  }
+}

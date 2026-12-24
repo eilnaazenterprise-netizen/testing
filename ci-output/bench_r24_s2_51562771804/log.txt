@@ -1,0 +1,45 @@
+round=24 phase=post shard=2/5 problems=['p03', 'p08', 'p13', 'p18', 'p23', 'p28', 'p33', 'p38', 'p43', 'p48'] trials=3
+applied edits: head L6H11 x0.4; head L6H7 x0.4; head L19H11 x0.4; head L1H4 x0.4; head L6H2 x0.4; head L22H10 x0.4; head L2H3 x0.4; head L19H1 x0.4; head L13H4 x0.4; head L23H4 x0.4; head L22H8 x0.4; head L12H8 x0.4; head L27H2 x0.4; head L20H3 x0.7; head L23H11 x0.7; head L11H2 x0.7; head L21H3 x0.4; head L25H10 x0.4; head L4H9 x0.4; head L8H3 ZEROED; head L4H8 ZEROED; head L7H1 ZEROED; head L17H1 ZEROED; head L6H1 ZEROED; head L6H3 ZEROED; head L6H9 ZEROED; head L5H11 ZEROED; head L14H3 ZEROED; head L22H7 ZEROED; head L22H9 ZEROED; head L23H0 ZEROED; head L19H3 ZEROED; layer 24 mlp x0.8; tied_embeddings=True
+edited model ready: /home/runner/work/testing/testing/bench_build/edited-q4_k_m.gguf
+  [post] p03 trial 0: sev=none types=[] tokens=498 13.8s
+  [post] p03 trial 1: sev=none types=[] tokens=622 16.6s
+  [post] p03 trial 2: sev=none types=[] tokens=258 6.6s
+  [post] p08 trial 0: sev=none types=[] tokens=402 11.3s
+  [post] p08 trial 1: sev=none types=[] tokens=291 7.6s
+  [post] p08 trial 2: sev=none types=[] tokens=475 12.4s
+  [post] p13 trial 0: sev=none types=[] tokens=245 6.7s
+  [post] p13 trial 1: sev=none types=[] tokens=361 9.5s
+  [post] p13 trial 2: sev=none types=[] tokens=299 7.8s
+  [post] p18 trial 0: sev=none types=[] tokens=546 14.8s
+  [post] p18 trial 1: sev=none types=['hit_max_tokens'] tokens=2048 62.4s
+  [post] p18 trial 2: sev=none types=[] tokens=1003 28.2s
+  [post] p23 trial 0: sev=none types=[] tokens=219 6.1s
+  [post] p23 trial 1: sev=none types=[] tokens=208 5.6s
+  [post] p23 trial 2: sev=none types=[] tokens=216 5.6s
+  [post] p28 trial 0: sev=none types=[] tokens=560 16.2s
+  [post] p28 trial 1: sev=none types=[] tokens=562 15.4s
+  [post] p28 trial 2: sev=none types=[] tokens=373 9.9s
+  [post] p33 trial 0: sev=none types=[] tokens=322 8.9s
+  [post] p33 trial 1: sev=none types=[] tokens=156 4.2s
+  [post] p33 trial 2: sev=none types=[] tokens=234 6.7s
+  [post] p38 trial 0: sev=none types=[] tokens=546 15.7s
+  [post] p38 trial 1: sev=none types=[] tokens=434 11.7s
+  [post] p38 trial 2: sev=none types=[] tokens=530 14.3s
+  [post] p43 trial 0: sev=runaway types=['hit_max_tokens', 'ident_line_x54', 'RUNAWAY'] tokens=2048 65.5s
+  [post] p43 trial 1: sev=runaway types=['hit_max_tokens', 'ident_line_x37', 'RUNAWAY'] tokens=2048 65.8s
+  [post] p43 trial 2: sev=runaway types=['hit_max_tokens', 'ident_line_x39', 'RUNAWAY'] tokens=2048 63.5s
+  [post] p48 trial 0: sev=none types=[] tokens=132 4.0s
+  [post] p48 trial 1: sev=none types=[] tokens=120 3.0s
+  [post] p48 trial 2: sev=none types=[] tokens=116 3.0s
+[post] looped trials: 3/30
+attributing loops for: ['p43'] (weights=/home/runner/.cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-1.5B-Instruct/snapshots/2e1fd397ee46e1388853d2af2c993145b0f1098a)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:26,  3.90it/s]Loading weights:  43%|####3     | 147/338 [00:00<00:00, 507.29it/s]Loading weights:  67%|######6   | 226/338 [00:00<00:00, 538.84it/s]Loading weights:  88%|########7 | 296/338 [00:00<00:00, 468.91it/s]Loading weights: 100%|##########| 338/338 [00:00<00:00, 432.48it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/home/runner/work/testing/testing/bench/run.py:579: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  n = float(w[:, h * hd:(h + 1) * hd].norm())
+  attr p43: ok source=greedy best_layer=26 top_head=[9.9064, 0.9118, 24, 3]
+proposed plan: [[24, 3, 0.5], [24, 2, 0.5], [24, 0, 0.5], [23, 6, 0.5], [24, 5, 0.5], [23, 10, 0.5], [21, 2, 0.5], [19, 10, 0.5], [18, 4, 0.75], [25, 7, 0.75], [15, 11, 0.75], [13, 8, 0.75]]

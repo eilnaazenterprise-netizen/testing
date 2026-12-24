@@ -1,0 +1,31 @@
+{
+  "problem": "p08",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python function binary_search(sorted_list, target) that returns the index of target or -1. Include an iterative version and a small demo.",
+  "finish_reason": "stop",
+  "tokens_generated": 402,
+  "latency_s": 11.3,
+  "output": "Here's a Python function that implements both an iterative and recursive binary search algorithm. The iterative version uses a while loop, while the recursive version uses a helper function.\n\n```python\ndef binary_search_iterative(sorted_list, target):\n    low, high = 0, len(sorted_list) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if sorted_list[mid] == target:\n            return mid\n        elif sorted_list[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n\ndef binary_search_recursive(sorted_list, target, low, high):\n    if low > high:\n        return -1\n    mid = (low + high) // 2\n    if sorted_list[mid] == target:\n        return mid\n    elif sorted_list[mid] < target:\n        return binary_search_recursive(sorted_list, target, mid + 1, high)\n    else:\n        return binary_search_recursive(sorted_list, target, low, mid - 1)\n\n# Small demo\nsorted_list = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19]\nprint(\"Iterative search:\", binary_search_iterative(sorted_list, 11))  # Output: 5\nprint(\"Recursive search:\", binary_search_recursive(sorted_list, 11))  # Output: 5\n```\n\nIn this code:\n- `binary_search_iterative` uses a while loop to find the target in the list.\n- `binary_search_recursive` is a helper function that performs the recursive binary search.\n- The `sorted_list` is a list of integers in ascending order.\n- The `target` is the value we are searching for in the list.\n- The function returns the index of the target if it is found, otherwise it returns -1.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 216,
+      "ngram4_ratio": 0.075,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 38,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

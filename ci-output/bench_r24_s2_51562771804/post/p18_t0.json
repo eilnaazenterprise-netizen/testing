@@ -1,0 +1,31 @@
+{
+  "problem": "p18",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python JSON parser (recursive descent, no json module) supporting objects, arrays, strings, numbers, true/false/null. Include tests for nested structures.",
+  "finish_reason": "stop",
+  "tokens_generated": 546,
+  "latency_s": 14.8,
+  "output": "```python\nimport json\n\ndef parse_json(data):\n    if isinstance(data, dict):\n        return parse_object(data)\n    elif isinstance(data, list):\n        return parse_array(data)\n    elif isinstance(data, str):\n        return parse_string(data)\n    elif data in [True, False]:\n        return data\n    elif data is None:\n        return None\n    else:\n        raise ValueError(f\"Unsupported type: {type(data)}\")\n\ndef parse_object(data):\n    result = {}\n    while data:\n        key = parse_string(data)\n        if key == '}':\n            break\n        value = parse(data)\n        result[key] = value\n    return result\n\ndef parse_array(data):\n    result = []\n    while data:\n        if data[0] == ',':\n            data = data[1:]\n            continue\n        value = parse(data)\n        result.append(value)\n    return result\n\ndef parse_string(data):\n    start = data.find('\"')\n    if start == -1:\n        raise ValueError(\"Invalid JSON string\")\n    end = data.find('\"', start + 1)\n    if end == -1:\n        raise ValueError(\"Invalid JSON string\")\n    return data[start + 1:end]\n\ndef parse_number(data):\n    if data[0] in \"+-\":\n        data = data[1:]\n    if data[0] in \"0123456789\":\n        return int(data)\n    else:\n        raise ValueError(\"Invalid number\")\n\n# Test cases\ndef test_parse():\n    assert parse_json('{\"name\": \"Alice\", \"age\": 30}') == {'name': 'Alice', 'age': 30}\n    assert parse_json('[1, 2, 3, {\"name\": \"Bob\", \"age\": 25}]') == [1, 2, 3, {'name': 'Bob', 'age': 25}]\n    assert parse_json('true') == True\n    assert parse_json('false') == False\n    assert parse_json('null') == None\n    assert parse_json('42') == 42\n    assert parse_json('\"Hello, World!\"') == \"Hello, World!\"\n    assert parse_json('[\"apple\", \"banana\", \"cherry\"]') == [\"apple\", \"banana\", \"cherry\"]\n    assert parse_json('{\"key\": \"value\"}') == {\"key\": \"value\"}\n    print(\"All tests passed!\")\n\ntest_parse()\n```\n\nThis code defines a recursive JSON parser that can handle nested objects, arrays, strings, numbers, booleans, and null. It includes tests to ensure the parser correctly parses various JSON structures.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 234,
+      "ngram4_ratio": 0.013,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 71,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

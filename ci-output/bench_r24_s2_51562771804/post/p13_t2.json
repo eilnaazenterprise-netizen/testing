@@ -1,0 +1,31 @@
+{
+  "problem": "p13",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function that checks whether parentheses, brackets and braces in an input string are correctly balanced, e.g. '()[]{}' true, '([)]' false. Include an error position return.",
+  "finish_reason": "stop",
+  "tokens_generated": 299,
+  "latency_s": 7.8,
+  "output": "```python\ndef is_balanced(s):\n    stack = []\n    mapping = {')': '(', ']': '[', '}': '{'}\n    \n    for char in s:\n        if char in mapping.values():\n            stack.append(char)\n        elif char in mapping:\n            if not stack or mapping[char] != stack.pop():\n                return False, s.index(char)\n    \n    return len(stack) == 0, None\n\n# Test cases\nprint(is_balanced(\"()\"))  # True\nprint(is_balanced(\"([)]\"))  # False, error position is 2\nprint(is_balanced(\"([])\"))  # True\nprint(is_balanced(\"([)]\"))  # False, error position is 2\n```\n\nIn this solution, the function `is_balanced` takes a string `s` as input and returns a tuple. The first element of the tuple is a boolean indicating whether the string is balanced, and the second element is the index of the first unmatched character if the string is not balanced. The function uses a stack to keep track of opening brackets. When it encounters a closing bracket, it checks if the stack is empty or if the top of the stack does not match the corresponding opening bracket. If either condition is true, it returns `False` and the index of the unmatched character. If the stack is empty at the end of the string, it means all brackets are balanced, and the function returns `(True, None)`.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 191,
+      "ngram4_ratio": 0.043,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 22,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
