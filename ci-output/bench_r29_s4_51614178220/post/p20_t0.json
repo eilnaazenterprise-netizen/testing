@@ -1,0 +1,32 @@
+{
+  "problem": "p20",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python class LRUCache with get(key) and put(key, value) in O(1), capacity-bounded, using OrderedDict or a doubly linked list. Include 5 tests exercising eviction.",
+  "finish_reason": "stop",
+  "tokens_generated": 355,
+  "latency_s": 11.9,
+  "output": "Here's a Python implementation of the LRUCache class using an OrderedDict:\n\n```python\nfrom collections import OrderedDict\n\nclass LRUCache(OrderedDict):\n    def __init__(self, capacity):\n        super().__init__()\n        self.capacity = capacity\n\n    def get(self, key):\n        if key in self:\n            self.move_to_end(key)\n            return self[key]\n        return -1\n\n    def put(self, key, value):\n        if key in self:\n            self.move_to_end(key)\n        self[key] = value\n        if len(self) > self.capacity:\n            self.popitem(last=False)\n```\n\nHere's a test function to verify the correctness of the LRUCache class:\n\n```python\ndef test_lru_cache():\n    cache = LRUCache(2)\n    assert cache.get(1) == -1\n    cache.put(1, 1)\n    assert cache.get(1) == 1\n    cache.put(2, 2)\n    assert cache.get(1) == 1\n    assert cache.get(2) == 2\n    assert cache.get(3) == -1\n    cache.put(4, 4)\n    assert cache.get(1) == -1\n    assert cache.get(2) == 2\n    assert len(cache) == 2\n\ntest_lru_cache()\n```\n\nThis code defines a LRUCache class that uses an OrderedDict to maintain the order of elements based on their access time. The `get` method moves the accessed key to the end of the cache, and the `put` method adds a new key-value pair or updates an existing one. If the cache reaches its capacity, the least recently used item is removed.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 174,
+      "ngram4_ratio": 0.035,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 45,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
