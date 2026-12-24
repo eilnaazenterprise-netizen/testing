@@ -1,0 +1,31 @@
+{
+  "problem": "p17",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+  "finish_reason": "stop",
+  "tokens_generated": 409,
+  "latency_s": 15.2,
+  "output": "```python\nimport re\n\ndef markdown_to_html_table(markdown_table):\n    # Split the markdown table into rows\n    rows = markdown_table.split('\\n')\n    \n    # Extract the header row\n    header = rows[0].strip('|').split('|')\n    \n    # Create the HTML table structure\n    html_table = '<table>\\n'\n    html_table += '<thead>\\n'\n    \n    # Create the header row with <th> tags\n    for cell in header:\n        html_table += f'  <th>{cell.strip()}</th>\\n'\n    \n    html_table += '</thead>\\n'\n    \n    # Create the body of the table\n    html_table += '<tbody>\\n'\n    \n    # Iterate over the remaining rows\n    for row in rows[1:]:\n        # Split the row into cells\n        cells = row.strip('|').split('|')\n        \n        # Create a row with <td> tags\n        html_table += '  <tr>\\n'\n        for cell in cells:\n            # Escape HTML special characters and wrap in <td> tags\n            escaped_cell = re.escape(cell.strip())\n            html_table += f'    <td>{escaped_cell}</td>\\n'\n        html_table += '  </tr>\\n'\n    \n    html_table += '</tbody>\\n'\n    \n    # Close the table\n    html_table += '</table>\\n'\n    \n    return html_table\n\n# Example usage\nmarkdown_table = \"\"\"\n| Name  | Age  | City  |\n|------|-----|-------|\n| Alice| 30  | New York|\n| Bob   | 25  | Los Angeles|\n\"\"\"\n\nhtml_output = markdown_to_html_table(markdown_table)\nprint(html_output)\n```\n\nThis Python function `markdown_to_html_table` takes a string representing a Markdown table and converts it into an HTML table. It handles the conversion of Markdown table syntax to HTML, including escaping special characters and creating the necessary HTML tags for the table structure.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 206,
+      "ngram4_ratio": 0.005,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 56,
+      "max_identical_line_count": 14,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

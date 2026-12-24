@@ -1,0 +1,31 @@
+{
+  "problem": "p07",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python implementation of the Sieve of Eratosthenes that returns all primes below 200.",
+  "finish_reason": "stop",
+  "tokens_generated": 409,
+  "latency_s": 15.3,
+  "output": "```python\ndef sieve_of_eratosthenes(limit):\n    # Initialize a boolean array to mark numbers as prime\n    is_prime = [True] * limit\n    p = 2\n    while (p * p < limit):\n        if (is_prime[p] == True):\n            for i in range(p * p, limit, p):\n                is_prime[i] = False\n        p += 1\n    \n    # Collect all prime numbers\n    primes = []\n    for p in range(2, limit):\n        if is_prime[p]:\n            primes.append(p)\n    \n    return primes\n\n# Example usage\nprimes_below_200 = sieve_of_eratosthenes(200)\nprint(primes_below_200)\n```\n\n### Explanation:\n1. **Initialization**:\n   - We create a boolean array `is_prime` of size `limit` (in this case, 200) and initialize all entries to `True`. This array will be used to keep track of which numbers are prime.\n   - We start with the first prime number, which is 2.\n\n2. **Sieve Algorithm**:\n   - We iterate through the array starting from the first prime number (2).\n   - For each prime number `p`, we mark all its multiples starting from `p * p` as non-prime by setting their corresponding entries in the `is_prime` array to `False`.\n   - We increment `p` to the next number and repeat the process until we have processed all numbers up to the square root of the limit.\n\n3. **Collect Primes**:\n   - After the sieve, we collect all the numbers that remain marked as `True` in the `is_prime` array. These are the prime numbers.\n\n4. **Return Result**:\n   - Finally, we return the list of prime numbers.\n\nThis implementation efficiently finds all prime numbers less than the given limit using the Sieve of Eratosthenes algorithm.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 246,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 41,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
