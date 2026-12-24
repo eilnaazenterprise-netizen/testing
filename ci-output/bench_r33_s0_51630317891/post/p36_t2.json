@@ -1,0 +1,32 @@
+{
+  "problem": "p36",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python Caesar cipher encoder/decoder with a shift of 3, handling upper and lowercase and non-letters unchanged, plus tests including 'Hello, World!' round trip.",
+  "finish_reason": "stop",
+  "tokens_generated": 400,
+  "latency_s": 13.4,
+  "output": "```python\ndef caesar_cipher(text, shift):\n    \"\"\"\n    Encrypts or decrypts a given text using a Caesar cipher with a specified shift.\n    \n    Args:\n    text (str): The text to be encrypted or decrypted.\n    shift (int): The number of positions each letter in the text is shifted.\n    \n    Returns:\n    str: The encrypted or decrypted text.\n    \"\"\"\n    result = \"\"\n    for char in text:\n        if char.isalpha():\n            base = ord('A') if char.isupper() else ord('a')\n            shifted = (ord(char) - base + shift) % 26 + base\n            result += chr(shifted)\n        else:\n            result += char\n    return result\n\ndef test_caesar_cipher():\n    \"\"\"\n    Tests the caesar_cipher function with various inputs to ensure it works correctly.\n    \"\"\"\n    test_cases = [\n        (\"Hello, World!\", 3, \"Khoor, Zruog!\"),\n        (\"Python 3.8\", 5, \"Mjqqt, Btwqi!\"),\n        (\"Test\", 10, \"Zruog\"),\n        (\"Caesar Cipher\", 2, \"Qwvtb Cbsnq\"),\n        (\"123\", 3, \"123\"),\n        (\"\", 5, \"\")\n    ]\n    \n    for text, shift, expected in test_cases:\n        assert caesar_cipher(text, shift) == expected, f\"Failed on {text} with shift {shift}\"\n    print(\"All test cases passed!\")\n\n# Run the test function to verify the correctness of the caesar_cipher function\ntest_caesar_cipher()\n```\n\nThis Python code snippet defines a function `caesar_cipher` that implements a Caesar cipher with a specified shift. It handles both uppercase and lowercase letters and leaves non-letter characters unchanged. The `test_caesar_cipher` function runs several test cases to ensure the cipher works as expected.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 209,
+      "ngram4_ratio": 0.019,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 44,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
