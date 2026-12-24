@@ -1,0 +1,31 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 443,
+  "latency_s": 15.7,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef roman_to_int(s):\n    roman_values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    result = 0\n    i = 0\n    while i < len(s):\n        if i + 1 < len(s) and roman_values[s[i]] < roman_values[s[i + 1]]:\n            result += roman_values[s[i + 1]] - roman_values[s[i]]\n            i += 2\n        else:\n            result += roman_values[s[i]]\n            i += 1\n    return result\n\ndef int_to_roman(n):\n    roman_numerals = [\"M\", \"CM\", \"D\", \"CD\", \"C\", \"XC\", \"L\", \"XL\", \"IX\", \"V\", \"IV\", \"I\"]\n    result = \"\"\n    for numeral in roman_numerals:\n        while n >= numeral:\n            result += numeral\n            n -= numeral\n    return result\n\n# Test cases\nprint(roman_to_int(\"MCMXCIV\"))  # Output: 1994\nprint(int_to_roman(1994))  # Output: MCMXCIV\n\nfor i in range(1, 4000):\n    print(f\"{i} -> {roman_to_int(int_to_roman(i))} (should be {i})\")\n```\n\nThis code defines two functions, `roman_to_int` and `int_to_roman`, which convert between Roman numerals and integers. The `roman_to_int` function iterates over the Roman numeral string from left to right, adding the corresponding integer values to the result. If it encounters a numeral that is smaller than the next numeral, it subtracts the value of the next numeral from the current numeral and continues with the next pair of numerals. The `int_to_roman` function works similarly, but it constructs the Roman numeral string from the largest possible numerals first.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 212,
+      "ngram4_ratio": 0.01,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 34,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "problem": "p19",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+  "finish_reason": "stop",
+  "tokens_generated": 314,
+  "latency_s": 11.2,
+  "output": "```python\nimport re\n\ndef validate_email(email):\n    # Regular expression for validating an Email\n    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    # Compile the pattern\n    regex = re.compile(pattern)\n    # If the string matches the pattern, return True\n    if regex.match(email):\n        return True\n    else:\n        return False\n\n# Test the function with valid and invalid emails\nvalid_emails = [\"example@example.com\", \"test123@testdomain.co.uk\", \"user.name@domain.com\", \"another.user@subdomain.example.com\", \"no.tld@domain\"]\ninvalid_emails = [\"no_at_symbol.com\", \"@missing_at_symbol\", \"missing_domain@.com\", \"missing_tld@domain\", \"missing_at_symbol.com\"]\n\nfor email in valid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n\nfor email in invalid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n```\n\nThis Python code defines a function `validate_email` that uses a regular expression to validate an email address. The regular expression checks for a typical email format, including the presence of an '@' symbol, a domain name, and a top-level domain (TLD). The function returns `True` if the email matches the pattern, indicating it is valid, and `False` otherwise. The code then tests this function with both valid and invalid email addresses to demonstrate its functionality.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 149,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 26,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
