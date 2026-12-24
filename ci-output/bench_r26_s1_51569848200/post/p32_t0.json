@@ -1,0 +1,31 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 535,
+  "latency_s": 14.1,
+  "output": "Here is a Python script that uses threading and a bounded queue to process a list of 12 job IDs. The script creates a pool of 4 worker threads that process jobs from the queue. When all jobs are processed, the main thread sends a sentinel value to the queue to signal the workers to stop.\n\n```python\nimport threading\nimport queue\n\n# Define a function to process a job\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n    # Simulate job processing time\n    import time\n    time.sleep(1)\n\n# Create a bounded queue with a maximum size of 12\njob_queue = queue.Queue(maxsize=12)\n\n# Define the number of worker threads\nnum_workers = 4\n\n# Define a sentinel value to signal the workers to stop\nsentinel = object()\n\n# Function to start the worker threads\ndef start_workers():\n    for _ in range(num_workers):\n        threading.Thread(target=worker).start()\n\n# Function to worker function\ndef worker():\n    while True:\n        # Get a job from the queue\n        job = job_queue.get()\n        if job is sentinel:\n            break\n        # Process the job\n        process_job(job)\n        # Signal that the job is done\n        job_queue.task_done()\n\n# Function to process a job\ndef process_job(job):\n    # Simulate job processing\n    process_job(job)\n    # Signal that the job is done\n    job_queue.task_done()\n\n# Function to add a job to the queue\ndef add_job(job):\n    job_queue.put(job)\n\n# Function to add a sentinel value to the queue\ndef add_sentinel():\n    job_queue.put(sentinel)\n\n# Add jobs to the queue\nfor i in range(12):\n    add_job(i)\n\n# Start the worker threads\nstart_workers()\n\n# Wait for all jobs to be processed\njob_queue.join()\n\n# Add a sentinel value to the queue to signal the workers to stop\nadd_sentinel()\n\n# Wait for all worker threads to finish\nfor _ in range(num_workers):\n    worker.join()\n```\n\nIn this script:\n- A bounded queue is used to manage the jobs.\n- The `start_workers` function creates and starts the worker threads.\n- The `worker` function continuously retrieves jobs from the queue, processes them, and signals that the job is done.\n- The `add_job` and `add_sentinel` functions are used to add jobs and a sentinel value to the queue, respectively.\n- The `join` method is used to wait for all jobs to be processed and for the worker threads to finish.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 354,
+      "ngram4_ratio": 0.108,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 78,
+      "max_identical_line_count": 16,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
