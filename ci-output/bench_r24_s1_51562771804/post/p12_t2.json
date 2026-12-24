@@ -1,0 +1,31 @@
+{
+  "problem": "p12",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python function length_of_longest_substring(s) that finds the longest substring without repeating characters, with O(n) complexity. Test on 'abcabcbb' and 'bbbbb'.",
+  "finish_reason": "stop",
+  "tokens_generated": 391,
+  "latency_s": 15.3,
+  "output": "```python\ndef length_of_longest_substring(s):\n    if not s:\n        return 0\n\n    start = 0\n    max_length = 0\n    char_index_map = {}\n\n    for end in range(len(s)):\n        if s[end] in char_index_map and char_index_map[s[end]] >= start:\n            start = char_index_map[s[end]] + 1\n\n        char_index_map[s[end]] = end\n        max_length = max(max_length, end - start + 1)\n\n    return max_length\n\n# Test the function\nprint(length_of_longest_substring(\"abcabcbb\"))  # Output: 3\nprint(length_of_longest_substring(\"bbbbb\"))    # Output: 1\n```\n\n### Explanation:\n1. **Initialization**:\n   - `start` is the starting index of the current substring.\n   - `max_length` keeps track of the length of the longest substring found so far.\n   - `char_index_map` is a dictionary to store the last index of each character encountered.\n\n2. **Iterate through the string**:\n   - For each character at index `end`:\n     - If the character is already in `char_index_map` and its last occurrence is within the current substring (`char_index_map[s[end]] >= start`), it means we have found a repeating character. We update `start` to the index after the last occurrence of the character.\n     - Update `char_index_map` with the current index of the character.\n     - Calculate the length of the current substring (`end - start + 1`) and update `max_length` if it's larger.\n\n3. **Return the result**:\n   - The function returns the length of the longest substring without repeating characters.\n\nThis approach ensures that we find the longest substring without repeating characters in linear time, O(n), where n is the length of the string.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 225,
+      "ngram4_ratio": 0.036,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 39,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 341,
+  "latency_s": 14.1,
+  "output": "Here is a simple Python script that evaluates Reverse Polish Notation (RPN) expressions. This script uses a stack to keep track of the operands and performs the operations in the correct order.\n\n```python\ndef evaluate_rpn(expression):\n    stack = []\n    operators = {'+': lambda x, y: x + y, '-': lambda x, y: x - y, '*': lambda x, y: x * y, '/': lambda x, y: x / y}\n\n    for token in expression.split():\n        if token in operators:\n            b, a = stack.pop(), stack.pop()\n            result = operators[token](a, b)\n            stack.append(result)\n        else:\n            stack.append(int(token))\n\n    return stack[0]\n\n# Test cases\ntest_cases = [\n    \"3 4 +\",  # 7\n    \"10 5 -\", # 5\n    \"2 3 * 4 /\", # 6\n    \"10 2 / 3 +\", # 4\n    \"1 2 3 * +\", # 9\n]\n\nfor expression, expected in test_cases:\n    result = evaluate_rpn(expression)\n    print(f\"{expression} = {result}, Expected: {expected}\")\n```\n\nThis script defines a function `evaluate_rpn` that takes a string of RPN expression and evaluates it. It uses a stack to keep track of the operands and performs the operations in the correct order. The `operators` dictionary maps each operator to a function that takes two operands and returns the result of the operation. The `test_cases` list contains several test expressions and their expected results.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 207,
+      "ngram4_ratio": 0.083,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

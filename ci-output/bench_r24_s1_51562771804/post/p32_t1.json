@@ -1,0 +1,31 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 524,
+  "latency_s": 22.9,
+  "output": "```python\nimport threading\nimport queue\nimport time\n\n# Define a worker function that processes a job\ndef worker(q):\n    while True:\n        job = q.get()\n        if job is None:\n            break\n        print(f\"Processing job {job}\")\n        time.sleep(1)  # Simulate job processing time\n        q.task_done()\n\n# Create a bounded queue with a maximum size of 10\nq = queue.Queue(maxsize=10)\n\n# Add jobs to the queue\nfor i in range(12):\n    q.put(i)\n\n# Create and start worker threads\nthreads = []\nfor _ in range(4):\n    t = threading.Thread(target=worker, args=(q,))\n    threads.append(t)\n    t.start()\n\n# Wait for all jobs to be processed\nq.join()\n\n# Send sentinel value to each thread to indicate they should stop\nfor _ in range(4):\n    q.put(None)\n\n# Wait for all threads to finish\nfor t in threads:\n    t.join()\n\nprint(\"All jobs processed\")\n```\n\n### Explanation:\n1. **Worker Function**: The `worker` function is defined to process jobs from the queue. It runs in an infinite loop, continuously retrieving jobs from the queue until it receives a sentinel value (`None`).\n\n2. **Queue**: A bounded queue (`queue.Queue`) is created with a maximum size of 10. This ensures that the queue does not grow indefinitely, which could lead to memory issues.\n\n3. **Adding Jobs**: The script adds 12 jobs (numbers from 0 to 11) to the queue.\n\n4. **Starting Threads**: Four worker threads are created and started. Each thread runs the `worker` function with the queue as an argument.\n\n5. **Joining Threads**: The main script waits for all worker threads to finish processing their jobs using `q.join()`. This ensures that the main program does not exit until all jobs are completed.\n\n6. **Sentinel Values**: After all jobs are added to the queue, sentinel values (`None`) are added to the queue to indicate that no more jobs will be added. This is done to prevent the worker threads from waiting indefinitely.\n\n7. **Final Join**: The main program waits for all worker threads to finish using a loop that joins each thread. This ensures that the program does not exit until all threads have completed their tasks.\n\nThis script demonstrates proper use of threading and queueing in Python, ensuring that the worker threads are properly managed and that the main program waits for all tasks to complete before exiting.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 364,
+      "ngram4_ratio": 0.047,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 59,
+      "max_identical_line_count": 16,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

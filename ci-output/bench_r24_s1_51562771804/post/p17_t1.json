@@ -1,0 +1,31 @@
+{
+  "problem": "p17",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+  "finish_reason": "stop",
+  "tokens_generated": 425,
+  "latency_s": 16.7,
+  "output": "```python\nimport re\n\ndef markdown_to_html(markdown_table):\n    # Split the markdown table into rows\n    rows = markdown_table.split('\\n')\n    \n    # Extract the header row\n    header = rows.pop(0)\n    \n    # Split the header into column names\n    headers = re.split(r'\\s+', header)\n    \n    # Create the HTML table structure\n    html_table = '<table>\\n'\n    html_table += '  <thead>\\n'\n    html_table += '    <tr>\\n'\n    \n    # Add header cells\n    for header in headers:\n        html_table += f'      <th>{header}</th>\\n'\n    \n    html_table += '    </tr>\\n'\n    html_table += '  </thead>\\n'\n    \n    html_table += '  <tbody>\\n'\n    \n    # Add data rows\n    for row in rows:\n        data = row.split('\\t')\n        html_table += '    <tr>\\n'\n        \n        # Escape HTML special characters in data cells\n        escaped_data = [re.escape(cell) for cell in data]\n        \n        for i, cell in enumerate(escaped_data):\n            html_table += f'      <td>{cell}</td>\\n'\n        \n        html_table += '    </tr>\\n'\n    \n    html_table += '  </tbody>\\n'\n    \n    html_table += '</table>\\n'\n    \n    return html_table\n\n# Example usage\nmarkdown_table = \"\"\"\n| Name  | Age  | City  |\n|-------|-----|-------|\n| Alice | 30  | New York|\n| Bob   | 25  | Los Angeles|\n\"\"\"\n\nhtml_output = markdown_to_html(markdown_table)\nprint(html_output)\n```\n\nThis code defines a function `markdown_to_html` that takes a string representing a Markdown table and converts it into an HTML table. It handles the conversion of Markdown syntax to HTML, including escaping special characters in the table data. The example usage demonstrates how to use the function to convert a Markdown table into HTML.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 215,
+      "ngram4_ratio": 0.028,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 59,
+      "max_identical_line_count": 17,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
