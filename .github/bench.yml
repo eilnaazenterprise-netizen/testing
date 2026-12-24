@@ -7,11 +7,11 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 33: r32 minus (2,3) - last early-layer suspect for p53 (391->321).
-# r32 already set the loop record (9/180). If p53 recovers here we have
-# few-loops + full-answers; if not, p53 = cumulative zero-set loss.
+# ROUND 34: FINAL config = exact round-32 plan (9/180 loops - project best,
+# answers 25/30) as confirmation run. (1,4) stays dropped (costs loops);
+# (2,3) restored (r33: dropping it accepts false premises).
 # ---------------------------------------------------------------------------
-round: 33
+round: 34
 phase: post
 trials: 3
 shards: 5
@@ -23,10 +23,10 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 25
-  rationale: 'ROUND 33 = r32 minus the (2,3) damp (layer 2, last early-layer suspect for the p53 arithmetic break). r32 result: loops 9/180 NEW BEST (base 14, v18 11) - dropping (1,4) helped loops - but
-    p53 still wrong (321/329). If this run answers 391: early-layer damps were the arithmetic killers, answers recover, loops hopefully stay ~9-11. If still wrong: p53 is cumulative capacity loss from the
-    zero-set, bisect ends here.'
+  version: 24
+  rationale: 'FINAL (round-32 config, version 24): 13 zeros + 18 damps (no (1,4) - it cost 2 loops for 1 p51 fact) + MLP24x0.9 + (4,9). 60-set results: loops 9/180 (BEST of everything incl. base 14), answers
+    25/30, exec 6/6, premise 3/3, format/imports/refusal/lazy all perfect. Bisects: p53 321 arithmetic = cumulative zero-set loss (NOT (1,4),(2,3),(4,9),MLP - all exonerated); (2,3) must stay (r33: dropping
+    it accepts false premises). Round34 = confirmation run.'
   head_zero:
   - - 8
     - 3
@@ -105,6 +105,9 @@ edit_plan:
     - 0.4
   - - 4
     - 9
+    - 0.4
+  - - 2
+    - 3
     - 0.4
   layer_damp:
   - - 24
