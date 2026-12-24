@@ -7,10 +7,11 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 18: EXACT round-16 plan (v13: 8/150 on the 50-set, best capability)
-# as confirmation run. v12/v14 regressions abandoned.
+# ROUND 19: plan v15 = v13 + problem-specific heads (19,8) for p15 and
+# (21,2) for p43. Hub heads (ranked by multiple problems) are off-limits -
+# every hub damp tried (v12, v14) regressed.
 # ---------------------------------------------------------------------------
-round: 18
+round: 19
 phase: post
 trials: 3
 shards: 5
@@ -22,9 +23,9 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 13
-  rationale: 'ROUND 18 = EXACT round-16/v13 plan as confirmation run (v14 with (23,6) was a regression: 12/150 vs v13''s 8, abandoned). v13 = the 50-problem optimum: 8/150 loops (base 11), parses 92.3%
-    (base 89.5%), finish 139/150. Reproduce before declaring final.'
+  version: 15
+  rationale: 'Hub rule from r12/r14/r15/r17 failures: heads ranked by MULTIPLE problems'' loop attributions ((24,5),(23,6),(24,2),(20,5)) are load-bearing capability heads - every attempt to damp them regressed.
+    Problem-SPECIFIC drivers are untested and should be safe. Round19 = v13 + (19,8)@0.4 (p15-only) + (21,2)@0.4 (p43-only). p45''s specific head (4,7) reserved for next round.'
   head_zero:
   - - 8
     - 3
@@ -106,6 +107,12 @@ edit_plan:
     - 0.4
   - - 25
     - 10
+    - 0.4
+  - - 19
+    - 8
+    - 0.4
+  - - 21
+    - 2
     - 0.4
   layer_damp: []
   lm_head_damp: []
