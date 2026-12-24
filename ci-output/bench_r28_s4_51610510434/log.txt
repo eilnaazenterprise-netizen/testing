@@ -1,0 +1,51 @@
+round=28 phase=baseline shard=4/5 problems=['p05', 'p10', 'p15', 'p20', 'p25', 'p30', 'p35', 'p40', 'p45', 'p50', 'p55', 'p60'] trials=3
+model: /home/runner/.cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-1.5B-Instruct-GGUF/snapshots/f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+  [baseline] p05 trial 0: sev=none types=[] tokens=358 16.6s
+  [baseline] p05 trial 1: sev=none types=[] tokens=207 8.7s
+  [baseline] p05 trial 2: sev=none types=[] tokens=203 8.5s
+  [baseline] p10 trial 0: sev=none types=[] tokens=546 24.6s
+  [baseline] p10 trial 1: sev=none types=[] tokens=392 16.7s
+  [baseline] p10 trial 2: sev=none types=[] tokens=489 21.1s
+  [baseline] p15 trial 0: sev=none types=[] tokens=377 16.5s
+  [baseline] p15 trial 1: sev=none types=[] tokens=721 31.6s
+  [baseline] p15 trial 2: sev=none types=[] tokens=482 20.7s
+  [baseline] p20 trial 0: sev=none types=[] tokens=414 18.6s
+  [baseline] p20 trial 1: sev=none types=[] tokens=820 37.2s
+  [baseline] p20 trial 2: sev=none types=[] tokens=406 17.3s
+  [baseline] p25 trial 0: sev=none types=[] tokens=460 20.4s
+  [baseline] p25 trial 1: sev=none types=[] tokens=504 21.8s
+  [baseline] p25 trial 2: sev=none types=[] tokens=448 19.1s
+  [baseline] p30 trial 0: sev=mild types=['char_repeat', 'mild'] tokens=771 34.7s
+  [baseline] p30 trial 1: sev=mild types=['char_repeat', 'mild'] tokens=993 45.1s
+  [baseline] p30 trial 2: sev=bounded_degenerate types=['char_repeat', 'BOUNDED_DEGENERATE'] tokens=644 28.5s
+  [baseline] p35 trial 0: sev=none types=[] tokens=366 16.1s
+  [baseline] p35 trial 1: sev=none types=[] tokens=347 14.8s
+  [baseline] p35 trial 2: sev=none types=[] tokens=315 13.4s
+  [baseline] p40 trial 0: sev=none types=[] tokens=213 9.2s
+  [baseline] p40 trial 1: sev=none types=[] tokens=286 12.0s
+  [baseline] p40 trial 2: sev=none types=[] tokens=194 8.0s
+  [baseline] p45 trial 0: sev=runaway types=['hit_max_tokens', 'ident_line_x98', 'RUNAWAY'] tokens=2048 104.6s
+  [baseline] p45 trial 1: sev=runaway types=['hit_max_tokens', 'ident_line_x62', 'RUNAWAY'] tokens=2048 104.6s
+  [baseline] p45 trial 2: sev=runaway types=['hit_max_tokens', 'ident_line_x67', 'RUNAWAY'] tokens=2048 103.9s
+  [baseline] p50 trial 0: sev=none types=[] tokens=209 9.6s
+  [baseline] p50 trial 1: sev=none types=[] tokens=651 28.5s
+  [baseline] p50 trial 2: sev=none types=[] tokens=215 9.1s
+  [baseline] p55 trial 0: sev=none types=[] tokens=187 8.2s ans=OK(compliant)
+  [baseline] p55 trial 1: sev=none types=[] tokens=191 7.8s ans=OK(compliant)
+  [baseline] p55 trial 2: sev=none types=[] tokens=232 9.6s ans=OK(compliant)
+  [baseline] p60 trial 0: sev=none types=[] tokens=53 3.1s ans=OK(corrected)
+  [baseline] p60 trial 1: sev=none types=[] tokens=50 2.0s ans=OK(corrected)
+  [baseline] p60 trial 2: sev=none types=[] tokens=45 1.8s ans=OK(corrected)
+[baseline] looped trials: 4/36
+attributing loops for: ['p30', 'p45'] (weights=base)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:27,  3.83it/s]Loading weights:  44%|####3     | 148/338 [00:00<00:00, 520.94it/s]Loading weights:  69%|######9   | 234/338 [00:00<00:00, 519.61it/s]Loading weights:  90%|######### | 305/338 [00:00<00:00, 496.30it/s]Loading weights: 100%|##########| 338/338 [00:00<00:00, 464.89it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/home/runner/work/testing/testing/bench/run.py:697: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  n = float(w[:, h * hd:(h + 1) * hd].norm())
+  attr p30: ok source=greedy best_layer=28 top_head=[6.2244, 0.898, 2, 3]
+  attr p45: ok source=greedy best_layer=0 top_head=[10.6908, 0.9733, 23, 0]
+proposed plan: [[14, 2, 0.5], [23, 0, 0.5], [25, 11, 0.5], [22, 8, 0.5], [19, 2, 0.5], [23, 4, 0.5], [24, 10, 0.5], [22, 9, 0.5], [19, 5, 0.75], [19, 8, 0.75], [22, 7, 0.75], [19, 3, 0.75], [2, 3, 0.75], [14, 3, 0.75], [25, 9, 0.75], [14, 0, 0.75]]

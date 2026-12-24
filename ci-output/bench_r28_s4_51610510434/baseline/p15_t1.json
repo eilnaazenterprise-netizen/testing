@@ -1,0 +1,32 @@
+{
+  "problem": "p15",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a pure-Python base64 encoder and decoder (no imports from the standard base64 module) that handles arbitrary bytes with padding. Include round-trip tests.",
+  "finish_reason": "stop",
+  "tokens_generated": 721,
+  "latency_s": 31.6,
+  "output": "Here is a pure-Python base64 encoder and decoder that handles arbitrary bytes with padding. It includes round-trip tests.\n\n```python\nimport unittest\n\ndef base64_encode(data):\n    \"\"\"\n    Encode a byte string to base64.\n    \"\"\"\n    # Pad the data to a multiple of 3\n    data += b'=' * ((3 - len(data) % 3) % 3)\n    # Convert the data to a list of 6-bit chunks\n    chunks = [data[i:i+6] for i in range(0, len(data), 6)]\n    # Convert each 6-bit chunk to a 4-bit chunk using the base64 alphabet\n    base64_chunks = [chr((int(chunk[0]) >> 2) | (int(chunk[1]) >> 4) & 3)) + \n                      chr((int(chunk[1]) >> 2) & 3) + \n                      chr((int(chunk[2]) >> 4) & 3) + \n                      chr(int(chunk[2]) & 15) for chunk in chunks]\n    # Join the base64 chunks into a string\n    return ''.join(base64_chunks)\n\ndef base64_decode(data):\n    \"\"\"\n    Decode a base64 encoded byte string.\n    \"\"\"\n    # Remove any padding\n    data = data.rstrip(b'=')\n    # Convert the base64 string to a list of 4-bit chunks\n    chunks = [data[i:i+4] for i in range(0, len(data), 4)]\n    # Convert each 4-bit chunk to a 6-bit chunk using the base64 alphabet\n    base64_chunks = [chr((int(chunk[0]) << 4) & 0xf0) + \n                      chr((int(chunk[0]) << 2) & 0xf) + \n                      chr((int(chunk[1]) >> 6) & 0x3) + \n                      chr(int(chunk[1]) & 0x3f) for chunk in chunks]\n    # Join the base64 chunks into a string\n    return ''.join(base64_chunks)\n\nclass TestBase64(unittest.TestCase):\n    def test_base64_encode_decode(self):\n        # Test data\n        test_data = b\"Hello, World!\"\n        # Encode and decode the data\n        encoded_data = base64_encode(test_data)\n        decoded_data = base64_decode(encoded_data)\n        # Check that the decoded data matches the original data\n        self.assertEqual(decoded_data, test_data)\n\nif __name__ == '__main__':\n    unittest.main()\n```\n\nThis code defines two functions, `base64_encode` and `base64_decode`, which encode and decode a byte string to and from base64, respectively. The `base64_encode` function pads the input data to a multiple of 3, converts it to a list of 6-bit chunks, and then converts each 6-bit chunk to a 4-bit chunk using the base64 alphabet. The `base64_decode` function removes any padding from the input data, converts it to a list of 4-bit chunks, and then converts each 4-bit chunk to a 6-bit chunk using the base64 alphabet. The `TestBase64` class includes a single test case that checks that the `base64_encode` and `base64_decode` functions work correctly.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 356,
+      "ngram4_ratio": 0.133,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 52,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": false
+  },
+  "answer": null
+}
