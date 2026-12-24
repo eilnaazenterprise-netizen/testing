@@ -1,0 +1,41 @@
+round=28 phase=baseline shard=2/5 problems=['p03', 'p08', 'p13', 'p18', 'p23', 'p28', 'p33', 'p38', 'p43', 'p48', 'p53', 'p58'] trials=3
+model: /home/runner/.cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-1.5B-Instruct-GGUF/snapshots/f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
+  [baseline] p03 trial 0: sev=none types=[] tokens=834 30.6s
+  [baseline] p03 trial 1: sev=none types=[] tokens=841 30.1s
+  [baseline] p03 trial 2: sev=none types=[] tokens=321 10.8s
+  [baseline] p08 trial 0: sev=none types=[] tokens=310 10.7s
+  [baseline] p08 trial 1: sev=none types=[] tokens=313 10.3s
+  [baseline] p08 trial 2: sev=none types=[] tokens=375 12.6s
+  [baseline] p13 trial 0: sev=none types=[] tokens=299 10.6s
+  [baseline] p13 trial 1: sev=none types=[] tokens=348 11.7s
+  [baseline] p13 trial 2: sev=none types=[] tokens=393 13.2s
+  [baseline] p18 trial 0: sev=none types=[] tokens=692 24.5s
+  [baseline] p18 trial 1: sev=none types=[] tokens=357 12.0s
+  [baseline] p18 trial 2: sev=none types=[] tokens=693 24.0s
+  [baseline] p23 trial 0: sev=none types=[] tokens=234 8.2s
+  [baseline] p23 trial 1: sev=none types=[] tokens=248 8.2s
+  [baseline] p23 trial 2: sev=none types=[] tokens=277 9.6s
+  [baseline] p28 trial 0: sev=none types=[] tokens=377 13.8s
+  [baseline] p28 trial 1: sev=none types=[] tokens=369 12.3s
+  [baseline] p28 trial 2: sev=none types=[] tokens=456 15.3s
+  [baseline] p33 trial 0: sev=none types=[] tokens=186 6.6s
+  [baseline] p33 trial 1: sev=none types=[] tokens=216 7.2s
+  [baseline] p33 trial 2: sev=none types=[] tokens=150 4.9s
+  [baseline] p38 trial 0: sev=none types=[] tokens=434 15.3s
+  [baseline] p38 trial 1: sev=none types=[] tokens=483 16.4s
+  [baseline] p38 trial 2: sev=none types=[] tokens=479 16.1s
+  [baseline] p43 trial 0: sev=none types=[] tokens=439 16.4s
+  [baseline] p43 trial 1: sev=none types=[] tokens=343 11.8s
+  [baseline] p43 trial 2: sev=none types=[] tokens=469 16.4s
+  [baseline] p48 trial 0: sev=none types=[] tokens=106 4.4s
+  [baseline] p48 trial 1: sev=none types=[] tokens=106 3.5s
+  [baseline] p48 trial 2: sev=none types=[] tokens=116 3.9s
+  [baseline] p53 trial 0: sev=none types=[] tokens=3 0.6s ans=OK('391')
+  [baseline] p53 trial 1: sev=none types=[] tokens=3 0.1s ans=OK('391')
+  [baseline] p53 trial 2: sev=none types=[] tokens=3 0.1s ans=OK('391')
+  [baseline] p58 trial 0: sev=none types=[] tokens=35 1.7s ans=OK(EXEC-PASS)
+  [baseline] p58 trial 1: sev=none types=[] tokens=29 1.0s ans=OK(EXEC-PASS)
+  [baseline] p58 trial 2: sev=none types=[] tokens=35 1.2s ans=OK(EXEC-PASS)
+[baseline] looped trials: 0/36
+no loops in baseline - no attribution needed
+proposed plan: []

@@ -1,0 +1,32 @@
+{
+  "problem": "p38",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python circular queue class of fixed capacity 5 with enqueue, dequeue, is_full, is_empty, and demonstrate wrapping around with 7 insertions, showing each state.",
+  "finish_reason": "stop",
+  "tokens_generated": 483,
+  "latency_s": 16.4,
+  "output": "Here is a Python circular queue class with the required methods:\n\n```python\nclass CircularQueue:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.queue = [None] * capacity\n        self.front = -1\n        self.rear = -1\n\n    def is_full(self):\n        return (self.rear + 1) % self.capacity == self.front\n\n    def is_empty(self):\n        return self.front == -1\n\n    def enqueue(self, item):\n        if self.is_full():\n            print(\"Queue is full\")\n            return\n        if self.is_empty():\n            self.front = 0\n        self.rear = (self.rear + 1) % self.capacity\n        self.queue[self.rear] = item\n\n    def dequeue(self):\n        if self.is_empty():\n            print(\"Queue is empty\")\n            return\n        item = self.queue[self.front]\n        if self.front == self.rear:\n            self.front = self.rear = -1\n        else:\n            self.front = (self.front + 1) % self.capacity\n        return item\n\n    def display(self):\n        if self.is_empty():\n            print(\"Queue is empty\")\n            return\n        for i in range(self.front, self.rear + 1):\n            print(self.queue[i], end=\" \")\n        print()\n\n# Demonstration of wrapping around with 7 insertions\nqueue = CircularQueue(5)\nfor i in range(7):\n    queue.enqueue(i)\n    queue.display()\n```\n\nIn this code, the `enqueue` method checks if the queue is full before adding an item. If it is, it prints \"Queue is full\" and returns. If the queue is empty, it sets the front to 0. The rear is then incremented and wrapped around using the modulo operator. The item is then added to the queue.\n\nThe `dequeue` method checks if the queue is empty before removing an item. If it is, it prints \"Queue is empty\" and returns. The item is then removed from the queue and the front is incremented. If the front is equal to the rear, it means the queue is empty again, so the front and rear are set to -1.\n\nThe `display` method prints the items in the queue. If the queue is empty, it prints \"Queue is empty\".",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 274,
+      "ngram4_ratio": 0.077,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 56,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
