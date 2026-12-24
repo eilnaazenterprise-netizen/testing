@@ -1,0 +1,31 @@
+{
+  "problem": "p44",
+  "category": "pattern-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script that generates the first 25 look-and-say numbers starting from '1' (each term describes the digits of the previous: 1, 11, 21, 1211, 111221, ...) and prints each term on its own line. Implement the description step as a function.",
+  "finish_reason": "stop",
+  "tokens_generated": 215,
+  "latency_s": 7.4,
+  "output": "```python\ndef generate_look_and_say_sequence(n):\n    sequence = ['1']\n    for _ in range(1, n):\n        next_term = ''\n        for digit, count in groupby(sequence[-1]):\n            next_term += f\"{count}{digit}\"\n        sequence.append(next_term)\n    return sequence\n\ndef group_by(sequence):\n    return [(char, len(list(group))) for char, group in groupby(sequence)]\n\n# Generate the first 25 look-and-say numbers\nlook_and_say_sequence = generate_look_and_say_sequence(25)\n\n# Print each term on a new line\nfor term in look_and_say_sequence:\n    print(term)\n```\n\nThis script defines two functions: `generate_look_and_say_sequence` to compute the look-and-say sequence up to the nth term, and `group_by` to group consecutive identical characters in a string. The `generate_look_and_say_sequence` function uses the `group_by` function to create the sequence, and then prints each term on a new line.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 105,
+      "ngram4_ratio": 0.02,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 22,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
