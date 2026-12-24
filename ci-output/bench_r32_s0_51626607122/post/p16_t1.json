@@ -1,0 +1,32 @@
+{
+  "problem": "p16",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python CSV parser function parse_csv(text) handling quoted fields, escaped double quotes and newlines inside quotes, without using the csv module. Include tests.",
+  "finish_reason": "stop",
+  "tokens_generated": 451,
+  "latency_s": 15.8,
+  "output": "Here is a Python function that parses CSV text without using the csv module. It handles quoted fields, escaped double quotes, and newlines inside quoted fields.\n\n```python\ndef parse_csv(text):\n    lines = text.split('\\n')\n    result = []\n    current_row = []\n    in_quote = False\n    escape_next = False\n\n    for line in lines:\n        for char in line:\n            if escape_next:\n                current_row.append(char)\n                escape_next = False\n            elif char == '\"':\n                in_quote = not in_quote\n                escape_next = True\n            elif char == ',' and not in_quote:\n                result.append(''.join(current_row))\n                current_row = []\n            elif char == '\\n' and not in_quote:\n                result.append(''.join(current_row))\n                current_row = []\n            elif char == '\\\\':\n                escape_next = True\n            else:\n                current_row.append(char)\n        if current_row:\n            result.append(''.join(current_row))\n        current_row = []\n    return result\n\n# Test the function\ntext = '''\n\"Hello, \" she said, \"I'm sorry, but I can't help you with that.\"\n\"Of course, \" he replied, \"I just wanted to know if you were okay.\"\n\"Absolutely, \" she replied, \"I'm just fine. Thanks for asking.\"\n'''\n\nprint(parse_csv(text))\n```\n\nThis function splits the input text into lines and then iterates over each character in each line. If it encounters a double quote, it toggles the `in_quote` flag and sets `escape_next` to True. If it encounters a comma and is not in a quoted field, it appends the current row to the result list and starts a new row. If it encounters a newline character, it appends the current row to the result list and starts a new row. If it encounters a backslash, it sets `escape_next` to True. If it encounters a double quote, it appends the current character to the current row. If it encounters an escape character, it sets `escape_next` to True and skips the next character. If it encounters any other character, it appends it to the current row.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 288,
+      "ngram4_ratio": 0.13,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 44,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

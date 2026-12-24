@@ -1,0 +1,32 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 595,
+  "latency_s": 21.0,
+  "output": "Here's a simple example of how you can create a REST API using FastAPI with pagination, validation, and in-memory storage. This example assumes you have a `Item` model defined in `models.py`.\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for demonstration purposes\nitems = []\n\n# Define the Item model\nclass Item(BaseModel):\n    name: str\n    description: str = None\n    price: float\n    tax: float = None\n\n# GET /items with pagination\n@app.get(\"/items/\", response_model=List[Item], description=\"Get a list of items with pagination\")\nasync def read_items(skip: int = 0, limit: int = 10):\n    return items[skip:skip+limit]\n\n# POST /items with validation\n@app.post(\"/items/\", response_model=Item, description=\"Create a new item\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n```\n\n### Explanation:\n\n1. **In-memory Storage**: The items are stored in a list `items` for demonstration purposes. In a real-world application, you would likely use a database to store items.\n\n2. **GET /items**: This endpoint retrieves items from the list. It accepts optional query parameters `skip` and `limit` for pagination. The `skip` parameter specifies the number of items to skip, and the `limit` parameter specifies how many items to return.\n\n3. **POST /items**: This endpoint creates a new item. It uses Pydantic's `Item` model for validation. The `response_model` parameter specifies the expected response model, which is the same as the `Item` model in this case.\n\n### Running the Application:\n\nTo run the application, you need to have FastAPI installed. You can install it using pip:\n\n```sh\npip install fastapi uvicorn\n```\n\nThen, you can run the application using:\n\n```sh\nuvicorn main:app --reload\n```\n\nThis will start the FastAPI server, and you can access the endpoints using tools like Postman or curl.\n\n### Example Requests:\n\n1. **GET /items?page=1&limit=5**:\n   - This will return the first 5 items from the list.\n\n2. **POST /items/**:\n   - You can send a JSON payload like this:\n     ```json\n     {\n       \"name\": \"New Item\",\n       \"description\": \"This is a new item.\",\n       \"price\": 19.99,\n       \"tax\": 1.2\n     }\n     ```\n\nThis setup provides a basic REST API with pagination, validation, and in-memory storage. You can expand upon this example by adding more features, such as database integration, error handling, and more complex validation.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 361,
+      "ngram4_ratio": 0.011,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 72,
+      "max_identical_line_count": 20,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": false
+  },
+  "answer": null
+}
