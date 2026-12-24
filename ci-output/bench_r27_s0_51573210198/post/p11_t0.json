@@ -1,0 +1,31 @@
+{
+  "problem": "p11",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python implementation of Dijkstra's shortest path on a weighted directed graph given as adjacency list, returning distances from a source node. Include a demo.",
+  "finish_reason": "stop",
+  "tokens_generated": 351,
+  "latency_s": 16.1,
+  "output": "```python\nimport heapq\n\ndef dijkstra(graph, start):\n    # Initialize distances from start to all other nodes as infinity\n    distances = {node: float('inf') for node in graph}\n    distances[start] = 0\n    \n    # Priority queue to store nodes to visit\n    priority_queue = [(0, start)]\n    \n    while priority_queue:\n        current_distance, current_node = heapq.heappop(priority_queue)\n        \n        # If the current distance is greater than the stored distance, skip this node\n        if current_distance > distances[current_node]:\n            continue\n        \n        # Explore all neighbors of the current node\n        for neighbor, weight in graph[current_node].items():\n            distance = current_distance + weight\n            \n            # If the calculated distance is shorter than the stored distance, update the distance and add the neighbor to the priority queue\n            if distance < distances[neighbor]:\n                distances[neighbor] = distance\n                heapq.heappush(priority_queue, (distance, neighbor))\n    \n    return distances\n\n# Example usage\ngraph = {\n    'A': {'B': 1, 'C': 4},\n    'B': {'A': 1, 'D': 2},\n    'C': {'A': 4, 'D': 3},\n    'D': {}\n}\n\nstart_node = 'A'\nprint(dijkstra(graph, start_node))\n```\n\nThis code defines a function `dijkstra` that takes a directed graph represented as an adjacency list and a starting node, and returns a dictionary of the shortest distances from the starting node to all other nodes. The function uses Dijkstra's algorithm, which is efficient for finding the shortest paths in a graph with non-negative edge weights.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 203,
+      "ngram4_ratio": 0.005,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 42,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

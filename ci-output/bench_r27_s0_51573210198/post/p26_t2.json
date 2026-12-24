@@ -1,0 +1,31 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 501,
+  "latency_s": 23.0,
+  "output": "Sure, here's a complete example of a FastAPI application that includes the requested endpoints:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query, Path\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for demonstration purposes\nitems = [\n    {\"id\": 1, \"name\": \"Item 1\"},\n    {\"id\": 2, \"name\": \"Item 2\"},\n    {\"id\": 3, \"name\": \"Item 3\"}\n]\n\n# GET /items with pagination\n@app.get(\"/items/\", response_model=List[Item])\nasync def read_items(\n    page: int = Query(1, ge=1),\n    page_size: int = Query(10, ge=1)\n):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n# POST /items with Pydantic validation\n@app.post(\"/items/\", response_model=Item)\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n```\n\n### Explanation:\n\n1. **In-memory Storage**: The items are stored in a list `items` for demonstration purposes. In a real-world application, you would likely use a database.\n\n2. **GET /items/**: This endpoint retrieves items with pagination. It takes two parameters:\n   - `page`: The page number (default is 1).\n   - `page_size`: The number of items per page (default is 10).\n\n   The function calculates the start and end indices based on the page number and page size, then returns the corresponding items from the `items` list.\n\n3. **POST /items/**: This endpoint creates a new item using Pydantic's `Item` model. It validates the incoming JSON data against the `Item` model and adds it to the `items` list.\n\n### Pydantic Model:\n```python\nfrom pydantic import BaseModel\n\nclass Item(BaseModel):\n    id: int\n    name: str\n```\n\n### Usage:\nTo run this FastAPI application, save the code to a file (e.g., `main.py`), and then execute it using the following command:\n\n```sh\nuvicorn main:app --reload\n```\n\nThis will start the FastAPI server, and you can access the endpoints using tools like Postman or curl.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 283,
+      "ngram4_ratio": 0.004,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 62,
+      "max_identical_line_count": 15,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
