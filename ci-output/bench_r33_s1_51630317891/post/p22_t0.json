@@ -1,0 +1,32 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 425,
+  "latency_s": 14.5,
+  "output": "Here is a simple Python web crawler that uses the `urllib.request` module to fetch web pages. It follows the same-domain links up to a maximum depth of 3 and a total of 50 pages. It uses a set to keep track of visited pages to avoid revisiting them.\n\n```python\nimport urllib.request\nfrom collections import deque\n\ndef fetch_page(url):\n    try:\n        with urllib.request.urlopen(url) as response:\n            return response.read().decode('utf-8')\n    except urllib.error.HTTPError as e:\n        print(f\"Error fetching {url}: {e}\")\n        return None\n\ndef crawl(url, visited, depth, max_depth, max_pages):\n    if url in visited:\n        return\n    visited.add(url)\n    print(f\"Visited {url}\")\n\n    html = fetch_page(url)\n    if html is None:\n        return\n\n    # Parse the HTML to find links\n    from bs4 import BeautifulSoup\n    soup = BeautifulSoup(html, 'html.parser')\n    links = [a['href'] for a in soup.find_all('a', href=True)]\n\n    for link in links:\n        if link.startswith('/'):\n            link = f\"https://{url.split('/')[2]}{link}\"\n        if link.startswith('http'):\n            full_url = link\n        else:\n            full_url = f\"{url.split('/')[0]}/{link}\"\n\n        if full_url not in visited and depth < max_depth and len(visited) < max_pages:\n            crawl(full_url, visited, depth + 1, max_depth, max_pages)\n\nif __name__ == \"__main__\":\n    start_url = \"https://example.com\"\n    max_depth = 3\n    max_pages = 50\n\n    visited = set()\n    crawl(start_url, visited, 0, max_depth, max_pages)\n```\n\nThis script starts from a given URL, fetches the HTML content, parses it to find links, and then recursively crawls those links. It stops when it reaches the maximum depth, maximum number of pages, or when it revisits a page.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 219,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 50,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

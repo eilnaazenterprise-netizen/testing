@@ -1,0 +1,32 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 409,
+  "latency_s": 13.8,
+  "output": "Here is a Python script that uses threading and a bounded queue to process a list of jobs concurrently. The script uses the `queue` module to create a bounded queue and the `threading` module to create worker threads.\n\n```python\nimport queue\nimport threading\nimport time\n\n# Define a job class\nclass Job:\n    def __init__(self, id):\n        self.id = id\n\n# Define a worker class\nclass Worker(threading.Thread):\n    def __init__(self, queue):\n        super().__init__()\n        self.queue = queue\n\n    def run(self):\n        while True:\n            try:\n                job = self.queue.get(timeout=1)\n                print(f\"Processing job {job.id}\")\n                time.sleep(2)  # Simulate job processing time\n                self.queue.task_done()\n            except queue.Empty:\n                break\n\n# Create a job queue with a maximum size of 4\njob_queue = queue.Queue(maxsize=4)\n\n# Create worker threads\nworkers = [Worker(job_queue) for _ in range(4)]\n\n# Add jobs to the queue\nfor i in range(12):\n    job = Job(i)\n    job_queue.put(job)\n\n# Wait for all jobs to be processed\njob_queue.join()\n\n# Shutdown all workers\nfor worker in workers:\n    worker.join()\n```\n\nIn this script, we first define a `Job` class to represent each job. Each job has an `id` attribute.\n\nNext, we define a `Worker` class that inherits from `threading.Thread`. The `run` method of the `Worker` class continuously retrieves jobs from the queue and processes them. If the queue is empty, the worker waits for a job to be added to the queue.\n\nWe then create a `JobQueue` object that uses a bounded queue with a maximum size of 4. We create 4 worker threads and add 12 jobs to the queue.\n\nFinally, we wait for all jobs to be processed and then shutdown all worker threads.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 257,
+      "ngram4_ratio": 0.024,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 54,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

@@ -1,0 +1,32 @@
+{
+  "problem": "p02",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python asyncio producer-consumer program using asyncio.Queue with 3 producers and 2 consumers, bounded queue size 10, that stops after 50 items total. Include clean shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 349,
+  "latency_s": 11.8,
+  "output": "```python\nimport asyncio\n\nasync def producer(queue):\n    for i in range(50):\n        await queue.put(i)\n        print(f\"Produced: {i}\")\n        await asyncio.sleep(0.1)\n\nasync def consumer(queue):\n    while True:\n        item = await queue.get()\n        print(f\"Consumed: {item}\")\n        if queue.qsize() == 0:\n            break\n\nasync def main():\n    queue = asyncio.Queue(maxsize=10)\n    \n    producers = [asyncio.create_task(producer(queue)) for _ in range(3)]\n    consumers = [asyncio.create_task(consumer(queue)) for _ in range(2)]\n    \n    await asyncio.gather(*producers)\n    await asyncio.sleep(1)  # Wait for all producers to finish\n    await queue.join()  # Wait for all items to be consumed\n    print(\"All items consumed\")\n\nasyncio.run(main())\n```\n\n### Explanation:\n1. **Queue Initialization**: We initialize a bounded queue with a maximum size of 10 items.\n2. **Producers**: Each producer task puts items into the queue. It prints the produced item and waits for 0.1 seconds before putting the next item.\n3. **Consumers**: Each consumer task waits for items from the queue. When the queue is empty, it breaks the loop.\n4. **Shutdown**: The main task waits for all producers to finish and then waits for all items in the queue to be consumed.\n5. **Clean Shutdown**: The `queue.join()` method ensures that all items are processed before the program exits.\n\nThis program ensures that the queue is properly managed and that all items are processed before the main task exits.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 199,
+      "ngram4_ratio": 0.036,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 38,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

@@ -1,0 +1,32 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 415,
+  "latency_s": 13.5,
+  "output": "Here is a Python script that uses threading and a bounded queue to process a list of jobs. The script uses a sentinel value to indicate that no more jobs will be added to the queue.\n\n```python\nimport threading\nimport queue\n\nclass JobProcessor(threading.Thread):\n    def __init__(self, job_queue):\n        super().__init__()\n        self.job_queue = job_queue\n\n    def run(self):\n        while True:\n            job = self.job_queue.get()\n            if job is None:  # Sentinel value\n                break\n            print(f\"Processing job {job}\")\n            # Simulate processing time\n            import time\n            time.sleep(1)\n            self.job_queue.task_done()\n\nclass JobProcessorPool:\n    def __init__(self, num_threads):\n        self.job_queue = queue.Queue(maxsize=10)  # Bounded queue with a maximum size of 10\n        self.threads = []\n        for _ in range(num_threads):\n            thread = JobProcessor(self.job_queue)\n            thread.start()\n            self.threads.append(thread)\n\n    def add_job(self, job):\n        self.job_queue.put(job)\n\n    def shutdown(self):\n        for _ in range(len(self.threads)):\n            self.job_queue.put(None)  # Sentinel value to indicate no more jobs\n        for thread in self.threads:\n            thread.join()\n\nif __name__ == \"__main__\":\n    job_ids = [f\"job_{i}\" for i in range(12)]\n    pool = JobProcessorPool(4)\n\n    for job in job_ids:\n        pool.add_job(job)\n\n    pool.shutdown()\n```\n\nIn this script, we define a `JobProcessor` class that inherits from `threading.Thread`. It has a `run` method that continuously retrieves jobs from the queue and processes them. The `JobProcessorPool` class manages a pool of worker threads and a bounded queue to store jobs. When the pool is shut down, it adds a sentinel value to the queue to indicate that no more jobs will be added.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 216,
+      "ngram4_ratio": 0.038,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 51,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
