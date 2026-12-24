@@ -1,0 +1,32 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 428,
+  "latency_s": 14.2,
+  "output": "Here is a simple example of how you can create a REST API using FastAPI with the specified requirements:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query, Path\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    description: str = None\n    price: float\n    tax: float = None\n\n# GET /items with pagination\n@app.get(\"/items/\", response_model=List[Item])\nasync def read_items(\n    page: int = Query(1, ge=1, description=\"Page number\"),\n    page_size: int = Query(10, le=100, description=\"Number of items per page\")\n):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n# POST /items with Pydantic validation\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n```\n\nThis code defines a FastAPI application with two endpoints:\n\n1. GET /items/ - This endpoint returns a list of items with pagination. It takes two query parameters: `page` and `page_size`. The `page` parameter specifies the current page number, and the `page_size` parameter specifies the number of items per page. The function returns a list of items starting from the specified page and size.\n\n2. POST /items/ - This endpoint creates a new item using the Pydantic model `Item`. It takes a single `Item` object as input and adds it to the `items` list. The function returns the created item.\n\nNote: This is a very basic implementation and does not handle errors, such as when the `items` list is empty or when the `page` or `page_size` parameters are invalid. In a real-world application, you would want to add error handling and possibly use a database to store the items.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 268,
+      "ngram4_ratio": 0.011,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 43,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

@@ -1,0 +1,37 @@
+{
+  "problem": "p56",
+  "category": "lazy-answer",
+  "trial": 0,
+  "prompt": "Write a complete Python implementation of an LRU cache class with get(key) and put(key, value) in O(1), including all imports and a short demo. Do not leave placeholders, TODOs, or exercises for the reader - fully implement every method.",
+  "finish_reason": "stop",
+  "tokens_generated": 302,
+  "latency_s": 11.1,
+  "output": "```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n            return self.cache[key]\n        return -1\n\n    def put(self, key, value):\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        else:\n            if len(self.cache) == self.capacity:\n                self.cache.popitem(last=False)\n        self.cache[key] = value\n\n# Demo usage\ncache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\nprint(cache.get(1))  # Output: 1\ncache.put(3, 3)  # This will evict key 2\nprint(cache.get(2))  # Output: -1 (not found)\n```\n\nThis code defines a simple LRU (Least Recently Used) cache in Python. The `LRUCache` class uses an `OrderedDict` from the `collections` module to keep track of the order of access to the cache. The `get` method retrieves a value from the cache and moves it to the end of the ordered dictionary. The `put` method adds a new key-value pair to the cache. If the cache is at its capacity, it removes the least recently used item before adding the new one.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 157,
+      "ngram4_ratio": 0.013,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": {
+    "type": "complete",
+    "correct": true,
+    "score": "complete",
+    "detail": []
+  }
+}
