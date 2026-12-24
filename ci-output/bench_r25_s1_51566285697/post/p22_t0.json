@@ -1,0 +1,31 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 357,
+  "latency_s": 15.3,
+  "output": "Here is a simple Python web crawler that follows same-domain links up to a depth of 3 and a total of 50 pages. It uses the `urllib.request` module to fetch web pages and a `set` to keep track of visited pages.\n\n```python\nimport urllib.request\nfrom collections import deque\n\ndef fetch_page(url):\n    try:\n        with urllib.request.urlopen(url) as response:\n            return response.read().decode('utf-8')\n    except urllib.error.HTTPError as e:\n        print(f\"Failed to fetch {url}: {e}\")\n        return None\n\ndef crawl(url, depth, visited):\n    if depth > 3 or len(visited) >= 50:\n        return\n\n    visited.add(url)\n    print(f\"Visited {url}\")\n\n    soup = BeautifulSoup(fetch_page(url), 'html.parser')\n    links = soup.find_all('a', href=True)\n\n    for link in links:\n        href = link['href']\n        if href.startswith('/'):\n            full_url = f\"https://{urlparse(url).netloc}{href}\"\n        else:\n            full_url = url + href\n\n        if full_url not in visited:\n            crawl(full_url, depth + 1, visited)\n\nif __name__ == \"__main__\":\n    start_url = \"https://example.com\"\n    visited = set()\n    crawl(start_url, 0, visited)\n```\n\nThis script uses the `BeautifulSoup` library to parse the HTML of the web pages it fetches. It also uses the `urllib.parse` module to handle URLs.\n\nPlease note that this is a basic implementation and does not handle all edge cases, such as relative links, redirects, or malformed URLs. It also does not follow links to external domains.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 191,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 43,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

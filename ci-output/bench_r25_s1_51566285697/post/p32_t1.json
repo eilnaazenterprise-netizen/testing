@@ -1,0 +1,31 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 358,
+  "latency_s": 13.0,
+  "output": "```python\nimport threading\nimport queue\n\n# Define a worker function that processes jobs\ndef worker(q):\n    while True:\n        job = q.get()\n        if job is None:\n            break\n        print(f\"Processing job {job}\")\n        # Simulate job processing\n        import time\n        time.sleep(1)\n        q.task_done()\n\n# Create a bounded queue with a maximum size of 10\nq = queue.Queue(maxsize=10)\n\n# Create a list of job ids\njobs = list(range(12))\n\n# Start 4 worker threads\nfor _ in range(4):\n    t = threading.Thread(target=worker, args=(q,))\n    t.daemon = True  # Set the thread as a daemon to automatically shut down when the main program exits\n    t.start()\n\n# Add jobs to the queue\nfor job in jobs:\n    q.put(job)\n\n# Wait for all jobs to be processed\nq.join()\n\n# Send a sentinel value to each worker to indicate they should stop\nfor _ in range(4):\n    q.put(None)\n\n# Wait for all threads to complete\nfor t in threading.enumerate():\n    if t.is_alive():\n        t.join()\n```\n\nThis script creates a bounded queue with a maximum size of 10, which limits the number of concurrent jobs. It then starts 4 worker threads that continuously retrieve jobs from the queue and process them. The `worker` function simulates job processing by sleeping for a second. When all jobs are processed, it sends a sentinel value to each worker to signal them to stop. The `daemon` attribute of the threads ensures that they exit when the main program exits, and the `join` method waits for all threads to complete their tasks.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 237,
+      "ngram4_ratio": 0.06,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 46,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

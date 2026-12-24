@@ -1,0 +1,31 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 373,
+  "latency_s": 13.6,
+  "output": "Here is a Python script that uses threading and a bounded queue to process a list of jobs. The script creates a pool of 4 worker threads that continuously pull jobs from the queue and execute them. The worker threads are terminated when the main program exits.\n\n```python\nimport threading\nimport queue\nimport time\n\n# Define a function to process a job\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n    time.sleep(1)  # Simulate job execution time\n\n# Create a bounded queue with a capacity of 12\njob_queue = queue.Queue(maxsize=12)\n\n# Define the number of worker threads\nnum_workers = 4\n\n# Create a list of worker threads\nworker_threads = []\n\n# Function to start the worker threads\ndef start_workers():\n    for _ in range(num_workers):\n        thread = threading.Thread(target=process_job, args=(job_queue,))\n        thread.start()\n        worker_threads.append(thread)\n\n# Function to add a job to the queue\ndef add_job(job_id):\n    job_queue.put(job_id)\n\n# Function to stop all worker threads\ndef stop_workers():\n    for thread in worker_threads:\n        thread.join()\n\n# Main program\nif __name__ == \"__main__\":\n    # Add jobs to the queue\n    for i in range(12):\n        add_job(i)\n\n    # Start the worker threads\n    start_workers()\n\n    # Wait for all jobs to be processed\n    while not job_queue.empty():\n        time.sleep(1)\n\n    # Stop the worker threads\n    stop_workers()\n```\n\nThis script creates a bounded queue with a maximum size of 12, which limits the number of jobs that can be processed simultaneously. Each job is processed by a separate thread, and the main program waits until all jobs are completed before exiting.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 237,
+      "ngram4_ratio": 0.009,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 55,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

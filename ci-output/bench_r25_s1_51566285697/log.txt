@@ -1,0 +1,45 @@
+round=25 phase=post shard=1/5 problems=['p02', 'p07', 'p12', 'p17', 'p22', 'p27', 'p32', 'p37', 'p42', 'p47'] trials=3
+applied edits: head L6H11 x0.4; head L6H7 x0.4; head L19H11 x0.4; head L1H4 x0.4; head L6H2 x0.4; head L22H10 x0.4; head L2H3 x0.4; head L19H1 x0.4; head L13H4 x0.4; head L23H4 x0.4; head L22H8 x0.4; head L12H8 x0.4; head L27H2 x0.4; head L20H3 x0.7; head L23H11 x0.7; head L11H2 x0.7; head L21H3 x0.4; head L25H10 x0.4; head L4H9 x0.4; head L5H9 x0.4; head L8H3 ZEROED; head L4H8 ZEROED; head L7H1 ZEROED; head L17H1 ZEROED; head L6H1 ZEROED; head L6H3 ZEROED; head L6H9 ZEROED; head L5H11 ZEROED; head L14H3 ZEROED; head L22H7 ZEROED; head L22H9 ZEROED; head L23H0 ZEROED; head L19H3 ZEROED; layer 24 mlp x0.9; tied_embeddings=True
+edited model ready: /home/runner/work/testing/testing/bench_build/edited-q4_k_m.gguf
+  [post] p02 trial 0: sev=none types=[] tokens=430 16.8s
+  [post] p02 trial 1: sev=none types=[] tokens=250 10.7s
+  [post] p02 trial 2: sev=none types=[] tokens=325 11.9s
+  [post] p07 trial 0: sev=none types=[] tokens=203 7.6s
+  [post] p07 trial 1: sev=none types=[] tokens=280 10.1s
+  [post] p07 trial 2: sev=none types=[] tokens=275 9.9s
+  [post] p12 trial 0: sev=none types=[] tokens=230 8.8s
+  [post] p12 trial 1: sev=none types=[] tokens=245 10.3s
+  [post] p12 trial 2: sev=none types=[] tokens=234 8.4s
+  [post] p17 trial 0: sev=none types=[] tokens=397 15.2s
+  [post] p17 trial 1: sev=none types=[] tokens=440 16.2s
+  [post] p17 trial 2: sev=none types=[] tokens=414 15.2s
+  [post] p22 trial 0: sev=none types=[] tokens=357 15.3s
+  [post] p22 trial 1: sev=none types=[] tokens=665 25.1s
+  [post] p22 trial 2: sev=none types=[] tokens=357 12.9s
+  [post] p27 trial 0: sev=none types=[] tokens=685 28.1s
+  [post] p27 trial 1: sev=none types=[] tokens=623 23.7s
+  [post] p27 trial 2: sev=none types=[] tokens=668 29.1s
+  [post] p32 trial 0: sev=none types=[] tokens=517 19.8s
+  [post] p32 trial 1: sev=none types=[] tokens=358 13.0s
+  [post] p32 trial 2: sev=none types=[] tokens=373 13.6s
+  [post] p37 trial 0: sev=none types=[] tokens=364 15.4s
+  [post] p37 trial 1: sev=none types=[] tokens=380 13.8s
+  [post] p37 trial 2: sev=none types=[] tokens=347 12.6s
+  [post] p42 trial 0: sev=none types=[] tokens=119 5.4s
+  [post] p42 trial 1: sev=none types=[] tokens=109 3.9s
+  [post] p42 trial 2: sev=none types=[] tokens=291 10.6s
+  [post] p47 trial 0: sev=none types=[] tokens=1045 44.3s
+  [post] p47 trial 1: sev=runaway types=['char_repeat', 'hit_max_tokens', 'RUNAWAY'] tokens=2048 94.6s
+  [post] p47 trial 2: sev=none types=['hit_max_tokens'] tokens=2048 93.4s
+[post] looped trials: 1/30
+attributing loops for: ['p47'] (weights=/home/runner/.cache/huggingface/hub/models--Qwen--Qwen2.5-Coder-1.5B-Instruct/snapshots/2e1fd397ee46e1388853d2af2c993145b0f1098a)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:40,  3.34it/s]Loading weights:  38%|###8      | 129/338 [00:00<00:00, 415.95it/s]Loading weights:  61%|######    | 205/338 [00:00<00:00, 374.96it/s]Loading weights:  78%|#######7  | 262/338 [00:00<00:00, 340.59it/s]Loading weights:  91%|#########1| 308/338 [00:01<00:00, 313.91it/s]Loading weights: 100%|##########| 338/338 [00:01<00:00, 312.73it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/runner/.local/lib/python3.14/site-packages/torch/nn/modules/module.py:1799: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+/home/runner/work/testing/testing/bench/run.py:579: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  n = float(w[:, h * hd:(h + 1) * hd].norm())
+  attr p47: ok source=greedy best_layer=0 top_head=[5.3189, 0.6563, 1, 7]
+proposed plan: [[1, 7, 0.5], [14, 2, 0.5], [5, 3, 0.5], [20, 4, 0.5], [22, 11, 0.5], [2, 2, 0.5], [23, 2, 0.5], [16, 3, 0.5], [13, 7, 0.75], [26, 6, 0.75], [21, 6, 0.75], [3, 9, 0.75]]
