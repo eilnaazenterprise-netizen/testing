@@ -1,0 +1,31 @@
+{
+  "problem": "p35",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python function that multiplies two matrices (list of lists) with dimension checks, and demo it with a 3x3 times 3x2 matrix.",
+  "finish_reason": "stop",
+  "tokens_generated": 349,
+  "latency_s": 9.1,
+  "output": "Here is a Python function that multiplies two matrices. It includes dimension checks to ensure the multiplication is possible. If the dimensions are not compatible, it raises a ValueError.\n\n```python\ndef matrix_multiply(A, B):\n    # Check if the number of columns in the first matrix is equal to the number of rows in the second matrix\n    if len(A[0]) != len(B):\n        raise ValueError(\"The number of columns in the first matrix must be equal to the number of rows in the second matrix\")\n    \n    # Initialize the result matrix with zeros\n    result = [[0 for _ in range(len(B[0]))] for _ in range(len(A))]\n    \n    # Perform matrix multiplication\n    for i in range(len(A)):\n        for j in range(len(B[0])):\n            for k in range(len(A[0])):\n                result[i][j] += A[i][k] * B[k][j]\n    \n    return result\n\n# Example usage\nA = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nB = [[1, 2], [3, 4], [5, 6]]\n\ntry:\n    print(matrix_multiply(A, B))\nexcept ValueError as e:\n    print(e)\n```\n\nIn this example, `matrix_multiply` function takes two matrices `A` and `B` as input. It first checks if the number of columns in matrix `A` is equal to the number of rows in matrix `B`. If not, it raises a ValueError. If the dimensions are compatible, it initializes a result matrix with zeros and then performs the matrix multiplication. The result is printed out.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 215,
+      "ngram4_ratio": 0.099,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 30,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
