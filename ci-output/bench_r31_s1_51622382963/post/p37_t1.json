@@ -1,0 +1,32 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 369,
+  "latency_s": 14.5,
+  "output": "Here is a Python script that implements a simple Reverse Polish Notation (RPN) calculator. It uses a stack to keep track of operands and evaluates the expressions.\n\n```python\ndef evaluate_postfix(expression):\n    stack = []\n    \n    for token in expression.split():\n        if token.isdigit():\n            stack.append(int(token))\n        else:\n            b = stack.pop()\n            a = stack.pop()\n            \n            if token == '+':\n                stack.append(a + b)\n            elif token == '-':\n                stack.append(a - b)\n            elif token == '*':\n                stack.append(a * b)\n            elif token == '/':\n                if b == 0:\n                    raise ValueError(\"Division by zero\")\n                stack.append(a / b)\n    \n    if len(stack) != 1:\n        raise ValueError(\"Invalid expression\")\n    \n    return stack[0]\n\n# Test cases\ntest_cases = [\n    \"3 4 +\",\n    \"10 5 -\",\n    \"10 2 /\",\n    \"3 4 2 * +\",\n    \"10 5 / 2 -\"\n]\n\nfor expr in test_cases:\n    try:\n        result = evaluate_postfix(expr)\n        print(f\"{expr} = {result}\")\n    except ValueError as e:\n        print(f\"Error: {e}\")\n```\n\nThis script defines a function `evaluate_postfix` that takes a string of RPN tokens and evaluates them. It uses a stack to keep track of the operands. When it encounters an operator, it pops the necessary operands from the stack, performs the operation, and pushes the result back onto the stack. The script then checks that the stack has exactly one element left after processing the entire expression, which indicates a valid RPN expression. If the expression is invalid, it raises a `ValueError`.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 218,
+      "ngram4_ratio": 0.033,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 47,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
