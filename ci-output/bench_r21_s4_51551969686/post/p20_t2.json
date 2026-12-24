@@ -1,0 +1,31 @@
+{
+  "problem": "p20",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python class LRUCache with get(key) and put(key, value) in O(1), capacity-bounded, using OrderedDict or a doubly linked list. Include 5 tests exercising eviction.",
+  "finish_reason": "stop",
+  "tokens_generated": 327,
+  "latency_s": 13.8,
+  "output": "Here is a Python implementation of the LRU cache using an OrderedDict:\n\n```python\nfrom collections import OrderedDict\n\nclass LRUCache(OrderedDict):\n    def __init__(self, capacity: int):\n        super().__init__()\n        self.capacity = capacity\n\n    def get(self, key: int) -> int:\n        if key in self:\n            self.move_to_end(key)\n        return self[key] if key in self else -1\n\n    def put(self, key: int, value: int) -> None:\n        if key in self:\n            self.move_to_end(key)\n        self[key] = value\n        if len(self) > self.capacity:\n            self.popitem(last=False)\n```\n\nYou can test the cache with the following code:\n\n```python\ncache = LRUCache(2)\n\n# Test get\nprint(cache.get(1))  # Output: -1 (not found)\ncache.put(1, 1)  # Add (1, 1)\nprint(cache.get(1))  # Output: 1 (key 1 is most recently used)\ncache.put(2, 2)  # Add (2, 2)\nprint(cache.get(1))  # Output: 1 (key 1 is most recently used)\nprint(cache.get(2))  # Output: 2 (key 2 is most recently used)\nprint(cache.get(3))  # Output: -1 (key 3 is not present)\n```\n\nThis code will add items to the cache and evict the least recently used item when the cache reaches its capacity.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 163,
+      "ngram4_ratio": 0.062,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 39,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "problem": "p10",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 441,
+  "latency_s": 18.8,
+  "output": "Here is a Python function that implements Kahn's algorithm for topological sorting:\n\n```python\nfrom collections import deque\n\ndef topological_sort(nodes, edges):\n    # Initialize the in-degree of each node to 0\n    in_degree = {node: 0 for node in nodes}\n    \n    # Build the adjacency list\n    adj_list = {node: [] for node in nodes}\n    for u, v in edges:\n        adj_list[u].append(v)\n        in_degree[v] += 1\n    \n    # Initialize the queue with nodes having in-degree 0\n    queue = deque([node for node in nodes if in_degree[node] == 0])\n    \n    # Perform the topological sort\n    sorted_nodes = []\n    while queue:\n        node = queue.popleft()\n        sorted_nodes.append(node)\n        \n        # Decrease the in-degree of all neighbors of the current node\n        for neighbor in adj_list[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n    \n    # If there are still nodes left in the queue, there is a cycle\n    if len(sorted_nodes) != len(nodes):\n        raise ValueError(\"Cycle detected in the graph\")\n    \n    return sorted_nodes\n\n# Example usage:\nnodes = ['A', 'B', 'C', 'D', 'E', 'F']\nedges = [('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'E'), ('E', 'F'), ('F', 'A')]\nprint(topological_sort(nodes, edges))\n```\n\nThis function first calculates the in-degree of each node and initializes a queue with all nodes that have an in-degree of 0. It then iteratively removes nodes from the queue, decrements their neighbors' in-degrees, and adds them to the sorted list. If a node's in-degree becomes 0, it is added to the queue. If the number of nodes in the sorted list is not equal to the total number of nodes, it means there is a cycle in the graph, and the function raises a ValueError.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 256,
+      "ngram4_ratio": 0.016,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 43,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
