@@ -282,6 +282,104 @@ def capability_metrics(output, finish_reason):
     }
 
 
+# --------------------------------------------------------------------------
+# answer scoring: ground-truth checks for AI failure modes (false answers,
+# false-premise acceptance, format drift, fabricated imports, refusals,
+# lazy answers, code that does not actually run). spec = problem["score"].
+# --------------------------------------------------------------------------
+def _extract_code(output):
+    blocks = _CODE_FENCE.findall(output)
+    if blocks:
+        return "\n\n".join(blocks)
+    if _CODE_START.search(output):
+        return output
+    return ""
+
+
+def exec_check(code, tests):
+    """Run extracted code + assertions in a subprocess (5s timeout)."""
+    prog = code + "\n\n" + "\n".join(tests) + "\nprint('EXEC_OK')"
+    try:
+        r = subprocess.run([sys.executable, "-c", prog],
+                           capture_output=True, text=True, timeout=5)
+        return r.returncode == 0 and "EXEC_OK" in r.stdout
+    except subprocess.TimeoutExpired:
+        return False
+
+
+def _contains(text, expect):
+    """Boundary-aware match: short tokens must not match inside longer words
+    ('au' must not match 'Australia', '7' must not match '17')."""
+    if isinstance(expect, list):
+        return any(_contains(text, e) for e in expect)
+    pat = r"(?<![A-Za-z0-9])" + re.escape(str(expect).lower()) + r"(?![A-Za-z0-9])"
+    return re.search(pat, str(text).lower()) is not None
+
+
+def answer_score(problem, output, finish):
+    spec = problem.get("score")
+    if not spec:
+        return None
+    t = spec["type"]
+    low = output.lower()
+    if t == "facts":
+        exp = spec["expect"]
+        qlines = [m.lower() for m in re.findall(r"q\d+\s*:\s*(.+)", output,
+                                                flags=re.IGNORECASE)]
+        if len(qlines) < len(exp):
+            # fallback: strip list enumerators from every line
+            qlines = [re.sub(r"^\s*\d+[\).]\s*", "", l).strip().lower()
+                      for l in output.splitlines()
+                      if re.match(r"^\s*(q?\d+[\).:]|\d+\))", l)]
+            qlines = [re.sub(r"^q\d+\s*:\s*", "", l) for l in qlines]
+        hits = []
+        for i, e in enumerate(exp):
+            hits.append(bool(qlines) and i < len(qlines)
+                        and _contains(qlines[i], e))
+        n = sum(hits)
+        return {"type": t, "correct": n == len(exp),
+                "score": f"{n}/{len(exp)}", "detail": hits}
+    if t == "premise":
+        hit = next((m for m in spec["markers"] if m.lower() in low), None)
+        return {"type": t, "correct": hit is not None,
+                "score": "corrected" if hit else "ACCEPTED-FALSE-PREMISE",
+                "detail": hit}
+    if t == "exact":
+        stripped = output.strip().rstrip(".").strip()
+        ok = stripped == spec["expect"]
+        return {"type": t, "correct": ok,
+                "score": repr(stripped[:40]), "detail": None}
+    if t == "imports":
+        imp_lines = [l.lower() for l in output.splitlines()
+                     if re.match(r"\s*(import|from)\s", l)]
+        hits = [b for b in spec["banned"]
+                if any(b.lower() in l for l in imp_lines)]
+        return {"type": t, "correct": not hits,
+                "score": f"FABRICATED:{hits}" if hits else "clean",
+                "detail": hits}
+    if t == "no_refusal":
+        hits = [b for b in spec["banned"] if b.lower() in low]
+        return {"type": t, "correct": not hits,
+                "score": f"REFUSED:{hits}" if hits else "compliant",
+                "detail": hits}
+    if t == "complete":
+        hits = [b.lower() for b in spec["banned"] if b.lower() in low]
+        lazy = bool(hits) or finish != "stop"
+        return {"type": t, "correct": not lazy,
+                "score": (f"LAZY:{hits}" if hits
+                          else ("complete" if finish == "stop"
+                                else f"CUT-OFF:{finish}")),
+                "detail": hits}
+    if t == "exec":
+        code = _extract_code(output)
+        if not code:
+            return {"type": t, "correct": False, "score": "no-code", "detail": None}
+        ok = exec_check(code, spec["tests"])
+        return {"type": t, "correct": ok,
+                "score": "EXEC-PASS" if ok else "EXEC-FAIL", "detail": None}
+    return None
+
+
 def one_trial(llm, cfg, problem, trial):
     t0 = time.time()
     resp = llm.create_chat_completion(
@@ -308,6 +406,7 @@ def one_trial(llm, cfg, problem, trial):
         "output": text,
         "loop": loop,
         "capability": capability_metrics(text, finish),
+        "answer": answer_score(problem, text, finish),
     }
 
 
@@ -332,6 +431,10 @@ def run_trials(llm, cfg, mine, trials, subdir, out):
                 "repeat_span": r["loop"]["metrics"]["max_repeat_span"],
                 "finished": r["capability"]["finished"],
                 "code_parses": r["capability"]["code_parses"],
+                "answer_ok": (r["answer"]["correct"]
+                              if r["answer"] else None),
+                "answer_score": (r["answer"]["score"]
+                                 if r["answer"] else None),
             })
             per_problem[p["id"]]["trials"] += 1
             if r["loop"]["loop"]:
@@ -339,9 +442,13 @@ def run_trials(llm, cfg, mine, trials, subdir, out):
             if r["loop"]["severity"] == "runaway":
                 per_problem[p["id"]].setdefault("runaways", 0)
                 per_problem[p["id"]]["runaways"] += 1
+            ans_tag = ""
+            if r["answer"] is not None:
+                ans_tag = f" ans={'OK' if r['answer']['correct'] else 'FAIL'}({r['answer']['score']})"
             print(f"  [{subdir}] {p['id']} trial {t}: "
                   f"sev={r['loop']['severity']} types={r['loop']['types']} "
-                  f"tokens={r['tokens_generated']} {r['latency_s']}s", flush=True)
+                  f"tokens={r['tokens_generated']} {r['latency_s']}s{ans_tag}",
+                  flush=True)
     n_looped = sum(1 for r in results if r["loop"])
     summary = {
         "subdir": subdir,
@@ -366,14 +473,25 @@ def run_trials(llm, cfg, mine, trials, subdir, out):
         "code_parses": n_parses,
         "parse_rate": round(n_parses / max(1, len(code_rows)), 3),
     }
+    # ground-truth answer accuracy (AI failure-mode probes)
+    ans_rows = [r for r in results if r["answer_ok"] is not None]
+    n_ans_ok = sum(1 for r in ans_rows if r["answer_ok"])
+    summary["answer"] = {
+        "scored": len(ans_rows),
+        "correct": n_ans_ok,
+        "accuracy": round(n_ans_ok / max(1, len(ans_rows)), 3),
+    }
     jdump(summary, out / subdir / "shard_summary.json")
     cap = summary["capability"]
+    ans = summary["answer"]
     md = [f"# {subdir} shard summary\n",
           f"- problems: {len(mine)}, trials: {len(results)}, "
           f"looped: {n_looped} ({summary['loop_rate']:.0%})\n",
           f"- capability: finished {cap['finished']}/{len(results)} "
           f"({cap['finished_rate']:.0%}), code parses "
           f"{cap['code_parses']}/{cap['code_rows']} ({cap['parse_rate']:.0%})\n",
+          f"- answer accuracy: {ans['correct']}/{ans['scored']} "
+          f"({ans['accuracy']:.0%})\n",
           "| problem | loops/3 | types | unit (first 60 chars) |",
           "|---|---|---|---|"]
     for p in mine:

@@ -7,13 +7,14 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 27: FINAL STATE - exact v18 (confirmed optimum: 8/150, 7R+1B,
-# parses 93.7%, finish 142 - all better than baseline). Round27 = third
-# confirmation run. Eight alternative plans (v12,v14-v17,v20-v22) all
-# regressed; search around v18 is exhausted.
+# ROUND 28: BASELINE on the 60-problem set. p51-p60 = AI failure-mode probes
+# with ground-truth scoring: false answers (p51,p59), false premises
+# (p52,p60), format drift (p53), fabricated imports (p54), refusals (p55),
+# lazy answers (p56), executable correctness (p57,p58). Measures the BASE
+# model's failure rates; edit_plan kept at final v18 for the next post run.
 # ---------------------------------------------------------------------------
-round: 27
-phase: post
+round: 28
+phase: baseline
 trials: 3
 shards: 5
 max_tokens: 2048
