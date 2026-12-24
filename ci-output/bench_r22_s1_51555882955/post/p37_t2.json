@@ -1,0 +1,31 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 305,
+  "latency_s": 10.4,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef evaluate_postfix(expression):\n    stack = []\n    operators = {'+': lambda x, y: x + y, '-': lambda x, y: x - y, '*': lambda x, y: x * y, '/': lambda x, y: x / y}\n    \n    for token in expression.split():\n        if token in operators:\n            b = stack.pop()\n            a = stack.pop()\n            result = operators[token](a, b)\n            stack.append(result)\n        else:\n            stack.append(int(token))\n    \n    return stack.pop()\n\n# Test cases\ntest_cases = [\n    \"3 4 +\",\n    \"10 5 /\",\n    \"10 2 / 3 *\",\n    \"5 2 - 3 *\",\n    \"4 2 / 3 + 1 * 2 -\"\n]\n\nfor i, expression in enumerate(test_cases):\n    print(f\"Test Case {i+1}: {expression}\")\n    print(f\"Result: {evaluate_postfix(expression)}\")\n    print()\n```\n\nThis program works by iterating over the tokens in the expression. If the token is an operator, it pops the last two numbers from the stack, applies the operator, and pushes the result back onto the stack. If the token is a number, it is converted to an integer and pushed onto the stack. After processing all tokens, the final result is popped from the stack and returned.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 180,
+      "ngram4_ratio": 0.023,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 34,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
