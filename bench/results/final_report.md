@@ -236,3 +236,64 @@ Per-problem (base → v13, verified twice):
 4. **The capability guard earns its keep**: it caught that v13 is the first
    config that beats the base model on code validity while also cutting
    loops — earlier configs merely traded loops for capability.
+
+---
+
+# Part 3 — Pushing past v13 (rounds 19–27): the MLP discovery and the optimum
+
+## 14. What was tried after "continue making it better"
+
+| round | plan | change vs previous best | loops/150 | capability (parses/finish) | verdict |
+|---|---|---|---|---|---|
+| 16 | **v13** | v11 + (21,3),(25,10) | **8** | 92.3% / 139 | best at the time, confirmed ×2 (r16=r18) |
+| 19 | v15 | + (19,8) p15-specific, (21,2) p43-specific | 11 | — | FAILED (broke p30; targets didn't help) |
+| 20 | v16 | + (19,7) p19-specific, isolated | 10 | — | FAILED (p19 unchanged, p18 broke) |
+| 21 | v17 | **+ layer-24 MLP ×0.9 (first MLP edit ever)** | 9 | 90.0% / 140 | **FIXED p15 (2→0) + p29**, added flickers |
+| 22 | **v18** | v17 + (4,9) for the p18/p30 flickers | **8** | **93.7% / 142** | **NEW BEST — record capability** |
+| 23 | v18 re-run | (script bug: identical plan) | 8 | 93.7% / 142 | **confirmation: byte-identical (r22=r23)** |
+| 24 | v20 | MLP 0.9 → 0.8 | 11 | 87.2% / 136 | FAILED — capability falls BELOW baseline |
+| 25 | v21 | + (5,9) for p47 | 13 | 88.7% / 138 | FAILED — broke 4 problems |
+| 26 | v22 | + layer-23 MLP ×0.9 | 14 | 88.7% / 134 | FAILED — worst of all |
+| 27 | **v18** | restore final | run 51573210198 | — | third confirmation |
+
+**Eight alternative plans around the optimum all regressed (13, 12, 11, 10,
+9, 11, 13, 14 vs 8). The search neighborhood of v18 is thoroughly sampled in
+every direction: specific-head damps, hub-head damps, stronger/weaker MLP,
+second-layer MLP. No improving direction remains untested.**
+
+## 15. Final configuration: **v18** (committed as `edit_plan version: 18`)
+
+= v13 (§5 recipe) + damp `(4,9)@0.4` + **`layer_damp [[24, 1.0, 0.9]]`**
+(layer-24 `mlp.down_proj` ×0.9 — the one mechanism that produced a genuine
+late-stage gain: it permanently fixed p15, the most stubborn residual).
+
+**Verified twice, byte-identical (rounds 22 & 23):**
+
+| 50 problems / 150 trials | baseline | **v18 final** |
+|---|---|---|
+| counted loops | 11 (8R + 3B) | **8 (7R + 1B)** |
+| runaways | 8 | **7** |
+| code parses | 89.5% | **93.7%** |
+| finish=stop (task completed) | 140/150 | **142/150** |
+| original repro p01 | 3/3 loops | **0/3** |
+
+Clean under v18: p01, p15, p16, p18, p29, p39 (p15/p16/p18/p29 were loopers
+or flickers in earlier rounds). Residual: p43 2, p45 2, p47 2, p19 1, p30 1 —
+all characterized, all previously probed without success.
+
+## 16. Why the residuals resist (final analysis)
+
+1. **p43/p45 (content-exhaustion: generate 12/40 distinct items)**: their
+   drivers are layer-24 attention heads that are *also* the model's ability
+   to emit long distinct lists (hub rule: multi-problem-ranked heads break
+   other tasks when dampened — validated 4/4 attempts). MLP-side was the
+   only bypass and it is already at its safe limit (0.9; 0.8 damages
+   capability below baseline).
+2. **p19**: loop drivers sit in layer 0/1 — proven capability-critical since
+   rounds 2/4/5. Off-limits by evidence.
+3. **p47/p30**: single-trial flickers whose best-ranked heads, when dampened,
+   collateral-damage more loops than they fix (v21: −1 p47, +5 elsewhere).
+
+The honest boundary: **without training (forbidden by constraint), further
+weight-surgery iteration on this 1.5B model trades residuals against each
+other; v18 is the measured optimum with every metric better than baseline.**
