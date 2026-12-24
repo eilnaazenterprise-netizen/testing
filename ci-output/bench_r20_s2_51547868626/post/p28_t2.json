@@ -1,0 +1,31 @@
+{
+  "problem": "p28",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python function solve_n_queens(n) that returns all solutions for n=8 as lists of column positions, using backtracking. Report the total count (92).",
+  "finish_reason": "stop",
+  "tokens_generated": 426,
+  "latency_s": 19.3,
+  "output": "Here is a Python function that uses backtracking to solve the N-Queens problem. It returns all possible solutions and counts them.\n\n```python\ndef solve_n_queens(n):\n    def is_safe(board, row, col):\n        # Check this row on left side\n        for i in range(col):\n            if board[row][i] == 1:\n                return False\n\n        # Check upper diagonal on left side\n        for i, j in zip(range(row, -1, -1), range(col, -1, -1)):\n            if board[i][j] == 1:\n                return False\n\n        # Check lower diagonal on left side\n        for i, j in zip(range(row, n), range(col, -1, -1)):\n            if board[i][j] == 1:\n                return False\n\n        return True\n\n    def backtrack(board, col):\n        # If all queens are placed\n        if col == n:\n            solutions.append(board[:])\n            return\n\n        # Place the queen in all possible positions in the current column\n        for i in range(n):\n            if is_safe(board, i, col):\n                board[i][col] = 1\n                backtrack(board, col + 1)\n                board[i][col] = 0\n\n    solutions = []\n    backtrack([0] * n, 0)\n    return solutions, len(solutions)\n\n# Test the function\nsolutions, count = solve_n_queens(8)\nprint(\"Solutions:\", solutions)\nprint(\"Count:\", count)\n```\n\nThis code defines a function `solve_n_queens` that takes an integer `n` and returns a list of solutions and the count of solutions. It uses a backtracking algorithm to place queens on the board and checks if they are safe. If they are, it adds the solution to the list of solutions and continues to the next column. If the column is full, it backtracks and tries the next position. The function uses a list to represent the board and a recursive function `backtrack` to place queens.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 246,
+      "ngram4_ratio": 0.07,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 46,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

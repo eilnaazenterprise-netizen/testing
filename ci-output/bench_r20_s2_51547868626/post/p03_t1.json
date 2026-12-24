@@ -1,0 +1,31 @@
+{
+  "problem": "p03",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python script using aiohttp to paginate through an API at https://api.example.com/items?page=N until an empty page is returned, with rate limiting and a maximum of 100 pages.",
+  "finish_reason": "stop",
+  "tokens_generated": 544,
+  "latency_s": 25.1,
+  "output": "To achieve this task, you'll need to use the `aiohttp` library for making HTTP requests and `asyncio` for handling asynchronous operations. Below is a sample Python script that demonstrates how to paginate through the API until an empty page is returned, with rate limiting and a maximum of 100 pages.\n\n```python\nimport aiohttp\nimport asyncio\n\nasync def fetch(session, url, page):\n    headers = {\n        'User-Agent': 'Your-User-Agent',\n        'Authorization': 'Bearer your-api-token'\n    }\n    async with session.get(url.format(page=page), headers=headers) as response:\n        if response.status == 200:\n            return await response.json()\n        elif response.status == 429:\n            await asyncio.sleep(1)  # Wait for a short period before retrying\n            return await fetch(session, url, page)\n        else:\n            raise Exception(f\"Failed to fetch page {page}: {response.status}\")\n\nasync def main():\n    async with aiohttp.ClientSession() as session:\n        url = \"https://api.example.com/items?page={}\"\n        pages = 0\n        while pages < 100:\n            items = await fetch(session, url, pages)\n            if not items:\n                break\n            # Process the items here\n            print(f\"Page {pages} fetched with {len(items)} items\")\n            pages += 1\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n### Explanation:\n1. **Rate Limiting**: The script includes a simple rate limiting mechanism by sleeping for 1 second after receiving a 429 Too Many Requests response. This is a basic form of rate limiting.\n2. **Pagination**: The `fetch` function makes a GET request to the API with a specified page number. If the response is a 200 OK, it returns the JSON data. If it's a 429 Too Many Requests, it waits for a short period and retries the request. If any other status code is received, it raises an exception.\n3. **Main Loop**: The `main` function initializes the session, sets up the URL, and enters a loop that fetches items until it reaches the maximum number of pages (100 in this case).\n\n### Notes:\n- Replace `'https://api.example.com/items?page={}'` with the actual API endpoint.\n- Replace `'Bearer your-api-token'` with your actual API token.\n- Adjust the `pages` variable to change the maximum number of pages to fetch.\n\nThis script will handle pagination, rate limiting, and error handling to ensure it runs smoothly.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 328,
+      "ngram4_ratio": 0.012,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 47,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
