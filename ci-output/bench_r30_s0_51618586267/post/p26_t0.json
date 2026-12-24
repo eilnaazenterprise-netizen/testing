@@ -1,0 +1,32 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 379,
+  "latency_s": 16.3,
+  "output": "```python\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for demonstration purposes\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    description: str = None\n    price: float\n    tax: float = None\n\n@app.get(\"/items/\")\nasync def read_items(\n    page: int = Query(1, ge=1),\n    page_size: int = Query(10, ge=1),\n):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n\n@app.put(\"/items/{item_id}\")\nasync def update_item(item_id: int, item: Item):\n    item = next((x for i, x in enumerate(items) if x.id == item_id), None)\n    if item is None:\n        raise HTTPException(status_code=404, detail=\"Item not found\")\n    item.name = item.name\n    item.description = item.description\n    item.price = item.price\n    item.tax = item.tax\n    return item\n\n@app.delete(\"/items/{item_id}\")\nasync def delete_item(item_id: int):\n    global items\n    items = [item for item in items if item.id != item_id]\n    return {\"message\": \"Item deleted\"}\n```\n\nThis code snippet defines a FastAPI application with endpoints for reading items, creating items, updating items, and deleting items. The items are stored in an in-memory list, and each item is validated using Pydantic. The endpoints support pagination with query parameters `page` and `page_size`.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 193,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 50,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

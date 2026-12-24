@@ -1,0 +1,32 @@
+{
+  "problem": "p21",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+  "finish_reason": "stop",
+  "tokens_generated": 716,
+  "latency_s": 30.9,
+  "output": "Sure, here's a Python implementation of the Token Bucket Algorithm for rate limiting:\n\n```python\nimport threading\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        self.capacity = capacity\n        self.tokens = capacity\n        self.fill_rate = refill_rate\n        self.last_refill_time = time.time()\n\n    def consume(self, tokens):\n        current_time = time.time()\n        elapsed_time = current_time - self.last_refill_time\n        self.tokens += elapsed_time * self.fill_rate\n        self.tokens = min(self.capacity, self.tokens)\n        self.last_refill_time = current_time\n\n        if tokens > self.tokens:\n            raise ValueError(\"Insufficient tokens\")\n\n        self.tokens -= tokens\n\nclass RateLimiter:\n    def __init__(self, capacity, refill_rate):\n        self.token_bucket = TokenBucket(capacity, refill_rate)\n        self.lock = threading.Lock()\n\n    def consume(self, tokens):\n        with self.lock:\n            self.token_bucket.consume(tokens)\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        self.capacity = capacity\n        self.tokens = capacity\n        self.fill_rate = refill_rate\n        self.last_refill_time = time.time()\n\n    def consume(self, tokens):\n        current_time = time.time()\n        elapsed_time = current_time - self.last_refill_time\n        self.tokens += elapsed_time * self.fill_rate\n        self.tokens = min(self.capacity, self.tokens)\n        self.last_refill_time = current_time\n        if tokens > self.tokens:\n            raise ValueError(\"Insufficient tokens\")\n\n# Demo usage\nif __name__ == \"__main__\":\n    limiter = RateLimiter(capacity=10, refill_rate=2.0)\n\n    def simulate_request():\n        try:\n            limiter.consume(1)\n            print(\"Request processed\")\n        except ValueError as e:\n            print(e)\n\n    threads = []\n    for _ in range(20):\n        thread = threading.Thread(target=simulate_request)\n        threads.append(thread)\n        thread.start()\n\n    for thread in threads:\n        thread.join()\n```\n\n### Explanation:\n\n1. **TokenBucket Class**:\n   - `capacity`: The maximum number of tokens in the bucket.\n   - `tokens`: The current number of tokens in the bucket.\n   - `fill_rate`: The rate at which tokens are added to the bucket.\n   - `last_refill_time`: The time when the last token was added to the bucket.\n\n2. **consume Method**:\n   - Calculate the elapsed time since the last refill.\n   - Add tokens to the bucket based on the fill rate.\n   - Ensure the number of tokens does not exceed the capacity.\n   - Raise an error if there are insufficient tokens.\n\n3. **RateLimiter Class**:\n   - Manages the token bucket.\n   - Uses a lock to ensure thread safety when consuming tokens.\n\n4. **Simulated Request Function**:\n   - Simulates a request that consumes a certain number of tokens.\n   - Uses the rate limiter to ensure the request is processed within the rate limit.\n\n5. **Main Execution**:\n   - Create a rate limiter with a capacity of 10 tokens and a refill rate of 2 tokens per second.\n   - Start 20 simulated requests in separate threads.\n   - Wait for all threads to complete.\n\nThis implementation ensures that only a specified number of requests are processed within a given time frame, effectively implementing a rate limiter.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 378,
+      "ngram4_ratio": 0.136,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 99,
+      "max_identical_line_count": 20,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

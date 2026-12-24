@@ -1,0 +1,32 @@
+{
+  "problem": "p21",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+  "finish_reason": "stop",
+  "tokens_generated": 545,
+  "latency_s": 23.9,
+  "output": "Sure, here is a Python implementation of the Token Bucket Algorithm, which is a common method for implementing rate limiting in software systems. The `TokenBucket` class is thread-safe and can be used to limit the rate of requests.\n\n```python\nimport threading\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        self.capacity = capacity\n        self.tokens = capacity\n        self.fill_rate = refill_rate\n        self.last_refill_time = time.time()\n\n    def consume(self, n):\n        with threading.Lock():\n            if self.tokens < n:\n                # Not enough tokens, wait until we have enough\n                while self.tokens < n:\n                    time.sleep(1 / self.fill_rate)\n                    self.refill()\n            self.tokens -= n\n\n    def refill(self):\n        now = time.time()\n        tokens_added = (now - self.last_refill_time) * self.fill_rate\n        self.tokens += tokens_added\n        self.last_refill_time = now\n\n        # Ensure we don't exceed the capacity\n        if self.tokens > self.capacity:\n            self.tokens = self.capacity\n\n# Usage\ndef request_handler(request_id, token_bucket):\n    print(f\"Request {request_id} starting\")\n    token_bucket.consume(1)\n    print(f\"Request {request_id} completed\")\n\n# Create a token bucket with a capacity of 10 tokens and a refill rate of 2 tokens per second\ntoken_bucket = TokenBucket(10, 2)\n\n# Simulate 20 requests\nfor i in range(20):\n    request_id = f\"Request {i+1}\"\n    threading.Thread(target=request_handler, args=(request_id, token_bucket)).start()\n```\n\n### Explanation:\n1. **Token Bucket Algorithm**:\n   - The `TokenBucket` class maintains a `tokens` attribute that represents the number of tokens in the bucket.\n   - The `consume` method checks if there are enough tokens to fulfill the request. If not, it waits until the next refill.\n   - The `refill` method adds tokens to the bucket based on the refill rate.\n\n2. **Thread Safety**:\n   - The `consume` method uses a `threading.Lock` to ensure that only one thread can consume tokens at a time.\n\n3. **Usage**:\n   - The `request_handler` function simulates a request that consumes one token from the token bucket.\n   - We create 20 requests, each in its own thread, to demonstrate the rate limiting effect.\n\nThis implementation ensures that the requests are processed at a controlled rate, preventing the system from being overwhelmed by too many requests at once.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 312,
+      "ngram4_ratio": 0.003,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 61,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

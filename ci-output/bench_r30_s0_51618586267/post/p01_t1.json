@@ -1,0 +1,32 @@
+{
+  "problem": "p01",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python script using asyncio and aiohttp to fetch multiple URLs concurrently with a semaphore rate limit and retries.",
+  "finish_reason": "stop",
+  "tokens_generated": 469,
+  "latency_s": 20.1,
+  "output": "```python\nimport asyncio\nimport aiohttp\nfrom aiohttp.client_exceptions import ClientError\nfrom concurrent.futures import ThreadPoolExecutor\nimport time\n\nasync def fetch(session, url, retries=3):\n    try:\n        async with session.get(url) as response:\n                return await response.text()\n    except ClientError as e:\n        if retries > 0:\n            print(f\"Failed to fetch {url}. Retrying...\")\n            return await fetch(session, url, retries - 1)\n        else:\n            raise\n\nasync def fetch_all(urls, semaphore, max_concurrent_requests=10):\n    async with semaphore:\n        tasks = []\n        for url in urls:\n            task = asyncio.ensure_future(fetch(session, url))\n            tasks.append(task)\n        return await asyncio.gather(*tasks)\n\nasync def main():\n    urls = [\n        \"https://api.example.com/data1\",\n        \"https://api.example.com/data2\",\n        \"https://api.example.com/data3\",\n        # Add more URLs as needed\n    ]\n    semaphore = asyncio.Semaphore(max_concurrent_requests)\n    async with aiohttp.ClientSession() as session:\n        results = await fetch_all(urls, semaphore)\n        for result in results:\n            print(result)\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n### Explanation:\n1. **fetch**: This function is responsible for making a single HTTP GET request using `aiohttp`. It includes a retry mechanism if the request fails.\n2. **fetch_all**: This function uses a semaphore to limit the number of concurrent requests. It creates a session with `aiohttp.ClientSession()` and uses `asyncio.gather` to run multiple fetches concurrently.\n3. **main**: This function sets up the list of URLs to fetch, creates a semaphore to limit the number of concurrent requests, and runs the `fetch_all` function.\n\n### Key Features:\n- **Concurrency Control**: Uses a semaphore to limit the number of concurrent requests, preventing overwhelming the server.\n- **Retry Mechanism**: If a request fails, it retries up to a specified number of times.\n- **Error Handling**: Catches `ClientError` and retries if possible.\n\nThis script demonstrates how to use asyncio and aiohttp to efficiently fetch multiple URLs concurrently with rate limiting and retries.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 260,
+      "ngram4_ratio": 0.043,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 54,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
