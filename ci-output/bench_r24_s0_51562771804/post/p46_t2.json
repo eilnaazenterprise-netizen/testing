@@ -1,0 +1,31 @@
+{
+  "problem": "p46",
+  "category": "sentinel-loop",
+  "trial": 2,
+  "prompt": "Write a Python script that reads lines from standard input until the line is exactly 'END', and for each input line prints '<n>: <word count> words' where n starts at 1. Use sys.stdin, handle blank lines as '0 words', and print 'done' after END.",
+  "finish_reason": "stop",
+  "tokens_generated": 348,
+  "latency_s": 17.5,
+  "output": "```python\nimport sys\n\ndef main():\n    word_count = 0\n    for line in sys.stdin:\n        line = line.strip()  # Remove leading/trailing whitespace\n        if line == 'END':\n            print(\"done\")\n            break\n        elif line:\n            word_count += len(line.split())\n            print(f\"{word_count}: {line}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### Explanation:\n1. **Importing `sys`**: This module provides access to some variables used or maintained by the interpreter and allows interaction with the interpreter.\n2. **Function `main()`**: This function contains the main logic of the script.\n3. **Word Counting**: For each line read from standard input:\n   - `line.strip()` removes any leading or trailing whitespace.\n   - `if line == 'END'`: If the line is exactly 'END', it prints \"done\" and breaks out of the loop.\n   - `elif line`: If the line is not 'END', it increments the `word_count` by the number of words in the line (split by spaces).\n   - `print(f\"{word_count}: {line}\")`: It prints the current word count followed by the line.\n4. **Main Execution**: The `if __name__ == \"__main__\":` block ensures that the `main()` function is called when the script is executed directly, not imported as a module.\n\n### Usage:\n- Run the script from the command line.\n- Type lines of text, each on a new line.\n- When you're done, type 'END' and press Enter.\n- The script will print the word count for each line and then \"done\".",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 219,
+      "ngram4_ratio": 0.005,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 33,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

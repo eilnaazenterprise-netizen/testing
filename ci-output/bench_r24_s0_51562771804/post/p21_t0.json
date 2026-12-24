@@ -1,0 +1,31 @@
+{
+  "problem": "p21",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+  "finish_reason": "stop",
+  "tokens_generated": 392,
+  "latency_s": 20.4,
+  "output": "Sure, here's a Python implementation of a token bucket rate limiter class:\n\n```python\nimport threading\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        self.capacity = capacity\n        self.tokens = capacity\n        self.last_refill_time = time.time()\n        self.lock = threading.Lock()\n\n    def consume(self, n):\n        with self.lock:\n            if self.tokens < n:\n                # Not enough tokens, wait until we have enough\n                while self.tokens < n:\n                    time.sleep(1 / self.refill_rate)\n            self.tokens -= n\n            self.last_refill_time = time.time()\n\n# Usage\ndef simulate_request(token_bucket):\n    while True:\n        if token_bucket.tokens < 1:\n            print(\"Request denied: Insufficient tokens\")\n            time.sleep(1)  # Wait for a while before retrying\n        else:\n            print(\"Request granted\")\n            token_bucket.consume(1)\n            time.sleep(0.5)  # Simulate processing time\n\n# Create a token bucket with a capacity of 10 tokens and a refill rate of 2 tokens per second\ntoken_bucket = TokenBucket(10, 2)\n\n# Start 20 simulated requests\nthreads = []\nfor _ in range(20):\n    thread = threading.Thread(target=simulate_request, args=(token_bucket,))\n    threads.append(thread)\n    thread.start()\n\n# Wait for all threads to finish\nfor thread in threads:\n    thread.join()\n```\n\nIn this implementation, the `TokenBucket` class manages the tokens in the bucket and ensures that the number of tokens does not exceed the capacity. The `consume` method checks if there are enough tokens and waits if necessary. The `simulate_request` function simulates a request that consumes one token from the bucket. The `TokenBucket` is used to limit the number of requests per second.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 214,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 49,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

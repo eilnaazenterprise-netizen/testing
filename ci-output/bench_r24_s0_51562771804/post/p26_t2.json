@@ -1,0 +1,31 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 642,
+  "latency_s": 33.3,
+  "output": "Sure, here's a complete example of a FastAPI application that includes the requested endpoints:\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query, Path\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for demonstration purposes\nitems = [\n    {\"id\": 1, \"name\": \"Item 1\"},\n    {\"id\": 2, \"name\": \"Item 2\"},\n    {\"id\": 3, \"name\": \"Item 3\"},\n    # Add more items as needed\n]\n\n# GET /items with pagination\n@app.get(\"/items/\", response_model=List[Item], summary=\"Get items with pagination\")\nasync def read_items(\n    page: int = Query(1, ge=1, description=\"The page number to retrieve\"),\n    page_size: int = Query(10, le=100, description=\"The number of items per page\")\n):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n# POST /items with Pydantic validation\n@app.post(\"/items/\", response_model=Item, summary=\"Create a new item\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n\n# Define the Item model\nclass Item(BaseModel):\n    name: str\n    price: float\n    description: str | None = None\n    tax: float = 0.10\n```\n\n### Explanation:\n\n1. **In-memory Storage**: The items are stored in a list in memory. In a real-world application, you would use a database instead.\n\n2. **GET /items**: This endpoint retrieves items based on pagination. The `page` and `page_size` query parameters are used to determine the starting and number of items to retrieve.\n\n3. **POST /items**: This endpoint creates a new item using Pydantic validation. The `Item` model is defined to ensure that the incoming data conforms to a specific structure.\n\n4. **BaseModel**: This is a Pydantic model that defines the structure of the items. It includes fields for `name`, `price`, `description`, and `tax`.\n\n### Running the Application:\n\nTo run this FastAPI application, you need to have Python installed, and you can use the following command:\n\n```sh\nuvicorn main:app --reload\n```\n\nThis command starts the server and reloads it whenever you save changes to the `main.py` file.\n\n### Example Requests:\n\n1. **GET /items?page=1&limit=2**:\n   - This will return the first two items from the list.\n\n2. **POST /items/**:\n   - Example request body:\n     ```json\n     {\n       \"name\": \"New Item\",\n       \"price\": 19.99,\n       \"description\": \"This is a new item.\",\n       \"tax\": 0.10\n     }\n     ```\n\nThis setup provides a basic RESTful API with pagination and validation using FastAPI and Pydantic.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 357,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 78,
+      "max_identical_line_count": 19,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": false
+  }
+}
