@@ -1,0 +1,32 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 323,
+  "latency_s": 8.7,
+  "output": "```python\nimport threading\nimport queue\nimport time\n\n# Define a worker function that processes jobs from the queue\ndef worker(q):\n    while True:\n        job = q.get()\n        if job is None:\n            break\n        print(f\"Processing job {job}\")\n        time.sleep(1)  # Simulate processing time\n        q.task_done()\n\n# Create a bounded queue with a maximum size of 10\nq = queue.Queue(maxsize=10)\n\n# Add jobs to the queue\nfor i in range(12):\n    q.put(i)\n\n# Create a pool of worker threads\nthreads = []\nfor _ in range(4):\n    t = threading.Thread(target=worker, args=(q,))\n    threads.append(t)\n    t.start()\n\n# Wait for all jobs to be processed\nq.join()\n\n# Send sentinel value to all worker threads to indicate they should stop\nfor _ in range(4):\n    q.put(None)\n\n# Wait for all threads to finish\nfor t in threads:\n    t.join()\n```\n\nThis script creates a bounded queue with a maximum size of 10, which limits the number of concurrent jobs. It then starts 4 worker threads that continuously retrieve jobs from the queue and process them. When the queue is full, the worker threads block until a job is available. After all jobs are processed, the sentinel value `None` is added to the queue to signal the worker threads to stop. Each worker thread is responsible for processing jobs from the queue, and the main script waits for all worker threads to complete before exiting.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 218,
+      "ngram4_ratio": 0.042,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 42,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

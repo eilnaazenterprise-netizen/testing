@@ -1,0 +1,32 @@
+{
+  "problem": "p12",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python function length_of_longest_substring(s) that finds the longest substring without repeating characters, with O(n) complexity. Test on 'abcabcbb' and 'bbbbb'.",
+  "finish_reason": "stop",
+  "tokens_generated": 401,
+  "latency_s": 11.4,
+  "output": "```python\ndef length_of_longest_substring(s):\n    if not s:\n        return 0\n    \n    start = 0\n    max_length = 0\n    char_index_map = {}\n    \n    for end in range(len(s)):\n        if s[end] in char_index_map and char_index_map[s[end]] >= start:\n            start = char_index_map[s[end]] + 1\n        \n        char_index_map[s[end]] = end\n        max_length = max(max_length, end - start + 1)\n    \n    return max_length\n\n# Test cases\nprint(length_of_longest_substring('abcabcbb'))  # Output: 3\nprint(length_of_longest_substring('bbbbb'))    # Output: 1\n```\n\n### Explanation:\n1. **Initialization**:\n   - `start` keeps track of the beginning of the current substring.\n   - `max_length` keeps track of the maximum length of the substring found so far.\n   - `char_index_map` is a dictionary that maps each character to its last seen index in the string.\n\n2. **Iteration**:\n   - For each character at index `end`:\n     - If the character is already in `char_index_map` and its index is greater than or equal to `start`, it means we have found a repeating character. In this case, we move the `start` to the index after the last occurrence of the character.\n     - Update `char_index_map` with the current character's index.\n     - Calculate the length of the current substring (`end - start + 1`) and update `max_length` if it's greater.\n\n3. **Return**:\n   - After iterating through the string, return `max_length`, which represents the length of the longest substring without repeating characters.\n\nThis solution ensures that we find the longest substring in linear time, O(n), by leveraging a sliding window approach combined with a dictionary to keep track of character positions.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 234,
+      "ngram4_ratio": 0.009,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 39,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
