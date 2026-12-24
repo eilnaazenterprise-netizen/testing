@@ -1,0 +1,31 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 306,
+  "latency_s": 11.3,
+  "output": "Here is a simple Python web crawler that meets your requirements:\n\n```python\nimport urllib.request\nimport re\nfrom collections import deque\n\ndef get_links(url):\n    response = urllib.request.urlopen(url)\n    html = response.read().decode('utf-8')\n    links = re.findall(r'<a href=\"([^\"]+)\"', html)\n    return links\n\ndef crawl(url, depth, visited, max_pages):\n    if url in visited:\n        return\n    visited.add(url)\n    print(f\"Visited: {url}\")\n    if depth == 0:\n        return\n    links = get_links(url)\n    for link in links:\n        if len(visited) >= max_pages:\n            break\n        crawl(link, depth - 1, visited, max_pages)\n\ndef main():\n    start_url = \"https://example.com\"\n    depth = 3\n    max_pages = 50\n    visited = set()\n    crawl(start_url, depth, visited, max_pages)\n\nif __name__ == \"__main__\":\n    main()\n```\n\nThis script uses the `urllib.request` module to fetch the HTML content of a URL. It then uses a regular expression to find all the links in the HTML. The `crawl` function is a recursive function that visits each URL and its links up to a specified depth. It uses a set to keep track of visited URLs to avoid revisiting them. The `main` function sets the starting URL, depth, and maximum number of pages to crawl.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 171,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 38,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

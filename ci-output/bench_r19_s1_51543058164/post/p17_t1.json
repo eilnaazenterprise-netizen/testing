@@ -1,0 +1,31 @@
+{
+  "problem": "p17",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+  "finish_reason": "stop",
+  "tokens_generated": 469,
+  "latency_s": 17.5,
+  "output": "```python\nimport re\n\ndef markdown_to_html_table(markdown_table):\n    \"\"\"\n    Convert a Markdown table into an HTML table.\n\n    Args:\n    markdown_table (list of str): A list of strings representing the rows of the Markdown table.\n\n    Returns:\n    str: An HTML string representing the table.\n    \"\"\"\n    # Split the markdown table into rows\n    rows = markdown_table[1:]  # Skip the header row\n\n    # Extract the header row\n    header = rows[0].split('|')\n    header = [re.escape(cell.strip()) for cell in header]\n\n    # Create the HTML table structure\n    html_table = '<table border=\"1\">\\n'\n    html_table += '  <thead>\\n'\n    html_table += '    <tr>\\n'\n    for cell in header:\n        html_table += f'      <th>{cell}</th>\\n'\n    html_table += '    </tr>\\n'\n    html_table += '  </thead>\\n'\n    html_table += '  <tbody>\\n'\n\n    # Add the rows to the table\n    for row in rows:\n        cells = row.split('|')\n        html_row = '<tr>\\n'\n        for cell in cells:\n            html_row += f'  <td>{re.escape(cell.strip())}</td>\\n'\n        html_row += '</tr>\\n'\n        html_table += html_row\n\n    # Close the table structure\n    html_table += '  </tbody>\\n'\n    html_table += '</table>\\n'\n\n    return html_table\n\n# Example usage\nmarkdown_table = [\n    \"| Name | Age | City |\",\n    \"|------|-----|------|\",\n    \"| Alice | 30  | New York|\",\n    \"| Bob   | 25  | Los Angeles|\",\n    \"| Charlie| 35  | Chicago|\"\n]\n\nhtml_output = markdown_to_html_table(markdown_table)\nprint(html_output)\n```\n\nThis code snippet defines a function `markdown_to_html_table` that takes a list of strings representing a Markdown table and converts it into an HTML table. It handles the conversion of Markdown syntax to HTML, including escaping special characters to prevent HTML injection. The example usage demonstrates how to use the function with a sample Markdown table.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 246,
+      "ngram4_ratio": 0.008,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 59,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 595,
+  "latency_s": 22.7,
+  "output": "Here is a simple Python web crawler that meets your requirements. This crawler starts at the specified URL, follows the same-domain links up to a maximum depth of 3 and a total of 50 pages. It uses a set to keep track of visited pages to avoid revisiting them.\n\n```python\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport re\n\ndef crawl(url, depth, visited, max_pages):\n    if url in visited:\n        return\n    visited.add(url)\n    print(f\"Visited: {url}\")\n\n    try:\n        response = urllib.request.urlopen(url)\n        soup = BeautifulSoup(response, 'html.parser')\n        links = soup.find_all('a', href=True)\n\n        for link in links:\n            href = link['href']\n            if href.startswith('/'):\n                href = urljoin(url, href)\n            if href not in visited and href.startswith(url) and depth < 3 and len(visited) < max_pages:\n                crawl(href, depth + 1, visited, max_pages)\n\n    except urllib.error.HTTPError as e:\n        print(f\"Error fetching {url}: {e}\")\n    except urllib.error.URLError as e:\n        print(f\"Error accessing {url}: {e}\")\n\ndef main():\n    start_url = \"https://example.com\"\n    max_depth = 3\n    max_pages = 50\n    visited = set()\n    crawl(start_url, 0, visited, max_pages)\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### Explanation:\n1. **Crawl Function**:\n   - This function takes the current URL, depth, visited set, and maximum number of pages as parameters.\n   - It checks if the URL is already in the visited set. If so, it returns.\n   - It prints the URL and then makes a request to the URL.\n   - It uses BeautifulSoup to parse the HTML content of the page.\n   - It finds all the links on the page.\n   - For each link, it checks if the link is a same-domain link, within the maximum depth, and if it hasn't been visited before.\n   - If all conditions are met, it calls itself recursively to crawl the link.\n\n2. **Main Function**:\n   - This function sets the starting URL, maximum depth, and maximum number of pages to crawl.\n   - It initializes an empty set to keep track of visited URLs.\n   - It calls the `crawl` function with the starting URL, depth 0, visited set, and maximum pages.\n\n### Notes:\n- This is a very basic implementation and does not handle edge cases such as relative paths, JavaScript-generated links, or redirects.\n- It assumes that the website is accessible and follows the same-origin policy.\n- The depth and page limits are hard-coded for simplicity. You can modify these values as needed.\n- Error handling is minimal and does not include retries or exceptions for network issues.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 383,
+      "ngram4_ratio": 0.018,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 61,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

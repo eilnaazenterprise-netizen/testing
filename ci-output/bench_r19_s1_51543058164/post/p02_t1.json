@@ -1,0 +1,31 @@
+{
+  "problem": "p02",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python asyncio producer-consumer program using asyncio.Queue with 3 producers and 2 consumers, bounded queue size 10, that stops after 50 items total. Include clean shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 288,
+  "latency_s": 10.2,
+  "output": "Here is a Python asyncio producer-consumer program using asyncio.Queue with a bounded size of 10. The program stops after 50 items are produced.\n\n```python\nimport asyncio\n\nasync def producer(queue, item):\n    for i in range(10):\n        await queue.put(item)\n        print(f\"Produced: {item}\")\n        await asyncio.sleep(1)\n\nasync def consumer(queue):\n    while True:\n        item = await queue.get()\n        print(f\"Consumed: {item}\")\n        if queue.qsize() == 0:\n            break\n\nasync def main():\n    queue = asyncio.Queue(maxsize=10)\n    producers = [asyncio.create_task(producer(queue, i)) for i in range(3)]\n    consumers = [asyncio.create_task(consumer(queue)) for _ in range(2)]\n\n    await asyncio.gather(*producers)\n    await asyncio.sleep(5)  # Wait for 5 seconds\n    await queue.put(None)  # Signal to all consumers to stop\n    await asyncio.gather(*consumers)\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\nThis program creates a bounded queue with a maximum size of 10. It then creates 3 producers that each produce 10 items and 2 consumers that each consume items from the queue. The program waits for 5 seconds before signaling the consumers to stop.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 147,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 33,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

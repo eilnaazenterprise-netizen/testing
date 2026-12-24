@@ -1,0 +1,31 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 446,
+  "latency_s": 16.6,
+  "output": "Here is a Python script that uses threading and a bounded queue to process a list of job ids in parallel. The script uses a sentinel value to indicate the end of the job list.\n\n```python\nimport threading\nimport queue\nimport time\n\n# Define the job processing function\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n    time.sleep(1)  # Simulate job processing time\n    print(f\"Job {job_id} completed\")\n\n# Define the worker function\ndef worker(q):\n    while True:\n        job_id = q.get()\n        if job_id is None:  # Sentinel value indicating end of queue\n            break\n        process_job(job_id)\n        q.task_done()\n\n# Create a bounded queue with a maximum size of 4\nq = queue.Queue(maxsize=4)\n\n# Create a list of job ids\njob_ids = list(range(1, 13))\n\n# Start the worker threads\nthreads = []\nfor i in range(4):\n    t = threading.Thread(target=worker, args=(q,))\n    threads.append(t)\n    t.start()\n\n# Add the job ids to the queue\nfor job_id in job_ids:\n    q.put(job_id)\n\n# Wait for all jobs to complete\nq.join()\n\n# Send sentinel value to all worker threads\nfor i in range(4):\n    q.put(None)\n\n# Wait for all worker threads to finish\nfor t in threads:\n    t.join()\n```\n\nIn this script, we define a `process_job` function that simulates the processing of a job. We also define a `worker` function that continuously retrieves jobs from the queue and processes them.\n\nWe create a bounded queue with a maximum size of 4, which limits the number of concurrent jobs. We then create 4 worker threads, each of which runs the `worker` function.\n\nWe add the job ids to the queue and wait for all jobs to complete by calling `q.join()`. After all jobs are completed, we send a sentinel value to each worker thread to indicate that they should stop processing jobs. We then wait for all worker threads to finish by calling `t.join()` for each thread.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 296,
+      "ngram4_ratio": 0.061,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 56,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

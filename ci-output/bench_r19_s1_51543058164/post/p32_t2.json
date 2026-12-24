@@ -1,0 +1,31 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 506,
+  "latency_s": 20.5,
+  "output": "```python\nimport threading\nimport queue\nimport time\n\n# Define a job processing function\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n    time.sleep(1)  # Simulate job processing time\n    print(f\"Job {job_id} completed\")\n\n# Define a worker thread class\nclass Worker(threading.Thread):\n    def __init__(self, job_queue):\n        super().__init__()\n        self.job_queue = job_queue\n\n    def run(self):\n        while True:\n            try:\n                # Get a job from the queue\n                job_id = self.job_queue.get(timeout=1)\n                if job_id is None:\n                    break  # Sentinel value to indicate shutdown\n                process_job(job_id)\n            except queue.Empty:\n                # No jobs available, exit the thread\n                break\n\n# Create a bounded queue with a maximum size of 10\njob_queue = queue.Queue(maxsize=10)\n\n# Add jobs to the queue\nfor i in range(12):\n    job_queue.put(i)\n\n# Create and start 4 worker threads\nworkers = []\nfor _ in range(4):\n    worker = Worker(job_queue)\n    workers.append(worker)\n    worker.start()\n\n# Wait for all worker threads to complete\nfor worker in workers:\n    worker.join()\n\n# Send a sentinel value to all worker threads to indicate shutdown\nfor _ in range(4):\n    job_queue.put(None)\n\n# Wait for all worker threads to finish\nfor worker in workers:\n    worker.join()\n\nprint(\"All jobs completed\")\n```\n\n### Explanation:\n1. **Job Processing Function**: `process_job` simulates the processing of a job by sleeping for a second.\n2. **Worker Thread Class**: `Worker` extends `threading.Thread`. It continuously retrieves jobs from the queue and processes them.\n3. **Job Queue**: A bounded queue (`queue.Queue`) is used to manage the jobs. The maximum size of the queue is set to 10.\n4. **Job Submission**: The main program adds jobs to the queue.\n5. **Thread Creation and Start**: Four worker threads are created and started to process jobs concurrently.\n6. **Shutdown**: The main program sends a sentinel value (`None`) to each worker to indicate that no more jobs will be added. It then waits for all worker threads to complete.\n7. **Final Check**: After all jobs are processed, a final message is printed indicating that all jobs have been completed.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 306,
+      "ngram4_ratio": 0.033,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 66,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

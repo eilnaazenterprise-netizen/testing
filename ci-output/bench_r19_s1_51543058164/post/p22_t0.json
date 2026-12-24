@@ -1,0 +1,31 @@
+{
+  "problem": "p22",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python web crawler that starts at https://example.com, follows same-domain links up to depth 3 and 50 pages total, using a visited set to avoid revisiting pages. Use urllib.request.",
+  "finish_reason": "stop",
+  "tokens_generated": 669,
+  "latency_s": 27.8,
+  "output": "Here is a simple Python web crawler that follows the same-domain links up to a depth of 3 and a total of 50 pages. It uses the `urllib.request` module to fetch the HTML content of a page and the `set` data structure to keep track of visited pages.\n\n```python\nimport urllib.request\nfrom urllib.parse import urlparse, urljoin\n\ndef fetch_page(url):\n    try:\n        with urllib.request.urlopen(url) as response:\n            return response.read().decode('utf-8')\n    except Exception as e:\n        print(f\"Failed to fetch {url}: {e}\")\n        return None\n\ndef is_valid_domain(url, base_url):\n    parsed_url = urlparse(url)\n    base_parsed = urlparse(base_url)\n    return parsed_url.netloc == base_parsed.netloc\n\ndef crawl(url, depth, max_pages, visited):\n    if depth > max_depth or len(visited) >= max_pages:\n        return\n\n    visited.add(url)\n    print(f\"Visited: {url}\")\n\n    html = fetch_page(url)\n    if html is None:\n        return\n\n    # Extract links from the HTML\n    links = set()\n    for link in html.split('<a href=\"'):\n        if 'href=' in link:\n            start = link.index('href=\"') + len('href=\"')\n            end = link.index('\"', start)\n            link = link[start:end]\n            if is_valid_domain(link, url):\n                links.add(link)\n\n    # Recursively crawl the links\n    for link in links:\n        if link not in visited:\n            crawl(link, depth + 1, max_pages, visited)\n\n# Example usage\nbase_url = \"https://example.com\"\nmax_depth = 3\nmax_pages = 50\nvisited = set()\n\ncrawl(base_url, 0, max_pages, visited)\n```\n\n### Explanation:\n\n1. **fetch_page(url)**: This function fetches the HTML content of a given URL. It uses `urllib.request.urlopen` to open the URL and read the response.\n\n2. **is_valid_domain(url, base_url)**: This function checks if a given URL is on the same domain as the base URL. It uses `urlparse` to parse the URLs and compares the hostnames.\n\n3. **crawl(url, depth, max_depth, max_pages, visited)**: This is the main function that performs the crawling. It checks if the current depth is within the limit and if the page has not been visited before. If so, it prints the URL and recursively crawls its links up to the maximum depth and maximum number of pages.\n\n4. **Example usage**: The `crawl` function is called with the starting URL, depth limit, maximum number of pages, and an empty set to keep track of visited pages.\n\n### Notes:\n- This is a very basic implementation and does not handle all edge cases, such as relative links, JavaScript-generated content, or redirects.\n- The `max_depth` and `max_pages` parameters are hard-coded in the example. You can modify these values as needed.\n- The `is_valid_domain` function is a simple check to ensure the link is on the same domain as the base URL. You may want to add more sophisticated domain validation based on your requirements.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 402,
+      "ngram4_ratio": 0.028,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 68,
+      "max_identical_line_count": 16,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
