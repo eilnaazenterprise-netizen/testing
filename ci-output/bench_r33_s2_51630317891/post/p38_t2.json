@@ -1,0 +1,32 @@
+{
+  "problem": "p38",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python circular queue class of fixed capacity 5 with enqueue, dequeue, is_full, is_empty, and demonstrate wrapping around with 7 insertions, showing each state.",
+  "finish_reason": "stop",
+  "tokens_generated": 382,
+  "latency_s": 12.4,
+  "output": "Here is a Python circular queue class that meets your requirements:\n\n```python\nclass CircularQueue:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.queue = [None] * capacity\n        self.front = -1\n        self.rear = -1\n\n    def is_full(self):\n        return (self.front == (self.rear + 1) % self.capacity)\n\n    def is_empty(self):\n        return (self.front == -1)\n\n    def enqueue(self, item):\n        if self.is_full():\n            print(\"Queue is full\")\n        else:\n            if self.front == -1:\n                self.front = 0\n            self.rear = (self.rear + 1) % self.capacity\n            self.queue[self.rear] = item\n\n    def dequeue(self):\n        if self.is_empty():\n            print(\"Queue is empty\")\n        else:\n            item = self.queue[self.front]\n            self.front = (self.front + 1) % self.capacity\n            return item\n\n    def display(self):\n        if self.is_empty():\n            print(\"Queue is empty\")\n        else:\n            print(\"Queue elements:\")\n            i = self.front\n            while i != self.rear:\n                print(self.queue[i], end=\" \")\n                i = (i + 1) % self.capacity\n            print(self.queue[self.rear])\n\n# Usage\ncircular_queue = CircularQueue(5)\nfor i in range(7):\n    circular_queue.enqueue(i)\n    circular_queue.display()\n```\n\nThis code creates a circular queue with a fixed capacity of 5. It includes methods to enqueue, dequeue, check if the queue is full or empty, and display the current state of the queue. The `enqueue` method wraps around when the queue is full, and the `dequeue` method wraps around when the queue is empty.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 188,
+      "ngram4_ratio": 0.054,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 52,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
