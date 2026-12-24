@@ -7,11 +7,10 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 24: plan v20 = confirmed-v18 + layer24 MLP 0.9 -> 0.8 (single
-# parameter; targets p43+p45 = 4 of 8 loops). Round 23 was an accidental
-# exact v18 re-run = its confirmation (identical results).
+# ROUND 25: plan v21 = confirmed v18 (MLP back to 0.9) + damp (5,9)@0.4 for
+# p47. v20's MLP 0.8 failed (capability below baseline) - abandoned.
 # ---------------------------------------------------------------------------
-round: 24
+round: 25
 phase: post
 trials: 3
 shards: 5
@@ -23,9 +22,9 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 20
-  rationale: 'v18 CONFIRMED twice (r22=r23: 8/150, 7R+1B, parses 93.7%, finish 142 - best config). Round24 = v18 with layer24 MLP strengthened 0.9->0.8 (single parameter on the mechanism that fixed p15),
-    targeting the p43+p45 block (4 of 8 loops, both anchored on layer24 attention hubs that cannot be touched head-side).'
+  version: 21
+  rationale: 'v20 FAILED: MLP 0.8 drops capability BELOW baseline (parses 87.2% < 89.5%, finish 136) and p15 returns - 0.9 is the sweet spot. Revert to confirmed v18 (r22=r23 identical: 8/150, 7R+1B, parses
+    93.7%, finish 142) + ONE change: (5,9)@0.4 = p47''s top driver (6.39, p47-specific, layer5 tolerates edits - (5,11)Z has been safe since r3). Target: p47 2->0 => 6/150.'
   head_zero:
   - - 8
     - 3
@@ -111,8 +110,11 @@ edit_plan:
   - - 4
     - 9
     - 0.4
+  - - 5
+    - 9
+    - 0.4
   layer_damp:
   - - 24
     - 1.0
-    - 0.8
+    - 0.9
   lm_head_damp: []
