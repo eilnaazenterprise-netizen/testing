@@ -1,0 +1,31 @@
+{
+  "problem": "p10",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 440,
+  "latency_s": 14.8,
+  "output": "```python\nfrom collections import deque\n\ndef topological_sort(nodes, edges):\n    # Initialize in_degree for each node\n    in_degree = {node: 0 for node in nodes}\n    \n    # Build adjacency list\n    adj_list = {node: [] for node in nodes}\n    for u, v in edges:\n        adj_list[u].append(v)\n        in_degree[v] += 1\n    \n    # Initialize queue with nodes having zero in-degree\n    queue = deque([node for node in nodes if in_degree[node] == 0])\n    \n    # Perform topological sort\n    sorted_nodes = []\n    while queue:\n        node = queue.popleft()\n        sorted_nodes.append(node)\n        \n        # Decrease in-degree for adjacent nodes\n        for neighbor in adj_list[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n    \n    # If there are remaining nodes with non-zero in-degree, there's a cycle\n    if len(sorted_nodes) != len(nodes):\n        raise ValueError(\"Graph contains a cycle\")\n    \n    return sorted_nodes\n\n# Demo with 6 nodes\nnodes = ['A', 'B', 'C', 'D', 'E', 'F']\nedges = [('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'E'), ('E', 'F'), ('F', 'A')]\n\ntry:\n    print(\"Topological Sort:\", topological_sort(nodes, edges))\nexcept ValueError as e:\n    print(e)\n```\n\nThis code defines a function `topological_sort` that takes a list of nodes and a list of edges to construct a directed graph. It uses Kahn's algorithm to perform a topological sort and raises a `ValueError` if the graph contains a cycle. The `topological_sort` function initializes a queue with nodes having no incoming edges, processes them, and updates the in-degrees of their neighbors. If at the end, there are nodes with non-zero in-degrees, it means there is a cycle, and the function raises an exception.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 238,
+      "ngram4_ratio": 0.009,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 45,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
