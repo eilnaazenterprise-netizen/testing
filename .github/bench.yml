@@ -7,11 +7,10 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 21: plan v17 = exact v13 + FIRST MLP-side edit: layer24 mlp.down_proj
-# x0.9 (attention untouched). Attention-side search around v13 is exhausted
-# (v12/v14/v15/v16 all regressed: 13/12/11/10 vs 8).
+# ROUND 22: plan v18 = v17 (keeps L24 MLP x0.9 = p15 fix) + damp (4,9)@0.4
+# for the p18+p30 collateral flickers (shared driver, r21 attribution).
 # ---------------------------------------------------------------------------
-round: 21
+round: 22
 phase: post
 trials: 3
 shards: 5
@@ -23,10 +22,9 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 17
-  rationale: 'v16 failed (10/150): (19,7) didn''t fix p19, p18 broke. Four consecutive perturbations of v13 all regress (13,12,11,10 vs 8) - attention-side (o_proj) edits are exhausted: every direction
-    tried goes up. Round21 = FIRST MLP-side edit in 21 rounds: v13 + layer_damp [[24, 1.0, 0.9]] = layer24 mlp.down_proj x0.9, attention untouched. Layer24 is the universal loop-migration hotspot (p15/p19/p43/p45/p29
-    tops) but its ATTENTION is capability-critical (v12) - the MLP has never been tested.'
+  version: 18
+  rationale: 'v17 (v13 + L24 MLP x0.9) = 9/150: FIXED p15 (2->0, first ever clean post round) and p29, but added flickers p16 (weak, scores <3.5), p18, p30. r21 attribution: p18+p30 SHARE (4,9) (8.2, untouched,
+    layer4 which already carries safe (4,8)Z). Round22 = v17 + damp (4,9)@0.4 to remove the collateral while keeping the MLP p15 fix. Target ~7/150.'
   head_zero:
   - - 8
     - 3
@@ -108,6 +106,9 @@ edit_plan:
     - 0.4
   - - 25
     - 10
+    - 0.4
+  - - 4
+    - 9
     - 0.4
   layer_damp:
   - - 24
