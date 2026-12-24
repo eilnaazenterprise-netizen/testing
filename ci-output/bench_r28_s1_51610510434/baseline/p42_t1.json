@@ -1,0 +1,32 @@
+{
+  "problem": "p42",
+  "category": "error-fixing",
+  "trial": 1,
+  "prompt": "This Python function is broken:\n\n    def retry_until_success(fn, max_attempts):\n        attempts = 0\n        while attempts < max_attempts:\n            result = fn()\n            if result:\n                return result\n        return None\n\nIt never terminates when fn() keeps failing. Fix the bug (one line), and state in one sentence what was wrong. Output the corrected function only.",
+  "finish_reason": "stop",
+  "tokens_generated": 113,
+  "latency_s": 4.1,
+  "output": "The bug is that the while loop condition `attempts < max_attempts` is not being checked in the loop body. The loop should check if the result is `True` before incrementing the `attempts` counter. The corrected function is:\n\n    def retry_until_success(fn, max_attempts):\n        attempts = 0\n        while attempts < max_attempts:\n            result = fn()\n            if result:\n                return result\n            attempts += 1\n        return None\n\nThis ensures that the loop will terminate when the function `fn` returns `True`.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 72,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 12,
+      "max_identical_line_count": 2,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": false
+  },
+  "answer": null
+}

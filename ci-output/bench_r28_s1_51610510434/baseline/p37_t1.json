@@ -1,0 +1,32 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 416,
+  "latency_s": 15.6,
+  "output": "Here is a Python code snippet that implements a reverse Polish notation calculator:\n\n```python\ndef evaluate_rpn(expression):\n    stack = []\n    operators = ['+', '-', '*', '/']\n    \n    for token in expression.split():\n        if token in operators:\n            if token == '/':\n                if stack[-1] == 0:\n                    raise ZeroDivisionError(\"Cannot divide by zero\")\n            operand2 = stack.pop()\n            operand1 = stack.pop()\n            if token == '+':\n                stack.append(operand1 + operand2)\n            elif token == '-':\n                stack.append(operand1 - operand2)\n            elif token == '*':\n                stack.append(operand1 * operand2)\n            elif token == '/':\n                stack.append(int(operand1 / operand2))\n        else:\n            stack.append(int(token))\n    \n    if len(stack) != 1:\n        raise ValueError(\"Invalid expression\")\n    \n    return stack[0]\n\n# Test expressions\ntest_expressions = [\n    \"3 4 + 2 *\",\n    \"10 2 / 5 *\",\n    \"5 3 - 2 *\",\n    \"10 5 / 2 -\",\n    \"10 5 / 0 -\"\n]\n\nfor expression in test_expressions:\n    try:\n        result = evaluate_rpn(expression)\n        print(f\"{expression} = {result}\")\n    except Exception as e:\n        print(f\"{expression} = Error: {e}\")\n```\n\nThis code defines a function `evaluate_rpn` that takes a string representing a reverse Polish notation expression and evaluates it. It uses a stack to keep track of the operands. When it encounters an operator, it pops the top two operands from the stack, performs the operation, and pushes the result back onto the stack. If the operator is division and the second operand is zero, it raises a `ZeroDivisionError`. If the stack contains more than one element after processing the entire expression, it raises a `ValueError`. The code then tests this function with five different expressions.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 239,
+      "ngram4_ratio": 0.013,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 48,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
