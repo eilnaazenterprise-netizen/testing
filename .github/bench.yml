@@ -7,10 +7,11 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 25: plan v21 = confirmed v18 (MLP back to 0.9) + damp (5,9)@0.4 for
-# p47. v20's MLP 0.8 failed (capability below baseline) - abandoned.
+# ROUND 26: plan v22 = confirmed v18 + layer23 MLP x0.9 (p43/p45 hub layer,
+# proven-safe magnitude). FINAL attempt - if this fails, v18 is declared
+# the final configuration.
 # ---------------------------------------------------------------------------
-round: 25
+round: 26
 phase: post
 trials: 3
 shards: 5
@@ -22,9 +23,10 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 21
-  rationale: 'v20 FAILED: MLP 0.8 drops capability BELOW baseline (parses 87.2% < 89.5%, finish 136) and p15 returns - 0.9 is the sweet spot. Revert to confirmed v18 (r22=r23 identical: 8/150, 7R+1B, parses
-    93.7%, finish 142) + ONE change: (5,9)@0.4 = p47''s top driver (6.39, p47-specific, layer5 tolerates edits - (5,11)Z has been safe since r3). Target: p47 2->0 => 6/150.'
+  version: 22
+  rationale: 'v21 FAILED (13/150): (5,9) broke p16/p18/p19/p45, capability below baseline. v18 remains the confirmed optimum (r22=r23: 8/150, 7R+1B, parses 93.7%, finish 142). Round26 = v18 + ONE untried
+    mechanism variant: layer23 mlp.down_proj x0.9 (p43/p45''s second hub layer - their (23,6)/(23,10) attention hubs feed this MLP; the 0.9 magnitude is the proven-safe one from layer24). Last attempt;
+    if this fails, v18 is final.'
   head_zero:
   - - 8
     - 3
@@ -110,11 +112,11 @@ edit_plan:
   - - 4
     - 9
     - 0.4
-  - - 5
-    - 9
-    - 0.4
   layer_damp:
   - - 24
+    - 1.0
+    - 0.9
+  - - 23
     - 1.0
     - 0.9
   lm_head_damp: []
