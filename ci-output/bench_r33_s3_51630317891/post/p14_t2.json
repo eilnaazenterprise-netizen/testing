@@ -1,0 +1,32 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 514,
+  "latency_s": 17.7,
+  "output": "Here is a Python solution for the problem:\n\n```python\ndef roman_to_int(s):\n    # Mapping of Roman numerals to their integer values\n    roman_to_int = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    result = 0\n    prev_value = 0\n\n    for char in s:\n        value = roman_to_int[char]\n        if value > prev_value:\n            result += value - 2 * prev_value\n        else:\n            result += value\n        prev_value = value\n\n    return result\n\ndef int_to_roman(n):\n    # Mapping of integers to their Roman numeral equivalents\n    int_to_roman = {\n        1000: 'M',\n        900: 'CM',\n        500: 'D',\n        400: 'CD',\n        100: 'C',\n        90: 'XC',\n        50: 'L',\n        40: 'XL',\n        10: 'X',\n        9: 'IX',\n        5: 'V',\n        4: 'IV',\n        1: 'I'\n    }\n\n    roman = ''\n    for value, numeral in int_to_roman.items():\n        while n >= value:\n            roman += numeral\n            n -= value\n\n    return roman\n\n# Test cases\nprint(roman_to_int(1994))  # Output: MCMXCIV\nprint(int_to_roman(1994))  # Output: MCMXCIV\n\n# Edge cases\nfor i in range(1, 4000):\n    assert roman_to_int(int_to_roman(i)) == i, f\"Failed for {i}\"\n```\n\nThis code defines two functions, `roman_to_int` and `int_to_roman`, that convert between Roman numerals and integers. The `roman_to_int` function iterates over each character in the input string, adding the corresponding integer value to the result. The `int_to_roman` function uses a dictionary to map integers to their corresponding Roman numeral symbols and constructs the Roman numeral string by repeatedly subtracting the largest possible value from the input number and appending the corresponding Roman numeral symbol to the result.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 235,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 63,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

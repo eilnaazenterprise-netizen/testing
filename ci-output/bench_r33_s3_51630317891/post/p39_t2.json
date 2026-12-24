@@ -1,0 +1,32 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 393,
+  "latency_s": 13.2,
+  "output": "Here is a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters:\n\n```python\nimport re\n\ndef read_file(filename):\n    with open(filename, 'r') as file:\n        return file.read()\n\ndef count_words(text):\n    words = re.findall(r'\\b\\w+\\b', text)\n    return words\n\ndef most_frequent_words(words):\n    word_counts = {}\n    for word in words:\n        if len(word) >= 3:\n            if word in word_counts:\n                word_counts[word] += 1\n            else:\n                word_counts[word] = 1\n    return word_counts\n\ndef print_most_frequent_words(word_counts):\n    sorted_word_counts = sorted(word_counts.items(), key=lambda x: x[1], reverse=True)\n    for word, count in sorted_word_counts[:10]:\n        print(f\"{word}: {count}\")\n\nif __name__ == \"__main__\":\n    filename = \"input.txt\"\n    text = read_file(filename)\n    words = count_words(text)\n    most_frequent_words = most_frequent_words(words)\n    print_most_frequent_words(most_frequent_words)\n```\n\nIn this script, we first define a function `read_file` that reads the contents of a file and returns it as a string. We then define a function `count_words` that takes a string and returns a list of all words in the string. We use regular expressions to find all words in the text. We then define a function `most_frequent_words` that takes a list of words and returns a dictionary with the most frequent words as keys and their counts as values. We sort the dictionary by count in descending order and print the top 10 most frequent words. Finally, we call these functions in the `main` block to read the file, count the words, and print the most frequent words.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 225,
+      "ngram4_ratio": 0.014,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 37,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

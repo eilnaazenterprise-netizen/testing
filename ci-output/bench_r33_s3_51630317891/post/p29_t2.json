@@ -1,0 +1,32 @@
+{
+  "problem": "p29",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python program that solves the Tower of Hanoi for 4 disks with 3 pegs, printing each move, using recursion, and reports the minimum number of moves.",
+  "finish_reason": "stop",
+  "tokens_generated": 317,
+  "latency_s": 10.7,
+  "output": "```python\ndef hanoi(n, source, auxiliary, target):\n    if n == 1:\n        print(f\"Move disk 1 from {source} to {target}\")\n        return 1\n    else:\n        # Move n-1 disks from source to auxiliary, so we'll exhaust the stack first\n        moves = hanoi(n - 1, source, target, auxiliary)\n        # Move the nth disk from source to target\n        print(f\"Move disk {n} from {source} to {target}\")\n        # Now, we need to move all the disks from auxiliary to target using the same approach\n        moves += hanoi(n - 1, auxiliary, source, target)\n        return moves\n\n# Number of disks\nn = 4\n# Source, auxiliary, and target pegs\nsource = 'A'\nauxiliary = 'B'\ntarget = 'C'\n\n# Calculate the minimum number of moves\nmin_moves = hanoi(n, source, auxiliary, target)\n\nprint(f\"The minimum number of moves required is {min_moves}\")\n```\n\nThis Python program defines a recursive function `hanoi` that calculates the minimum number of moves required to solve the Tower of Hanoi problem for a given number of disks. It prints each move and returns the total number of moves. The main part of the program initializes the number of disks, the source, auxiliary, and target pegs, and then calls the `hanoi` function to compute the minimum number of moves. Finally, it prints the minimum number of moves required.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 208,
+      "ngram4_ratio": 0.039,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 28,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
