@@ -1,0 +1,31 @@
+{
+  "problem": "p10",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 588,
+  "latency_s": 23.7,
+  "output": "Certainly! Below is the Python code implementing Kahn's algorithm for topological sorting. The function `topological_sort` takes a list of nodes and a list of edges, and returns a valid ordering of the nodes if there are no cycles. If there is a cycle, it raises a `ValueError`.\n\n```python\nfrom collections import deque\n\ndef topological_sort(nodes, edges):\n    # Initialize in-degree for each node\n    in_degree = {node: 0 for node in nodes}\n    \n    # Build adjacency list\n    adj_list = {node: [] for node in nodes}\n    for u, v in edges:\n        adj_list[u].append(v)\n        in_degree[v] += 1\n    \n    # Initialize queue with nodes having zero in-degree\n    queue = deque([node for node in nodes if in_degree[node] == 0])\n    \n    # Perform topological sort\n    sorted_nodes = []\n    while queue:\n        node = queue.popleft()\n        sorted_nodes.append(node)\n        \n        # Decrease in-degree for adjacent nodes\n        for neighbor in adj_list[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n    \n    # Check for cycles\n    if len(sorted_nodes) != len(nodes):\n        raise ValueError(\"Graph contains a cycle\")\n    \n    return sorted_nodes\n\n# Demo with 6 nodes and edges\nnodes = ['A', 'B', 'C', 'D', 'E', 'F']\nedges = [('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'E'), ('E', 'F'), ('F', 'A')]\n\ntry:\n    sorted_nodes = topological_sort(nodes, edges)\n    print(\"Topological Sorting:\", sorted_nodes)\nexcept ValueError as e:\n    print(e)\n```\n\n### Explanation:\n1. **In-degree Calculation**: We first calculate the in-degree of each node, which is the number of incoming edges to each node.\n2. **Initialization**: We initialize a queue with all nodes that have an in-degree of 0. These are the starting points for the topological sort.\n3. **Topological Sorting**: We repeatedly remove nodes from the queue, add them to the sorted list, and decrease the in-degree of their neighbors. If a node's in-degree becomes zero, it can be added to the queue.\n4. **Cycle Detection**: If at any point the number of nodes added to the sorted list is not equal to the total number of nodes, there is a cycle in the graph, and we raise a `ValueError`.\n\n### Demo:\nIn the demo, we have 6 nodes and 6 edges. The graph forms a cycle (A -> B -> C -> D -> E -> F -> A), so the function will raise a `ValueError`.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 355,
+      "ngram4_ratio": 0.003,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 55,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
