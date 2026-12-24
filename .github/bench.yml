@@ -7,14 +7,12 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 28: BASELINE on the 60-problem set. p51-p60 = AI failure-mode probes
-# with ground-truth scoring: false answers (p51,p59), false premises
-# (p52,p60), format drift (p53), fabricated imports (p54), refusals (p55),
-# lazy answers (p56), executable correctness (p57,p58). Measures the BASE
-# model's failure rates; edit_plan kept at final v18 for the next post run.
+# ROUND 29: final v18 unchanged on the 60-problem set - generalization +
+# answer-accuracy comparison vs r28 baseline (90%). New looper p54 to watch
+# (its (4,8) driver is already zeroed in v18).
 # ---------------------------------------------------------------------------
-round: 28
-phase: baseline
+round: 29
+phase: post
 trials: 3
 shards: 5
 max_tokens: 2048
@@ -26,8 +24,8 @@ model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
   version: 18
-  rationale: 'FINAL CONFIG (v18): confirmed twice (r22=r23 byte-identical: 8/150, 7R+1B, parses 93.7%, finish 142/150 - all better than baseline). Eight further attempts all regressed: v12=13, v14=12, v15=11,
-    v16=10, v17=9, v20=11, v21=13, v22=14. The neighborhood of v18 is thoroughly sampled - no improving direction remains untested. Round27 re-runs v18 as its third confirmation.'
+  rationale: 'ROUND 29: final v18 UNCHANGED on the 60-problem set. r28 baseline: 14/180 loops (incl NEW looper p54 3/3 - stopword-list cycling; drivers (0,1) forbidden + (4,8) already zeroed in v18) and
+    answer accuracy 27/30 (90%) - misses: uranium/gold confabulation, light-speed unit errors. Measures v18''s generalization + its answer accuracy vs base.'
   head_zero:
   - - 8
     - 3
