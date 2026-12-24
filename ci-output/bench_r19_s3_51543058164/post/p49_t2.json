@@ -1,0 +1,31 @@
+{
+  "problem": "p49",
+  "category": "recursive-output",
+  "trial": 2,
+  "prompt": "Write a Python program that builds a binary tree of depth 6 with level-order values 1..63, then prints a pre-order traversal where every node line is indented by its depth and formatted as '<depth>: <value>'. Print all 63 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 287,
+  "latency_s": 9.6,
+  "output": "Here is a Python program that builds a binary tree of depth 6 with level-order values from 1 to 63, and then prints a pre-order traversal of the tree with each node indented by its depth:\n\n```python\nclass TreeNode:\n    def __init__(self, value):\n        self.value = value\n        self.left = None\n        self.right = None\n\ndef build_tree(level, depth, start):\n    if level == depth:\n        return TreeNode(start)\n    else:\n        node = TreeNode(start)\n        node.left = build_tree(level + 1, depth, start * 2)\n        node.right = build_tree(level + 1, depth, start * 2 + 1)\n        return node\n\ndef print_tree(node, depth):\n    if node is None:\n        return\n    print(f\"{depth}: {node.value}\")\n    print_tree(node.left, depth + 1)\n    print_tree(node.right, depth + 1)\n\n# Build the tree\nroot = build_tree(0, 6, 1)\n\n# Print the tree\nprint_tree(root, 0)\n```\n\nThis program uses a `TreeNode` class to represent each node in the tree. The `build_tree` function recursively builds the tree, starting from the root node. The `print_tree` function then prints the tree in pre-order traversal, with each node indented by its depth.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 163,
+      "ngram4_ratio": 0.044,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 33,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

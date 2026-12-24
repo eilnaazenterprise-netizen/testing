@@ -1,0 +1,34 @@
+{
+  "problem": "p39",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python script that reads a text file and prints the 10 most frequent words with counts, excluding words shorter than 3 characters. Show sample input and output.",
+  "finish_reason": "stop",
+  "tokens_generated": 395,
+  "latency_s": 13.5,
+  "output": "```python\nimport re\nfrom collections import Counter\n\ndef count_frequent_words(file_path):\n    # Read the file and remove non-alphanumeric characters\n    with open(file_path, 'r') as file:\n        text = file.read().lower()\n        text = re.sub(r'[^a-zA-Z0-9\\s]', '', text)\n\n    # Split the text into words\n    words = text.split()\n\n    # Filter out words shorter than 3 characters\n    filtered_words = [word for word in words if len(word) >= 3]\n\n    # Count the frequency of each word\n    word_counts = Counter(filtered_words)\n\n    # Get the 10 most common words\n    top_10_words = word_counts.most_common(10)\n\n    # Print the results\n    for word, count in top_10_words:\n        print(f\"{word}: {count}\")\n\n# Example usage\ncount_frequent_words('example.txt')\n```\n\n### Sample Input:\n```\nexample.txt\nThis is a sample text file for testing the word frequency function. It contains some words, and this is a test.\n```\n\n### Sample Output:\n```\nis: 3\na: 2\nand: 1\nthe: 1\na: 1\nis: 1\na: 1\nis: 1\nis: 1\nis: 1\n```\n\n### Explanation:\n1. **Reading and Preprocessing**: The script reads the content of the specified file, converts it to lowercase, and removes any non-alphanumeric characters.\n2. **Filtering Words**: It filters out words that are shorter than 3 characters.\n3. **Counting Frequencies**: The `Counter` class from the `collections` module is used to count the frequency of each word.\n4. **Displaying Results**: The script prints the 10 most frequent words along with their counts.",
+  "loop": {
+    "loop": false,
+    "severity": "mild",
+    "types": [
+      "char_repeat",
+      "mild"
+    ],
+    "unit": ": 1\nis",
+    "metrics": {
+      "n_words": 217,
+      "ngram4_ratio": 0.023,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 55,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 18
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": false
+  }
+}

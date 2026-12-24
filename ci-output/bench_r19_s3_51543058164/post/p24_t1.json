@@ -1,0 +1,31 @@
+{
+  "problem": "p24",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python CLI tool using argparse that counts words, lines and characters in a file, with flags --words --lines --chars, and shows help text. Include a demo invocation.",
+  "finish_reason": "stop",
+  "tokens_generated": 389,
+  "latency_s": 13.6,
+  "output": "```python\nimport argparse\nimport os\n\ndef count_words(file_path):\n    with open(file_path, 'r', encoding='utf-8') as file:\n        return len(file.read().split())\n\ndef count_lines(file_path):\n    with open(file_path, 'r', encoding='utf-8') as file:\n        return sum(1 for _ in file)\n\ndef count_chars(file_path):\n    with open(file_path, 'r', encoding='utf-8') as file:\n        return len(file.read())\n\ndef main():\n    parser = argparse.ArgumentParser(description='Count words, lines, and characters in a file.')\n    parser.add_argument('file_path', type=str, help='Path to the file to be analyzed.')\n    parser.add_argument('--words', action='store_true', help='Count the number of words in the file.')\n    parser.add_argument('--lines', action='store_true', help='Count the number of lines in the file.')\n    parser.add_argument('--chars', action='store_true', help='Count the number of characters in the file.')\n\n    args = parser.parse_args()\n\n    if not os.path.isfile(args.file_path):\n        print(f\"Error: The file {args.file_path} does not exist.\")\n        return\n\n    if args.words:\n        print(f\"Words: {count_words(args.file_path)}\")\n\n    if args.lines:\n        print(f\"Lines: {count_lines(args.file_path)}\")\n\n    if args.chars:\n        print(f\"Chars: {count_chars(args.file_path)}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n**Usage**:\n```sh\npython word_counter.py --words --lines --chars example.txt\n```\n\nThis script defines a CLI tool that takes a file path and optional flags to count words, lines, and characters in the file. It includes basic error handling for non-existent files and uses argparse for command-line argument parsing.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 169,
+      "ngram4_ratio": 0.084,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 48,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

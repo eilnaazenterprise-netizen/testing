@@ -1,0 +1,31 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 558,
+  "latency_s": 20.0,
+  "output": "```python\ndef roman_to_int(s: str) -> int:\n    # Mapping of Roman numerals to their integer values\n    roman_to_int = {\n        'I': 1,\n        'V': 5,\n        'X': 10,\n        'L': 50,\n        'C': 100,\n        'D': 500,\n        'M': 1000\n    }\n    total = 0\n    prev_value = 0\n    for char in s:\n        value = roman_to_int[char]\n        if value > prev_value:\n            total += value - 2 * prev_value\n        else:\n            total += value\n        prev_value = value\n    return total\n\ndef int_to_roman(num: int) -> str:\n    # Mapping of integers to Roman numerals\n    int_to_roman = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')\n    ]\n    result = ''\n    for value, numeral in int_to_roman:\n        while num >= value:\n            result += numeral\n            num -= value\n    return result\n\n# Test cases\ntest_cases = {\n    \"MCMXCIV\": 1994,\n    \"LVIII\": 58,\n    \"IX\": 9,\n    \"XLVIII\": 48,\n    \"LXXXVIII\": 188,\n    \"CMLXXVIII\": 978,\n    \"MCMXCIV\": 1994,\n    \"MMXXI\": 2021,\n    \"MMMCMXCIX\": 3999\n}\n\nfor input_str, expected_output in test_cases.items():\n    assert roman_to_int(input_str) == expected_output, f\"Failed for {input_str}\"\n    assert int_to_roman(expected_output) == input_str, f\"Failed to convert {expected_output} back to Roman numeral\"\n\nprint(\"All test cases passed!\")\n```\n\nThis code includes two functions: `roman_to_int` for converting Roman numerals to integers, and `int_to_roman` for converting integers back to Roman numerals. The `test_cases` dictionary contains various Roman numeral strings and their expected integer values, ensuring the functions work correctly for a range of inputs.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 226,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 58,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

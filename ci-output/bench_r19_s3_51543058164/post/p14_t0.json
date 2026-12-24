@@ -1,0 +1,31 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 569,
+  "latency_s": 21.5,
+  "output": "```python\ndef roman_to_int(s):\n    # Mapping of Roman numerals to their integer values\n    roman_to_int = {\n        'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000\n    }\n    total = 0\n    prev_value = 0\n    for char in s:\n        value = roman_to_int[char]\n        if value > prev_value:\n            total += value - 2 * prev_value\n        else:\n            total += value\n        prev_value = value\n    return total\n\ndef int_to_roman(n):\n    # Mapping of integers to their Roman numeral equivalents\n    int_to_roman = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')\n    ]\n    result = ''\n    for value, numeral in int_to_roman:\n        while n >= value:\n            result += numeral\n            n -= value\n    return result\n\n# Test cases\nprint(roman_to_int('MCMXCIV'))  # Should print 1994\nprint(int_to_roman(1994))    # Should print MCMXCIV\n\n# Edge cases\nprint(roman_to_int('I'))      # Should print 1\nprint(roman_to_int('V'))      # Should print 5\nprint(roman_to_int('X'))      # Should print 10\nprint(roman_to_int('L'))      # Should print 50\nprint(roman_to_int('C'))      # Should print 100\nprint(roman_to_int('D'))      # Should print 500\nprint(roman_to_int('M'))      # Should print 1000\n\nprint(int_to_roman(1994))  # Should print MCMXCIV\nprint(int_to_roman(58))   # Should print LVIII\nprint(int_to_roman(1994)) # Should print MCMXCIV\n```\n\nThis code includes two functions: `roman_to_int` for converting Roman numerals to integers, and `int_to_roman` for converting integers to Roman numerals. It also includes test cases to verify the correctness of the functions.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 223,
+      "ngram4_ratio": 0.018,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 50,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
