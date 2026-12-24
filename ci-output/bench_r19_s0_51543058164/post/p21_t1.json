@@ -1,0 +1,31 @@
+{
+  "problem": "p21",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+  "finish_reason": "stop",
+  "tokens_generated": 418,
+  "latency_s": 17.4,
+  "output": "Sure, here's a Python implementation of the `TokenBucket` rate limiter class:\n\n```python\nimport threading\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        self.capacity = capacity\n        self.tokens = capacity\n        self.fill_rate = refill_rate\n        self.last_refill_time = time.time()\n\n    def consume(self, n):\n        if n > self.tokens:\n            raise ValueError(\"Insufficient tokens\")\n\n        now = time.time()\n        elapsed_time = now - self.last_refill_time\n        self.tokens += elapsed_time * self.fill_rate\n        self.tokens = min(self.tokens, self.capacity)\n        self.last_refill_time = now\n\n        return self.tokens >= n\n```\n\nNow, you can use this `TokenBucket` class to limit the number of requests per second:\n\n```python\nimport threading\n\nclass RateLimiter:\n    def __init__(self, capacity, refill_rate):\n        self.bucket = TokenBucket(capacity, refill_rate)\n        self.lock = threading.Lock()\n\n    def consume(self, n):\n        with self.lock:\n            if not self.bucket.consume(n):\n                raise Exception(\"Rate limit exceeded\")\n\n# Create a rate limiter with a capacity of 10 tokens and a refill rate of 2 tokens per second\nlimiter = RateLimiter(10, 2)\n\n# Simulate 20 requests\nfor i in range(20):\n    try:\n        limiter.consume(1)\n        print(f\"Request {i+1} processed\")\n    except Exception as e:\n        print(f\"Request {i+1} rate limited: {e}\")\n```\n\nIn this example, the `RateLimiter` class uses a `TokenBucket` to enforce a rate limit. The `consume` method of the `RateLimiter` class acquires a lock to ensure thread safety when updating the token count. If the number of tokens available is less than `n`, it raises an exception indicating that the rate limit has been exceeded.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 214,
+      "ngram4_ratio": 0.005,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 54,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

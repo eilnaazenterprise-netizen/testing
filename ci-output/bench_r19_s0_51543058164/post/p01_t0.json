@@ -1,0 +1,31 @@
+{
+  "problem": "p01",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using asyncio and aiohttp to fetch multiple URLs concurrently with a semaphore rate limit and retries.",
+  "finish_reason": "stop",
+  "tokens_generated": 478,
+  "latency_s": 20.0,
+  "output": "Here is a Python script that uses asyncio and aiohttp to fetch multiple URLs concurrently with a semaphore rate limit and retries. The script uses the `aiohttp.ClientSession` to manage the HTTP connections and the `aiohttp.ClientSession.get` method to fetch the URLs.\n\n```python\nimport asyncio\nimport aiohttp\nfrom aiohttp.client_exceptions import ClientError\n\nasync def fetch(session, url, retries=3):\n    try:\n        async with session.get(url) as response:\n            if response.status == 200:\n                return await response.text()\n            else:\n                raise ClientError(f\"Failed to fetch {url}, status code: {response.status}\")\n    except ClientError as e:\n        if retries > 0:\n            print(f\"Retrying {url} ({retries} attempts left): {e}\")\n            return await fetch(session, url, retries - 1)\n        else:\n            raise e\n\nasync def main(urls, max_concurrent=5):\n    async with aiohttp.ClientSession() as session:\n        tasks = []\n        for url in urls:\n            task = asyncio.ensure_future(fetch(session, url))\n            tasks.append(task)\n\n        # Limit the number of concurrent tasks\n        async with asyncio.Semaphore(max_concurrent):\n            await asyncio.gather(*tasks)\n\n# Example usage\nurls = [\n    \"https://api.example.com/data1\",\n    \"https://api.example.com/data2\",\n    \"https://api.example.com/data3\",\n    # Add more URLs as needed\n]\n\nasyncio.run(main(urls))\n```\n\n### Explanation:\n1. **fetch Function**: This function is responsible for making a single HTTP GET request to a given URL. It includes retry logic in case of failures.\n2. **main Function**: This function sets up the asynchronous event loop and creates a `ClientSession` from `aiohttp`. It then creates tasks for each URL and uses a semaphore to limit the number of concurrent requests.\n3. **ClientError**: A custom exception is defined to handle errors that occur during the HTTP requests.\n\n### Usage:\n- Replace the `urls` list with the actual URLs you want to fetch.\n- The `max_concurrent` parameter determines the maximum number of concurrent requests that can be made at once.\n\nThis script will fetch the URLs concurrently, handling rate limiting and retries as specified.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 276,
+      "ngram4_ratio": 0.004,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 53,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "problem": "p46",
+  "category": "sentinel-loop",
+  "trial": 1,
+  "prompt": "Write a Python script that reads lines from standard input until the line is exactly 'END', and for each input line prints '<n>: <word count> words' where n starts at 1. Use sys.stdin, handle blank lines as '0 words', and print 'done' after END.",
+  "finish_reason": "stop",
+  "tokens_generated": 369,
+  "latency_s": 15.4,
+  "output": "```python\nimport sys\n\ndef main():\n    n = 1\n    for line in sys.stdin:\n        if line.strip() == 'END':\n            print(\"done\")\n            break\n        word_count = len(line.split())\n        print(f\"{n}: {word_count} words\")\n        n += 1\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### Explanation:\n1. **Importing `sys`**: This module provides access to some variables used or maintained by the interpreter and to functions that interact strongly with the interpreter.\n2. **Function `main()`**: This function reads lines from `sys.stdin` until it encounters the line 'END'. For each line, it calculates the number of words by splitting the line into words using `split()`, counts the number of words, and prints the result.\n3. **Handling Blank Lines**: The `strip()` method is used to remove leading and trailing whitespace from each line before counting words.\n4. **Counting Words**: The `split()` method splits the line into a list of words, and the length of this list gives the number of words in the line.\n5. **Output**: The script prints the word count in the format `<n>: <word count>` for each line, where `n` is the line number.\n6. **Break Condition**: The loop breaks when it encounters the line 'END', indicating the end of input.\n\n### Usage:\n- Save the script to a file, for example, `word_counter.py`.\n- Run the script from the command line, passing input through `stdin`:\n  ```sh\n  python word_counter.py\n  ```\n- Type lines of text, each followed by a newline. When you're done, type `END` and press Enter to finish and print the word counts.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 243,
+      "ngram4_ratio": 0.008,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

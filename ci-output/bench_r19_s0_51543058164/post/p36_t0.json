@@ -1,0 +1,31 @@
+{
+  "problem": "p36",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python Caesar cipher encoder/decoder with a shift of 3, handling upper and lowercase and non-letters unchanged, plus tests including 'Hello, World!' round trip.",
+  "finish_reason": "stop",
+  "tokens_generated": 289,
+  "latency_s": 12.5,
+  "output": "```python\ndef caesar_cipher(text, shift):\n    \"\"\"\n    Encrypts or decrypts a given text using a Caesar cipher with a specified shift.\n    Non-letter characters are left unchanged.\n    \"\"\"\n    result = \"\"\n    for char in text:\n        if char.isalpha():\n            shift_amount = shift % 26  # Ensure shift is within the range of the alphabet\n            if char.islower():\n                base = ord('a')\n            else:\n                base = ord('A')\n            result += chr((ord(char) - base + shift_amount) % 26 + base)\n        else:\n            result += char\n    return result\n\n# Test the function\noriginal_text = \"Hello, World!\"\nshift = 3\nencoded_text = caesar_cipher(original_text, shift)\ndecoded_text = caesar_cipher(encoded_text, -shift)\n\nprint(f\"Original: {original_text}\")\nprint(f\"Encoded: {encoded_text}\")\nprint(f\"Decoded: {decoded_text}\")\n```\n\nThis Python code snippet defines a function `caesar_cipher` that takes a string and an integer shift amount, then applies a Caesar cipher to the text. The function handles both uppercase and lowercase letters, leaving non-letter characters unchanged. The provided test cases encode and decode the string \"Hello, World!\" with a shift of 3, demonstrating the function's ability to maintain the original text's structure while applying the shift.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 168,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 31,
+      "max_identical_line_count": 3,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

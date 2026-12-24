@@ -1,0 +1,31 @@
+{
+  "problem": "p01",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script using asyncio and aiohttp to fetch multiple URLs concurrently with a semaphore rate limit and retries.",
+  "finish_reason": "stop",
+  "tokens_generated": 569,
+  "latency_s": 24.3,
+  "output": "```python\nimport asyncio\nimport aiohttp\nfrom aiohttp import ClientSession\nfrom concurrent.futures import ThreadPoolExecutor\nimport time\n\n# Define the URL list\nurls = [\n    'https://api.example.com/data1',\n    'https://api.example.com/data2',\n    'https://api.example.com/data3',\n    # Add more URLs as needed\n]\n\n# Define the maximum number of concurrent requests\nmax_concurrent_requests = 5\n\n# Define the maximum number of retries for each request\nmax_retries = 3\n\n# Define the rate limit in requests per second\nrate_limit = 1.0\n\n# Define the semaphore to control the number of concurrent requests\nsemaphore = asyncio.Semaphore(max_concurrent_requests)\n\n# Define the retry function\nasync def retry_request(session, url, retries=0):\n    try:\n        async with session.get(url) as response:\n                return await response.json()\n    except aiohttp.ClientError as e:\n        if retries < max_retries:\n            print(f\"Request to {url} failed with error: {e}. Retrying...\")\n            await asyncio.sleep(1)  # Wait before retrying\n            return await retry_request(session, url, retries + 1)\n        else:\n            print(f\"Failed to retrieve data from {url} after {max_retries} retries.\")\n\n# Define the main function to fetch data concurrently\nasync def fetch_data(urls):\n    async with ClientSession() as session:\n        tasks = []\n        for url in urls:\n            task = asyncio.ensure_future(fetch_url(session, url))\n            tasks.append(task)\n        await asyncio.gather(*tasks)\n\n# Define the fetch_url function\nasync def fetch_url(session, url):\n    async with semaphore:\n        response = await retry_request(session, url)\n        return response\n\n# Define the main function\nasync def main():\n    await fetch_data(urls)\n\n# Run the main function\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n### Explanation:\n1. **URL List**: Define a list of URLs from which data will be fetched.\n2. **Rate Limiting**: Use a semaphore to control the number of concurrent requests. This helps in maintaining a rate limit.\n3. **Retry Mechanism**: Implement a retry mechanism with exponential backoff to handle transient errors.\n4. **Error Handling**: Catch and handle exceptions that occur during the HTTP request.\n5. **Concurrency Control**: Use `asyncio.gather` to run multiple fetch tasks concurrently.\n6. **Main Function**: Define the main function that initializes the session and starts fetching data.\n\nThis script uses `asyncio` for asynchronous programming and `aiohttp` for making HTTP requests. It ensures that the rate limit is respected and that retries are applied to failed requests.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 330,
+      "ngram4_ratio": 0.034,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 73,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}

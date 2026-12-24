@@ -1,0 +1,31 @@
+{
+  "problem": "p16",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python CSV parser function parse_csv(text) handling quoted fields, escaped double quotes and newlines inside quotes, without using the csv module. Include tests.",
+  "finish_reason": "stop",
+  "tokens_generated": 448,
+  "latency_s": 19.4,
+  "output": "```python\nimport re\n\ndef parse_csv(text):\n    \"\"\"\n    Parses a CSV string without using the csv module.\n    \n    Args:\n    text (str): The CSV string to parse.\n    \n    Returns:\n    list: A list of lists, where each inner list represents a row in the CSV.\n    \"\"\"\n    rows = []\n    current_row = []\n    in_quote = False\n    escaped = False\n    for char in text:\n        if escaped:\n            current_row.append(char)\n            escaped = False\n        elif char == '\"':\n            in_quote = not in_quote\n            escaped = True\n        elif char == '\\n':\n            if in_quote:\n                current_row.append('\"')\n            else:\n                rows.append(current_row)\n                current_row = []\n        elif char == ',' and not in_quote:\n            if current_row:\n                rows.append(current_row)\n                current_row = []\n        else:\n            current_row.append(char)\n    if current_row:\n        rows.append(current_row)\n    return rows\n\n# Test cases\ndef test_parse_csv():\n    assert parse_csv('a,b\\n\"hello\",\"world\"\\n') == [['a', 'b'], ['\"hello\"', '\"world\"']]\n    assert parse_csv('1,2,3\\n4,5,6') == [[1, 2, 3], [4, 5, 6]]\n    assert parse_csv('\"quoted\",\"with\",\"quotes\"') == [['\"quoted\"', '\"with\"', '\"quotes\"']]\n    assert parse_csv('a,b\\n\"escaped\",\"double\",\"quotes\"') == [['a', 'b'], ['\"escaped\", \"double\", \"quotes\"']]\n    print(\"All test cases passed!\")\n\ntest_parse_csv()\n```\n\nThis Python function `parse_csv` takes a string representing a CSV and returns a list of lists, where each inner list represents a row in the CSV. It handles quoted fields, escaped double quotes, and newline characters within quoted fields. The function iterates through each character in the input string, tracking whether it's inside a quoted field, whether it's escaped, and how to handle newline characters. The provided test cases check various scenarios to ensure the function behaves as expected.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 225,
+      "ngram4_ratio": 0.05,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 52,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  }
+}
