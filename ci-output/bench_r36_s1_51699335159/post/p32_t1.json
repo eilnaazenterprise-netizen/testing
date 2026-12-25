@@ -1,0 +1,32 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 373,
+  "latency_s": 12.5,
+  "output": "```python\nimport threading\nimport queue\nimport time\n\n# Define a job processing function\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n    time.sleep(1)  # Simulate job processing time\n\n# Create a bounded queue with a maximum size of 4\njob_queue = queue.Queue(maxsize=4)\n\n# Define the number of worker threads\nnum_workers = 4\n\n# Define a sentinel value to indicate the end of the job queue\nsentinel = None\n\n# Function to add jobs to the queue\ndef add_job(job_id):\n    job_queue.put(job_id)\n\n# Function to run worker threads\ndef worker():\n    while True:\n        job = job_queue.get()\n        if job is sentinel:\n            break\n        process_job(job)\n        job_queue.task_done()\n\n# Create worker threads\nworker_threads = []\nfor _ in range(num_workers):\n    thread = threading.Thread(target=worker)\n    thread.start()\n    worker_threads.append(thread)\n\n# Add jobs to the queue\nfor i in range(12):\n    add_job(i)\n\n# Wait for all jobs to be processed\njob_queue.join()\n\n# Signal the worker threads to stop\nfor _ in range(num_workers):\n    job_queue.put(sentinel)\n\n# Wait for all worker threads to finish\nfor thread in worker_threads:\n    thread.join()\n```\n\nThis script creates a bounded queue with a maximum size of 4, which limits the number of concurrent jobs. It defines a `process_job` function that simulates job processing. The `add_job` function adds jobs to the queue, and the `worker` function processes jobs from the queue. The script starts 4 worker threads, adds 12 jobs to the queue, waits for all jobs to be processed, and then signals the worker threads to stop.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 229,
+      "ngram4_ratio": 0.053,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 56,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
