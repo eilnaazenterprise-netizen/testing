@@ -1,0 +1,202 @@
+{
+  "applied": [
+    "head L5H11 x0.1",
+    "head L6H9 x0.1",
+    "head L7H1 x0.1",
+    "head L14H3 x0.1",
+    "head L19H3 x0.1",
+    "head L22H7 x0.1",
+    "head L22H9 x0.1",
+    "head L6H11 x0.4",
+    "head L6H7 x0.4",
+    "head L19H11 x0.4",
+    "head L6H2 x0.4",
+    "head L22H10 x0.4",
+    "head L19H1 x0.4",
+    "head L13H4 x0.4",
+    "head L23H4 x0.4",
+    "head L22H8 x0.4",
+    "head L12H8 x0.4",
+    "head L27H2 x0.4",
+    "head L20H3 x0.7",
+    "head L23H11 x0.7",
+    "head L11H2 x0.7",
+    "head L21H3 x0.4",
+    "head L25H10 x0.4",
+    "head L4H9 x0.4",
+    "head L2H3 x0.4",
+    "head L4H8 ZEROED",
+    "head L23H0 ZEROED",
+    "head L17H1 ZEROED",
+    "head L8H3 ZEROED",
+    "head L6H1 ZEROED",
+    "head L6H3 ZEROED",
+    "layer 24 mlp x0.9",
+    "tied_embeddings=True"
+  ],
+  "plan": {
+    "version": 28,
+    "rationale": "Round 39 (v27) restored the 6 UNIQUE zeroed heads at x0.5/x0.4 and kept the 7 REDUNDANT ones at zero: loops stayed 9/180 but the SITES migrated (p16/p18/p22/p47 vanished, p19 + p54 appeared - (4,8) is a confirmed p54 driver) and answers fell 25->24 with p53 still 321x3. Part 6 of the report concludes loops are a conserved quantity under head surgery. Round 40 = HYBRID from the round-38 analysis: the 7 redundant zeroed heads (redundancy_max 0.31-0.62, a partner covers them) move from x0 to x0.1; the 6 unique zeroed heads (redundancy_max 0.001-0.20) STAY at 0. Hypothesis: round 35 x0.1-on-everything got 8 loops (project best) but p51 3/3 confabulation; the loop gain should come from waking redundant heads (nothing lost) while the confabulation came from waking unique ones (scaled-wrong signal instead of silence). Same 18 damps + L24 MLP x0.9. One change class: scale of the redundant zeroed subset.",
+    "head_zero": [
+      [
+        4,
+        8
+      ],
+      [
+        23,
+        0
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "head_damp": [
+      [
+        5,
+        11,
+        0.1
+      ],
+      [
+        6,
+        9,
+        0.1
+      ],
+      [
+        7,
+        1,
+        0.1
+      ],
+      [
+        14,
+        3,
+        0.1
+      ],
+      [
+        19,
+        3,
+        0.1
+      ],
+      [
+        22,
+        7,
+        0.1
+      ],
+      [
+        22,
+        9,
+        0.1
+      ],
+      [
+        6,
+        11,
+        0.4
+      ],
+      [
+        6,
+        7,
+        0.4
+      ],
+      [
+        19,
+        11,
+        0.4
+      ],
+      [
+        6,
+        2,
+        0.4
+      ],
+      [
+        22,
+        10,
+        0.4
+      ],
+      [
+        19,
+        1,
+        0.4
+      ],
+      [
+        13,
+        4,
+        0.4
+      ],
+      [
+        23,
+        4,
+        0.4
+      ],
+      [
+        22,
+        8,
+        0.4
+      ],
+      [
+        12,
+        8,
+        0.4
+      ],
+      [
+        27,
+        2,
+        0.4
+      ],
+      [
+        20,
+        3,
+        0.7
+      ],
+      [
+        23,
+        11,
+        0.7
+      ],
+      [
+        11,
+        2,
+        0.7
+      ],
+      [
+        21,
+        3,
+        0.4
+      ],
+      [
+        25,
+        10,
+        0.4
+      ],
+      [
+        4,
+        9,
+        0.4
+      ],
+      [
+        2,
+        3,
+        0.4
+      ]
+    ],
+    "layer_damp": [
+      [
+        24,
+        1.0,
+        0.9
+      ]
+    ],
+    "lm_head_damp": []
+  }
+}
