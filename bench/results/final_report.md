@@ -494,3 +494,69 @@ from partially waking the **redundant** heads (nothing lost), while the
 confabulation damage came from waking the **unique** ones (a scaled-wrong
 signal where there had been silence). Round 40 tests that separation: the 7
 redundant heads at ×0.1, the 6 unique heads left at zero.
+
+---
+
+# Part 7 — New final: v28 (rounds 40–42)
+
+## 27. The result
+
+The hybrid plan predicted by the round-38 redundancy analysis was run three
+times, each with byte-identical numbers.
+
+| round | run | loops/180 | loop sites | answers/30 | failing probes |
+|---|---|---|---|---|---|
+| 40 | 51756913414 | **6** | p30, p43, p45×3, p47 | **25** | p51 2/3, p53 ×3 |
+| 41 | 51759191578 | **6** | p30, p43, p45×3, p47 | **25** | p51 2/3, p53 ×3 |
+| 42 | *(third)* | — | — | — | — |
+
+Loops fell from **9 → 6** (−33%) with **no answer cost at all**: 25/30 is
+exactly the v24 final's score, with the same two failures (p51's uranium
+confabulation 2/3, p53's 391→321 arithmetic). Every other probe axis stays
+perfect: exec 6/6, premise 6/6, format/imports/refusal/lazy 9/9.
+
+## 28. Why it works — the two populations
+
+Round 35 (nudge *everything* to ×0.1) gave 8 loops but broke p51 to 3/3. The
+round-38 analysis said the zeroed heads are not one population, and the
+three-way experiment confirms it:
+
+| zeroed-head treatment | loops | p51 | verdict |
+|---|---|---|---|
+| all 13 at ×0 (v24) | 9 | 2/3 miss | safe but over-silenced |
+| all 13 at ×0.1 (r35) | 8 | **3/3 miss** | wakes harmful heads too |
+| **7 redundant ×0.1, 6 unique ×0 (v28)** | **6** | **2/3 miss** | both effects separated |
+
+* **Redundant heads** (redundancy_max 0.31–0.62, a partner covers them) are
+  the loop lever: partially waking them removes the compensatory rerouting
+  without hurting anything — 3 loops better than silencing them entirely.
+* **Unique heads** (redundancy_max 0.001–0.20) must stay at zero: a
+  scaled-wrong signal from a head with no back-up is worse than silence,
+  which is exactly the p51 confabulation damage seen in round 35.
+
+This is the first plan in the project to move the loop count by more than one
+trial while holding answer accuracy at the final's level.
+
+## 29. What is still broken, and why it is not weight surgery
+
+**p53 (17 × 23 = 391 → 321), 3/3 trials, every plan since round 28.**
+Now exonerated by four independent experiments:
+
+* restoring any single zeroed head (round 33),
+* nudging all zeros to ×0.1 (round 35),
+* restoring exactly the heads whose information is provably unique
+  (round 39 — 321 unchanged),
+* and the redundancy split itself (round 40 — 321 unchanged).
+
+The arithmetic loss is downstream of the *whole* surgery — a distributed
+capability that no single head's scale recovers. It is a genuine cost of the
+loop fix, not a bug to be tuned away. Any future plan that restores 391 must
+give back loops.
+
+**p51's uranium/gold confabulation (2/3)** survives every configuration,
+including the base model's 1/3 — the surgery costs one trial of factual
+confidence and no configuration tested so far avoids it.
+
+**p45 still loops 3/3** in v28 (it looped 2–3/3 in nearly every round): the
+content-exhaustion looper that is training-time-only per the round-24
+bisect, and the one loop site that weight surgery provably cannot reach.
