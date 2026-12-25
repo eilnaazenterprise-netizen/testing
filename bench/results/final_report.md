@@ -1,9 +1,15 @@
-# Repetition-Loop Benchmark — Final Report (Rounds 1–12)
+# Repetition-Loop Benchmark — Final Report (Rounds 1–42)
 
-**Status: FINAL CONFIG VERIFIED TWICE** — round 11 and round 12 ran the identical
-plan and produced identical results (4/120 counted loops, 4 runaways, 0 bounded).
-No fine-tuning, no gradient descent: every intervention is direct model-weight
-surgery (head `o_proj` zeroing/damping + `lm_head` tying fix).
+**Status: FINAL CONFIG = v28, VERIFIED THREE TIMES** (rounds 40, 41, 42 —
+byte-identical plans, byte-identical results: **6/180 counted loops, 25/30
+answers**, identical loop sites p30/p43/p45×3/p47 and identical failing probes
+p51 2/3, p53 ×3). Against the 60-problem baseline (14/180 loops, 27/30 answers)
+that is a **−57% loop rate at a cost of two answer trials**. No fine-tuning, no
+gradient descent: every intervention is direct model-weight surgery — 6 heads
+zeroed, 25 heads scaled, layer-24 MLP ×0.9, chosen from behavioural attribution
+and per-head redundancy analysis. The v24 plan (13 zeros, 9/180 loops, 25/30)
+is the previous final and remains in `.github/bench.yml` history; it is
+dominated by v28 (3 fewer loops at equal accuracy).
 
 ## 1. Objective & constraints
 
@@ -508,7 +514,7 @@ times, each with byte-identical numbers.
 |---|---|---|---|---|---|
 | 40 | 51756913414 | **6** | p30, p43, p45×3, p47 | **25** | p51 2/3, p53 ×3 |
 | 41 | 51759191578 | **6** | p30, p43, p45×3, p47 | **25** | p51 2/3, p53 ×3 |
-| 42 | *(third)* | — | — | — | — |
+| 42 | 51762444648 | **6** | p30, p43, p45×3, p47 | **25** | p51 2/3, p53 ×3 |
 
 Loops fell from **9 → 6** (−33%) with **no answer cost at all**: 25/30 is
 exactly the v24 final's score, with the same two failures (p51's uranium
@@ -560,3 +566,37 @@ confidence and no configuration tested so far avoids it.
 **p45 still loops 3/3** in v28 (it looped 2–3/3 in nearly every round): the
 content-exhaustion looper that is training-time-only per the round-24
 bisect, and the one loop site that weight surgery provably cannot reach.
+
+## 30. Final configuration (v28)
+
+```yaml
+head_zero:     6 heads at x0   (all UNIQUE: redundancy_max 0.001-0.20)
+               (4,8) (23,0) (17,1) (8,3) (6,1) (6,3)
+head_damp:     7 heads at x0.1 (all REDUNDANT: redundancy_max 0.31-0.62)
+               (5,11) (6,9) (7,1) (14,3) (19,3) (22,7) (22,9)
+              + 18 heads at x0.4/0.7 (behavioural attribution, unchanged
+               from the v13-v24 line)
+layer_damp:    layer 24 MLP down_proj x0.9
+```
+
+## 31. Bottom line
+
+| | loops/180 | answers/30 |
+|---|---|---|
+| baseline | 14 | 27 |
+| v24 (previous final) | 9 | 25 |
+| **v28 (final)** | **6** | **25** |
+
+**What weight surgery can do:** cut repetition loops by well over half while
+holding every scored axis except one arithmetic question. The lever is not
+"which head is loudest" but **"does this head have a twin"** — silence the
+heads nothing else duplicates, merely dim the ones whose partner can carry the
+work. Waking the redundant heads (×0.1) removes loop-triggering rerouting
+*without* the false-answer damage that waking unique heads causes.
+
+**What it cannot do:** restore the chain-multiply arithmetic (p53: 391 → 321 in
+all 15 post-round-28 configurations, including four independent restorations
+of exactly the heads whose information was provably unique), reach the
+content-exhaustion looper p45 (training-time-only, bisected in round 24), or
+avoid one trial of uranium/gold confabulation on p51. Those are the honest
+costs of the 57% loop reduction.
