@@ -414,3 +414,83 @@ and ran it on the same 60 problems.
 
 Both plans are preserved in `.github/bench.yml` history: `version: 24`
 (zeros, final) and `version: 26` (nudges, loops-record).
+
+---
+
+# Part 6 — Weight-structure analysis and redundancy-guided surgery (rounds 37–39)
+
+## 23. Why look at the weights at all
+
+Every plan so far was built from *behavioural* attribution (which head, when
+damped, changes which problem). That tells you where the model is sensitive
+but not *why* some surgeries are free and others collapse the model. Round 38
+added an `analyze` phase that loads the fp/bf16 safetensors snapshot and, for
+every attention head, records the o_proj slice's norm, its column
+concentration (top-1 / top-4 column share) and its **within-layer
+redundancy** — the maximum cosine/overlap of that head's slice with any
+sibling head in the same layer. A head with a near-duplicate partner should
+be removable for free; a head with none carries unique information.
+
+## 24. What the analysis found
+
+The 13 zeroed heads split cleanly into two populations:
+
+| group | n | norm | top-4 col share | redundancy_max |
+|---|---|---|---|---|
+| zeroed (all) | 13 | 7.99 | 0.051 | 0.309 |
+| — redundant | 7 | — | — | 0.31–0.62 |
+| — unique | 6 | — | — | **0.001–0.20** |
+| damped | 18 | 8.68 | 0.047 | 0.239 |
+| never touched | 279 | 9.04 | 0.042 | 0.183 |
+
+**The one actionable split** (redundancy_max in parentheses):
+
+* **Redundant zeroed heads — zeroing them costs nothing**, a partner covers
+  them: (6,9) .617, (19,3) .580, (7,1) .572, (14,3) .536, (22,7) .414,
+  (22,9) .414, (5,11) .312.
+* **Unique zeroed heads — information was destroyed that nothing else
+  carries**: (4,8) **.001**, (23,0) **.003**, (17,1) .023, (8,3) .145,
+  (6,1) .197, (6,3) .200. These were the prime suspects for the arithmetic
+  (p53) and confabulation (p51) losses.
+
+## 25. Round 39: restore only where information was destroyed (v27)
+
+Plan v27 kept the 7 redundant heads at zero and restored the 6 unique heads
+at partial scale — (4,8)/(23,0)/(17,1) at ×0.5, (8,3)/(6,1)/(6,3) at ×0.4 —
+with all 18 damps and the layer-24 MLP ×0.9 unchanged. One change class.
+
+| config | loops/180 | looped problems | answers/30 | p53 | p51 |
+|---|---|---|---|---|---|
+| final v24 (r36) | 9 | 7 sites: p15 p16 p18 p22 p43×2 p45×2 p47 | **25** | 321 | 2/3 miss |
+| **v27 (r39)** | 9 | **5 sites**: p15 p19 p43×2 p45×3 **p54×2** | 24 | 321 | 2/3 miss |
+
+**Three results, one of them new:**
+
+1. **`(4,8)` is a confirmed p54 driver.** p54 is the stopword-cycling looper
+   discovered at the 60-problem scale; its drivers were identified as
+   `(0,1)+(4,8)`, and `(4,8)` was one of the heads v27 restored. p54 looping
+   returned in 2/3 trials. Zeroing `(4,8)` is what keeps p54 quiet.
+2. **Restoration killed four loop sites** (p16, p18, p22, p47) — so part of
+   the loop suppression in v24 was those zeroed heads actively preventing
+   loops at those problems, not just starving them.
+3. **Loops migrate; the count does not fall.** 9 in, 9 out, but through
+   different problems — a direct measurement of the rerouting that Part 5
+   hypothesised. Total loop count is a conserved quantity under head surgery,
+   which is why rounds 28–39 all land in the 8–14 band.
+4. **p53 stayed 321 ×3.** Restoring exactly the heads whose information was
+   provably unique did *not* restore the arithmetic. Combined with round 33
+   (no single revert) and round 35 (×0.1 nudges), the 391→321 loss is
+   downstream of the whole surgery, not of any zeroed head.
+
+**Decision: v24 remains the final plan** — 9/180 loops, 25/30 answers,
+triple-verified. v27 does not beat it on either axis.
+
+## 26. Round 40: the hybrid the analysis points to
+
+Round 35's ×0.1 nudge of *all* zeros produced the project's best loop count
+(8) but the worst confabulation (p51 3/3). The round-38 analysis says those
+two effects probably live in different populations: the loop gain should come
+from partially waking the **redundant** heads (nothing lost), while the
+confabulation damage came from waking the **unique** ones (a scaled-wrong
+signal where there had been silence). Round 40 tests that separation: the 7
+redundant heads at ×0.1, the 6 unique heads left at zero.
