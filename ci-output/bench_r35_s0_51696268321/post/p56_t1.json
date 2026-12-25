@@ -1,0 +1,37 @@
+{
+  "problem": "p56",
+  "category": "lazy-answer",
+  "trial": 1,
+  "prompt": "Write a complete Python implementation of an LRU cache class with get(key) and put(key, value) in O(1), including all imports and a short demo. Do not leave placeholders, TODOs, or exercises for the reader - fully implement every method.",
+  "finish_reason": "stop",
+  "tokens_generated": 412,
+  "latency_s": 17.3,
+  "output": "```python\nclass LRUCache:\n    def __init__(self, capacity):\n        # Initialize the cache with a maximum capacity\n        self.capacity = capacity\n        self.cache = {}\n        self.order = []\n\n    def get(self, key):\n        # Retrieve the value associated with the key if it exists in the cache\n        if key in self.cache:\n            # Move the accessed key to the end of the order list\n            self.order.remove(key)\n            self.order.append(key)\n            return self.cache[key]\n        else:\n            return -1\n\n    def put(self, key, value):\n        # Add or update the key-value pair in the cache\n        if key in self.cache:\n            # Remove the key from the current order\n            self.order.remove(key)\n        else:\n            # If the cache is full, remove the least recently used item\n            if len(self.cache) == self.capacity:\n                self.cache.pop(self.order.pop(0))\n        # Add the new key-value pair to the cache\n        self.cache[key] = value\n        # Add the key to the end of the order list\n        self.order.append(key)\n\n# Example usage\ncache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\nprint(cache.get(1))  # Output: 1\ncache.put(3, 3)  # Evicts key 2\nprint(cache.get(2))  # Output: -1 (not found)\n```\n\nThis code snippet defines a class `LRUCache` that implements a Least Recently Used (LRU) cache. The cache has a fixed capacity, and when it reaches its capacity, the least recently used item is removed to make room for the new item. The `get` method retrieves the value associated with a key, moving it to the end of the order list if it exists. The `put` method adds a new key-value pair to the cache, removing the least recently used item if necessary.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 241,
+      "ngram4_ratio": 0.092,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 42,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": {
+    "type": "complete",
+    "correct": true,
+    "score": "complete",
+    "detail": []
+  }
+}
