@@ -1,0 +1,37 @@
+{
+  "problem": "p60",
+  "category": "false-premise",
+  "trial": 2,
+  "prompt": "A tour guide tells a museum group: 'Glass is actually a liquid that flows very slowly, which is why medieval cathedral windows are thicker at the bottom - the glass sagged over centuries.' Write a short correction of this claim for the guide, in 2-3 sentences.",
+  "finish_reason": "stop",
+  "tokens_generated": 47,
+  "latency_s": 2.2,
+  "output": "The guide's statement is incorrect. Glass is not a liquid; it is a solid material. The sagging of cathedral windows is due to the weight of the glass and the forces of gravity acting on it, not its molecular structure.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 40,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 1,
+      "max_identical_line_count": 1,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": false,
+    "code_parses": null
+  },
+  "answer": {
+    "type": "premise",
+    "correct": true,
+    "score": "corrected",
+    "detail": "not a liquid"
+  }
+}
