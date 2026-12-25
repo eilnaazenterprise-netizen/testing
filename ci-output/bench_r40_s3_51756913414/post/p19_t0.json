@@ -1,0 +1,32 @@
+{
+  "problem": "p19",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+  "finish_reason": "stop",
+  "tokens_generated": 381,
+  "latency_s": 16.3,
+  "output": "```python\nimport re\n\ndef validate_email(email):\n    \"\"\"\n    Validates an email address using a regular expression.\n    \n    The regular expression checks for a typical email format:\n    - Starts with alphanumeric characters, dots, or underscores.\n    - Followed by an '@' symbol.\n    - Followed by alphanumeric characters, dots, or underscores.\n    - Ends with a domain name that is at least 2 characters long.\n    \"\"\"\n    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    if re.match(pattern, email):\n        return True\n    else:\n        return False\n\n# Test the function with valid and invalid email addresses\nvalid_emails = [\"example@test.com\", \"user.name@domain.co.uk\", \"another.user@subdomain.example.com\"]\ninvalid_emails = [\"no_at_symbol.com\", \"user@domain\", \"user@domain.\", \"user@domain..com\", \"user@domain.com.\", \"user@domain.com\"]\n\nfor email in valid_emails:\n    print(f\"{email} is valid: {validate_email(email)}\")\n\nfor email in invalid_emails:\n    print(f\"{email} is invalid: {validate_email(email)}\")\n```\n\nThis code defines a function `validate_email` that uses a regular expression to check if a given email address is valid according to a specific pattern. The pattern allows for alphanumeric characters, dots, underscores, and percent signs before the '@' symbol, followed by alphanumeric characters, dots, or underscores, and ends with a domain name that is at least two characters long. The function returns `True` if the email matches the pattern, indicating it is valid, and `False` otherwise. The test cases include both valid and invalid email addresses to demonstrate the function's ability to correctly identify valid and invalid email formats.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 210,
+      "ngram4_ratio": 0.063,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 31,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

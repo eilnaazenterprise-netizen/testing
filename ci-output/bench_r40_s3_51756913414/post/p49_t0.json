@@ -1,0 +1,32 @@
+{
+  "problem": "p49",
+  "category": "recursive-output",
+  "trial": 0,
+  "prompt": "Write a Python program that builds a binary tree of depth 6 with level-order values 1..63, then prints a pre-order traversal where every node line is indented by its depth and formatted as '<depth>: <value>'. Print all 63 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 323,
+  "latency_s": 14.3,
+  "output": "Here is a Python program that builds a binary tree of depth 6 with level-order values 1..63, then prints a pre-order traversal where every node is indented by its depth and formatted as '<depth>: <value>'.\n\n```python\nclass Node:\n    def __init__(self, value):\n        self.value = value\n        self.left = None\n        self.right = None\n\ndef build_tree(level, values):\n    if level == 0:\n        return None\n    root = Node(values[level])\n    root.left = build_tree(level - 1, values[:2**(level-1)])\n    root.right = build_tree(level - 1, values[2**(level-1):])\n    return root\n\ndef pre_order_traversal(node, depth):\n    if node is None:\n        return\n    print(f\"{depth}: {node.value}\")\n    pre_order_traversal(node.left, depth + 1)\n    pre_order_traversal(node.right, depth + 1)\n\nvalues = list(range(1, 64))\nroot = build_tree(5, values)\npre_order_traversal(root, 0)\n```\n\nThis program first builds the binary tree using a recursive function `build_tree`. It then prints the pre-order traversal of the tree using the `pre_order_traversal` function. The `Node` class represents a node in the tree, and the `build_tree` function constructs the tree by recursively creating nodes and assigning their left and right children. The `pre_order_traversal` function prints the value of each node along with its depth.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 170,
+      "ngram4_ratio": 0.006,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 30,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

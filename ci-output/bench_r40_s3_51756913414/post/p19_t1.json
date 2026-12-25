@@ -1,0 +1,32 @@
+{
+  "problem": "p19",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+  "finish_reason": "stop",
+  "tokens_generated": 386,
+  "latency_s": 14.6,
+  "output": "```python\nimport re\n\ndef validate_email(email):\n    \"\"\"\n    Validates an email address using a regular expression.\n    \n    Args:\n    email (str): The email address to validate.\n    \n    Returns:\n    bool: True if the email is valid, False otherwise.\n    \"\"\"\n    # Regular expression for validating an Email\n    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    \n    # Compile the ReGex\n    regex = re.compile(pattern)\n    \n    # If the string is empty\n    if email is None:\n        return False\n    \n    # Matching the regex to the email\n    if re.search(regex, email):\n        return True\n    else:\n        return False\n\n# Test the function with valid and invalid emails\nvalid_emails = [\"example@example.com\", \"test123@testdomain.co.uk\", \"user+test@subdomain.testdomain.com\"]\ninvalid_emails = [\"example.com\", \"user@domain\", \"user@domain.\", \"user@domain.co.uk\", \"user@domain..com\"]\n\nfor email in valid_emails:\n    print(f\"{email} is valid: {validate_email(email)}\")\n\nfor email in invalid_emails:\n    print(f\"{email} is valid: {validate_email(email)}\")\n```\n\nThis Python code defines a function `validate_email` that uses a regular expression to validate an email address. The regular expression checks for a typical email format, including alphanumeric characters, periods, underscores, plus signs, and hyphens in the username part, followed by an '@' symbol, domain name with periods, and a domain suffix of at least two characters. The function returns `True` if the email matches the pattern and `False` otherwise. The code includes test cases for both valid and invalid emails to demonstrate the function's correctness.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 201,
+      "ngram4_ratio": 0.01,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 41,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
