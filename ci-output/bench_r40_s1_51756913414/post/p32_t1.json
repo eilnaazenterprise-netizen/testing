@@ -1,0 +1,32 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 456,
+  "latency_s": 15.1,
+  "output": "Here is a Python script that uses threading and a bounded queue to process a list of 12 job IDs. The script creates a pool of 4 worker threads that process jobs from the queue. The worker threads are set to run indefinitely until the sentinel job ID is processed. The sentinel job ID is used to signal the worker threads to stop processing jobs.\n\n```python\nimport threading\nimport queue\n\n# Sentinel job ID\nSENTINEL = 'STOP'\n\n# Function to process a job\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n\n# Worker thread class\nclass Worker(threading.Thread):\n    def __init__(self, job_queue):\n        super().__init__()\n        self.job_queue = job_queue\n\n    def run(self):\n        while True:\n            # Get a job from the queue\n            job = self.job_queue.get()\n            if job == SENTINEL:\n                break\n            # Process the job\n            process_job(job)\n            # Signal that the job is done\n            self.job_queue.task_done()\n\n# Create a bounded queue with a maximum size of 10\njob_queue = queue.Queue(maxsize=10)\n\n# Create a list of job IDs\njob_ids = [f\"job_{i}\" for i in range(12)]\n\n# Create a pool of worker threads\nnum_workers = 4\nworkers = [Worker(job_queue) for _ in range(num_workers)]\n\n# Start all worker threads\nfor worker in workers:\n    worker.start()\n\n# Add jobs to the queue\nfor job_id in job_ids:\n    job_queue.put(job_id)\n\n# Wait for all jobs to be processed\njob_queue.join()\n\n# Signal the workers to stop processing jobs\nfor _ in range(num_workers):\n    job_queue.put(SENTINEL)\n\n# Wait for all worker threads to finish\nfor worker in workers:\n    worker.join()\n```\n\nThis script creates a pool of 4 worker threads that process jobs from a bounded queue. The worker threads continuously retrieve jobs from the queue and process them. When the queue is empty and no more jobs are available, the worker threads will stop processing jobs and exit. The sentinel job ID is used to signal the worker threads to stop processing jobs.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 298,
+      "ngram4_ratio": 0.085,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 61,
+      "max_identical_line_count": 14,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
