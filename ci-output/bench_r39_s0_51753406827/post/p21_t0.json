@@ -1,0 +1,32 @@
+{
+  "problem": "p21",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+  "finish_reason": "stop",
+  "tokens_generated": 495,
+  "latency_s": 14.3,
+  "output": "Sure, here's a Python implementation of a token bucket rate limiter class:\n\n```python\nimport threading\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        self.capacity = capacity\n        self.tokens = capacity\n        self.refill_rate = refill_rate\n        self.last_refill_time = time.time()\n\n    def consume(self, n):\n        current_time = time.time()\n        elapsed_time = current_time - self.last_refill_time\n        self.tokens += elapsed_time * self.refill_rate\n        self.tokens = min(self.tokens, self.capacity)\n        self.last_refill_time = current_time\n\n        if self.tokens < n:\n            raise ValueError(f\"Insufficient tokens. Tokens available: {self.tokens}, Requested: {n}\")\n\n        self.tokens -= n\n\nclass RateLimiter:\n    def __init__(self, capacity, refill_rate):\n        self.bucket = TokenBucket(capacity, refill_rate)\n        self.lock = threading.Lock()\n\n    def consume(self, n):\n        with self.lock:\n            self.bucket.consume(n)\n\n# Demo usage\nif __name__ == \"__main__\":\n    limiter = RateLimiter(capacity=10, refill_rate=2.0)\n\n    for i in range(20):\n        try:\n            limiter.consume(1)\n            print(f\"Request {i+1} processed\")\n        except ValueError as e:\n            print(e)\n```\n\nIn this implementation, the `TokenBucket` class manages the tokens in the bucket and the `RateLimiter` class uses this bucket to limit the number of requests. The `consume` method of the `TokenBucket` class ensures that the number of tokens consumed does not exceed the capacity of the bucket.\n\nThe `RateLimiter` class uses a lock to ensure that only one thread can consume tokens at a time, preventing race conditions. The `consume` method of the `RateLimiter` class calls the `consume` method of the `TokenBucket` class, which manages the tokens in the bucket.\n\nIn the demo usage, we create a `RateLimiter` object with a capacity of 10 tokens and a refill rate of 2 tokens per second. We then simulate 20 requests by calling the `consume` method of the `RateLimiter` object. If a request is denied because there are insufficient tokens, a `ValueError` is raised.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 260,
+      "ngram4_ratio": 0.039,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 51,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

@@ -1,0 +1,32 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 554,
+  "latency_s": 16.1,
+  "output": "```python\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for demonstration purposes\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    description: str\n\n@app.get(\"/items/\")\nasync def read_items(\n    page: int = Query(1, ge=1),  # Page number, default is 1, min is 1\n    page_size: int = Query(10, ge=1)  # Number of items per page, default is 10, min is 1\n):\n    start_index = (page - 1) * page_size\n    end_index = start_index + page_size\n    return items[start_index:end_index]\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    item = next((item for item in items if item.id == item_id), None)\n    if item is None:\n        raise HTTPException(status_code=404, detail=\"Item not found\")\n    return item\n```\n\n### Explanation:\n\n1. **FastAPI Setup**:\n   - We create an instance of `FastAPI` which is the main application object.\n\n2. **In-memory Storage**:\n   - We use a list `items` to store the items. In a real-world application, you would use a database.\n\n3. **GET /items/**:\n   - This endpoint handles GET requests to retrieve items.\n   - It accepts two query parameters: `page` and `page_size`.\n   - It calculates the start and end indices based on the page number and page size.\n   - It returns a list of items within the specified range.\n\n4. **POST /items/**:\n   - This endpoint handles POST requests to create new items.\n   - It uses the `Item` Pydantic model to validate the incoming data.\n   - It adds the new item to the `items` list and returns the created item.\n\n5. **GET /items/{item_id}**:\n   - This endpoint handles GET requests to retrieve a specific item by its ID.\n   - It uses a generator expression to find the item in the `items` list.\n   - If the item is found, it returns it; otherwise, it raises a 404 error.\n\nThis setup provides a basic REST API with pagination, validation, and in-memory storage. You can expand this example by adding more features such as database integration, error handling, and more complex validation.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 331,
+      "ngram4_ratio": 0.021,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 62,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

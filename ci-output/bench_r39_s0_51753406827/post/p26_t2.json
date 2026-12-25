@@ -1,0 +1,32 @@
+{
+  "problem": "p26",
+  "category": "systems",
+  "trial": 2,
+  "prompt": "Write a Python REST API endpoint using FastAPI: GET /items with pagination (page, page_size), POST /items with Pydantic validation, and in-memory storage. Include the full runnable file.",
+  "finish_reason": "stop",
+  "tokens_generated": 457,
+  "latency_s": 13.1,
+  "output": "Here is a simple example of how you can create a REST API with FastAPI that includes GET and POST endpoints for items, with pagination and Pydantic validation. The items are stored in memory for simplicity.\n\n```python\nfrom fastapi import FastAPI, HTTPException, Query\nfrom pydantic import BaseModel\nfrom typing import List\n\napp = FastAPI()\n\n# In-memory storage for items\nitems = []\n\n# Pydantic model for item\nclass Item(BaseModel):\n    name: str\n    description: str = None\n    price: float\n    tax: float = None\n\n@app.get(\"/items/\")\nasync def read_items(\n    page: int = Query(1, ge=1),\n    page_size: int = Query(10, ge=1),\n):\n    start = (page - 1) * page_size\n    end = start + page_size\n    return items[start:end]\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    items.append(item)\n    return item\n\n@app.get(\"/items/{item_id}\")\nasync def read_item(item_id: int):\n    item = next((item for item in items if item.id == item_id), None)\n    if item is None:\n        raise HTTPException(status_code=404, detail=\"Item not found\")\n    return item\n```\n\nIn this example:\n\n- The `read_items` endpoint returns a list of items based on the page and page size parameters. It uses list slicing to get the appropriate items.\n- The `create_item` endpoint uses Pydantic to validate the incoming item data. If the data is valid, it adds the item to the list and returns it.\n- The `read_item` endpoint retrieves a single item by its ID. If the item is not found, it raises a 404 error.\n\nYou can run this code using FastAPI's built-in server:\n\n```python\nif __name__ == \"__main__\":\n    import uvicorn\n    uvicorn.run(app, host=\"0.0.0.0\", port=8000)\n```\n\nThis will start a FastAPI server on port 8000. You can test the endpoints using tools like curl or Postman.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 265,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 56,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

@@ -1,0 +1,32 @@
+{
+  "problem": "p46",
+  "category": "sentinel-loop",
+  "trial": 0,
+  "prompt": "Write a Python script that reads lines from standard input until the line is exactly 'END', and for each input line prints '<n>: <word count> words' where n starts at 1. Use sys.stdin, handle blank lines as '0 words', and print 'done' after END.",
+  "finish_reason": "stop",
+  "tokens_generated": 316,
+  "latency_s": 9.5,
+  "output": "```python\nimport sys\n\ndef count_words(line):\n    return len(line.split())\n\ndef main():\n    n = 1\n    for line in sys.stdin:\n        if line.strip() == 'END':\n            print('done')\n            break\n        print(f\"{n}: {count_words(line)} words\")\n        n += 1\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### Explanation:\n1. **Importing `sys`**: This module provides access to some variables used or maintained by the interpreter and to functions that interact strongly with the interpreter.\n2. **count_words Function**: This function takes a line as input, splits it into words using `split()`, and returns the number of words.\n3. **main Function**: This function reads lines from `sys.stdin` until it encounters the line 'END'. For each line, it prints the word count and increments the counter. After processing all lines, it prints 'done'.\n4. **Main Block**: The `if __name__ == \"__main__\":` block ensures that the `main` function is called when the script is executed directly.\n\n### Usage:\n- Save the script to a file, for example, `count_words.py`.\n- Run the script from the command line:\n  ```sh\n  python count_words.py\n  ```\n- Type lines of text, each followed by a newline, until you want to stop and type 'END'.\n- The script will print the word count for each line and then print 'done' after all lines have been processed.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 202,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 33,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
