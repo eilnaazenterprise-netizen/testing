@@ -923,6 +923,114 @@ def build_edited_gguf(cfg, plan, out):
     return str(q4), hf
 
 
+def run_analyze(cfg, out):
+    """Dump the weight-space structure behind our edits: per-head o_proj
+    norms, within-head column concentration (where the signal lives), and
+    cross-head redundancy (whether zeroing destroys unique information).
+    Groups are tagged with our experimental history so good/bad patterns
+    can be compared. phase=analyze: no model execution, weights only."""
+    import numpy as np
+    from huggingface_hub import snapshot_download
+    from safetensors import safe_open
+
+    plan = cfg.get("edit_plan") or {}
+    hf = Path(with_retries(lambda: snapshot_download(repo_id=cfg["model_hf"]),
+                           label="hf snapshot"))
+    cfgj = json.loads((hf / "config.json").read_text())
+    heads = int(cfgj["num_attention_heads"])
+
+    zeroed = {(int(a), int(b)) for a, b in plan.get("head_zero") or []}
+    damped = {(int(a), int(b)) for a, b, *_ in plan.get("head_damp") or []}
+    # experimental history tags (round numbers in comments)
+    dropped = {(0, 1), (1, 4), (4, 9),          # removed-for-cause r2/r32/r30
+               (20, 5), (16, 4), (19, 7),        # dropped r10/r8-era/r20
+               (19, 11), (12, 9)}                # tried then removed
+    failed_add = {(19, 8), (21, 2), (5, 9),      # r19/r19/r25 failed damps
+                  (23, 6), (24, 2), (24, 5)}     # r17/r15 failed damps
+    hubs = {(24, 5), (23, 6), (23, 10), (24, 2), (24, 3), (19, 10),
+            (20, 5), (1, 1), (6, 0), (15, 0), (10, 1), (7, 3), (5, 3),
+            (15, 9), (12, 9), (24, 0), (24, 1), (24, 4), (24, 10)}
+
+    def tag(h):
+        if h in zeroed:
+            return "zeroed"
+        if h in damped:
+            return "damped"
+        if h in failed_add:
+            return "failed_add"
+        if h in dropped:
+            return "dropped"
+        if h in hubs:
+            return "hub"
+        return "other"
+
+    per_head = {}
+    with safe_open(str(hf / "model.safetensors"), framework="np") as f:
+        for L in range(int(cfgj["num_hidden_layers"])):
+            W = np.asarray(f.get_tensor(
+                f"model.layers.{L}.self_attn.o_proj.weight"), dtype=np.float32)
+            hd = W.shape[1] // heads
+            blocks = [W[:, h * hd:(h + 1) * hd] for h in range(heads)]
+            flats = [b.reshape(-1) for b in blocks]
+            fnorms = [float(np.linalg.norm(x)) + 1e-9 for x in flats]
+            for h in range(heads):
+                B = blocks[h]
+                coln = np.linalg.norm(B, axis=0)          # 128 input dims
+                total = float(np.sum(coln ** 2)) + 1e-12
+                sims = [float(np.dot(flats[h], flats[h2]) /
+                              (fnorms[h] * fnorms[h2]))
+                        for h2 in range(heads) if h2 != h]
+                t = tag((L, h))
+                rec = {
+                    "tag": t,
+                    "norm": round(float(np.sqrt(total)), 4),
+                    "top1_col_share": round(float(coln.max() ** 2 / total), 4),
+                    "top4_col_share": round(
+                        float(np.sum(np.sort(coln)[::-1][:4] ** 2) / total), 4),
+                    "redundancy_max": round(max(sims), 4),
+                    "redundancy_mean": round(sum(sims) / len(sims), 4),
+                }
+                if t in ("zeroed", "damped", "failed_add", "dropped", "hub"):
+                    rec["col_norms"] = [round(float(x), 3) for x in coln]
+                per_head[f"{L},{h}"] = rec
+
+            if L == 24:  # the MLP layer we damp: row structure of down_proj
+                M = np.asarray(f.get_tensor(
+                    f"model.layers.{L}.mlp.down_proj.weight"),
+                    dtype=np.float32)
+                rn = np.linalg.norm(M, axis=1)
+                top = np.argsort(rn)[::-1][:10]
+                per_head["mlp24"] = {
+                    "rows": int(M.shape[0]),
+                    "row_norm_mean": round(float(rn.mean()), 4),
+                    "row_norm_std": round(float(rn.std()), 4),
+                    "top10_rows": [[int(i), round(float(rn[i]), 3)]
+                                   for i in top],
+                }
+
+    # group summaries - the good/bad pattern comparison
+    groups = {}
+    for tag_name in ("zeroed", "damped", "failed_add", "dropped", "hub", "other"):
+        recs = [r for r in per_head.values()
+                if isinstance(r, dict) and r.get("tag") == tag_name]
+        if not recs:
+            continue
+        groups[tag_name] = {
+            "n": len(recs),
+            "norm_mean": round(sum(r["norm"] for r in recs) / len(recs), 4),
+            "top4_share_mean": round(
+                sum(r["top4_col_share"] for r in recs) / len(recs), 4),
+            "redundancy_max_mean": round(
+                sum(r["redundancy_max"] for r in recs) / len(recs), 4),
+            "redundancy_min": round(min(r["redundancy_max"] for r in recs), 4),
+        }
+
+    jdump({"plan_version": plan.get("version"), "groups": groups,
+           "per_head": per_head}, out / "weight_analysis.json")
+    print(f"weight analysis written: groups={json.dumps(groups)}", flush=True)
+    return groups
+
+
 def run_post(cfg, mine, trials, out):
     plan = cfg.get("edit_plan")
     if not plan:
@@ -972,6 +1080,11 @@ def main():
             run_baseline(cfg, mine, trials, out)
         elif phase == "post":
             run_post(cfg, mine, trials, out)
+        elif phase == "analyze":
+            if args.shard == 0:
+                run_analyze(cfg, out)
+            else:
+                print("analyze: shard 0 only - skipping", flush=True)
         else:
             raise SystemExit(f"unknown phase: {phase}")
     except BaseException:
