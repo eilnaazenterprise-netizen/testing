@@ -1,0 +1,32 @@
+{
+  "problem": "p19",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that validates an email address with regular expressions, explaining each part of the pattern, and test it on 5 valid and 5 invalid addresses.",
+  "finish_reason": "stop",
+  "tokens_generated": 456,
+  "latency_s": 19.8,
+  "output": "```python\nimport re\n\ndef validate_email(email):\n    \"\"\"\n    Validates an email address using a regular expression.\n    \n    The regular expression checks for a typical email format:\n    - Starts with alphanumeric characters or underscores\n    - Followed by an '@' symbol\n    - Followed by alphanumeric characters or underscores\n    - Ends with a domain name (e.g., .com, .org, .net)\n    \"\"\"\n    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'\n    if re.match(pattern, email):\n        return True\n    else:\n        return False\n\n# Test the function with valid and invalid email addresses\nvalid_emails = [\"example@example.com\", \"user.name@domain.org\", \"another.user@subdomain.example.net\"]\ninvalid_emails = [\"noatsign.com\", \"user@domain\", \"user@domain.\", \"user@domain..com\", \"user@domain.com.\", \"user@domain.com\"]\n\nfor email in valid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n\nfor email in invalid_emails:\n    print(f\"{email}: {validate_email(email)}\")\n```\n\n### Explanation of the Regular Expression:\n- `^[a-zA-Z0-9._%+-]+`: This part of the pattern matches the local part of the email address. It allows for alphanumeric characters, dots, underscores, percent signs, plus signs, and hyphens. The `^` and `$` at the beginning and end ensure that the entire string matches this pattern.\n- `@`: This matches the '@' symbol.\n- `[a-zA-Z0-9.-]+`: This part matches the domain name. It allows alphanumeric characters, dots, and hyphens.\n- `\\.[a-zA-Z]{2,}$`: This part matches the domain suffix. It requires at least two alphabetic characters.\n\n### Testing the Function:\n- The `validate_email` function checks if the given email matches the pattern.\n- The function returns `True` if the email is valid and `False` otherwise.\n- The test cases include both valid and invalid email addresses to demonstrate the function's ability to differentiate between them.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 238,
+      "ngram4_ratio": 0.026,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 40,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

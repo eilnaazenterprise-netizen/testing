@@ -1,0 +1,32 @@
+{
+  "problem": "p04",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script with concurrent.futures.ThreadPoolExecutor that downloads 20 files from URLs http://example.com/file01.bin through http://example.com/file20.bin with retries and a timeout.",
+  "finish_reason": "stop",
+  "tokens_generated": 506,
+  "latency_s": 21.6,
+  "output": "Here is a Python script using `concurrent.futures.ThreadPoolExecutor` to download files concurrently. The script includes error handling for retries and timeouts.\n\n```python\nimport concurrent.futures\nimport requests\nimport time\n\ndef download_file(url, retries=3, timeout=5):\n    for _ in range(retries):\n        try:\n            response = requests.get(url, timeout=timeout)\n            response.raise_for_status()  # Raise an HTTPError for bad responses\n            with open(f\"{url.split('/')[-1]}\", 'wb') as f:\n                f.write(response.content)\n            return True\n        except requests.RequestException as e:\n            print(f\"Failed to download {url}: {e}\")\n            time.sleep(1)  # Wait before retrying\n    return False\n\ndef main():\n    urls = [f\"http://example.com/file{i}.bin\" for i in range(1, 21)]\n    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:\n        future_to_url = {executor.submit(download_file, url): url for url in urls}\n        for future in concurrent.futures.as_completed(future_to_url):\n            url = future_to_url[future]\n            try:\n                success = future.result()\n                print(f\"Downloaded {url} successfully\")\n            except Exception as exc:\n                print(f\"Download of {url} failed: {exc}\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### Explanation:\n1. **download_file Function**:\n   - This function attempts to download a file from the given URL. It retries up to 3 times with a timeout of 5 seconds.\n   - If the download is successful, it saves the file locally.\n   - If the download fails, it prints an error message and waits for 1 second before retrying.\n\n2. **main Function**:\n   - This function creates a list of URLs.\n   - It uses `ThreadPoolExecutor` to download the files concurrently.\n   - It handles exceptions that may occur during the download process.\n\n### Notes:\n- The `ThreadPoolExecutor` is configured to use 4 worker threads. You can adjust this number based on your system's capabilities.\n- The script waits for all downloads to complete before exiting.\n- The `requests` library is used for making HTTP requests. Make sure it is installed in your environment (`pip install requests`).\n\nThis script will handle retries and timeouts gracefully, ensuring that your downloads are robust and reliable.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 282,
+      "ngram4_ratio": 0.007,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 53,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
