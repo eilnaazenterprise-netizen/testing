@@ -1,0 +1,201 @@
+{
+  "applied": [
+    "head L4H8 x0.5",
+    "head L23H0 x0.5",
+    "head L17H1 x0.5",
+    "head L8H3 x0.4",
+    "head L6H1 x0.4",
+    "head L6H3 x0.4",
+    "head L6H11 x0.4",
+    "head L6H7 x0.4",
+    "head L19H11 x0.4",
+    "head L6H2 x0.4",
+    "head L22H10 x0.4",
+    "head L19H1 x0.4",
+    "head L13H4 x0.4",
+    "head L23H4 x0.4",
+    "head L22H8 x0.4",
+    "head L12H8 x0.4",
+    "head L27H2 x0.4",
+    "head L20H3 x0.7",
+    "head L23H11 x0.7",
+    "head L11H2 x0.7",
+    "head L21H3 x0.4",
+    "head L25H10 x0.4",
+    "head L4H9 x0.4",
+    "head L2H3 x0.4",
+    "head L5H11 ZEROED",
+    "head L6H9 ZEROED",
+    "head L7H1 ZEROED",
+    "head L14H3 ZEROED",
+    "head L19H3 ZEROED",
+    "head L22H7 ZEROED",
+    "head L22H9 ZEROED",
+    "layer 24 mlp x0.9",
+    "tied_embeddings=True"
+  ],
+  "plan": {
+    "version": 27,
+    "rationale": "HAND-CRAFTED from round-38 weight analysis (per-head o_proj norms, column concentration, within-layer redundancy). The 13 zeroed heads split cleanly: 7 REDUNDANT heads have a near-duplicate in-layer partner (redundancy_max 0.31-0.62) - zeroing them is free, keep at 0. 6 UNIQUE heads have no partner (redundancy_max 0.001-0.20) - zeroing destroyed information nothing else carries (prime suspects for the p53 arithmetic and p51 confabulation losses). Restore the 6 unique heads at partial scale: fully-unique (4,8)/(23,0)/(17,1) at x0.5, mostly-unique (8,3)/(6,1)/(6,3) at x0.4. All 18 damps + L24 MLP x0.9 unchanged. One change class: scale restoration of unique heads. Round-35 restored ALL zeros at x0.1 (loops 8, answers 24): the analysis says that put loop signal back without information - this round restores ONLY where information was actually destroyed.",
+    "head_zero": [
+      [
+        5,
+        11
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        19,
+        3
+      ],
+      [
+        22,
+        7
+      ],
+      [
+        22,
+        9
+      ]
+    ],
+    "head_damp": [
+      [
+        4,
+        8,
+        0.5
+      ],
+      [
+        23,
+        0,
+        0.5
+      ],
+      [
+        17,
+        1,
+        0.5
+      ],
+      [
+        8,
+        3,
+        0.4
+      ],
+      [
+        6,
+        1,
+        0.4
+      ],
+      [
+        6,
+        3,
+        0.4
+      ],
+      [
+        6,
+        11,
+        0.4
+      ],
+      [
+        6,
+        7,
+        0.4
+      ],
+      [
+        19,
+        11,
+        0.4
+      ],
+      [
+        6,
+        2,
+        0.4
+      ],
+      [
+        22,
+        10,
+        0.4
+      ],
+      [
+        19,
+        1,
+        0.4
+      ],
+      [
+        13,
+        4,
+        0.4
+      ],
+      [
+        23,
+        4,
+        0.4
+      ],
+      [
+        22,
+        8,
+        0.4
+      ],
+      [
+        12,
+        8,
+        0.4
+      ],
+      [
+        27,
+        2,
+        0.4
+      ],
+      [
+        20,
+        3,
+        0.7
+      ],
+      [
+        23,
+        11,
+        0.7
+      ],
+      [
+        11,
+        2,
+        0.7
+      ],
+      [
+        21,
+        3,
+        0.4
+      ],
+      [
+        25,
+        10,
+        0.4
+      ],
+      [
+        4,
+        9,
+        0.4
+      ],
+      [
+        2,
+        3,
+        0.4
+      ]
+    ],
+    "layer_damp": [
+      [
+        24,
+        1.0,
+        0.9
+      ]
+    ],
+    "lm_head_damp": []
+  }
+}

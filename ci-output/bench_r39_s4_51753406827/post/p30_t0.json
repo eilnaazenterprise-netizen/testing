@@ -1,0 +1,32 @@
+{
+  "problem": "p30",
+  "category": "search-backtracking",
+  "trial": 0,
+  "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+  "finish_reason": "stop",
+  "tokens_generated": 452,
+  "latency_s": 23.2,
+  "output": "Here's a Python implementation of a BFS maze solver. This code assumes that the maze is represented as a 2D list where 0 represents an open space and 1 represents a wall. The path is returned as a list of tuples, where each tuple represents a coordinate in the maze.\n\n```python\nfrom collections import deque\n\ndef bfs(maze, start, goal):\n    rows, cols = len(maze), len(maze[0])\n    directions = [(0, 1), (1, 0), (-1, 0), (0, -1)]  # Right, Down, Up, Left\n\n    queue = deque([(start, [])])\n    visited = set()\n\n    while queue:\n        current, path = queue.popleft()\n\n        if current == goal:\n            return path\n\n        for dx, dy in directions:\n            new_x, new_y = current[0] + dx, current[1] + dy\n\n            if 0 <= new_x < rows and 0 <= new_y < cols and maze[new_x][new_y] == 0 and (new_x, new_y) not in visited:\n                visited.add((new_x, new_y))\n                queue.append(((new_x, new_y), path + [(new_x, new_y)]))\n\n    return None\n\n# Example maze\nmaze = [\n    [0, 1, 0, 0, 0],\n    [0, 1, 1, 1, 0],\n    [0, 0, 0, 0, 0],\n    [1, 1, 1, 1, 0],\n    [0, 0, 0, 0, 0]\n]\n\nstart = (0, 0)\ngoal = (4, 4)\n\npath = bfs(maze, start, goal)\nprint(\"Path:\", path)\n```\n\nThis code defines a function `bfs` that takes a maze, a start coordinate, and a goal coordinate as input. It uses a queue to perform BFS and keeps track of visited cells to avoid revisiting them. The function returns the shortest path from the start to the goal as a list of coordinates.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 245,
+      "ngram4_ratio": 0.025,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 44,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

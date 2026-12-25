@@ -1,0 +1,32 @@
+{
+  "problem": "p15",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a pure-Python base64 encoder and decoder (no imports from the standard base64 module) that handles arbitrary bytes with padding. Include round-trip tests.",
+  "finish_reason": "stop",
+  "tokens_generated": 610,
+  "latency_s": 31.1,
+  "output": "```python\ndef encode_base64(data):\n    \"\"\"\n    Encode bytes to base64.\n    \n    Args:\n    data (bytes): The data to encode.\n    \n    Returns:\n    bytes: The base64 encoded data.\n    \"\"\"\n    base64_chars = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\"\n    encoded = \"\"\n    for i in range(0, len(data), 3):\n        chunk = data[i:i+3]\n        if len(chunk) == 1:\n            chunk = b'000' + chunk\n        elif len(chunk) == 2:\n            chunk = b'0' + chunk\n        encoded += base64_chars[(chunk[0] >> 2) & 63] + \\\n                  base64_chars[(chunk[0] << 4) & 63] + \\\n                  base64_chars[(chunk[1] >> 2) & 63] + \\\n                  base64_chars[(chunk[1] << 4) & 63] + \\\n                  base64_chars[(chunk[2] >> 2) & 63] + \\\n                  base64_chars[(chunk[2] << 6) & 63]\n    return encoded.encode('utf-8')\n\ndef decode_base64(encoded):\n    \"\"\"\n    Decode base64 encoded data.\n    \n    Args:\n    encoded (bytes): The base64 encoded data.\n    \n    Returns:\n    bytes: The decoded data.\n    \"\"\"\n    base64_chars = \"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=\"\n    decoded = b''\n    i = 0\n    while i < len(encoded):\n        chunk = encoded[i:i+4]\n        decoded += bytes([\n            (chunk[0] << 2) & 0xff,\n            (chunk[1] >> 4) & 0xff,\n            (chunk[1] << 4) & 0xff,\n            (chunk[2] >> 2) & 0xff,\n            (chunk[2] << 6) & 0xff,\n            chunk[3] & 0xff\n        ])\n        i += 4\n    return decoded\n\n# Test the functions\ndef test_base64():\n    test_data = b\"Hello, World!\"\n    encoded = encode_base64(test_data)\n    decoded = decode_base64(encoded)\n    \n    assert test_data == decoded, f\"Decoded data does not match original data.\"\n    print(\"Base64 encoding and decoding tests passed.\")\n\ntest_base64()\n```\n\nThis code defines two functions, `encode_base64` and `decode_base64`, which encode and decode bytes to and from base64, respectively. The `test_base64` function is used to verify that the encoding and decoding processes work correctly by comparing the original data with the decoded data.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 249,
+      "ngram4_ratio": 0.061,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 66,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

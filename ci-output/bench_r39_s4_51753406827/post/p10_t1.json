@@ -1,0 +1,32 @@
+{
+  "problem": "p10",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function topological_sort(nodes, edges) using Kahn's algorithm that returns a valid ordering or raises ValueError on a cycle. Include a demo with 6 nodes.",
+  "finish_reason": "stop",
+  "tokens_generated": 443,
+  "latency_s": 22.2,
+  "output": "```python\nfrom collections import deque\n\ndef topological_sort(nodes, edges):\n    # Initialize in_degree for each node\n    in_degree = {node: 0 for node in nodes}\n    \n    # Build adjacency list\n    adjacency_list = {node: [] for node in nodes}\n    for u, v in edges:\n        adjacency_list[u].append(v)\n        in_degree[v] += 1\n    \n    # Initialize queue with nodes having no incoming edges\n    queue = deque([node for node in nodes if in_degree[node] == 0])\n    \n    # Perform topological sort\n    sorted_nodes = []\n    while queue:\n        node = queue.popleft()\n        sorted_nodes.append(node)\n        \n        # Decrease in_degree for adjacent nodes\n        for neighbor in adjacency_list[node]:\n            in_degree[neighbor] -= 1\n            if in_degree[neighbor] == 0:\n                queue.append(neighbor)\n    \n    # Check for cycles\n    if len(sorted_nodes) != len(nodes):\n        raise ValueError(\"Graph contains a cycle\")\n    \n    return sorted_nodes\n\n# Demo with 6 nodes\nnodes = ['A', 'B', 'C', 'D', 'E', 'F']\nedges = [('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'E'), ('E', 'F'), ('F', 'A')]\n\ntry:\n    print(\"Topological Sort:\", topological_sort(nodes, edges))\nexcept ValueError as e:\n    print(e)\n```\n\nThis code defines a function `topological_sort` that takes a list of nodes and a list of edges as input. It uses Kahn's algorithm to perform a topological sort on the graph. The function first calculates the in-degree of each node and initializes a queue with nodes that have no incoming edges. It then iteratively removes nodes from the queue, decrements the in-degree of their neighbors, and adds them to the queue if their in-degree becomes zero. If the number of nodes in the sorted list does not match the total number of nodes, it indicates a cycle in the graph, and a `ValueError` is raised.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 252,
+      "ngram4_ratio": 0.004,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 45,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
