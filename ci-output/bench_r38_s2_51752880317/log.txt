@@ -1,0 +1,2 @@
+round=38 phase=analyze shard=2/1 problems=[] trials=3
+analyze: shard 0 only - skipping
