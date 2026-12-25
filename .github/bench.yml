@@ -5,13 +5,14 @@
 # phase  : baseline | post | analyze (weight-structure dump, no model run)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 38: phase=analyze retry - round 37 failed on bfloat16 decode
-# (safetensors numpy backend). Reader now decodes bf16 manually.
+# ROUND 39: v27 - hand-crafted from the round-38 weight analysis.
+# 7 redundant zeroed heads stay at 0 (partner covers them); 6 unique
+# zeroed heads restored at x0.5/x0.4 (their information was destroyed).
 # ---------------------------------------------------------------------------
-round: 38
-phase: analyze
+round: 39
+phase: post
 trials: 3
-shards: 1
+shards: 5
 max_tokens: 2048
 temperature: 0.2
 n_ctx: 16384
@@ -20,38 +21,46 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 24
-  rationale: 'FINAL = exact round-32/34 plan (verified x2: loops 9/180, answers 25/30). Round35 tested the user-proposed zero->x0.1-nudge conversion: loops improved to 8/180 (project best!) but answers
-    dropped to 24/30 (p51 confabulation 2->3 misses) and p53 stayed broken (321) - arithmetic loss is NOT zero-specific. Zeros kept for the better false-answer profile; the x0.1 variant (8 loops) is documented
-    in git history (round35) as the loops-optimal alternative. Round36 = third confirmation of the final.'
+  version: 27
+  rationale: 'HAND-CRAFTED from round-38 weight analysis (per-head o_proj norms, column concentration, within-layer redundancy). The 13 zeroed heads split cleanly: 7 REDUNDANT heads have a near-duplicate
+    in-layer partner (redundancy_max 0.31-0.62) - zeroing them is free, keep at 0. 6 UNIQUE heads have no partner (redundancy_max 0.001-0.20) - zeroing destroyed information nothing else carries (prime
+    suspects for the p53 arithmetic and p51 confabulation losses). Restore the 6 unique heads at partial scale: fully-unique (4,8)/(23,0)/(17,1) at x0.5, mostly-unique (8,3)/(6,1)/(6,3) at x0.4. All 18
+    damps + L24 MLP x0.9 unchanged. One change class: scale restoration of unique heads. Round-35 restored ALL zeros at x0.1 (loops 8, answers 24): the analysis says that put loop signal back without information
+    - this round restores ONLY where information was actually destroyed.'
   head_zero:
-  - - 4
-    - 8
   - - 5
     - 11
-  - - 6
-    - 1
-  - - 6
-    - 3
   - - 6
     - 9
   - - 7
     - 1
-  - - 8
-    - 3
   - - 14
     - 3
-  - - 17
-    - 1
   - - 19
     - 3
   - - 22
     - 7
   - - 22
     - 9
+  head_damp:
+  - - 4
+    - 8
+    - 0.5
   - - 23
     - 0
-  head_damp:
+    - 0.5
+  - - 17
+    - 1
+    - 0.5
+  - - 8
+    - 3
+    - 0.4
+  - - 6
+    - 1
+    - 0.4
+  - - 6
+    - 3
+    - 0.4
   - - 6
     - 11
     - 0.4
