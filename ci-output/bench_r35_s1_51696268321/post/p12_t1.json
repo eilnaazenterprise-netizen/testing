@@ -1,0 +1,32 @@
+{
+  "problem": "p12",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function length_of_longest_substring(s) that finds the longest substring without repeating characters, with O(n) complexity. Test on 'abcabcbb' and 'bbbbb'.",
+  "finish_reason": "stop",
+  "tokens_generated": 315,
+  "latency_s": 10.4,
+  "output": "```python\ndef length_of_longest_substring(s):\n    # Dictionary to store the last seen index of each character\n    char_index_map = {}\n    # Start index of the current substring\n    start = 0\n    # Length of the longest substring found\n    max_length = 0\n    \n    for end in range(len(s)):\n        # If the current character is already in the dictionary and its last seen index is within the current substring\n        if s[end] in char_index_map and char_index_map[s[end]] >= start:\n            # Move the start index to the right of the last seen index of the current character\n            start = char_index_map[s[end]] + 1\n        \n        # Update the last seen index of the current character\n        char_index_map[s[end]] = end\n        \n        # Update the maximum length of the substring found so far\n        max_length = max(max_length, end - start + 1)\n    \n    return max_length\n\n# Test the function\nprint(length_of_longest_substring(\"abcabcbb\"))  # Output: 3\nprint(length_of_longest_substring(\"bbbbb\"))     # Output: 1\n```\n\nThis Python function `length_of_longest_substring` implements the sliding window technique to find the longest substring without repeating characters. It uses a dictionary to keep track of the last seen index of each character. The time complexity is O(n), where n is the length of the string, making it efficient for strings of length up to 10^5.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 193,
+      "ngram4_ratio": 0.063,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 29,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

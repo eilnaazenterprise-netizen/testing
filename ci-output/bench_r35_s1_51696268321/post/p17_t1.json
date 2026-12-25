@@ -1,0 +1,32 @@
+{
+  "problem": "p17",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+  "finish_reason": "stop",
+  "tokens_generated": 417,
+  "latency_s": 14.8,
+  "output": "```python\nimport html\n\ndef markdown_to_html_table(markdown_table):\n    # Split the markdown table into rows\n    rows = markdown_table.split('\\n')\n    \n    # Extract the header row\n    header = rows[0].strip('|').split('|')\n    \n    # Create the HTML table structure\n    html_table = '<table>\\n'\n    html_table += '  <thead>\\n'\n    html_table += '    <tr>\\n'\n    \n    # Add header cells with escaped HTML\n    for cell in header:\n        html_table += f'      <th>{html.escape(cell)}</th>\\n'\n    \n    html_table += '    </tr>\\n'\n    html_table += '  </thead>\\n'\n    \n    # Add the body of the table\n    html_table += '  <tbody>\\n'\n    \n    # Process each row in the table\n    for row in rows[1:]:\n        # Split the row into cells\n        cells = row.strip('|').split('|')\n        \n        # Create a table row\n        html_table += '    <tr>\\n'\n        \n        # Add cells with escaped HTML\n        for cell in cells:\n            html_table += f'      <td>{html.escape(cell)}</td>\\n'\n        \n        html_table += '    </tr>\\n'\n    \n    html_table += '  </tbody>\\n'\n    \n    # Close the table\n    html_table += '</table>\\n'\n    \n    return html_table\n\n# Example usage\nmarkdown_table = \"\"\"\n| Name  | Age  | City  |\n|-------|------|-------|\n| Alice | 30   | New York|\n| Bob   | 25   | Los Angeles|\n\"\"\"\n\nprint(markdown_to_html_table(markdown_table))\n```\n\nThis Python function `markdown_to_html_table` takes a string representing a Markdown table and converts it into an HTML table. It handles the conversion of Markdown table syntax to HTML, including escaping HTML special characters to ensure they are rendered correctly in the browser.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 207,
+      "ngram4_ratio": 0.059,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 58,
+      "max_identical_line_count": 16,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

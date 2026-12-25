@@ -1,0 +1,32 @@
+{
+  "problem": "p17",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+  "finish_reason": "stop",
+  "tokens_generated": 449,
+  "latency_s": 15.8,
+  "output": "```python\nimport re\n\ndef markdown_to_html_table(markdown_table):\n    # Split the markdown table into rows\n    rows = markdown_table.split('\\n')\n    \n    # Extract the header row\n    header = rows[0].strip('|').split('|')\n    \n    # Remove the header row from the list of rows\n    rows = rows[1:]\n    \n    # Create the HTML table structure\n    html_table = '<table>\\n'\n    \n    # Add the header row\n    html_table += '  <thead>\\n'\n    html_table += '    <tr>\\n'\n    for cell in header:\n        html_table += f'      <th>{cell.strip()}</th>\\n'\n    html_table += '    </tr>\\n'\n    html_table += '  </thead>\\n'\n    \n    # Add the body rows\n    html_table += '  <tbody>\\n'\n    for row in rows:\n        cells = row.strip('|').split('|')\n        html_table += '    <tr>\\n'\n        for cell in cells:\n            # Escape HTML special characters\n            escaped_cell = re.escape(cell)\n            html_table += f'      <td>{escaped_cell}</td>\\n'\n        html_table += '    </tr>\\n'\n    html_table += '  </tbody>\\n'\n    \n    # Close the table\n    html_table += '</table>'\n    \n    return html_table\n\n# Example usage\nmarkdown_table = \"\"\"\n| Name  | Age  | City   |\n|-------|-----|--------|\n| Alice | 30  | New York|\n| Bob   | 25  | Los Angeles|\n\"\"\"\n\nhtml_output = markdown_to_html_table(markdown_table)\nprint(html_output)\n```\n\nThis Python function `markdown_to_html_table` takes a string representing a Markdown table and converts it into an HTML table. It handles the conversion of Markdown table syntax to HTML, including escaping HTML special characters to ensure they are displayed correctly in the browser. The function splits the input string into rows, extracts the header row, and then iterates through the remaining rows to create the table body. Each cell in the table is escaped to prevent HTML injection.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 238,
+      "ngram4_ratio": 0.034,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 54,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

@@ -1,0 +1,32 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 321,
+  "latency_s": 11.5,
+  "output": "```python\nimport threading\nimport queue\n\n# Define a worker function that processes jobs\ndef worker(q):\n    while True:\n        job = q.get()\n        if job is None:\n            break\n        print(f\"Processing job {job}\")\n        # Simulate job processing\n        q.task_done()\n\n# Create a bounded queue with a maximum size of 10\nq = queue.Queue(maxsize=10)\n\n# Create a list of job identifiers\njobs = list(range(1, 13))\n\n# Create a pool of worker threads\nthreads = []\nfor _ in range(4):\n    t = threading.Thread(target=worker, args=(q,))\n    threads.append(t)\n    t.start()\n\n# Add jobs to the queue\nfor job in jobs:\n    q.put(job)\n\n# Wait for all jobs to be processed\nq.join()\n\n# Send a sentinel value to each worker to indicate the end of the queue\nfor _ in range(4):\n    q.put(None)\n\n# Wait for all threads to complete\nfor t in threads:\n    t.join()\n```\n\nThis script creates a bounded queue with a maximum size of 10, which limits the number of concurrent jobs. It then starts 4 worker threads that continuously retrieve jobs from the queue and process them. The `join()` method is used to wait for all jobs to be processed, and a sentinel value is added to each worker to indicate the end of the queue. Each worker is responsible for processing jobs from the queue, and the main script waits for all workers to complete their tasks before exiting.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 219,
+      "ngram4_ratio": 0.069,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 44,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

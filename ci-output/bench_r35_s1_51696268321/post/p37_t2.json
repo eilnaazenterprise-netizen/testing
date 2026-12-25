@@ -1,0 +1,32 @@
+{
+  "problem": "p37",
+  "category": "parsing-generation",
+  "trial": 2,
+  "prompt": "Write a Python reverse Polish notation calculator evaluating expressions like '3 4 + 2 *' with a stack, supporting + - * / and proper division-by-zero errors. Include 5 test expressions.",
+  "finish_reason": "stop",
+  "tokens_generated": 321,
+  "latency_s": 11.0,
+  "output": "Here is a Python script that implements a reverse Polish notation calculator. It uses a stack to evaluate the expressions. The script also includes error handling for division by zero.\n\n```python\ndef evaluate(expression):\n    stack = []\n    operators = ['+', '-', '*', '/']\n\n    for token in expression.split():\n        if token in operators:\n            b = stack.pop()\n            a = stack.pop()\n            if token == '+':\n                stack.append(a + b)\n            elif token == '-':\n                stack.append(a - b)\n            elif token == '*':\n                stack.append(a * b)\n            elif token == '/':\n                if b == 0:\n                    raise ValueError(\"Division by zero\")\n                stack.append(a / b)\n        else:\n            stack.append(float(token))\n\n    return stack[0]\n\n# Test cases\ntest_expressions = [\n    \"3 4 +\",\n    \"5 2 /\",\n    \"10 5 -\",\n    \"10 2 / 3 *\",\n    \"5 2 / 1 -\"\n]\n\nfor expr in test_expressions:\n    try:\n        result = evaluate(expr)\n        print(f\"{expr} = {result}\")\n    except ValueError as e:\n        print(f\"Error: {e}\")\n```\n\nThis script defines a function `evaluate` that takes a string representing a reverse Polish expression and evaluates it. It uses a stack to keep track of the operands and applies the operators in the correct order. The `try-except` block is used to catch any division by zero errors and print an error message if one occurs.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 196,
+      "ngram4_ratio": 0.021,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 44,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

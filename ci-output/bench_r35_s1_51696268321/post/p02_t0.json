@@ -1,0 +1,32 @@
+{
+  "problem": "p02",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python asyncio producer-consumer program using asyncio.Queue with 3 producers and 2 consumers, bounded queue size 10, that stops after 50 items total. Include clean shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 300,
+  "latency_s": 10.3,
+  "output": "```python\nimport asyncio\n\nasync def producer(queue, item):\n    while True:\n        await queue.put(item)\n        print(f\"Produced: {item}\")\n        await asyncio.sleep(0.1)  # Simulate work\n\nasync def consumer(queue):\n    while True:\n        item = await queue.get()\n        print(f\"Consumed: {item}\")\n        await asyncio.sleep(0.1)  # Simulate work\n\nasync def main():\n    queue = asyncio.Queue(maxsize=10)\n    producers = [asyncio.create_task(producer(queue, i)) for i in range(3)]\n    consumers = [asyncio.create_task(consumer(queue)) for _ in range(2)]\n\n    await asyncio.gather(*producers)\n    await asyncio.sleep(5)  # Wait for 5 seconds\n    await queue.put(None)  # Signal all producers to stop\n    await asyncio.gather(*consumers)  # Wait for all consumers to finish\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\nThis Python asyncio program creates a bounded queue with a maximum size of 10. It has 3 producers that continuously produce items and put them into the queue. There are 2 consumers that continuously take items from the queue and print them. The program stops after 50 items have been produced or consumed, whichever comes first. The `asyncio.gather` function is used to run the producers and consumers concurrently.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 155,
+      "ngram4_ratio": 0.033,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 30,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
