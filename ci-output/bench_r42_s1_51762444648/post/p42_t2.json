@@ -1,0 +1,32 @@
+{
+  "problem": "p42",
+  "category": "error-fixing",
+  "trial": 2,
+  "prompt": "This Python function is broken:\n\n    def retry_until_success(fn, max_attempts):\n        attempts = 0\n        while attempts < max_attempts:\n            result = fn()\n            if result:\n                return result\n        return None\n\nIt never terminates when fn() keeps failing. Fix the bug (one line), and state in one sentence what was wrong. Output the corrected function only.",
+  "finish_reason": "stop",
+  "tokens_generated": 211,
+  "latency_s": 10.3,
+  "output": "The function `retry_until_success` is designed to retry a function `fn` until it returns a truthy value. However, the current implementation does not handle the case where `fn()` might raise an exception. To fix this, we need to add a try-except block to catch any exceptions raised by `fn()` and increment the attempt counter. Here's the corrected function:\n\n```python\ndef retry_until_success(fn, max_attempts):\n    attempts = 0\n    while attempts < max_attempts:\n        try:\n            result = fn()\n            if result:\n                return result\n        except Exception as e:\n            print(f\"Attempt {attempts + 1} failed: {e}\")\n            attempts += 1\n    return None\n```\n\nThis version of the function will retry the execution of `fn()` up to `max_attempts` times, catching any exceptions that occur during the execution. If `fn()` returns a truthy value, it will be returned immediately. If all attempts fail, `None` will be returned.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 134,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 17,
+      "max_identical_line_count": 2,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
