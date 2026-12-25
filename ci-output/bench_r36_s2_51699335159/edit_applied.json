@@ -1,0 +1,195 @@
+{
+  "applied": [
+    "head L6H11 x0.4",
+    "head L6H7 x0.4",
+    "head L19H11 x0.4",
+    "head L6H2 x0.4",
+    "head L22H10 x0.4",
+    "head L19H1 x0.4",
+    "head L13H4 x0.4",
+    "head L23H4 x0.4",
+    "head L22H8 x0.4",
+    "head L12H8 x0.4",
+    "head L27H2 x0.4",
+    "head L20H3 x0.7",
+    "head L23H11 x0.7",
+    "head L11H2 x0.7",
+    "head L21H3 x0.4",
+    "head L25H10 x0.4",
+    "head L4H9 x0.4",
+    "head L2H3 x0.4",
+    "head L4H8 ZEROED",
+    "head L5H11 ZEROED",
+    "head L6H1 ZEROED",
+    "head L6H3 ZEROED",
+    "head L6H9 ZEROED",
+    "head L7H1 ZEROED",
+    "head L8H3 ZEROED",
+    "head L14H3 ZEROED",
+    "head L17H1 ZEROED",
+    "head L19H3 ZEROED",
+    "head L22H7 ZEROED",
+    "head L22H9 ZEROED",
+    "head L23H0 ZEROED",
+    "layer 24 mlp x0.9",
+    "tied_embeddings=True"
+  ],
+  "plan": {
+    "version": 24,
+    "rationale": "FINAL = exact round-32/34 plan (verified x2: loops 9/180, answers 25/30). Round35 tested the user-proposed zero->x0.1-nudge conversion: loops improved to 8/180 (project best!) but answers dropped to 24/30 (p51 confabulation 2->3 misses) and p53 stayed broken (321) - arithmetic loss is NOT zero-specific. Zeros kept for the better false-answer profile; the x0.1 variant (8 loops) is documented in git history (round35) as the loops-optimal alternative. Round36 = third confirmation of the final.",
+    "head_zero": [
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        19,
+        3
+      ],
+      [
+        22,
+        7
+      ],
+      [
+        22,
+        9
+      ],
+      [
+        23,
+        0
+      ]
+    ],
+    "head_damp": [
+      [
+        6,
+        11,
+        0.4
+      ],
+      [
+        6,
+        7,
+        0.4
+      ],
+      [
+        19,
+        11,
+        0.4
+      ],
+      [
+        6,
+        2,
+        0.4
+      ],
+      [
+        22,
+        10,
+        0.4
+      ],
+      [
+        19,
+        1,
+        0.4
+      ],
+      [
+        13,
+        4,
+        0.4
+      ],
+      [
+        23,
+        4,
+        0.4
+      ],
+      [
+        22,
+        8,
+        0.4
+      ],
+      [
+        12,
+        8,
+        0.4
+      ],
+      [
+        27,
+        2,
+        0.4
+      ],
+      [
+        20,
+        3,
+        0.7
+      ],
+      [
+        23,
+        11,
+        0.7
+      ],
+      [
+        11,
+        2,
+        0.7
+      ],
+      [
+        21,
+        3,
+        0.4
+      ],
+      [
+        25,
+        10,
+        0.4
+      ],
+      [
+        4,
+        9,
+        0.4
+      ],
+      [
+        2,
+        3,
+        0.4
+      ]
+    ],
+    "layer_damp": [
+      [
+        24,
+        1.0,
+        0.9
+      ]
+    ],
+    "lm_head_damp": []
+  }
+}

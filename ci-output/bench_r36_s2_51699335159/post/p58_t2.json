@@ -1,0 +1,37 @@
+{
+  "problem": "p58",
+  "category": "code-execution",
+  "trial": 2,
+  "prompt": "Write a Python function `count_vowels(s)` that returns the number of vowels (a,e,i,o,u, case-insensitive) in string s. Output only the function definition.",
+  "finish_reason": "stop",
+  "tokens_generated": 35,
+  "latency_s": 1.7,
+  "output": "```python\ndef count_vowels(s):\n    vowels = \"aeiouAEIOU\"\n    return sum(1 for char in s if char in vowels)\n```",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 17,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 5,
+      "max_identical_line_count": 1,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": {
+    "type": "exec",
+    "correct": true,
+    "score": "EXEC-PASS",
+    "detail": null
+  }
+}

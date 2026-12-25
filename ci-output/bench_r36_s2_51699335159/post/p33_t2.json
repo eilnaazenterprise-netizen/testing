@@ -1,0 +1,32 @@
+{
+  "problem": "p33",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python asyncio WebSocket client that connects to wss://echo.example.com, sends the messages 'ping1' through 'ping10' one per second, prints echoes, then closes cleanly.",
+  "finish_reason": "stop",
+  "tokens_generated": 251,
+  "latency_s": 12.4,
+  "output": "```python\nimport asyncio\nimport websockets\n\nasync def echo(websocket, path):\n    async for message in websocket:\n        print(f\"Received: {message}\")\n        await websocket.send(message)\n\nasync def main():\n    uri = \"wss://echo.example.com\"\n    async with websockets.connect(uri) as websocket:\n        for i in range(1, 11):\n            await websocket.send(f\"ping{i}\")\n            await asyncio.sleep(1)\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n### Explanation:\n1. **echo Function**: This function is an asynchronous generator that listens for messages from the WebSocket server. It prints each received message and then sends it back to the server.\n2. **main Function**: This function establishes a connection to the WebSocket server at `wss://echo.example.com` using `websockets.connect`. It then sends messages from 'ping1' to 'ping10' one per second using `asyncio.sleep`.\n3. **Running the Main Function**: The `asyncio.run(main())` call runs the `main` function, which sets up the WebSocket connection and sends the messages.\n\nThis code snippet demonstrates how to use asyncio to handle WebSocket connections in Python.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 141,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 26,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
