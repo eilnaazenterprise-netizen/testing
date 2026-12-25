@@ -5,10 +5,9 @@
 # phase  : baseline | post | analyze (weight-structure dump, no model run)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 41: EXACT replication of v28 (r40 scored 6/180 loops, 25/30
-# answers - project best on both axes). Same numbers, round counter only.
+# ROUND 42: THIRD confirmation of v28 (r40 = r41 = 6/180 loops, 25/30).
 # ---------------------------------------------------------------------------
-round: 41
+round: 42
 phase: post
 trials: 3
 shards: 5
@@ -21,9 +20,10 @@ model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
   version: 28
-  rationale: 'EXACT REPLICATION of v28 (round 40: loops 6/180 - project best by 2, answers 25/30 matching the v24 final). The hybrid hypothesis held on both axes: waking the 7 REDUNDANT zeroed heads to
-    x0.1 bought 3 loops with zero answer cost, while the 6 UNIQUE zeroed heads staying at 0 preserved the p51/v24 profile (2/3 miss, not round-35''s 3/3) and p59. Numbers are byte-identical to round 40;
-    only the round counter and this note differ. Purpose: replicate before promoting v28 to final.'
+  rationale: 'THIRD CONFIRMATION of v28. Round 40 and round 41 are exact replicas of each other and both scored loops 6/180 (project best; previous best 8 from round 35, previous final 9) with answers 25/30
+    - byte-identical loop sites (p30 p43 p45x3 p47) and byte-identical failing probes (p51 2/3 miss, p53 321x3). v28 therefore DOMINATES the v24 final: 3 fewer loops at equal answer accuracy. It keeps the
+    6 UNIQUE zeroed heads at 0 and wakes the 7 REDUNDANT zeroed heads to x0.1. This round is the third identical run, matching the v24 triple-verification protocol before v28 is promoted to the project
+    final.'
   head_zero:
   - - 4
     - 8
