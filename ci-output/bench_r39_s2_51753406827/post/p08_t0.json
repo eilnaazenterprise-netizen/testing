@@ -1,0 +1,32 @@
+{
+  "problem": "p08",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python function binary_search(sorted_list, target) that returns the index of target or -1. Include an iterative version and a small demo.",
+  "finish_reason": "stop",
+  "tokens_generated": 366,
+  "latency_s": 13.9,
+  "output": "```python\ndef binary_search_iterative(sorted_list, target):\n    low, high = 0, len(sorted_list) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if sorted_list[mid] == target:\n            return mid\n        elif sorted_list[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n\ndef binary_search_recursive(sorted_list, target, low, high):\n    if low > high:\n        return -1\n    mid = (low + high) // 2\n    if sorted_list[mid] == target:\n        return mid\n    elif sorted_list[mid] < target:\n        return binary_search_recursive(sorted_list, target, mid + 1, high)\n    else:\n        return binary_search_recursive(sorted_list, target, low, mid - 1)\n\n# Small demo\nsorted_list = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19]\ntarget = 11\nprint(\"Iterative:\", binary_search_iterative(sorted_list, target))  # Output: 5\nprint(\"Recursive:\", binary_search_recursive(sorted_list, target, 0, len(sorted_list) - 1))  # Output: 5\n```\n\nIn this solution, we have two functions: `binary_search_iterative` and `binary_search_recursive`. The iterative version uses a while loop to find the target, while the recursive version calls itself with updated ranges. Both functions return the index of the target if found, or -1 if not. The recursive version is slightly more complex but can be more intuitive for understanding the algorithm.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 183,
+      "ngram4_ratio": 0.078,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 3,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
