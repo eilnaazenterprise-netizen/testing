@@ -5,11 +5,10 @@
 # phase  : baseline | post | analyze (weight-structure dump, no model run)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 37: phase=analyze - dump per-head weight structure (norms, column
-# concentration, cross-head redundancy) tagged by experimental history
-# (zeroed/damped/failed/dropped/hub) - raw material for hand-crafted plans.
+# ROUND 38: phase=analyze retry - round 37 failed on bfloat16 decode
+# (safetensors numpy backend). Reader now decodes bf16 manually.
 # ---------------------------------------------------------------------------
-round: 37
+round: 38
 phase: analyze
 trials: 3
 shards: 1
