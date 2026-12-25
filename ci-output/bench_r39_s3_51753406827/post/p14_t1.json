@@ -1,0 +1,32 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 569,
+  "latency_s": 25.4,
+  "output": "```python\ndef roman_to_int(s):\n    # Mapping of Roman numerals to their integer values\n    roman_to_int = {\n        'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000\n    }\n    total = 0\n    prev_value = 0\n    for char in s:\n        value = roman_to_int[char]\n        if value > prev_value:\n            total += value - 2 * prev_value\n        else:\n            total += value\n        prev_value = value\n    return total\n\ndef int_to_roman(n):\n    # Mapping of integers to their Roman numeral equivalents\n    int_to_roman = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')\n    ]\n    result = ''\n    for value, numeral in int_to_roman:\n        while n >= value:\n            result += numeral\n            n -= value\n    return result\n\n# Test cases\nprint(roman_to_int(\"MCMXCIV\"))  # Output: 1994\nprint(int_to_roman(1994))    # Output: MCMXCIV\n\n# Edge cases\nfor i in range(1, 4):\n    print(f\"{i}: {int_to_roman(i)}\")\nfor i in range(10, 21):\n    print(f\"{i}: {int_to_roman(i)}\")\nfor i in range(100, 300):\n    print(f\"{i}: {int_to_roman(i)}\")\nfor i in range(1000, 3000):\n    print(f\"{i}: {int_to_roman(i)}\")\n```\n\nThis code defines two functions, `roman_to_int` and `int_to_roman`, which convert Roman numerals to integers and vice versa, respectively. The `int_to_roman` function uses a list of tuples to map integers to their corresponding Roman numerals, which is more efficient than a dictionary for this specific task. The `roman_to_int` function iterates through the list of tuples, subtracting the value from the input number and appending the corresponding Roman numeral to the result string until the input number is reduced to zero.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 246,
+      "ngram4_ratio": 0.016,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 47,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 4,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
