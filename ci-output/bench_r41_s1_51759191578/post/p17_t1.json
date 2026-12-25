@@ -1,0 +1,32 @@
+{
+  "problem": "p17",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function that converts a Markdown table in a list of rows into an HTML <table> with <thead> and <tbody>, escaping HTML special characters. Include a 3-row example.",
+  "finish_reason": "stop",
+  "tokens_generated": 395,
+  "latency_s": 13.7,
+  "output": "```python\nimport html\n\ndef markdown_to_html(markdown_table):\n    # Split the markdown table into rows\n    rows = markdown_table.split('\\n')\n    \n    # Extract the header row\n    header_row = rows.pop(0)\n    \n    # Split the header row into table headers\n    headers = header_row.split('|')\n    \n    # Create the HTML table structure\n    html_table = '<table>\\n'\n    \n    # Add the header row\n    html_table += '<thead>\\n'\n    for header in headers:\n        html_table += f'  <th>{html.escape(header.strip())}</th>\\n'\n    html_table += '</thead>\\n'\n    \n    # Add the body rows\n    html_table += '<tbody>\\n'\n    for row in rows:\n        # Split the row into cells\n        cells = row.split('|')\n        \n        # Escape each cell and add it to the table\n        escaped_cells = [html.escape(cell.strip()) for cell in cells]\n        html_table += f'  <tr>\\n'\n        for i, cell in enumerate(escaped_cells):\n            html_table += f'    <td>{cell}</td>\\n'\n        html_table += '  </tr>\\n'\n    \n    # Close the table\n    html_table += '</tbody>\\n</table>'\n    \n    return html_table\n\n# Example usage\nmarkdown_table = \"\"\"\n| Name  | Age  | City  |\n|-------|-----|-------|\n| Alice | 25  | New York|\n| Bob   | 30  | Los Angeles|\n\"\"\"\n\nprint(markdown_to_html(markdown_table))\n```\n\nThis Python function `markdown_to_html` takes a string representing a Markdown table and converts it into an HTML table. It handles escaping HTML special characters to ensure the table is rendered correctly in a web browser. The example usage demonstrates how to convert a simple Markdown table into an HTML table.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 207,
+      "ngram4_ratio": 0.005,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 52,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

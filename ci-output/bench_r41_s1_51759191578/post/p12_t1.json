@@ -1,0 +1,32 @@
+{
+  "problem": "p12",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function length_of_longest_substring(s) that finds the longest substring without repeating characters, with O(n) complexity. Test on 'abcabcbb' and 'bbbbb'.",
+  "finish_reason": "stop",
+  "tokens_generated": 337,
+  "latency_s": 11.3,
+  "output": "```python\ndef length_of_longest_substring(s):\n    # Dictionary to store the last seen index of each character\n    last_seen = {}\n    # Start index of the current substring\n    start = 0\n    # Length of the longest substring found\n    max_length = 0\n    \n    for i, char in enumerate(s):\n        # If the character is already in the dictionary and its last seen index is greater than or equal to start\n        if char in last_seen and last_seen[char] >= start:\n            # Update the start index to the next character after the last seen index of the current character\n            start = last_seen[char] + 1\n        \n        # Update the last seen index of the current character\n        last_seen[char] = i\n        \n        # Calculate the length of the current substring\n        current_length = i - start + 1\n        \n        # Update the maximum length found so far\n        max_length = max(max_length, current_length)\n    \n    return max_length\n\n# Test the function\nprint(length_of_longest_substring(\"abcabcbb\"))  # Output: 3\nprint(length_of_longest_substring(\"bbbbb\"))     # Output: 1\n```\n\nThis Python function `length_of_longest_substring` implements the sliding window technique to find the longest substring without repeating characters. It uses a dictionary to keep track of the last seen index of each character. The function iterates through the string, updating the start index of the current substring whenever it encounters a repeating character. The time complexity is O(n), where n is the length of the string, making it efficient for large inputs.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 220,
+      "ngram4_ratio": 0.078,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

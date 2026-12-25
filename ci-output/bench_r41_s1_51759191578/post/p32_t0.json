@@ -1,0 +1,32 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 0,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 427,
+  "latency_s": 15.4,
+  "output": "```python\nimport threading\nimport queue\n\n# Define a job class\nclass Job:\n    def __init__(self, id):\n        self.id = id\n\n# Define a worker class\nclass Worker(threading.Thread):\n    def __init__(self, job_queue):\n        super().__init__()\n        self.job_queue = job_queue\n\n    def run(self):\n        while True:\n            try:\n                job = self.job_queue.get(timeout=1)\n                print(f\"Processing job {job.id}\")\n                # Simulate job processing\n                import time\n                time.sleep(2)\n            except queue.Empty:\n                # Sentinel value to indicate job queue is empty\n                print(\"Worker is shutting down\")\n                break\n\n# Create a job queue with a maximum size of 10\njob_queue = queue.Queue(maxsize=10)\n\n# Create a list of job ids\njob_ids = [f\"job_{i}\" for i in range(12)]\n\n# Create a list of worker threads\nworkers = [Worker(job_queue) for _ in range(4)]\n\n# Start all worker threads\nfor worker in workers:\n    worker.start()\n\n# Add jobs to the queue\nfor job_id in job_ids:\n    job = Job(job_id)\n    job_queue.put(job)\n\n# Wait for all workers to finish\nfor worker in workers:\n    worker.join()\n\nprint(\"All jobs have been processed\")\n```\n\nThis script defines a `Job` class to represent individual jobs and a `Worker` class to represent individual worker threads. The `Job` class has an `id` attribute, and the `Worker` class has a `job_queue` attribute that it uses to get jobs from the queue. The `run` method of the `Worker` class continuously retrieves jobs from the queue and processes them. If the queue is empty, it prints a sentinel value to indicate that the worker is shutting down. The main part of the script creates a job queue, a list of job IDs, and starts 4 worker threads. It then adds all jobs to the queue and waits for all workers to finish.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 262,
+      "ngram4_ratio": 0.027,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 54,
+      "max_identical_line_count": 11,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
