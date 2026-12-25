@@ -372,3 +372,45 @@ loops including p01/p16/p39/p54-class runaways, all behavioral probes
 surgery only (13 zeroed heads, 18 damped heads, layer-24 MLP ×0.9, tied
 embeddings), no training of any kind, all 34 rounds via ≤5 concurrent
 GitHub Actions with results committed in-repo.
+
+---
+
+# Part 5 — Zero vs nudge: the user-proposed experiment (rounds 35–36)
+
+## 21. The question
+
+*"What are you doing — zeroing the numbers or nudging them? If zeroing, what
+if you nudge rather than zero, so information is not lost but changed?"*
+
+The final plan mixed both: **13 heads zeroed** (×0, attention output
+annihilated) and **18 heads nudged** (×0.4/×0.7), plus MLP ×0.9. Round 35
+converted **all 13 zeros into ×0.1 nudges** — everything else identical —
+and ran it on the same 60 problems.
+
+## 22. Head-to-head result
+
+| config | loops/180 | answers/30 | p53 (17×23) | p51 confabulation |
+|---|---|---|---|---|
+| base | 14 | 27 | ✓ 391 | 1/3 miss |
+| **zeros (r34, final)** | 9 | **25** | ✗ 321/329 | 2/3 miss |
+| **nudges ×0.1 (r35)** | **8 — project best** | 24 | ✗ 321 | **3/3 miss** |
+
+**Verdict:**
+1. **The user's intuition was right about loops**: nudging beat zeroing
+   (8 vs 9, the best loop count of the whole project). Keeping 10% of each
+   head's signal appears to avoid the compensatory rerouting that zeroing
+   triggers — the model no longer needs to route around a dead path.
+2. **But not about information recovery**: p53's arithmetic stayed broken
+   (321) — the loss is *not* caused by annihilation; even a 10% residual
+   doesn't restore it (consistent with the round-33 finding that no single
+   revert fixes it).
+3. **And false answers got worse**: p51's uranium confabulation went from
+   2/3 to 3/3 misses — a scaled-wrong signal can be worse than none.
+4. **Final choice: zeros kept** (25/30 answers, 9/180 loops — the balanced
+   profile; verified ×2 in rounds 32/34, ×3 with round 36). The ×0.1
+   variant lives in git history (round 35) as the **loops-optimal
+   alternative** — one `edit_plan` swap away for anyone who values the
+   extra loop reduction over one confabulation trial.
+
+Both plans are preserved in `.github/bench.yml` history: `version: 24`
+(zeros, final) and `version: 26` (nudges, loops-record).
