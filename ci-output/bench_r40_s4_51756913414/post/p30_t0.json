@@ -1,0 +1,32 @@
+{
+  "problem": "p30",
+  "category": "search-backtracking",
+  "trial": 0,
+  "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+  "finish_reason": "stop",
+  "tokens_generated": 614,
+  "latency_s": 17.0,
+  "output": "Here's a Python implementation of a BFS maze solver. It uses a queue to keep track of the nodes to be visited and a dictionary to keep track of the parent of each node to reconstruct the path.\n\n```python\nfrom collections import deque\n\ndef bfs_maze(maze, start, goal):\n    # Dictionary to store the parent of each node\n    parent = {}\n    # Queue to store the nodes to be visited\n    queue = deque([start])\n    \n    # Dictionary to mark visited nodes\n    visited = set()\n    \n    while queue:\n        current = queue.popleft()\n        \n        # If the current node is the goal, reconstruct the path\n        if current == goal:\n            path = []\n            while current in parent:\n                path.append(current)\n                current = parent[current]\n            return path[::-1]\n        \n        # Mark the current node as visited\n        visited.add(current)\n        \n        # Add the neighbors of the current node to the queue\n        for neighbor in get_neighbors(maze, current):\n            if neighbor not in visited:\n                queue.append(neighbor)\n                parent[neighbor] = current\n    \n    # If no path is found, return None\n    return None\n\ndef get_neighbors(maze, node):\n    # Get the row and column of the current node\n    row, col = node\n    \n    # Define the possible moves (up, down, left, right)\n    moves = [(0, 1), (1, 0), (-1, 0), (0, -1)]\n    \n    # Get the neighbors of the current node\n    neighbors = [(row + dr, col + dc) for dr, dc in moves if 0 <= row + dr < len(maze) and 0 <= col + dc < len(maze[0])]\n    \n    # Filter out the neighbors that are walls\n    neighbors = [neighbor for neighbor in neighbors if maze[neighbor[0]][neighbor[1]] != '#']\n    \n    return neighbors\n\n# Example maze\nmaze = [\n    \"S#...\",\n    \"#...G\",\n    \"....#\",\n    \"....#\",\n    \"....#\"\n]\n\n# Start and goal nodes\nstart = (0, 0)\ngoal = (len(maze) - 1, len(maze[0]) - 1)\n\n# Solve the maze\npath = bfs_maze(maze, start, goal)\n\nif path:\n    print(\"Path found:\", path)\nelse:\n    print(\"No path found\")\n```\n\nThis code defines a `bfs_maze` function that takes a maze represented as a list of strings, a start node, and a goal node. It uses BFS to find the shortest path from the start to the goal. The `get_neighbors` function is used to get the neighbors of a given node, excluding walls. The example maze is defined as a list of strings, and the start and goal nodes are specified as tuples. The path is printed if found, otherwise \"No path found\".",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 380,
+      "ngram4_ratio": 0.032,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 75,
+      "max_identical_line_count": 18,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

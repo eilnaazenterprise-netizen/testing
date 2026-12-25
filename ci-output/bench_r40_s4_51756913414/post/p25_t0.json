@@ -1,0 +1,32 @@
+{
+  "problem": "p25",
+  "category": "systems",
+  "trial": 0,
+  "prompt": "Write a Python unit test file with pytest for a Stack class (push, pop, peek, is_empty, overflow error), including 8 meaningful test cases with fixtures.",
+  "finish_reason": "stop",
+  "tokens_generated": 448,
+  "latency_s": 12.3,
+  "output": "```python\nimport pytest\n\nclass Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, item):\n        self.items.append(item)\n\n    def pop(self):\n        if not self.is_empty():\n            return self.items.pop()\n        else:\n            raise IndexError(\"pop from an empty stack\")\n\n    def peek(self):\n        if not self.is_empty():\n            return self.items[-1]\n        else:\n            raise IndexError(\"peek from an empty stack\")\n\n    def is_empty(self):\n        return len(self.items) == 0\n\n    def overflow(self):\n        raise OverflowError(\"Stack overflow\")\n\n# Fixtures for the test cases\n@pytest.fixture\ndef empty_stack():\n    return Stack()\n\n@pytest.fixture\ndef full_stack():\n    stack = Stack()\n    for i in range(10):\n        stack.push(i)\n    return stack\n\n# Test cases\ndef test_empty_stack(empty_stack):\n    assert empty_stack.is_empty() == True\n\ndef test_push(empty_stack):\n    empty_stack.push(1)\n    assert empty_stack.peek() == 1\n\ndef test_pop(empty_stack):\n    with pytest.raises(IndexError):\n        empty_stack.pop()\n\ndef test_pop_full_stack(full_stack):\n    assert full_stack.pop() == 9\n    assert full_stack.peek() == 8\n\ndef test_peek(empty_stack):\n    with pytest.raises(IndexError):\n        empty_stack.peek()\n\ndef test_overflow(empty_stack):\n    with pytest.raises(OverflowError):\n        empty_stack.overflow()\n\ndef test_is_empty(empty_stack):\n    assert empty_stack.is_empty() == True\n\ndef test_is_empty_not_empty(empty_stack):\n    empty_stack.push(1)\n    assert empty_stack.is_empty() == False\n\ndef test_is_empty_full_stack(full_stack):\n    assert full_stack.is_empty() == False\n\ndef test_is_empty_empty_stack(empty_stack):\n    assert empty_stack.is_empty() == True\n\ndef test_is_empty_full_stack(full_stack):\n    assert full_stack.is_empty() == False\n```\n\nThis test suite includes fixtures for an empty and a full stack, as well as test cases for each method of the Stack class. The `overflow` method is intentionally raised to test the error handling for stack overflow.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 188,
+      "ngram4_ratio": 0.054,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 82,
+      "max_identical_line_count": 20,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
