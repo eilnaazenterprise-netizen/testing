@@ -7,11 +7,11 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 34: FINAL config = exact round-32 plan (9/180 loops - project best,
-# answers 25/30) as confirmation run. (1,4) stays dropped (costs loops);
-# (2,3) restored (r33: dropping it accepts false premises).
+# ROUND 35: user-proposed - all 13 former ZEROS become x0.1 NUDGES
+# (information changed, not lost). Tests whether the cumulative zero-set
+# loss (p53 arithmetic) recovers while loops stay near 9-11/180.
 # ---------------------------------------------------------------------------
-round: 34
+round: 35
 phase: post
 trials: 3
 shards: 5
@@ -23,37 +23,11 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 24
-  rationale: 'FINAL (round-32 config, version 24): 13 zeros + 18 damps (no (1,4) - it cost 2 loops for 1 p51 fact) + MLP24x0.9 + (4,9). 60-set results: loops 9/180 (BEST of everything incl. base 14), answers
-    25/30, exec 6/6, premise 3/3, format/imports/refusal/lazy all perfect. Bisects: p53 321 arithmetic = cumulative zero-set loss (NOT (1,4),(2,3),(4,9),MLP - all exonerated); (2,3) must stay (r33: dropping
-    it accepts false premises). Round34 = confirmation run.'
-  head_zero:
-  - - 8
-    - 3
-  - - 4
-    - 8
-  - - 7
-    - 1
-  - - 17
-    - 1
-  - - 6
-    - 1
-  - - 6
-    - 3
-  - - 6
-    - 9
-  - - 5
-    - 11
-  - - 14
-    - 3
-  - - 22
-    - 7
-  - - 22
-    - 9
-  - - 23
-    - 0
-  - - 19
-    - 3
+  version: 26
+  rationale: 'USER-PROPOSED EXPERIMENT: convert all 13 ZEROED heads into x0.1 NUDGES (information changed, not destroyed). Motivation: round-33 bisect proved p53''s arithmetic break (391->321) is CUMULATIVE
+    ZERO-SET loss; x0.1 keeps 10% of each head''s contribution and may recover answers (target 26-27/30) while keeping loops near 9-11/180. Elsewhere identical to the verified round-32 plan: 18 damps +
+    MLP24x0.9 + (4,9), (2,3) kept (sycophancy guard).'
+  head_zero: []
   head_damp:
   - - 6
     - 11
@@ -109,6 +83,45 @@ edit_plan:
   - - 2
     - 3
     - 0.4
+  - - 8
+    - 3
+    - 0.1
+  - - 4
+    - 8
+    - 0.1
+  - - 7
+    - 1
+    - 0.1
+  - - 17
+    - 1
+    - 0.1
+  - - 6
+    - 1
+    - 0.1
+  - - 6
+    - 3
+    - 0.1
+  - - 6
+    - 9
+    - 0.1
+  - - 5
+    - 11
+    - 0.1
+  - - 14
+    - 3
+    - 0.1
+  - - 22
+    - 7
+    - 0.1
+  - - 22
+    - 9
+    - 0.1
+  - - 23
+    - 0
+    - 0.1
+  - - 19
+    - 3
+    - 0.1
   layer_damp:
   - - 24
     - 1.0
