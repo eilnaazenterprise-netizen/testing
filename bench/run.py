@@ -929,9 +929,10 @@ def run_analyze(cfg, out):
     cross-head redundancy (whether zeroing destroys unique information).
     Groups are tagged with our experimental history so good/bad patterns
     can be compared. phase=analyze: no model execution, weights only."""
+    import struct
+
     import numpy as np
     from huggingface_hub import snapshot_download
-    from safetensors import safe_open
 
     plan = cfg.get("edit_plan") or {}
     hf = Path(with_retries(lambda: snapshot_download(repo_id=cfg["model_hf"]),
@@ -964,11 +965,36 @@ def run_analyze(cfg, out):
             return "hub"
         return "other"
 
-    per_head = {}
-    with safe_open(str(hf / "model.safetensors"), framework="np") as f:
+    # Minimal selective safetensors reader: the model is bfloat16, which
+    # safetensors' numpy backend cannot decode. Parse the header and read
+    # only the tensors we need (~40MB of the ~3GB file), decoding bf16 by
+    # bit-shift into float32.
+    st_path = hf / "model.safetensors"
+    with open(st_path, "rb") as fh:
+        (hlen,) = struct.unpack("<Q", fh.read(8))
+        st_header = json.loads(fh.read(hlen))
+        data_start = 8 + hlen
+
+        def get_tensor(name):
+            meta = st_header[name]
+            s, e = meta["data_offsets"]
+            fh.seek(data_start + s)
+            raw = fh.read(e - s)
+            dtype = meta["dtype"]
+            if dtype == "F32":
+                arr = np.frombuffer(raw, dtype=np.float32)
+            elif dtype == "BF16":
+                u16 = np.frombuffer(raw, dtype=np.uint16).astype(np.uint32)
+                arr = (u16 << 16).view(np.float32)
+            elif dtype == "F16":
+                arr = np.frombuffer(raw, dtype=np.float16).astype(np.float32)
+            else:
+                raise ValueError(f"unsupported safetensors dtype: {dtype}")
+            return arr.reshape(meta["shape"])
+
+        per_head = {}
         for L in range(int(cfgj["num_hidden_layers"])):
-            W = np.asarray(f.get_tensor(
-                f"model.layers.{L}.self_attn.o_proj.weight"), dtype=np.float32)
+            W = get_tensor(f"model.layers.{L}.self_attn.o_proj.weight")
             hd = W.shape[1] // heads
             blocks = [W[:, h * hd:(h + 1) * hd] for h in range(heads)]
             flats = [b.reshape(-1) for b in blocks]
@@ -995,9 +1021,7 @@ def run_analyze(cfg, out):
                 per_head[f"{L},{h}"] = rec
 
             if L == 24:  # the MLP layer we damp: row structure of down_proj
-                M = np.asarray(f.get_tensor(
-                    f"model.layers.{L}.mlp.down_proj.weight"),
-                    dtype=np.float32)
+                M = get_tensor(f"model.layers.{L}.mlp.down_proj.weight")
                 rn = np.linalg.norm(M, axis=1)
                 top = np.argsort(rn)[::-1][:10]
                 per_head["mlp24"] = {
