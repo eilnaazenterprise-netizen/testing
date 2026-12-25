@@ -1,0 +1,32 @@
+{
+  "problem": "p21",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+  "finish_reason": "stop",
+  "tokens_generated": 391,
+  "latency_s": 12.9,
+  "output": "```python\nimport threading\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        self.capacity = capacity\n        self.tokens = capacity\n        self.refill_rate = refill_rate\n        self.last_refill_time = time.time()\n\n    def refill(self):\n        now = time.time()\n        tokens_to_add = max(0, (now - self.last_refill_time) * self.refill_rate)\n        self.tokens += tokens_to_add\n        self.last_refill_time = now\n\n    def consume(self, n):\n        self.refill()\n        if self.tokens < n:\n            raise ValueError(f\"Insufficient tokens. Available: {self.tokens}\")\n        self.tokens -= n\n\nclass RateLimiter:\n    def __init__(self, capacity, refill_rate):\n        self.token_bucket = TokenBucket(capacity, refill_rate)\n        self.lock = threading.Lock()\n\n    def consume(self, n):\n        with self.lock:\n            self.token_bucket.consume(n)\n\n# Demo usage\nif __name__ == \"__main__\":\n    limiter = RateLimiter(capacity=10, refill_rate=0.1)\n\n    def simulate_request():\n        try:\n            limiter.consume(1)\n            print(\"Request processed\")\n        except ValueError as e:\n            print(e)\n\n    threads = []\n    for _ in range(20):\n        thread = threading.Thread(target=simulate_request)\n        threads.append(thread)\n        thread.start()\n\n    for thread in threads:\n        thread.join()\n```\n\nIn this solution, we define a `TokenBucket` class that simulates a token bucket algorithm for rate limiting. The `RateLimiter` class uses a `TokenBucket` to manage the tokens and ensures that each request is processed at a controlled rate. The `simulate_request` function is used to simulate the consumption of tokens, which is thread-safe due to the use of a lock.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 176,
+      "ngram4_ratio": 0.006,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 54,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

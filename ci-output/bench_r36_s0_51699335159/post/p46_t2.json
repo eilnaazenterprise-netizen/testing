@@ -1,0 +1,32 @@
+{
+  "problem": "p46",
+  "category": "sentinel-loop",
+  "trial": 2,
+  "prompt": "Write a Python script that reads lines from standard input until the line is exactly 'END', and for each input line prints '<n>: <word count> words' where n starts at 1. Use sys.stdin, handle blank lines as '0 words', and print 'done' after END.",
+  "finish_reason": "stop",
+  "tokens_generated": 285,
+  "latency_s": 9.3,
+  "output": "```python\nimport sys\n\ndef count_words(line):\n    # Remove leading/trailing whitespace and split the line into words\n    words = line.strip().split()\n    return len(words)\n\ndef main():\n    count = 1\n    for line in sys.stdin:\n        if line.strip() == 'END':\n            print(\"done\")\n            break\n        else:\n            word_count = count_words(line)\n            print(f\"{count}: {word_count} words\")\n            count += 1\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### Explanation:\n1. **Importing `sys`**: This module provides access to some variables used or maintained by the interpreter and allows interaction with the interpreter.\n2. **count_words Function**: This function takes a line of text, removes leading and trailing whitespace, splits the line into words, and returns the number of words.\n3. **main Function**: This function reads lines from `sys.stdin` until it encounters the line 'END'. For each line, it counts the number of words using `count_words`, prints the count, and increments the count. When it encounters 'END', it prints \"done\" and breaks out of the loop.\n4. **Running the Script**: The script is executed as a standalone program, and it reads input from the user until it encounters 'END', printing the word count for each line and finally \"done\".",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 180,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 28,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

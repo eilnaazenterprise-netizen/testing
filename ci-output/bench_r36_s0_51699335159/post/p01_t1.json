@@ -1,0 +1,32 @@
+{
+  "problem": "p01",
+  "category": "concurrency-repetition",
+  "trial": 1,
+  "prompt": "Write a Python script using asyncio and aiohttp to fetch multiple URLs concurrently with a semaphore rate limit and retries.",
+  "finish_reason": "stop",
+  "tokens_generated": 456,
+  "latency_s": 14.6,
+  "output": "```python\nimport asyncio\nimport aiohttp\nfrom aiohttp.client import ClientSession\nfrom aiohttp.client_exceptions import ClientError\nfrom concurrent.futures import ThreadPoolExecutor\nimport time\n\n# Define a semaphore to limit the number of concurrent requests\nsemaphore = asyncio.Semaphore(5)\n\n# Define a function to fetch a URL with retries\nasync def fetch(session, url, retries=3):\n    while retries > 0:\n        try:\n            async with semaphore:\n                async with session.get(url) as response:\n                        return await response.text()\n        except ClientError as e:\n            print(f\"Failed to fetch {url}: {e}\")\n        retries -= 1\n    return None\n\n# Define a function to fetch multiple URLs concurrently\nasync def fetch_urls(urls, max_concurrent_requests=10):\n    async with ClientSession() as session:\n        tasks = [fetch(session, url) for url in urls]\n        await asyncio.gather(*tasks, return_exceptions=True)\n\n# Example usage\nurls = [\n    \"http://example.com\",\n    \"http://example.org\",\n    \"http://example.net\",\n    # Add more URLs as needed\n]\n\n# Run the fetch function with a maximum of 10 concurrent requests\nasyncio.run(fetch_urls(urls))\n```\n\n### Explanation:\n1. **Semaphore**: A semaphore is used to limit the number of concurrent requests. In this case, it's set to 5, meaning up to 5 requests can be made simultaneously.\n2. **fetch function**: This function handles the actual HTTP request. It uses a semaphore to ensure that only one request is made at a time, which helps in maintaining a rate limit.\n3. **fetch_urls function**: This function creates a client session and uses `asyncio.gather` to run multiple fetch tasks concurrently. The `return_exceptions=True` argument ensures that any exceptions are caught and printed, which can be useful for debugging.\n4. **Example usage**: The `urls` list contains the URLs to be fetched. The `fetch_urls` function is called with the list of URLs and a maximum of 10 concurrent requests.\n\nThis script demonstrates how to use asyncio and aiohttp to fetch multiple URLs concurrently with rate limiting and retries.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 283,
+      "ngram4_ratio": 0.036,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 48,
+      "max_identical_line_count": 7,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

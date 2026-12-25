@@ -1,0 +1,32 @@
+{
+  "problem": "p11",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python implementation of Dijkstra's shortest path on a weighted directed graph given as adjacency list, returning distances from a source node. Include a demo.",
+  "finish_reason": "stop",
+  "tokens_generated": 377,
+  "latency_s": 12.4,
+  "output": "```python\nimport heapq\n\ndef dijkstra(graph, start):\n    # Initialize distances to infinity except for the start node\n    distances = {node: float('inf') for node in graph}\n    distances[start] = 0\n    # Priority queue to store nodes to visit\n    priority_queue = [(0, start)]\n    \n    while priority_queue:\n        current_distance, current_node = heapq.heappop(priority_queue)\n        \n        # If the current distance is greater than the known distance to the current node, skip it\n        if current_distance > distances[current_node]:\n            continue\n        \n        # Explore all neighbors of the current node\n        for neighbor, weight in graph[current_node].items():\n            distance = current_distance + weight\n            \n            # If a shorter path to the neighbor is found, update the distance and add to the priority queue\n            if distance < distances[neighbor]:\n                distances[neighbor] = distance\n                heapq.heappush(priority_queue, (distance, neighbor))\n    \n    return distances\n\n# Example graph represented as an adjacency list\ngraph = {\n    'A': {'B': 1, 'C': 4},\n    'B': {'A': 1, 'D': 2},\n    'C': {'A': 4, 'D': 3},\n    'D': {'B': 2, 'C': 3}\n}\n\n# Start from node 'A'\nsource = 'A'\nprint(f\"Shortest distances from {source}: {dijkstra(graph, source)}\")\n```\n\nThis code defines a function `dijkstra` that takes a graph represented as an adjacency list and a start node, then returns the shortest distances from the start node to all other nodes. It uses a priority queue to efficiently select the next node to visit based on the current shortest distance from the start node.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 218,
+      "ngram4_ratio": 0.014,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 42,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
