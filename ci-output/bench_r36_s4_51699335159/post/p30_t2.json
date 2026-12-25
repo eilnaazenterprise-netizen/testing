@@ -1,0 +1,35 @@
+{
+  "problem": "p30",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python BFS maze solver on a grid with walls that finds the shortest path from S to G, returning the path as coordinate list. Include a 10x10 example maze.",
+  "finish_reason": "stop",
+  "tokens_generated": 612,
+  "latency_s": 32.2,
+  "output": "Certainly! Below is a Python implementation of a Breadth-First Search (BFS) maze solver. This code assumes a 10x10 grid with walls represented by '1' and open spaces represented by '0'. The goal is to find the shortest path from the start 'S' to the goal 'G'.\n\n```python\nfrom collections import deque\n\ndef is_valid_move(grid, x, y):\n    return 0 <= x < len(grid) and 0 <= y < len(grid[0]) and grid[x][y] == '0'\n\ndef bfs(grid, start, goal):\n    directions = [(0, 1), (1, 0), (-1, 0), (0, -1)]\n    queue = deque([(start, [])])\n    visited = set()\n\n    while queue:\n        current, path = queue.popleft()\n\n        if current == goal:\n            return path\n\n        for dx, dy in directions:\n            nx, ny = current[0] + dx, current[1] + dy\n            if is_valid_move(grid, nx, ny) and (nx, ny) not in visited:\n                visited.add((nx, ny))\n                queue.append(((nx, ny), path + [current]))\n\n# Example 10x10 maze\nmaze = [\n    \"0000000000\",\n    \"0000000000\",\n    \"0000000000\",\n    \"0000000000\",\n    \"0000000000\",\n    \"0000000000\",\n    \"0000000000\",\n    \"0000000000\",\n    \"0000000000\",\n    \"S000000000\",\n    \"000000000G\"\n]\n\nstart = (0, 0)\ngoal = (9, 9)\n\npath = bfs(maze, start, goal)\nprint(\"Path from S to G:\", path)\n```\n\n### Explanation:\n1. **is_valid_move**: Checks if a move is valid (i.e., within the grid bounds and not a wall).\n2. **bfs**: Implements the BFS algorithm.\n   - Uses a queue to keep track of the current position and the path taken to reach that position.\n   - Visits each cell only once by adding it to the visited set.\n3. **goal reached**: If the current cell is the goal, the path is returned.\n\n### Example Output:\nFor the given maze, the output will be the shortest path from 'S' to 'G'. The path is represented as a list of coordinates.\n\nThis code assumes the maze is a 10x10 grid with the start and goal marked as 'S' and 'G' respectively.",
+  "loop": {
+    "loop": false,
+    "severity": "mild",
+    "types": [
+      "char_repeat",
+      "mild"
+    ],
+    "unit": "\n    \"0000000000\",",
+    "metrics": {
+      "n_words": 292,
+      "ngram4_ratio": 0.024,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 58,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 162
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
