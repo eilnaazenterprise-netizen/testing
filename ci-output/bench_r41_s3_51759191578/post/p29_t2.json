@@ -1,0 +1,32 @@
+{
+  "problem": "p29",
+  "category": "search-backtracking",
+  "trial": 2,
+  "prompt": "Write a Python program that solves the Tower of Hanoi for 4 disks with 3 pegs, printing each move, using recursion, and reports the minimum number of moves.",
+  "finish_reason": "stop",
+  "tokens_generated": 412,
+  "latency_s": 10.8,
+  "output": "```python\ndef hanoi(n, source, auxiliary, target):\n    if n == 1:\n        print(f\"Move disk 1 from {source} to {target}\")\n        return 1\n    else:\n        # Move n-1 disks from source to auxiliary, so we'll exhaust the stack first\n        count = hanoi(n - 1, source, target, auxiliary)\n        # Move the nth disk from source to target\n        print(f\"Move disk {n} from {source} to {target}\")\n        # Count the moves made in the recursive call\n        count += 1\n        # Move the remaining n-1 disks from auxiliary to target\n        count += hanoi(n - 1, auxiliary, source, target)\n        return count\n\n# Number of disks\nn = 4\n# Source, auxiliary, and target pegs\nsource = 'A'\nauxiliary = 'B'\ntarget = 'C'\n\n# Calculate the minimum number of moves\nmin_moves = hanoi(n, source, auxiliary, target)\n\nprint(f\"Minimum number of moves: {min_moves}\")\n```\n\n### Explanation:\n1. **Base Case**: If there is only one disk (`n == 1`), it is simply moved from the source to the target.\n2. **Recursive Case**: The function calls itself to move `n-1` disks from the source to the auxiliary peg. This exhausts the stack of moves.\n3. **Recursive Call**: After moving `n-1` disks, the largest disk is moved from the source to the target.\n4. **Counting Moves**: The number of moves made in the recursive calls is counted and added to the total count.\n5. **Return Count**: The total number of moves required to solve the Tower of Hanoi problem for `n` disks is returned.\n\nThis program will output the sequence of moves required to solve the Tower of Hanoi problem for 4 disks, and it will also print the minimum number of moves needed.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 268,
+      "ngram4_ratio": 0.072,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 37,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

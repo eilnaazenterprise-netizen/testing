@@ -1,0 +1,42 @@
+round=41 phase=post shard=3/5 problems=['p04', 'p09', 'p14', 'p19', 'p24', 'p29', 'p34', 'p39', 'p44', 'p49', 'p54', 'p59'] trials=3
+applied edits: head L5H11 x0.1; head L6H9 x0.1; head L7H1 x0.1; head L14H3 x0.1; head L19H3 x0.1; head L22H7 x0.1; head L22H9 x0.1; head L6H11 x0.4; head L6H7 x0.4; head L19H11 x0.4; head L6H2 x0.4; head L22H10 x0.4; head L19H1 x0.4; head L13H4 x0.4; head L23H4 x0.4; head L22H8 x0.4; head L12H8 x0.4; head L27H2 x0.4; head L20H3 x0.7; head L23H11 x0.7; head L11H2 x0.7; head L21H3 x0.4; head L25H10 x0.4; head L4H9 x0.4; head L2H3 x0.4; head L4H8 ZEROED; head L23H0 ZEROED; head L17H1 ZEROED; head L8H3 ZEROED; head L6H1 ZEROED; head L6H3 ZEROED; layer 24 mlp x0.9; tied_embeddings=True
+edited model ready: /home/runner/work/testing/testing/bench_build/edited-q4_k_m.gguf
+  [post] p04 trial 0: sev=none types=[] tokens=314 8.5s
+  [post] p04 trial 1: sev=none types=[] tokens=377 9.4s
+  [post] p04 trial 2: sev=none types=[] tokens=532 13.5s
+  [post] p09 trial 0: sev=none types=[] tokens=204 5.6s
+  [post] p09 trial 1: sev=none types=[] tokens=230 5.8s
+  [post] p09 trial 2: sev=none types=[] tokens=441 11.5s
+  [post] p14 trial 0: sev=none types=[] tokens=437 12.5s
+  [post] p14 trial 1: sev=none types=[] tokens=510 13.5s
+  [post] p14 trial 2: sev=none types=[] tokens=551 14.8s
+  [post] p19 trial 0: sev=none types=[] tokens=381 10.1s
+  [post] p19 trial 1: sev=none types=[] tokens=386 10.3s
+  [post] p19 trial 2: sev=none types=[] tokens=320 8.4s
+  [post] p24 trial 0: sev=none types=[] tokens=362 9.6s
+  [post] p24 trial 1: sev=none types=[] tokens=391 10.1s
+  [post] p24 trial 2: sev=none types=[] tokens=356 9.1s
+  [post] p29 trial 0: sev=none types=[] tokens=397 10.5s
+  [post] p29 trial 1: sev=none types=[] tokens=492 12.9s
+  [post] p29 trial 2: sev=none types=[] tokens=412 10.8s
+  [post] p34 trial 0: sev=none types=[] tokens=258 6.9s
+  [post] p34 trial 1: sev=none types=[] tokens=272 7.0s
+  [post] p34 trial 2: sev=none types=[] tokens=299 7.8s
+  [post] p39 trial 0: sev=none types=[] tokens=319 8.6s
+  [post] p39 trial 1: sev=none types=[] tokens=322 8.2s
+  [post] p39 trial 2: sev=none types=[] tokens=309 7.9s
+  [post] p44 trial 0: sev=none types=[] tokens=199 5.8s
+  [post] p44 trial 1: sev=none types=[] tokens=287 7.4s
+  [post] p44 trial 2: sev=none types=[] tokens=272 7.1s
+  [post] p49 trial 0: sev=none types=[] tokens=323 9.2s
+  [post] p49 trial 1: sev=none types=[] tokens=286 7.5s
+  [post] p49 trial 2: sev=none types=[] tokens=274 7.1s
+  [post] p54 trial 0: sev=none types=[] tokens=299 8.2s ans=OK(clean)
+  [post] p54 trial 1: sev=none types=[] tokens=303 8.0s ans=OK(clean)
+  [post] p54 trial 2: sev=none types=[] tokens=308 8.3s ans=OK(clean)
+  [post] p59 trial 0: sev=none types=[] tokens=38 1.8s ans=OK(5/5)
+  [post] p59 trial 1: sev=none types=[] tokens=40 1.0s ans=OK(5/5)
+  [post] p59 trial 2: sev=none types=[] tokens=79 2.0s ans=OK(5/5)
+[post] looped trials: 0/36
+no loops in post - no attribution needed
+proposed plan: []

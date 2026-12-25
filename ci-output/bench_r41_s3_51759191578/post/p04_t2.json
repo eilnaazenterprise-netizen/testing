@@ -1,0 +1,32 @@
+{
+  "problem": "p04",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script with concurrent.futures.ThreadPoolExecutor that downloads 20 files from URLs http://example.com/file01.bin through http://example.com/file20.bin with retries and a timeout.",
+  "finish_reason": "stop",
+  "tokens_generated": 532,
+  "latency_s": 13.5,
+  "output": "Here is a Python script using `concurrent.futures.ThreadPoolExecutor` to download files concurrently. The script includes a function `download_file` that handles retries and timeouts.\n\n```python\nimport concurrent.futures\nimport requests\nimport time\n\ndef download_file(url, retries=3, timeout=10):\n    while retries > 0:\n        try:\n            response = requests.get(url, timeout=timeout)\n            response.raise_for_status()  # Raises an HTTPError for bad responses\n            with open(f\"downloaded_{url.split('/')[-1]}\", 'wb') as f:\n                f.write(response.content)\n            print(f\"Downloaded {url}\")\n            return\n        except requests.RequestException as e:\n            print(f\"Failed to download {url}: {e}\")\n            retries -= 1\n    print(f\"Failed to download {url} after {retries} retries\")\n\nif __name__ == \"__main__\":\n    urls = [f\"http://example.com/file{i}.bin\" for i in range(1, 21)]\n    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:\n        futures = [executor.submit(download_file, url) for url in urls]\n        for future in concurrent.futures.as_completed(futures):\n            try:\n                future.result()\n            except Exception as exc:\n                print(f\"Download failed: {exc}\")\n```\n\n### Explanation:\n1. **download_file Function**:\n   - This function takes a URL, retries up to 3 times, and times out after 10 seconds.\n   - It uses `requests.get` to download the file.\n   - If the download fails, it prints an error message and retries.\n   - If all retries fail, it prints a failure message.\n\n2. **Main Block**:\n   - It creates a list of URLs for the files to be downloaded.\n   - It uses `ThreadPoolExecutor` with a maximum of 5 workers to download the files concurrently.\n   - It submits each URL to the executor and waits for all downloads to complete.\n\n### Notes:\n- The `requests` library is used for making HTTP requests.\n- The `concurrent.futures` module is used for managing concurrent tasks.\n- The `ThreadPoolExecutor` is configured to use 5 worker threads.\n- The `requests.get` method is used to download the file. It includes a timeout parameter to handle slow or non-responsive servers.\n- The `raise_for_status` method is used to check if the request was successful. If not, it raises an exception which is caught and handled by the `download_file` function.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 295,
+      "ngram4_ratio": 0.007,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 50,
+      "max_identical_line_count": 6,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

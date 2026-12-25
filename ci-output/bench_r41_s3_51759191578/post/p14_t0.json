@@ -1,0 +1,32 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 437,
+  "latency_s": 12.5,
+  "output": "```python\ndef roman_to_int(s):\n    # Mapping of Roman numerals to their integer values\n    roman_values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}\n    total = 0\n    prev_value = 0\n    \n    for char in s:\n        value = roman_values[char]\n        if value > prev_value:\n            total += value - 2 * prev_value\n        else:\n            total += value\n        prev_value = value\n    \n    return total\n\ndef int_to_roman(n):\n    # Mapping of integers to their Roman numeral equivalents\n    roman_numerals = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')\n    ]\n    \n    result = ''\n    for value, numeral in roman_numerals:\n        while n >= value:\n            result += numeral\n            n -= value\n    \n    return result\n\n# Test cases\nprint(roman_to_int('MCMXCIV'))  # Should return 1994\nprint(int_to_roman(1994))  # Should return 'MCMXCIV'\n\n# Additional test cases\nfor i in range(1, 4000):\n    print(f\"{i} -> {roman_to_int(int_to_roman(i))} (should be {i})\")\n```\n\nThis code snippet includes two functions: `roman_to_int` for converting Roman numerals to integers, and `int_to_roman` for converting integers back to Roman numerals. It also includes a simple test suite to verify the correctness of these functions.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 187,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 43,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
