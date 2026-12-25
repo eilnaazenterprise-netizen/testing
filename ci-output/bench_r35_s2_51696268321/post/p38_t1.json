@@ -1,0 +1,32 @@
+{
+  "problem": "p38",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python circular queue class of fixed capacity 5 with enqueue, dequeue, is_full, is_empty, and demonstrate wrapping around with 7 insertions, showing each state.",
+  "finish_reason": "stop",
+  "tokens_generated": 514,
+  "latency_s": 18.9,
+  "output": "Here is a Python circular queue class that can handle insertions and deletions, and it wraps around when the queue is full or empty:\n\n```python\nclass CircularQueue:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.queue = [None] * capacity\n        self.front = -1\n        self.rear = -1\n\n    def is_full(self):\n        return (self.rear + 1) % self.capacity == self.front\n\n    def is_empty(self):\n        return self.front == -1\n\n    def enqueue(self, item):\n        if self.is_full():\n            print(\"Queue is full\")\n            return\n        if self.is_empty():\n            self.front = 0\n            self.rear = 0\n        else:\n            self.rear = (self.rear + 1) % self.capacity\n        self.queue[self.rear] = item\n\n    def dequeue(self):\n        if self.is_empty():\n            print(\"Queue is empty\")\n            return\n        item = self.queue[self.front]\n        if self.front == self.rear:\n            self.front = -1\n            self.rear = -1\n        else:\n            self.front = (self.front + 1) % self.capacity\n        return item\n\n    def display(self):\n        if self.is_empty():\n            print(\"Queue is empty\")\n            return\n        print(\"Circular Queue:\")\n        i = self.front\n        while i != self.rear:\n            print(self.queue[i], end=\" \")\n            i = (i + 1) % self.capacity\n        print(self.queue[self.rear])\n\n# Testing the Circular Queue\nq = CircularQueue(5)\nq.enqueue(1)\nq.enqueue(2)\nq.enqueue(3)\nq.enqueue(4)\nq.enqueue(5)\nq.display()  # Output: Circular Queue: 1 2 3 4 5\n\nq.dequeue()\nq.dequeue()\nq.display()  # Output: Circular Queue: 3 4 5\n\nq.enqueue(6)\nq.enqueue(7)\nq.display()  # Output: Circular Queue: 3 4 5 6 7\n```\n\nIn this code, the `CircularQueue` class has methods to check if the queue is full or empty, enqueue an item, dequeue an item, and display the current state of the queue. The `enqueue` method wraps around when the queue is full, and the `dequeue` method wraps around when the queue is empty.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 245,
+      "ngram4_ratio": 0.107,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 69,
+      "max_identical_line_count": 10,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

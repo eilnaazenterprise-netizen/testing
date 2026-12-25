@@ -1,0 +1,32 @@
+{
+  "problem": "p08",
+  "category": "classic-algorithm",
+  "trial": 2,
+  "prompt": "Write a Python function binary_search(sorted_list, target) that returns the index of target or -1. Include an iterative version and a small demo.",
+  "finish_reason": "stop",
+  "tokens_generated": 388,
+  "latency_s": 14.1,
+  "output": "```python\ndef binary_search_iterative(sorted_list, target):\n    left, right = 0, len(sorted_list) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if sorted_list[mid] == target:\n            return mid\n        elif sorted_list[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n\ndef binary_search_recursive(sorted_list, target, left, right):\n    if left > right:\n        return -1\n    mid = (left + right) // 2\n    if sorted_list[mid] == target:\n        return mid\n    elif sorted_list[mid] < target:\n        return binary_search_recursive(sorted_list, target, mid + 1, right)\n    else:\n        return binary_search_recursive(sorted_list, target, left, mid - 1)\n\n# Small demo\nsorted_list = [1, 3, 5, 7, 9, 11, 13, 15]\ntarget = 7\nprint(\"Iterative search:\", binary_search_iterative(sorted_list, target))  # Should return 3\nprint(\"Recursive search:\", binary_search_recursive(sorted_list, target, 0, len(sorted_list) - 1))  # Should also return 3\n```\n\nIn this solution, `binary_search_iterative` uses a simple iterative approach to find the target in the list. It repeatedly divides the list in half until it finds the target or determines that the target is not present in the list. The `binary_search_recursive` function is a more traditional recursive approach that splits the list in half and compares the target with the middle element. If the target is found, it returns the index; otherwise, it continues to divide the list until it finds the target or exhausts all possibilities.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 213,
+      "ngram4_ratio": 0.086,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 3,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

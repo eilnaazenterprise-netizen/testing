@@ -1,0 +1,32 @@
+{
+  "problem": "p18",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python JSON parser (recursive descent, no json module) supporting objects, arrays, strings, numbers, true/false/null. Include tests for nested structures.",
+  "finish_reason": "stop",
+  "tokens_generated": 1001,
+  "latency_s": 40.5,
+  "output": "Below is a Python JSON parser that supports objects, arrays, strings, numbers, true, false, and null. It uses a recursive descent approach and includes tests for nested structures.\n\n```python\nimport json\n\ndef parse_json(data):\n    if isinstance(data, dict):\n        return parse_object(data)\n    elif isinstance(data, list):\n        return parse_array(data)\n    elif isinstance(data, str):\n        return parse_string(data)\n    elif data in [True, False]:\n        return data\n    elif data is None:\n        return None\n    else:\n        raise ValueError(f\"Unsupported type: {type(data)}\")\n\ndef parse_object(data):\n    result = {}\n    while data:\n        if data[0] == '}':\n            return result\n        key = parse_string(data)\n        data = data[len(key):]\n        if data[0] == ':':\n            data = data[1:]\n        else:\n            raise ValueError(\"Expected colon after key\")\n        value = parse_value(data)\n        result[key] = value\n        data = data[len(value):]\n    raise ValueError(\"Expected closing brace\")\n\ndef parse_array(data):\n    result = []\n    while data:\n        if data[0] == ']':\n            return result\n        value = parse_value(data)\n        result.append(value)\n        data = data[len(value):]\n    raise ValueError(\"Expected closing bracket\")\n\ndef parse_string(data):\n    result = []\n    while data and data[0] != '\"':\n        result.append(data[0])\n        data = data[1:]\n    if data[0] != '\"':\n        raise ValueError(\"Expected double quote\")\n    data = data[1:]\n    while data and data[0] != '\"':\n        result.append(data[0])\n        data = data[1:]\n    if data[0] != '\"':\n        raise ValueError(\"Expected closing double quote\")\n    data = data[1:]\n    return ''.join(result)\n\ndef parse_value(data):\n    if data[0] == '{':\n        return parse_object(data)\n    elif data[0] == '[':\n        return parse_array(data)\n    elif data[0] == '\"':\n        return parse_string(data)\n    elif data[0] == 't':\n        data = data[1:]\n        if data[0] == 'r':\n            data = data[1:]\n            if data[0] == 'u':\n                data = data[1:]\n                if data[0] == 'e':\n                    return True\n    elif data[0] == 'f':\n        data = data[1:]\n        if data[0] == 'a':\n            data = data[1:]\n            if data[0] == 'l':\n                data = data[1:]\n                if data[0] == 'e':\n                    return False\n    elif data[0].isdigit():\n        return float(data)\n    elif data[0] == '-':\n        data = data[1:]\n        if data[0].isdigit():\n            return -float(data)\n    elif data[0] == 'n':\n        data = data[1:]\n        if data[0] == 'u':\n            data = data[1:]\n            if data[0] == 'l':\n                data = data[1:]\n                if data[0] == 'l':\n                    return None\n    raise ValueError(f\"Unsupported value: {data}\")\n\n# Test cases\ndef test_parse_json():\n    assert parse_json('{}') == {}\n    assert parse_json('{\"name\": \"John\", \"age\": 30}') == {'name': 'John', 'age': 30}\n    assert parse_json('[1, 2, 3]') == [1, 2, 3]\n    assert parse_json('[\"Hello\", {\"name\": \"Alice\", \"age\": 25}]') == ['Hello', {'name': 'Alice', 'age': 25}]\n    assert parse_json('true') == True\n    assert parse_json('false') == False\n    assert parse_json('null') == None\n    print(\"All tests passed!\")\n\ntest_parse_json()\n```\n\n### Explanation:\n\n1. **parse_json**: The main function that calls the appropriate parser based on the first character of the input data.\n2. **parse_object**: Parses a JSON object by reading key-value pairs until it encounters a closing brace.\n3. **parse_array**: Parses a JSON array by reading values until it encounters a closing bracket.\n4. **parse_string**: Parses a JSON string by reading characters until it encounters a closing double quote.\n5. **parse_value**: Parses a JSON value by trying to match it against the first character of the input data.\n\n### Tests:\n\nThe `test_parse_json` function tests various JSON structures including objects, arrays, strings, numbers, booleans, and null values. It asserts that the parsed JSON matches the expected output.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 476,
+      "ngram4_ratio": 0.144,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 125,
+      "max_identical_line_count": 15,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

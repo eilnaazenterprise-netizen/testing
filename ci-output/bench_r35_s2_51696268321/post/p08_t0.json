@@ -1,0 +1,32 @@
+{
+  "problem": "p08",
+  "category": "classic-algorithm",
+  "trial": 0,
+  "prompt": "Write a Python function binary_search(sorted_list, target) that returns the index of target or -1. Include an iterative version and a small demo.",
+  "finish_reason": "stop",
+  "tokens_generated": 321,
+  "latency_s": 13.5,
+  "output": "```python\ndef binary_search(sorted_list, target):\n    low, high = 0, len(sorted_list) - 1\n\n    while low <= high:\n        mid = (low + high) // 2\n        if sorted_list[mid] == target:\n            return mid\n        elif sorted_list[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n\n    return -1\n\n# Small demo\nsorted_list = [1, 3, 5, 7, 9, 11, 13]\ntarget = 7\nprint(f\"Index of {target} in the sorted list: {binary_search(sorted_list, target)}\")  # Output: 3\n```\n\n**Explanation**:\n- The function `binary_search` takes a sorted list and a target value as input.\n- It initializes two pointers, `low` and `high`, to the start and end of the list, respectively.\n- In each iteration, it calculates the middle index `mid` and compares the target value with the value at `mid`.\n- If the target is found at `mid`, it returns the index.\n- If the target is less than the value at `mid`, it adjusts the `high` pointer to search in the lower half.\n- If the target is greater than the value at `mid`, it adjusts the `low` pointer to search in the upper half.\n- If the loop completes without finding the target, it returns -1, indicating the target is not in the list.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 201,
+      "ngram4_ratio": 0.061,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 29,
+      "max_identical_line_count": 4,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
