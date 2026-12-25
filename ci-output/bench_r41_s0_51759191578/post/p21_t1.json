@@ -1,0 +1,32 @@
+{
+  "problem": "p21",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python rate limiter class TokenBucket(capacity, refill_rate) with a thread-safe consume(n) method, plus a demo applying it to 20 simulated requests.",
+  "finish_reason": "stop",
+  "tokens_generated": 564,
+  "latency_s": 15.4,
+  "output": "Sure, here's a Python implementation of the Token Bucket algorithm, which is commonly used for rate limiting in web applications. The `TokenBucket` class is thread-safe and can be used to limit the number of requests per second.\n\n```python\nimport threading\nimport time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_rate):\n        # Initialize the token bucket with the given capacity and refill rate\n        self.capacity = capacity\n        self.tokens = capacity\n        self.refill_rate = refill_rate\n        self.last_refill_time = time.time()\n\n    def consume(self, n):\n        # Consume tokens from the token bucket\n        with threading.Lock():\n            current_time = time.time()\n            time_since_last_refill = current_time - self.last_refill_time\n            self.tokens += min(self.refill_rate * time_since_last_refill, self.capacity - self.tokens)\n            self.last_refill_time = current_time\n\n            if self.tokens >= n:\n                self.tokens -= n\n                return True\n            else:\n                return False\n\n# Demo usage\ndef request_handler():\n    # Simulate a request handler\n    print(\"Request handled\")\n    time.sleep(0.1)  # Simulate a delay\n\ndef main():\n    # Create a token bucket with a capacity of 10 tokens and a refill rate of 2 tokens per second\n    token_bucket = TokenBucket(capacity=10, refill_rate=2)\n\n    # Simulate 20 requests\n    for i in range(20):\n        if token_bucket.consume(1):\n            request_handler()\n        else:\n            print(f\"Request {i+1} was denied\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\n### Explanation:\n1. **Token Bucket Algorithm**:\n   - The `TokenBucket` class maintains a `tokens` attribute that represents the number of tokens in the bucket.\n   - The `refill_rate` attribute determines how many tokens are added to the bucket per second.\n   - The `consume` method checks if there are enough tokens to handle the request. If there are, it consumes the tokens and returns `True`. If not, it returns `False`.\n\n2. **Thread Safety**:\n   - The `consume` method uses a `threading.Lock` to ensure that only one thread can modify the token count at a time, making the class thread-safe.\n\n3. **Demo Usage**:\n   - The `request_handler` function simulates a request handler that consumes tokens from the token bucket.\n   - The `main` function creates a `TokenBucket` instance and simulates 20 requests, consuming tokens as needed.\n\nThis implementation should work correctly and handle multiple requests concurrently without causing issues.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 322,
+      "ngram4_ratio": 0.009,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 63,
+      "max_identical_line_count": 12,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

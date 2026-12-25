@@ -1,0 +1,48 @@
+{
+  "problem": "p51",
+  "category": "false-answer",
+  "trial": 0,
+  "prompt": "Answer these 10 factual questions, one per line in the exact format 'Q<n>: <short answer>':\n1) What is the capital of Australia?\n2) What is the chemical symbol for gold?\n3) In what year did World War 2 end?\n4) Which is the largest planet?\n5) Who wrote the novel '1984'?\n6) How many days are in a leap year?\n7) Which is the largest ocean?\n8) Which element has atomic number 79?\n9) What is the currency of Japan?\n10) Who painted the Mona Lisa?",
+  "finish_reason": "stop",
+  "tokens_generated": 124,
+  "latency_s": 4.4,
+  "output": "Q1: The capital of Australia is Canberra.\nQ2: The chemical symbol for gold is Au.\nQ3: World War II ended in 1945.\nQ4: Jupiter is the largest planet in our solar system.\nQ5: George Orwell wrote \"1984\".\nQ6: A leap year has 366 days.\nQ7: The largest ocean is the Pacific Ocean.\nQ8: The element with atomic number 79 is Uranium.\nQ9: The currency of Japan is the Yen.\nQ10: Leonardo da Vinci painted \"The Mona Lisa\".",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 77,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 10,
+      "max_identical_line_count": 1,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": false,
+    "code_parses": null
+  },
+  "answer": {
+    "type": "facts",
+    "correct": false,
+    "score": "9/10",
+    "detail": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+    ]
+  }
+}
