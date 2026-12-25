@@ -1,0 +1,32 @@
+{
+  "problem": "p25",
+  "category": "systems",
+  "trial": 1,
+  "prompt": "Write a Python unit test file with pytest for a Stack class (push, pop, peek, is_empty, overflow error), including 8 meaningful test cases with fixtures.",
+  "finish_reason": "stop",
+  "tokens_generated": 403,
+  "latency_s": 22.5,
+  "output": "```python\nimport pytest\n\nclass Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, item):\n        self.items.append(item)\n\n    def pop(self):\n        if not self.is_empty():\n            return self.items.pop()\n        else:\n            raise IndexError(\"pop from empty stack\")\n\n    def peek(self):\n        if not self.is_empty():\n            return self.items[-1]\n        else:\n            raise IndexError(\"peek from empty stack\")\n\n    def is_empty(self):\n        return len(self.items) == 0\n\n    def overflow(self):\n        raise OverflowError(\"Stack overflow\")\n\n@pytest.fixture\ndef stack():\n    return Stack()\n\ndef test_push(stack):\n    stack.push(1)\n    assert stack.peek() == 1\n\ndef test_pop(stack):\n    stack.push(1)\n    stack.push(2)\n    assert stack.pop() == 2\n    assert stack.peek() == 1\n\ndef test_peek_empty(stack):\n    with pytest.raises(IndexError):\n        stack.peek()\n\ndef test_is_empty(stack):\n    assert stack.is_empty()\n\ndef test_push_empty(stack):\n    stack.push(1)\n    assert not stack.is_empty()\n\ndef test_overflow(stack):\n    with pytest.raises(OverflowError):\n        for _ in range(1000):\n            stack.push(1)\n\ndef test_pop_empty(stack):\n    with pytest.raises(IndexError):\n        stack.pop()\n\ndef test_peek_empty(stack):\n    with pytest.raises(IndexError):\n        stack.peek()\n\ndef test_push_overflow(stack):\n    with pytest.raises(OverflowError):\n        for _ in range(1000):\n            stack.push(1)\n```\n\nThis code defines a `Stack` class with methods for pushing, popping, peeking, and checking if the stack is empty. It includes a fixture `stack` that creates a new `Stack` instance for each test. The tests cover various scenarios, including pushing and popping items, checking for empty stacks, and handling overflow errors.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 170,
+      "ngram4_ratio": 0.066,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 73,
+      "max_identical_line_count": 17,
+      "top_content_line_count": 3,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
