@@ -1,0 +1,32 @@
+{
+  "problem": "p47",
+  "category": "test-battery-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script with a compiled regex for ISO dates (YYYY-MM-DD with valid month/day ranges) and a list of exactly 25 test strings (mix of valid dates and malformed ones like '2026-13-01', '01-02-2026', '2026-02-30'). Loop over the test strings and print '<string> -> valid' or '<string> -> invalid' for each.",
+  "finish_reason": "stop",
+  "tokens_generated": 704,
+  "latency_s": 24.1,
+  "output": "Here is a Python script that uses the `re` module to compile a regular expression for ISO dates and then tests it against a list of test strings. It prints out whether each string is a valid ISO date or not.\n\n```python\nimport re\n\n# Define the regex for ISO dates\ndate_regex = re.compile(r'^\\d{4}-\\d{2}-\\d{2}$')\n\n# List of test strings\ntest_strings = [\n    '2026-01-01', '2026-13-01', '2026-02-29', '2026-02-30', '2026-04-31',\n    '2026-06-04', '2026-09-01', '2026-10-01', '2026-12-31', '2026-02-29',\n    '2026-02-28', '2026-02-29', '2026-02-28', '2026-02-27', '2026-02-26',\n    '2026-02-25', '2026-02-24', '2026-02-23', '2026-02-22', '2026-02-21',\n    '2026-02-20', '2026-02-19', '2026-02-18', '2026-02-17', '2026-02-16',\n    '2026-02-15', '2026-02-14', '2026-02-13', '2026-02-12', '2026-02-11',\n    '2026-02-10', '2026-02-09', '2026-02-08', '2026-02-07', '2026-02-06',\n    '2026-02-05', '2026-02-04', '2026-02-03', '2026-02-02', '2026-02-01'\n]\n\n# Loop through the test strings and print whether they are valid ISO dates\nfor string in test_strings:\n    if date_regex.match(string):\n        print(f\"{string} -> valid\")\n    else:\n        print(f\"{string} -> invalid\")\n```\n\nThis script first compiles a regular expression that matches ISO dates. It then tests each string in the `test_strings` list against this regex. If the string matches the regex, it is considered a valid ISO date, and the script prints \"valid\". If the string does not match the regex, it is considered invalid, and the script prints \"invalid\".",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 189,
+      "ngram4_ratio": 0.016,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 29,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

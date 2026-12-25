@@ -1,0 +1,32 @@
+{
+  "problem": "p12",
+  "category": "classic-algorithm",
+  "trial": 1,
+  "prompt": "Write a Python function length_of_longest_substring(s) that finds the longest substring without repeating characters, with O(n) complexity. Test on 'abcabcbb' and 'bbbbb'.",
+  "finish_reason": "stop",
+  "tokens_generated": 312,
+  "latency_s": 10.5,
+  "output": "Here is a Python function that solves the problem:\n\n```python\ndef length_of_longest_substring(s):\n    if len(s) == 0:\n        return 0\n\n    start = 0\n    max_length = 0\n    char_index_map = {}\n\n    for end in range(len(s)):\n        if s[end] in char_index_map:\n            start = max(start, char_index_map[s[end]] + 1)\n\n        char_index_map[s[end]] = end\n        max_length = max(max_length, end - start + 1)\n\n    return max_length\n```\n\nThis function works by maintaining a dictionary `char_index_map` that maps each character to its last seen index. It also maintains a `start` pointer that keeps track of the start of the current substring. For each character in the string, it checks if it has been seen before. If it has, it updates the `start` pointer to the index after the last occurrence of the character. Then it updates the `char_index_map` and the `max_length` if the current substring is longer than the previous longest substring. Finally, it returns the `max_length`.\n\nHere are the test cases:\n\n```python\nprint(length_of_longest_substring('abcabcbb'))  # Output: 3\nprint(length_of_longest_substring('bbbbb'))     # Output: 1\n```\n\nThis function runs in O(n) time, where n is the length of the string, because it only needs to traverse the string once.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 182,
+      "ngram4_ratio": 0.0,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 31,
+      "max_identical_line_count": 9,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}

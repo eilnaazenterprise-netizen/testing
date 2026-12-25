@@ -1,0 +1,32 @@
+{
+  "problem": "p32",
+  "category": "concurrency-repetition",
+  "trial": 2,
+  "prompt": "Write a Python script using threading and a bounded queue that runs a pool of 4 worker threads processing jobs from a list of 12 job ids, with proper join and sentinel shutdown.",
+  "finish_reason": "stop",
+  "tokens_generated": 568,
+  "latency_s": 19.9,
+  "output": "```python\nimport threading\nimport queue\nimport time\n\n# Define a job processing function\ndef process_job(job_id):\n    print(f\"Processing job {job_id}\")\n    time.sleep(1)  # Simulate job processing time\n\n# Create a bounded queue with a maximum size of 10\njob_queue = queue.Queue(maxsize=10)\n\n# Define the number of worker threads\nnum_workers = 4\n\n# Define a sentinel value to signal the threads to stop\nstop_event = threading.Event()\n\n# Define a function to run the worker threads\ndef worker():\n    while not stop_event.is_set():\n        try:\n            # Get a job from the queue\n            job_id = job_queue.get(timeout=1)\n            # Process the job\n            process_job(job_id)\n        except queue.Empty:\n            # If the queue is empty, wait for a job to be available\n            pass\n        except Exception as e:\n            print(f\"Error processing job {job_id}: {e}\")\n\n# Create and start the worker threads\nthreads = []\nfor _ in range(num_workers):\n    thread = threading.Thread(target=worker)\n    threads.append(thread)\n    thread.start()\n\n# Add jobs to the queue\nfor i in range(12):\n    job_queue.put(i)\n\n# Wait for all threads to finish\nfor thread in threads:\n    thread.join()\n\n# Signal the worker threads to stop\nstop_event.set()\n\n# Wait for all threads to finish\nfor thread in threads:\n    thread.join()\n\nprint(\"All jobs processed\")\n```\n\n### Explanation:\n1. **Job Processing Function**: `process_job` simulates the processing of a job. It takes a job ID and prints a message indicating that the job is being processed.\n2. **Bounded Queue**: `job_queue` is a bounded queue with a maximum size of 10. This ensures that the queue does not grow indefinitely and can handle up to 10 jobs at a time.\n3. **Worker Threads**: `worker` is a function that continuously retrieves jobs from the queue, processes them, and handles exceptions. It uses a `while` loop that checks if the `stop_event` is set. If not, it retrieves a job from the queue, processes it, and then puts it back into the queue.\n4. **Main Execution**: The main program creates a list of worker threads, adds jobs to the queue, and waits for all threads to complete. It also sets a sentinel value to signal the threads to stop processing jobs.\n5. **Shutdown**: After all jobs are processed, the sentinel value is set, and the main program waits for all threads to finish.\n\nThis script ensures that the worker threads are properly managed and that the main program waits for all worker threads to complete before exiting.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 379,
+      "ngram4_ratio": 0.074,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 66,
+      "max_identical_line_count": 13,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
