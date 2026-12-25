@@ -1,0 +1,32 @@
+{
+  "problem": "p13",
+  "category": "parsing-generation",
+  "trial": 0,
+  "prompt": "Write a Python function that checks whether parentheses, brackets and braces in an input string are correctly balanced, e.g. '()[]{}' true, '([)]' false. Include an error position return.",
+  "finish_reason": "stop",
+  "tokens_generated": 346,
+  "latency_s": 13.5,
+  "output": "```python\ndef is_balanced(s):\n    # Define the mapping of closing brackets to their corresponding opening brackets\n    bracket_map = {')': '(', ']': '[', '}': '{'}\n    \n    # Initialize an empty stack to keep track of opening brackets\n    stack = []\n    \n    # Iterate through each character in the input string\n    for char in s:\n        # If the character is an opening bracket, push it onto the stack\n        if char in bracket_map.values():\n            stack.append(char)\n        # If the character is a closing bracket\n        elif char in bracket_map:\n            # If the stack is empty or the top of the stack doesn't match the corresponding opening bracket, return False\n            if not stack or stack.pop() != bracket_map[char]:\n                return False\n    \n    # If the stack is empty, all brackets are balanced\n    return len(stack) == 0\n\n# Test cases\nprint(is_balanced(\"()\"))  # True\nprint(is_balanced(\"([)]\"))  # False\nprint(is_balanced(\"()[]{}\"))  # True\nprint(is_balanced(\"(]\"))  # False\nprint(is_balanced(\"{[]}\"))  # True\nprint(is_balanced(\"([)]\"))  # False\n```\n\nThis Python function `is_balanced` takes a string `s` as input and returns `True` if the string contains correctly matched parentheses, brackets, and braces, and `False` otherwise. It uses a stack to keep track of opening brackets and ensures that each closing bracket matches the most recent opening bracket of the same type. If the stack is empty at the end of the iteration, all brackets are correctly matched.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 213,
+      "ngram4_ratio": 0.057,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 32,
+      "max_identical_line_count": 5,
+      "top_content_line_count": 2,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
