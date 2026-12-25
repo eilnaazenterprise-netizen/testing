@@ -1,0 +1,32 @@
+{
+  "problem": "p14",
+  "category": "parsing-generation",
+  "trial": 1,
+  "prompt": "Write a Python function roman_to_int(s) converting Roman numerals MCMXCIV to 1994, and int_to_num(n) converting 1994 back to MCMXCIV. Include tests for 1 to 3999 edge cases.",
+  "finish_reason": "stop",
+  "tokens_generated": 510,
+  "latency_s": 19.3,
+  "output": "```python\ndef roman_to_int(s):\n    # Define the mapping of Roman numerals to their integer values\n    roman_to_int = {\n        'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000\n    }\n    total = 0\n    prev_value = 0\n    \n    for char in s:\n        value = roman_to_int[char]\n        if value > prev_value:\n            total += value - 2 * prev_value\n        else:\n            total += value\n        prev_value = value\n    \n    return total\n\ndef int_to_roman(n):\n    # Define the mapping of integers to Roman numerals\n    int_to_roman = [\n        (1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'),\n        (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'),\n        (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')\n    ]\n    \n    result = ''\n    for value, numeral in int_to_roman:\n        while n >= value:\n            result += numeral\n            n -= value\n    \n    return result\n\n# Test cases\nprint(roman_to_int('MCMXCIV'))  # Output: 1994\nprint(int_to_roman(1994))     # Output: MCMXCIV\n\n# Edge cases\nfor i in range(1, 4001):\n    print(f\"{i} -> {roman_to_int(int_to_roman(i))} (should be {i})\")\n```\n\nThis code defines two functions, `roman_to_int` and `int_to_roman`, which convert between Roman numerals and integers, respectively. The `roman_to_int` function iterates through the Roman numeral string, subtracting the value of the current numeral from the total and adding it back if it's a subtractive notation (e.g., IV for 4). The `int_to_roman` function constructs the Roman numeral string by iterating through the list of integer-to-roman numeral mappings and subtracting the largest possible value from the integer until it reaches zero.",
+  "loop": {
+    "loop": false,
+    "severity": "none",
+    "types": [],
+    "unit": "",
+    "metrics": {
+      "n_words": 230,
+      "ngram4_ratio": 0.009,
+      "hit_max_tokens": false,
+      "finish_reason": "stop",
+      "n_lines": 45,
+      "max_identical_line_count": 8,
+      "top_content_line_count": 1,
+      "max_repeat_span": 0
+    }
+  },
+  "capability": {
+    "finished": true,
+    "code_present": true,
+    "code_parses": true
+  },
+  "answer": null
+}
