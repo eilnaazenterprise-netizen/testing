@@ -5,13 +5,10 @@
 # phase  : baseline | post | analyze (weight-structure dump, no model run)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 40: v28 - hybrid from the round-38 redundancy analysis.
-# 7 REDUNDANT zeroed heads -> x0.1 (partner covers them, nothing to lose);
-# 6 UNIQUE zeroed heads stay at 0 (their information is unique).
-# Tests whether round 35's loop gain and confabulation damage come from
-# different populations.
+# ROUND 41: EXACT replication of v28 (r40 scored 6/180 loops, 25/30
+# answers - project best on both axes). Same numbers, round counter only.
 # ---------------------------------------------------------------------------
-round: 40
+round: 41
 phase: post
 trials: 3
 shards: 5
@@ -24,11 +21,9 @@ model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
   version: 28
-  rationale: 'Round 39 (v27) restored the 6 UNIQUE zeroed heads at x0.5/x0.4 and kept the 7 REDUNDANT ones at zero: loops stayed 9/180 but the SITES migrated (p16/p18/p22/p47 vanished, p19 + p54 appeared
-    - (4,8) is a confirmed p54 driver) and answers fell 25->24 with p53 still 321x3. Part 6 of the report concludes loops are a conserved quantity under head surgery. Round 40 = HYBRID from the round-38
-    analysis: the 7 redundant zeroed heads (redundancy_max 0.31-0.62, a partner covers them) move from x0 to x0.1; the 6 unique zeroed heads (redundancy_max 0.001-0.20) STAY at 0. Hypothesis: round 35 x0.1-on-everything
-    got 8 loops (project best) but p51 3/3 confabulation; the loop gain should come from waking redundant heads (nothing lost) while the confabulation came from waking unique ones (scaled-wrong signal instead
-    of silence). Same 18 damps + L24 MLP x0.9. One change class: scale of the redundant zeroed subset.'
+  rationale: 'EXACT REPLICATION of v28 (round 40: loops 6/180 - project best by 2, answers 25/30 matching the v24 final). The hybrid hypothesis held on both axes: waking the 7 REDUNDANT zeroed heads to
+    x0.1 bought 3 loops with zero answer cost, while the 6 UNIQUE zeroed heads staying at 0 preserved the p51/v24 profile (2/3 miss, not round-35''s 3/3) and p59. Numbers are byte-identical to round 40;
+    only the round counter and this note differ. Purpose: replicate before promoting v28 to final.'
   head_zero:
   - - 4
     - 8
