@@ -7,11 +7,12 @@
 #          rebuild GGUF with direct weight surgery, retry the SAME problems)
 # edit_plan: filled centrally between rounds from the proposed plans
 #
-# ROUND 35: user-proposed - all 13 former ZEROS become x0.1 NUDGES
-# (information changed, not lost). Tests whether the cumulative zero-set
-# loss (p53 arithmetic) recovers while loops stay near 9-11/180.
+# ROUND 36: FINAL = exact r32/r34 zero-config (9/180 loops, 25/30 answers,
+# verified x2) as third confirmation. Round35's x0.1-nudge variant (8/180
+# loops - project best - but 24/30 answers) documented in git history as
+# the loops-optimal alternative.
 # ---------------------------------------------------------------------------
-round: 35
+round: 36
 phase: post
 trials: 3
 shards: 5
@@ -23,11 +24,37 @@ model_gguf_file: qwen2.5-coder-1.5b-instruct-q4_k_m.gguf
 model_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
 system_prompt: You are a concise, expert software engineer. Write clean, working code.
 edit_plan:
-  version: 26
-  rationale: 'USER-PROPOSED EXPERIMENT: convert all 13 ZEROED heads into x0.1 NUDGES (information changed, not destroyed). Motivation: round-33 bisect proved p53''s arithmetic break (391->321) is CUMULATIVE
-    ZERO-SET loss; x0.1 keeps 10% of each head''s contribution and may recover answers (target 26-27/30) while keeping loops near 9-11/180. Elsewhere identical to the verified round-32 plan: 18 damps +
-    MLP24x0.9 + (4,9), (2,3) kept (sycophancy guard).'
-  head_zero: []
+  version: 24
+  rationale: 'FINAL = exact round-32/34 plan (verified x2: loops 9/180, answers 25/30). Round35 tested the user-proposed zero->x0.1-nudge conversion: loops improved to 8/180 (project best!) but answers
+    dropped to 24/30 (p51 confabulation 2->3 misses) and p53 stayed broken (321) - arithmetic loss is NOT zero-specific. Zeros kept for the better false-answer profile; the x0.1 variant (8 loops) is documented
+    in git history (round35) as the loops-optimal alternative. Round36 = third confirmation of the final.'
+  head_zero:
+  - - 4
+    - 8
+  - - 5
+    - 11
+  - - 6
+    - 1
+  - - 6
+    - 3
+  - - 6
+    - 9
+  - - 7
+    - 1
+  - - 8
+    - 3
+  - - 14
+    - 3
+  - - 17
+    - 1
+  - - 19
+    - 3
+  - - 22
+    - 7
+  - - 22
+    - 9
+  - - 23
+    - 0
   head_damp:
   - - 6
     - 11
@@ -83,45 +110,6 @@ edit_plan:
   - - 2
     - 3
     - 0.4
-  - - 8
-    - 3
-    - 0.1
-  - - 4
-    - 8
-    - 0.1
-  - - 7
-    - 1
-    - 0.1
-  - - 17
-    - 1
-    - 0.1
-  - - 6
-    - 1
-    - 0.1
-  - - 6
-    - 3
-    - 0.1
-  - - 6
-    - 9
-    - 0.1
-  - - 5
-    - 11
-    - 0.1
-  - - 14
-    - 3
-    - 0.1
-  - - 22
-    - 7
-    - 0.1
-  - - 22
-    - 9
-    - 0.1
-  - - 23
-    - 0
-    - 0.1
-  - - 19
-    - 3
-    - 0.1
   layer_damp:
   - - 24
     - 1.0
